@@ -1,6 +1,6 @@
 import { FORCE_FLOW_PUBLIC } from './forceFlowGate';
 /**
- * 設計ツールのメニュー定義（分野7 / ツール40）。
+ * 設計ツールのメニュー定義（分野7 / ツール41）。
  *
  * 左カラム（Sidebar の Ⅳ）と中央の DesignTools が同じ並びを出す必要があるので、
  * ラベルだけをここに置いて唯一の定義にする。ツール本体（React コンポーネント）は
@@ -56,6 +56,7 @@ const ALL_MENU: DesignToolCategory[] = [
     description: '',
     subTabs: [
       { id: 'glass-thickness', label: 'ガラス厚計算', title: 'ガラス厚計算', description: '風圧力に対するガラス厚の検証（NSG技術資料準拠）' },
+      { id: 'daylight', label: '採光計算', title: '採光計算', description: '居室ごとに窓の採光補正係数と有効採光面積を出し、令 19 条の割合(1/5・1/7・1/10、照明による緩和)と比べる。逆から窓の面積・境界線からの距離・床面積の上限も出す' },
       { id: 'handrail', label: '手すり強度', title: '手すりの強度検討', description: '支柱・笠木の曲げとたわみを BL・アルミ手摺工業会の荷重で判定。逆から支柱ピッチ・高さ・荷重の上限と必要な断面も出す' },
       { id: 'condensation', label: '結露検討', title: '結露検討', description: '多層壁体・土間の温度分布・露点から表面結露・内部結露を判定' },
       { id: 'building-rainwater', label: '建物雨水', title: '建物雨水排水', description: '降雨強度に基づく軒樋・ルーフドレンの設計検証' },

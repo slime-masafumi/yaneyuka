@@ -21,6 +21,7 @@ const TOOLS: Record<string, React.ComponentType> = {
   'color-palette': d(() => import('@/components/content/Userpage/design-tools/5_ColorProposal').then((m) => ({ default: () => <m.default defaultTab="harmony" hideTabBar /> }))),
   'jpma-search': d(() => import('@/components/content/Userpage/design-tools/5_ColorProposal').then((m) => ({ default: () => <m.default defaultTab="jpma" hideTabBar /> }))),
   'shadow-diagram': d(() => import('@/components/content/Userpage/design-tools/ShadowDiagram')),
+  daylight: d(() => import('@/components/content/Userpage/design-tools/DaylightCalc')),
   handrail: d(() => import('@/components/content/Userpage/design-tools/HandrailCalc')),
   'shadow-regulation': d(() => import('@/components/content/Userpage/design-tools/ShadowCalc')),
   'setback-regulation': d(() => import('@/components/content/Userpage/design-tools/SetbackCalc')),

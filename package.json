@@ -34,6 +34,7 @@
     "events:update": "node scripts/update-events.mjs",
     "test:force-flow": "node scripts/test-force-flow.ts",
     "test:handrail": "node scripts/test-handrail.ts",
+    "test:daylight": "node scripts/test-daylight.ts",
     "test:shadow-diagram": "node --import ./scripts/lib/register-ts.mjs scripts/test-shadow-diagram.ts",
     "check:regulations": "node scripts/check-regulation-sources.mjs",
     "test:regulations": "node scripts/test-regulation-rules.mjs",
