@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-23",
+  "generatedAt": "2026-11-30",
   "checked": 2146,
   "summary": {
-    "ok": 1639,
-    "broken": 326,
-    "unreachable": 157,
-    "error": 24
+    "ok": 1644,
+    "broken": 325,
+    "unreachable": 162,
+    "error": 15
   },
   "broken": [
     {
@@ -499,11 +499,6 @@
       "fallback": "https://www.daikin.co.jp"
     },
     {
-      "url": "https://www.daikure.co.jp/network/",
-      "status": 404,
-      "fallback": "https://www.daikure.co.jp"
-    },
-    {
       "url": "https://www.danto.co.jp/company/base/",
       "status": 404,
       "fallback": "https://www.danto.co.jp"
@@ -787,11 +782,6 @@
       "url": "https://www.kmew.co.jp/support/catalog/",
       "status": 404,
       "fallback": "https://www.kmew.co.jp"
-    },
-    {
-      "url": "https://www.koizumi-lt.co.jp/contact/",
-      "status": 404,
-      "fallback": "https://www.koizumi-lt.co.jp"
     },
     {
       "url": "https://www.kokensangyo.co.jp/product/masu/",
@@ -1210,6 +1200,11 @@
     },
     {
       "url": "https://www.odelic.co.jp/contact/",
+      "status": 404,
+      "fallback": "https://www.odelic.co.jp"
+    },
+    {
+      "url": "https://www.odelic.co.jp/showroom/reserve.html#acs",
       "status": 404,
       "fallback": "https://www.odelic.co.jp"
     },
@@ -1662,7 +1657,7 @@
     },
     {
       "url": "https://webcatalog.koizumi-lt.co.jp/iportal/CatalogViewInterfaceStartUpAction.do?method=startUp&mode=PAGE&volumeID=DIGICATA&catalogId=8642230000&pageGroupId=1&catalogCategoryId=",
-      "reason": "EAI_AGAIN"
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://www.acosstec.co.jp/company/index.html#outline",
@@ -1886,14 +1881,30 @@
     },
     {
       "url": "https://www.koizumi-lt.co.jp/catalog/",
-      "reason": "EAI_AGAIN"
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://www.koizumi-lt.co.jp/company/",
-      "reason": "EAI_AGAIN"
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.koizumi-lt.co.jp/company/office.html",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.koizumi-lt.co.jp/contact/",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://www.koizumi-lt.co.jp/l-design/",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.koizumi-lt.co.jp/product/",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.koizumi-lt.co.jp/support/",
       "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
@@ -2267,6 +2278,10 @@
     {
       "url": "https://www.y-y-k.co.jp/support/inquiry_step1/",
       "reason": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+    },
+    {
+      "url": "https://www2.teijin-frontier.com/company/office/",
+      "reason": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY"
     }
   ],
   "error": [
@@ -2295,43 +2310,7 @@
       "status": 503
     },
     {
-      "url": "https://www.fujislate.com/airroof/",
-      "status": 500
-    },
-    {
-      "url": "https://www.fujislate.com/company/",
-      "status": 500
-    },
-    {
-      "url": "https://www.fujislate.com/contact/",
-      "status": 500
-    },
-    {
-      "url": "https://www.fujislate.com/download/",
-      "status": 500
-    },
-    {
-      "url": "https://www.fujislate.com/download/cad/",
-      "status": 500
-    },
-    {
-      "url": "https://www.hokusei-kogyo.co.jp/catalog/",
-      "status": 503
-    },
-    {
-      "url": "https://www.hokusei-kogyo.co.jp/contact/",
-      "status": 503
-    },
-    {
-      "url": "https://www.hokusei-kogyo.co.jp/l_type/grating/",
-      "status": 503
-    },
-    {
-      "url": "https://www.hokusei-kogyo.co.jp/office/",
-      "status": 503
-    },
-    {
-      "url": "https://www.maruni.com/jp/products",
+      "url": "https://www.kawaki-sowa.co.jp/product_search/category03",
       "status": 500
     },
     {
