@@ -57,7 +57,7 @@ const ALL_MENU: DesignToolCategory[] = [
     subTabs: [
       { id: 'glass-thickness', label: 'ガラス厚計算', title: 'ガラス厚計算', description: '風圧力に対するガラス厚の検証（NSG技術資料準拠）' },
       { id: 'daylight', label: '採光計算', title: '採光計算', description: '居室ごとに窓の採光補正係数と有効採光面積を出し、令 19 条の割合(1/5・1/7・1/10、照明による緩和)と比べる。逆から窓の面積・境界線からの距離・床面積の上限も出す' },
-      { id: 'handrail', label: '手すり強度', title: '手すりの強度検討', description: '支柱・笠木の曲げとたわみを BL・アルミ手摺工業会の荷重で判定。逆から支柱ピッチ・高さ・荷重の上限と必要な断面も出す' },
+      { id: 'handrail', label: '手すり強度', title: '手すりの強度検討', description: '金属の支柱・笠木と、ガラス手すり(自立型・はめ込み、強化合わせガラス)の曲げとたわみを BL・アルミ手摺工業会の荷重で判定。逆から支柱ピッチ・高さ・荷重の上限、必要な断面・ガラスの構成も出す' },
       { id: 'condensation', label: '結露検討', title: '結露検討', description: '多層壁体・土間の温度分布・露点から表面結露・内部結露を判定' },
       { id: 'building-rainwater', label: '建物雨水', title: '建物雨水排水', description: '降雨強度に基づく軒樋・ルーフドレンの設計検証' },
     ],
@@ -68,11 +68,11 @@ const ALL_MENU: DesignToolCategory[] = [
     title: '構造設計',
     description: '',
     subTabs: [
-      { id: 'section', label: '断面性能', title: '断面性能計算', description: '矩形・円形・H形断面の断面二次モーメント等を算出' },
+      { id: 'section', label: '断面性能', title: '断面性能計算', description: 'H 形鋼(HW・HM・HN のカタログ)・角形鋼管・鋼管・溝形鋼・山形鋼・軽量形鋼・T 形・木材・組み合わせ・多角形の断面性能(主軸・塑性断面係数・ねじり定数まで)と断面図。幅厚比の種別、必要な Zx・Ix から規格の断面を逆引き' },
       { id: 'portal', label: 'ラーメン解析', title: '門型ラーメン解析', description: 'D値法による門型ラーメンの応力・変位を計算' },
       { id: 'force-flow', label: '構造フロー', title: '構造フロービューア', description: '壁・梁の力の流れを実寸・実材料で可視化。案の比較、説明用の出力、物件カルテへの保存ができる（構造計算の代替ではなく参考表示）' },
       { id: 'beam', label: '梁公式', title: '梁の検討', description: '木造・S造の梁に対する曲げ・たわみの検討' },
-      { id: 'nvalue', label: 'N値計算', title: 'N値計算', description: '木造軸組の柱頭柱脚接合部に必要な金物を判定' },
+      { id: 'nvalue', label: 'N値計算', title: 'N値計算', description: '木造軸組の柱頭柱脚の金物を N値計算法(告示1460号)で判定。通り 1 本を 1 階・2 階まとめて入れると、全部の柱の N値・金物・引張力と立面図を出す。筋かいの補正値は向きから自動' },
       { id: 'formulas', label: '公式集', title: '構造公式集', description: '構造計算でよく使う公式・係数のリファレンス' },
       { id: 'unit-weight-calc', label: '単位体積算定', title: '単位体積重量計算', description: '建材・土木資材の寸法から重量を算出' },
       { id: 'density-list', label: '密度一覧', title: '材料密度一覧', description: '各種建材・資材の単位体積重量の参考データ' },

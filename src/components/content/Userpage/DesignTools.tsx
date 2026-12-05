@@ -27,6 +27,8 @@ import ShadowCalc from '@/components/content/Userpage/design-tools/ShadowCalc';
 import ShadowDiagram from '@/components/content/Userpage/design-tools/ShadowDiagram';
 import HandrailCalc from '@/components/content/Userpage/design-tools/HandrailCalc';
 import DaylightCalc from '@/components/content/Userpage/design-tools/DaylightCalc';
+import NValueCalc from '@/components/content/Userpage/design-tools/NValueCalc';
+import SectionCalc from '@/components/content/Userpage/design-tools/SectionCalc';
 import IlluminationCalc from '@/components/content/Userpage/design-tools/IlluminationCalc';
 import TrunkSizeCalc from '@/components/content/Userpage/design-tools/TrunkSizeCalc';
 import ElecCapacityCalc from '@/components/content/Userpage/design-tools/ElecCapacityCalc';
@@ -84,11 +86,11 @@ const TOOL_COMPONENTS: Record<string, React.ReactNode> = {
   'handrail': <HandrailCalc />,
   'condensation': <MultiLayerCondensation hideHeader sheet />,
   'building-rainwater': <RainwaterCalculation mode="building" hideTabBar />,
-  'section': <StructuralTools defaultTab="section" hideTabBar />,
+  'section': <SectionCalc />,
   'portal': <StructuralTools defaultTab="portal" hideTabBar />,
   'force-flow': <ForceFlowTool />,
   'beam': <StructuralTools defaultTab="beam" hideTabBar />,
-  'nvalue': <StructuralTools defaultTab="nvalue" hideTabBar />,
+  'nvalue': <NValueCalc />,
   'formulas': <StructuralTools defaultTab="formulas" hideTabBar />,
   'unit-weight-calc': <UnitVolumeCalculation defaultTab="calculator" hideTabBar />,
   'density-list': <UnitVolumeCalculation defaultTab="reference" hideTabBar />,

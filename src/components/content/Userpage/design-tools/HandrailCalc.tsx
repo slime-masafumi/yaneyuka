@@ -1,11 +1,13 @@
 'use client';
 /**
  * 意匠設計 › 手すり強度。支柱(片持ち)と笠木(支柱間の単純梁)の曲げ・たわみを、BL・アルミ手摺工業会の荷重で見る。
+ * 2026-12-06: ガラス手すり(自立型・はめ込み)を「手すりの種類」で切り替えて見られるようにした(GlassHandrailCalc.tsx)。
  * 「判定」だけでなく、逆から(支柱ピッチ・高さ・荷重の上限、必要な断面)も求められる。計算は src/lib/handrail.ts。2026-11-28
  */
 import React, { useMemo, useState } from 'react';
 import { ResultRow } from '@/components/ui/Sheet';
 import DtResult from './DtResult';
+import GlassHandrailCalc, { type GlassType } from './GlassHandrailCalc';
 import {
   DEFL_LOAD,
   LOAD_PRESETS,
@@ -162,7 +164,40 @@ function Elevation({ L, H, w, unknown }: { L: string; H: string; w: string; unkn
 
 const fmt = (x: number, d = 0) => (Number.isFinite(x) ? x.toLocaleString('ja-JP', { maximumFractionDigits: d, minimumFractionDigits: d }) : '—');
 
+/** 手すりの種類。ガラスは GlassHandrailCalc に任せる */
+type Kind = 'metal' | GlassType;
+const KINDS: { id: Kind; label: string; desc: string }[] = [
+  { id: 'metal', label: '金属(支柱・笠木)', desc: '鋼・ステンレス・アルミの支柱と笠木。はめ込みガラスの手すりの支柱・笠木もここで見る' },
+  { id: 'cantilever', label: 'ガラス(自立型)', desc: '下端を枠・金物でくわえ、ガラスそのものが支柱の役をする手すり' },
+  { id: 'infill', label: 'ガラス(はめ込み)', desc: '支柱・笠木の間にはめたガラスの面。風圧などの面荷重を見る' },
+];
+
 export default function HandrailCalc() {
+  const [kind, setKind] = useState<Kind>('metal');
+  return (
+    <div className="p-4 text-[12px] text-gray-700 space-y-3">
+      <div className="flex flex-wrap items-center gap-1" role="group" aria-label="手すりの種類">
+        <span className="text-[11px] font-bold text-gray-700 mr-1">手すりの種類</span>
+        {KINDS.map((k) => (
+          <button
+            key={k.id}
+            type="button"
+            onClick={() => setKind(k.id)}
+            title={k.desc}
+            aria-pressed={kind === k.id}
+            className={`text-[11px] px-2.5 py-1 border ${kind === k.id ? 'border-[#2f6f5e] text-[#2f6f5e] font-bold bg-white' : 'border-gray-300 text-gray-600 bg-white'}`}
+          >
+            {k.label}
+          </button>
+        ))}
+        <span className="text-[10px] text-gray-500 ml-1">{KINDS.find((k) => k.id === kind)?.desc}</span>
+      </div>
+      {kind === 'metal' ? <MetalHandrail /> : <GlassHandrailCalc key={kind} type={kind} />}
+    </div>
+  );
+}
+
+function MetalHandrail() {
   const [mode, setMode] = useState<Mode>('check');
   const [preset, setPreset] = useState('bl300');
   const [w, setW] = useState('2950');
@@ -248,7 +283,7 @@ export default function HandrailCalc() {
   })();
 
   return (
-    <div className="p-4 text-[12px] text-gray-700">
+    <div>
       <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-4">
         <div className="space-y-3">
           <div className={box}>
