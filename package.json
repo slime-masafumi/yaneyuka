@@ -38,6 +38,7 @@
     "test:section-geom": "node scripts/test-section-geom.ts",
     "test:nvalue": "node scripts/test-nvalue.ts",
     "test:section-calc": "node scripts/test-section-calc.ts",
+    "test:beam": "node scripts/test-beam.ts",
     "test:daylight": "node scripts/test-daylight.ts",
     "test:shadow-diagram": "node --import ./scripts/lib/register-ts.mjs scripts/test-shadow-diagram.ts",
     "check:regulations": "node scripts/check-regulation-sources.mjs",

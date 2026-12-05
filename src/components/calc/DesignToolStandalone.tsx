@@ -30,7 +30,7 @@ const TOOLS: Record<string, React.ComponentType> = {
   'building-rainwater': d(() => import('@/components/content/Userpage/design-tools/2_RainwaterCalculation').then((m) => ({ default: () => <m.default mode="building" hideTabBar /> }))),
   section: d(() => import('@/components/content/Userpage/design-tools/SectionCalc')),
   portal: d(() => import('@/components/content/Userpage/design-tools/10_StructuralTools').then((m) => ({ default: () => <m.default defaultTab="portal" hideTabBar /> }))),
-  beam: d(() => import('@/components/content/Userpage/design-tools/10_StructuralTools').then((m) => ({ default: () => <m.default defaultTab="beam" hideTabBar /> }))),
+  beam: d(() => import('@/components/content/Userpage/design-tools/BeamCalc')),
   nvalue: d(() => import('@/components/content/Userpage/design-tools/NValueCalc')),
   formulas: d(() => import('@/components/content/Userpage/design-tools/10_StructuralTools').then((m) => ({ default: () => <m.default defaultTab="formulas" hideTabBar /> }))),
   'unit-weight-calc': d(() => import('@/components/content/Userpage/design-tools/6_UnitVolumeCalculation').then((m) => ({ default: () => <m.default defaultTab="calculator" hideTabBar /> }))),
