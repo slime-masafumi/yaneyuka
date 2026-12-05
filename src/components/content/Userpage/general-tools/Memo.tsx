@@ -131,13 +131,32 @@ const MEMO_TEMPLATES: MemoTemplate[] = [
  */
 type MemoSortOrder = 'manual' | 'updated' | 'created' | 'title' | 'category';
 
+// タグの絞り込みと同じ行に並べるので、短く書く（欄の title で「並び順」と分かる）
 const MEMO_SORT_OPTIONS: Array<{ value: MemoSortOrder; label: string }> = [
-  { value: 'manual', label: '手動（ドラッグ順）' },
-  { value: 'updated', label: '更新が新しい順' },
-  { value: 'created', label: '作成が新しい順' },
+  { value: 'manual', label: '手動順' },
+  { value: 'updated', label: '更新順' },
+  { value: 'created', label: '作成順' },
   { value: 'title', label: 'タイトル順' },
   { value: 'category', label: 'カテゴリ順' },
 ];
+const isSortOrder = (v: unknown): v is MemoSortOrder =>
+  typeof v === 'string' && MEMO_SORT_OPTIONS.some((o) => o.value === v);
+
+/**
+ * 並び順は人ごとに覚える。ログイン中は users/{uid}/memoMeta/prefs に置き、
+ * 別の端末から開いても同じ並びで出す。このブラウザの控え（localStorage）は
+ * Firestore を読み終えるまでの一瞬に、既定の並びがちらつかないようにするため。
+ */
+const PREFS_DOC = 'prefs';
+const sortPrefKey = (uid: string | null) => `yy-memo-sort:${uid ?? 'guest'}`;
+const readSortPref = (uid: string | null): MemoSortOrder => {
+  try {
+    const v = localStorage.getItem(sortPrefKey(uid));
+    return isSortOrder(v) ? v : 'manual';
+  } catch {
+    return 'manual';
+  }
+};
 
 const compareMemos = (a: Memo, b: Memo, order: MemoSortOrder): number => {
   switch (order) {
@@ -317,7 +336,10 @@ const MemoTool: React.FC = () => {
   const [showFolderInput, setShowFolderInput] = useState(false);
   const [dragOverFolder, setDragOverFolder] = useState<FolderSelection | undefined>(undefined);
   const [tagFilter, setTagFilter] = useState('');
-  const [sortOrder, setSortOrder] = useState<MemoSortOrder>('manual');
+  const [sortOrder, setSortOrderState] = useState<MemoSortOrder>('manual');
+  // 新規メモの横の「ひな形 ▾」で開く小窓（物件の指定とひな形）
+  const [showNewMenu, setShowNewMenu] = useState(false);
+  const newMenuRef = useRef<HTMLDivElement>(null);
   const [charCount, setCharCount] = useState(0);
   const [saveStatus, setSaveStatus] = useState('');
   
@@ -418,7 +440,11 @@ const MemoTool: React.FC = () => {
       setMemos(list)
       try { localStorage.setItem(`generalMemos:${currentUser.uid}`, JSON.stringify(list.map(m => ({ ...m, createdAt: m.createdAt.getTime(), updatedAt: m.updatedAt.getTime() })))) } catch {}
       
-      if (!isEditingRef.current && document.activeElement !== editorRef.current) {
+      // 別の端末で書いた内容を、開いている画面にも反映する。
+      // ★以前は「本文欄にカーソルがある間」も反映を止めていた。カーソルは窓が裏にあっても
+      //   残るので、Mac で書いたメモが Windows では古いまま見え（保存されていないように見え）、
+      //   そこで打つと古い本文で上書きしていた。止めるのは、この画面に未保存の打ちかけがあるときだけ。
+      if (!isEditingRef.current && !autoSaveTimeoutRef.current && !isComposingRef.current) {
         const activeMemo = currentMemoRef.current;
         if (list.length && (!activeMemo || !list.find(m => m.id === activeMemo.id))) {
           setCurrentMemo(list[0]);
@@ -431,12 +457,21 @@ const MemoTool: React.FC = () => {
           }
         } else if (activeMemo) {
           const updatedMemo = list.find(m => m.id === activeMemo.id);
-          if (updatedMemo) {
+          // 中身が変わった（更新日時が進んだ）ときだけ書き換える。★や並び替えの通知のたびに
+          // 欄を書き直すと、タグ欄の打ちかけの「, 」などが消えるため。
+          if (updatedMemo && updatedMemo.updatedAt.getTime() !== activeMemo.updatedAt.getTime()) {
             if (editorRef.current && updatedMemo.content !== editorRef.current.innerHTML) {
-              const cursorPos = saveCursorPosition();
+              const focused = document.activeElement === editorRef.current;
+              const cursorPos = focused ? saveCursorPosition() : 0;
               editorRef.current.innerHTML = updatedMemo.content;
-              setTimeout(() => { restoreCursorPosition(cursorPos); }, 0);
+              if (focused) setTimeout(() => { restoreCursorPosition(cursorPos); }, 0);
+              updateCharCount();
             }
+            setMemoTitle(updatedMemo.title);
+            setMemoCategory(updatedMemo.category);
+            setMemoTags(updatedMemo.tags.join(', '));
+            setCurrentMemo(updatedMemo);
+          } else if (updatedMemo) {
             setCurrentMemo(prev => prev ? { ...prev, isFavorite: updatedMemo.isFavorite, isLocked: updatedMemo.isLocked, order: updatedMemo.order } : null);
           }
         }
@@ -457,6 +492,45 @@ const MemoTool: React.FC = () => {
     }, () => { /* 読めないだけなら黙って諦める */ });
     return () => unsub();
   }, [currentUser]);
+
+  // --- 並び順（人ごとに覚える） ---
+  useEffect(() => {
+    const uid = currentUser?.uid ?? null;
+    setSortOrderState(readSortPref(uid));
+    if (!currentUser) return;
+    const ref = doc(db, 'users', currentUser.uid, 'memoMeta', PREFS_DOC);
+    const unsub = onSnapshot(ref, (snap) => {
+      const v = (snap.data() as any)?.sortOrder;
+      if (!isSortOrder(v)) return;
+      setSortOrderState(v);
+      try { localStorage.setItem(sortPrefKey(uid), v); } catch { /* 無視 */ }
+    }, () => { /* 読めなければこのブラウザの控えのまま */ });
+    return () => unsub();
+  }, [currentUser]);
+
+  const setSortOrder = (v: MemoSortOrder) => {
+    setSortOrderState(v);
+    const uid = currentUser?.uid ?? null;
+    try { localStorage.setItem(sortPrefKey(uid), v); } catch { /* 無視 */ }
+    if (!currentUser) return;
+    void setDoc(doc(db, 'users', currentUser.uid, 'memoMeta', PREFS_DOC), { sortOrder: v }, { merge: true })
+      .catch((e) => console.error('並び順の保存に失敗しました', e));
+  };
+
+  // 「ひな形 ▾」の小窓は外側を押すか Esc で閉じる
+  useEffect(() => {
+    if (!showNewMenu) return;
+    const onDown = (e: MouseEvent) => {
+      if (newMenuRef.current && !newMenuRef.current.contains(e.target as Node)) setShowNewMenu(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setShowNewMenu(false);
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [showNewMenu]);
 
   // --- ゴミ箱（30 日）。削除したメモはここへ移し、元に戻せるようにする ---
   const [trash, setTrash] = useState<TrashedMemo[]>([]);
@@ -756,15 +830,47 @@ const MemoTool: React.FC = () => {
     }
   };
 
-  /** 手で DOM を書き換えたとき（入力イベントが出ない操作）の自動保存 */
-  const scheduleSave = () => {
+  /**
+   * 自動保存の予約（打ち終えて 1 秒後に保存）。本文・表題・タグのどこを触ってもここを通す。
+   * 予約中は「未保存」と出し、保存ボタン・⌘S / Ctrl+S・画面を離れたときにすぐ書く。
+   */
+  const runSave = (isAutoSave: boolean) => {
+    if (autoSaveTimeoutRef.current) { clearTimeout(autoSaveTimeoutRef.current); autoSaveTimeoutRef.current = null; }
+    return saveMemoRef.current(isAutoSave).then(() => setTimeout(() => { isEditingRef.current = false; }, 500));
+  };
+  const queueAutoSave = () => {
     isEditingRef.current = true;
-    updateCharCount();
+    setSaveStatus('未保存');
     if (autoSaveTimeoutRef.current) clearTimeout(autoSaveTimeoutRef.current);
     autoSaveTimeoutRef.current = setTimeout(() => {
-      saveMemoRef.current(true).then(() => setTimeout(() => { isEditingRef.current = false; }, 500));
+      autoSaveTimeoutRef.current = null;
+      void runSave(true);
     }, 1000);
   };
+  /** 予約中の保存があれば、待たずに今すぐ書く */
+  const flushSave = () => {
+    if (autoSaveTimeoutRef.current) void runSave(true);
+  };
+  /** 手で DOM を書き換えたとき（入力イベントが出ない操作）の自動保存 */
+  const scheduleSave = () => {
+    updateCharCount();
+    queueAutoSave();
+  };
+
+  // タブを閉じる・裏へ回す・ノートを閉じるときは、1 秒待たずに保存する
+  // （以前は打って 1 秒以内に閉じると、その分が残らなかった）
+  const flushSaveRef = useRef(flushSave);
+  flushSaveRef.current = flushSave;
+  useEffect(() => {
+    const onHide = () => { if (document.visibilityState === 'hidden') flushSaveRef.current(); };
+    const onPageHide = () => flushSaveRef.current();
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('pagehide', onPageHide);
+    };
+  }, []);
 
   // --- チェック項目: 行頭に ☐ を入れ、☐ / ☑ を押すと切り替わる（PDF・Word にもそのまま出る文字）
   const insertCheckItem = () => {
@@ -1065,7 +1171,7 @@ const MemoTool: React.FC = () => {
       } else {
         await setDoc(doc(db, 'users', currentUser.uid, 'memos', memoId), { title: updatedMemo.title, content: updatedMemo.content, category: updatedMemo.category, tags: updatedMemo.tags, updatedAt: now.getTime(), isFavorite: updatedMemo.isFavorite || false, isLocked: updatedMemo.isLocked || false, order: updatedMemo.order ?? 0 } as any, { merge: true })
       }
-      // 手動保存ボタンが無く自動保存のみのため、自動保存でも結果を表示する
+      // 自動保存でも結果を出す（保存されたかどうかが見えないと、手で保存したくなる）
       setSaveStatus(isAutoSave ? '自動保存しました' : '保存しました')
       setTimeout(() => setSaveStatus(''), 2000)
     } catch {
@@ -1394,7 +1500,18 @@ const MemoTool: React.FC = () => {
   const isDragEnabled = !searchTerm && selectedFolder === ALL_FOLDERS && !tagFilter && sortOrder === 'manual';
 
   return (
-    <div className="bg-white h-full lg:h-[calc(100vh-var(--nav-height))] flex flex-col">
+    <div
+      className="bg-white h-full lg:h-[calc(100vh-var(--nav-height))] flex flex-col"
+      onKeyDown={(e) => {
+        // ⌘S / Ctrl+S で保存（ブラウザの「ページを保存」は出さない）
+        if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          // 何も書いていないのに空のメモを作らない
+          if (!currentMemo && !memoTitle && !editorRef.current?.innerText.trim()) return;
+          void runSave(false);
+        }
+      }}
+    >
       <ToolHeader
         no="03"
         code="MEMO"
@@ -1404,7 +1521,7 @@ const MemoTool: React.FC = () => {
           {
             label: 'テンプレート（議事録ほか）',
             hint: '議事録・現場巡回記録・是正指示・電話メモ・施主要望のひな形から作る',
-            onClick: () => scrollToRef(templatesRef),
+            onClick: () => { setShowNewMenu(true); scrollToRef(templatesRef); },
           },
           {
             label: 'チェック項目',
@@ -1460,42 +1577,77 @@ const MemoTool: React.FC = () => {
         <div className="flex flex-col md:flex-row gap-4 md:gap-6 md:h-full">
           {/* 左サイド：メモ一覧 */}
           <div className="w-full md:w-1/5 flex flex-col md:min-w-[200px] border-b md:border-b-0 md:border-r border-[#3b3b3b] pb-4 md:pb-0 md:pr-4">
-            <div className="mb-3 shrink-0">
-              <button
-                onClick={() => createNewMemo()}
-                className="yy-btn yy-btn--primary w-full flex items-center justify-center gap-1 mb-1.5"
-              >
-                <FiPlus className="w-3 h-3" />
-                新規メモ
-              </button>
-              {/* 物件を選ぶと、新しいメモ（ひな形も）はその物件のフォルダに入る。物件は台帳（ほかのツールと共通）から */}
-              <div className="mb-2">
-                <p className="yy-mono text-[10px] tracking-[0.12em] uppercase text-gray-500 mb-1">物件（入れるフォルダ）</p>
-                <ProjectPicker
-                  value={newMemoProject}
-                  onChange={setNewMemoProject}
-                  placeholder="なし（ひな形のフォルダ）"
-                  label="新しいメモの物件"
-                  className="w-full flex-wrap [&_input]:!w-full [&_input]:!h-7 [&_input]:!text-[11px]"
-                />
+            {/*
+              一覧を広く見せるため、上の操作は 4 行（新規・検索・フォルダ・タグと並び順）に収める。
+              ★以前は物件の欄・ひな形のボタン群・タグ・並び順がそれぞれ 1〜2 行ずつ取り、
+                一覧が数件しか見えなかった。物件とひな形は「ひな形 ▾」の小窓に入れる。
+            */}
+            <div className="mb-2 shrink-0">
+              <div ref={(el) => { newMenuRef.current = el; templatesRef.current = el; }} className="relative flex gap-1 mb-1.5 scroll-mt-2">
+                <button
+                  onClick={() => createNewMemo()}
+                  className="yy-btn yy-btn--primary flex-1 min-w-0 flex items-center justify-center gap-1"
+                >
+                  <FiPlus className="w-3 h-3" />
+                  新規メモ
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowNewMenu(v => !v)}
+                  aria-expanded={showNewMenu}
+                  className={`yy-btn shrink-0 flex items-center gap-0.5 ${showNewMenu ? '!bg-gray-100' : ''}`}
+                  title="ひな形（議事録・現場巡回記録ほか）から作る／新しいメモを入れる物件を選ぶ"
+                >
+                  ひな形
+                  <FiChevronDown className={`w-3 h-3 transition-transform ${showNewMenu ? 'rotate-180' : ''}`} />
+                </button>
+                {showNewMenu && (
+                  <div className="absolute left-0 right-0 top-full mt-1 z-40 bg-white border border-[#3b3b3b] p-2 space-y-2">
+                    {/* 物件を選ぶと、新しいメモ（ひな形も）はその物件のフォルダに入る。物件は台帳（ほかのツールと共通）から */}
+                    <div>
+                      <p className="yy-mono text-[10px] tracking-[0.12em] uppercase text-gray-500 mb-1">物件（入れるフォルダ）</p>
+                      <ProjectPicker
+                        value={newMemoProject}
+                        onChange={setNewMemoProject}
+                        placeholder="なし（ひな形のフォルダ）"
+                        label="新しいメモの物件"
+                        className="w-full flex-wrap [&_input]:!w-full [&_input]:!h-7 [&_input]:!text-[11px]"
+                      />
+                    </div>
+                    {/* ひな形から作る。白紙だと「誰が・いつまでに」が毎回抜けるので。 */}
+                    <div>
+                      <p className="yy-mono text-[10px] tracking-[0.12em] uppercase text-gray-500 mb-1">ひな形</p>
+                      <div className="flex flex-wrap gap-1">
+                        {MEMO_TEMPLATES.map(t => (
+                          <button
+                            key={t.id}
+                            onClick={() => { setShowNewMenu(false); void createNewMemo(t); }}
+                            title={`${t.label}のひな形で新規作成`}
+                            className="text-[10px] px-1.5 py-1 border border-gray-300 bg-white text-gray-600 hover:border-[#3b3b3b] hover:text-gray-900 transition-colors"
+                          >
+                            {t.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
-
-              {/* ひな形から作る。白紙だと「誰が・いつまでに」が毎回抜けるので。 */}
-              <div ref={templatesRef} className="scroll-mt-2 mb-2">
-                <p className="yy-mono text-[10px] tracking-[0.12em] uppercase text-gray-500 mb-1">ひな形</p>
-                <div className="flex flex-wrap gap-1">
-                  {MEMO_TEMPLATES.map(t => (
-                    <button
-                      key={t.id}
-                      onClick={() => createNewMemo(t)}
-                      title={`${t.label}のひな形で新規作成`}
-                      className="text-[10px] px-1.5 py-1 border border-gray-300 bg-white text-gray-600 hover:border-[#3b3b3b] hover:text-gray-900 transition-colors"
-                    >
-                      {t.label}
-                    </button>
-                  ))}
+              {/* 物件を選んでいるときだけ 1 行で出す（どこに入るか分からないまま作らないように） */}
+              {newMemoProject && (
+                <div className="flex items-center gap-1 mb-1.5 text-[10px] text-[#2f7f6d]">
+                  <span className="truncate">新規の入れ先: {newMemoProject}</span>
+                  <button
+                    type="button"
+                    onClick={() => setNewMemoProject('')}
+                    className="shrink-0 text-gray-400 hover:text-gray-700 bg-transparent border-0 p-0"
+                    title="物件の指定を外す"
+                    aria-label="物件の指定を外す"
+                  >
+                    <FiX className="w-3 h-3" />
+                  </button>
                 </div>
-              </div>
+              )}
               <div className="relative">
                 <input
                   type="text"
@@ -1508,7 +1660,7 @@ const MemoTool: React.FC = () => {
               </div>
             </div>
             {/* フォルダ。行にメモをドラッグして放り込める。 */}
-            <div ref={foldersRef} className="scroll-mt-2 mb-3 shrink-0 border border-[#3b3b3b]">
+            <div ref={foldersRef} className="scroll-mt-2 mb-2 shrink-0 border border-[#3b3b3b]">
               <div className="flex items-center justify-between px-2 py-1 bg-gray-50 border-b border-[#3b3b3b]">
                 <span className="yy-mono text-[10px] tracking-[0.12em] uppercase text-gray-500">フォルダ</span>
                 <button
@@ -1613,26 +1765,27 @@ const MemoTool: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex gap-2 mb-3 shrink-0">
+            {/* タグの絞り込みと並び順は 1 行に並べる。並び順はアカウントごとに覚える（別の端末でも同じ） */}
+            <div className="flex gap-1 mb-2 shrink-0">
               <select
                 value={tagFilter}
                 onChange={(e) => setTagFilter(e.target.value)}
-                className="flex-1 text-[11px] border border-gray-200 px-2 py-1.5 focus:outline-none focus:border-gray-400"
+                aria-label="タグで絞り込む"
+                title="タグで絞り込む"
+                className="flex-1 min-w-0 text-[11px] border border-gray-200 px-1.5 py-1.5 focus:outline-none focus:border-gray-400"
               >
                 <option value="">タグ</option>
                 {allTags.map(tag => (
                   <option key={tag} value={tag}>{tag}</option>
                 ))}
               </select>
-            </div>
-
-            {/* 並び順。ブックマークは順番に関係なく先頭に残る。 */}
-            <div className="flex items-center gap-2 mb-3 shrink-0">
-              <label className="text-[10px] text-gray-500 shrink-0">並び順</label>
+              {/* ブックマークは手動順のときだけ先頭に残る */}
               <select
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value as MemoSortOrder)}
-                className="flex-1 text-[11px] border border-gray-200 px-2 py-1.5 focus:outline-none"
+                aria-label="並び順"
+                title="並び順（次に開いたときも、この並びで出ます）"
+                className="flex-1 min-w-0 text-[11px] border border-gray-200 px-1.5 py-1.5 focus:outline-none focus:border-gray-400"
               >
                 {MEMO_SORT_OPTIONS.map(o => (
                   <option key={o.value} value={o.value}>{o.label}</option>
@@ -1742,31 +1895,32 @@ const MemoTool: React.FC = () => {
                   onCompositionEnd={(e) => {
                     if (currentMemo?.isLocked) return;
                     isComposingRef.current = false;
-                    isEditingRef.current = true;
                     setMemoTitle(e.currentTarget.value);
-                    if (autoSaveTimeoutRef.current) clearTimeout(autoSaveTimeoutRef.current);
-                    autoSaveTimeoutRef.current = setTimeout(() => {
-                      { // メモを開いていなくても保存する（無ければこの内容で新しいメモを作る）
-                        saveMemoRef.current(true).then(() => setTimeout(() => { isEditingRef.current = false; }, 500));
-                      }
-                    }, 1000);
+                    // メモを開いていなくても保存する（無ければこの内容で新しいメモを作る）
+                    queueAutoSave();
                   }}
                   onChange={(e) => {
                     if (currentMemo?.isLocked) return;
                     isEditingRef.current = true;
                     setMemoTitle(e.target.value);
-                    if (!isComposingRef.current) {
-                      if (autoSaveTimeoutRef.current) clearTimeout(autoSaveTimeoutRef.current);
-                      autoSaveTimeoutRef.current = setTimeout(() => {
-                        { // メモを開いていなくても保存する（無ければこの内容で新しいメモを作る）
-                          saveMemoRef.current(true).then(() => setTimeout(() => { isEditingRef.current = false; }, 500));
-                        }
-                      }, 1000);
-                    }
+                    // 変換中かどうかはイベント自身で見る（Mac の Safari では compositionend が
+                    // 来ないことがあり、目印の ref だけに頼ると以後ずっと保存されなくなる）
+                    if (!(e.nativeEvent as InputEvent).isComposing) queueAutoSave();
                   }}
+                  onBlur={flushSave}
                   className={`flex-1 min-w-[12rem] text-[12px] font-bold border-b border-gray-200 px-2 py-1.5 focus:outline-none focus:border-gray-400 ${currentMemo?.isLocked ? 'bg-gray-100 cursor-not-allowed opacity-60' : ''}`}
                 />
                 <div ref={exportRef} className="flex flex-wrap gap-2 scroll-mt-2">
+                  {/* 自動保存（打ち終えて 1 秒後）に加えて、手でも保存できる。⌘S / Ctrl+S も同じ */}
+                  <button
+                    onClick={() => void runSave(false)}
+                    disabled={!currentMemo || !!currentMemo.isLocked}
+                    className="yy-btn yy-btn--primary flex items-center gap-1"
+                    title="今すぐ保存（⌘S / Ctrl+S）。打ち終えて 1 秒後にも自動で保存されます"
+                  >
+                    <FiCheck className="w-3 h-3" />
+                    保存
+                  </button>
                   <button
                     onClick={exportMemoToPDF}
                     className="yy-btn flex items-center gap-1"
@@ -1830,11 +1984,10 @@ const MemoTool: React.FC = () => {
                     onChange={(e) => {
                       if (currentMemo?.isLocked) return;
                       setMemoTags(e.target.value);
-                      { // メモを開いていなくても保存する（無ければこの内容で新しいメモを作る）
-                        if (autoSaveTimeoutRef.current) clearTimeout(autoSaveTimeoutRef.current);
-                        autoSaveTimeoutRef.current = setTimeout(() => saveMemoRef.current(true), 1000);
-                      }
+                      // メモを開いていなくても保存する（無ければこの内容で新しいメモを作る）
+                      queueAutoSave();
                     }}
+                    onBlur={flushSave}
                     className={`flex-1 min-w-0 px-2 py-1.5 text-[11px] outline-none bg-transparent ${currentMemo?.isLocked ? 'cursor-not-allowed' : ''}`}
                   />
                 </div>
@@ -1978,15 +2131,6 @@ const MemoTool: React.FC = () => {
                     )}
                   </div>
 
-                   <button 
-                    onClick={() => formatDoc('removeFormat')} 
-                    disabled={currentMemo?.isLocked || false}
-                    className="h-8 w-8 flex items-center justify-center hover:bg-gray-200 ml-auto text-gray-500 disabled:opacity-50 disabled:cursor-not-allowed" 
-                    title="書式クリア"
-                  >
-                    <FiX />
-                  </button>
-
                 </div>
 
                 {/* エディタ本体 */}
@@ -2005,15 +2149,11 @@ const MemoTool: React.FC = () => {
                   onCompositionEnd={() => {
                     if (currentMemo?.isLocked) return;
                     isComposingRef.current = false;
-                    isEditingRef.current = true;
                     updateCharCount();
-                    if (autoSaveTimeoutRef.current) clearTimeout(autoSaveTimeoutRef.current);
-                    autoSaveTimeoutRef.current = setTimeout(() => {
-                      { // メモを開いていなくても保存する（無ければこの内容で新しいメモを作る）
-                        saveMemoRef.current(true).then(() => setTimeout(() => { isEditingRef.current = false; }, 500));
-                      }
-                    }, 1000);
+                    // メモを開いていなくても保存する（無ければこの内容で新しいメモを作る）
+                    queueAutoSave();
                   }}
+                  onBlur={flushSave}
                   onInput={(e) => {
                     if (currentMemo?.isLocked) {
                       // ロック状態の場合は元の内容に戻す
@@ -2024,13 +2164,12 @@ const MemoTool: React.FC = () => {
                     }
                     isEditingRef.current = true;
                     updateCharCount();
-                    if (!isComposingRef.current) {
-                      if (autoSaveTimeoutRef.current) clearTimeout(autoSaveTimeoutRef.current);
-                      autoSaveTimeoutRef.current = setTimeout(() => {
-                        { // メモを開いていなくても保存する（無ければこの内容で新しいメモを作る）
-                          saveMemoRef.current(true).then(() => setTimeout(() => { isEditingRef.current = false; }, 500));
-                        }
-                      }, 1000);
+                    // 変換中かどうかはイベント自身で見る（ref だけだと、compositionend が
+                    // 来なかったとき以後ずっと保存されない。Mac の Safari で起きうる）
+                    const composing = (e.nativeEvent as InputEvent).isComposing;
+                    if (!composing) {
+                      isComposingRef.current = false;
+                      queueAutoSave();
                     }
                   }}
                   className={`w-full flex-1 min-h-[40vh] md:min-h-0 md:h-full p-4 text-[12px] focus:outline-none overflow-y-auto whitespace-pre-wrap break-words leading-relaxed ${currentMemo?.isLocked ? 'bg-gray-50 cursor-not-allowed' : ''}`}
@@ -2040,7 +2179,7 @@ const MemoTool: React.FC = () => {
                 {/* ステータスバー */}
                 <div className="flex justify-between items-center p-1.5 border-t border-gray-200 bg-gray-50 shrink-0">
                   <span className="yy-mono text-[10px] tracking-[0.08em] text-gray-500">{charCount} 文字</span>
-                  <span className="text-[10px] text-gray-500">{saveStatus}</span>
+                  <span className={`text-[10px] ${saveStatus.includes('失敗') ? 'text-red-600 font-bold' : 'text-gray-500'}`} role="status">{saveStatus}</span>
                 </div>
               </div>
             </div>
