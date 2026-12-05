@@ -158,6 +158,16 @@ const readSortPref = (uid: string | null): MemoSortOrder => {
   }
 };
 
+/** フォルダの欄を開いているか。並び順と同じく人ごとに覚える（prefs の foldersOpen） */
+const foldersOpenKey = (uid: string | null) => `yy-memo-folders-open:${uid ?? 'guest'}`;
+const readFoldersOpenPref = (uid: string | null): boolean => {
+  try {
+    return localStorage.getItem(foldersOpenKey(uid)) !== '0';
+  } catch {
+    return true;
+  }
+};
+
 const compareMemos = (a: Memo, b: Memo, order: MemoSortOrder): number => {
   switch (order) {
     case 'updated':
@@ -337,6 +347,8 @@ const MemoTool: React.FC = () => {
   const [dragOverFolder, setDragOverFolder] = useState<FolderSelection | undefined>(undefined);
   const [tagFilter, setTagFilter] = useState('');
   const [sortOrder, setSortOrderState] = useState<MemoSortOrder>('manual');
+  // フォルダの欄を開いているか（閉じるとメモの一覧が広く見える）
+  const [foldersOpen, setFoldersOpenState] = useState(true);
   // 新規メモの横の「ひな形 ▾」で開く小窓（物件の指定とひな形）
   const [showNewMenu, setShowNewMenu] = useState(false);
   const newMenuRef = useRef<HTMLDivElement>(null);
@@ -497,13 +509,21 @@ const MemoTool: React.FC = () => {
   useEffect(() => {
     const uid = currentUser?.uid ?? null;
     setSortOrderState(readSortPref(uid));
+    setFoldersOpenState(readFoldersOpenPref(uid));
     if (!currentUser) return;
     const ref = doc(db, 'users', currentUser.uid, 'memoMeta', PREFS_DOC);
     const unsub = onSnapshot(ref, (snap) => {
-      const v = (snap.data() as any)?.sortOrder;
-      if (!isSortOrder(v)) return;
-      setSortOrderState(v);
-      try { localStorage.setItem(sortPrefKey(uid), v); } catch { /* 無視 */ }
+      const data = snap.data() as any;
+      const v = data?.sortOrder;
+      if (isSortOrder(v)) {
+        setSortOrderState(v);
+        try { localStorage.setItem(sortPrefKey(uid), v); } catch { /* 無視 */ }
+      }
+      const open = data?.foldersOpen;
+      if (typeof open === 'boolean') {
+        setFoldersOpenState(open);
+        try { localStorage.setItem(foldersOpenKey(uid), open ? '1' : '0'); } catch { /* 無視 */ }
+      }
     }, () => { /* 読めなければこのブラウザの控えのまま */ });
     return () => unsub();
   }, [currentUser]);
@@ -515,6 +535,17 @@ const MemoTool: React.FC = () => {
     if (!currentUser) return;
     void setDoc(doc(db, 'users', currentUser.uid, 'memoMeta', PREFS_DOC), { sortOrder: v }, { merge: true })
       .catch((e) => console.error('並び順の保存に失敗しました', e));
+  };
+
+  const toggleFoldersOpen = () => {
+    const v = !foldersOpen;
+    setFoldersOpenState(v);
+    if (!v) setShowFolderInput(false);
+    const uid = currentUser?.uid ?? null;
+    try { localStorage.setItem(foldersOpenKey(uid), v ? '1' : '0'); } catch { /* 無視 */ }
+    if (!currentUser) return;
+    void setDoc(doc(db, 'users', currentUser.uid, 'memoMeta', PREFS_DOC), { foldersOpen: v }, { merge: true })
+      .catch((e) => console.error('フォルダの開閉の保存に失敗しました', e));
   };
 
   // 「ひな形 ▾」の小窓は外側を押すか Esc で閉じる
@@ -1661,11 +1692,27 @@ const MemoTool: React.FC = () => {
             </div>
             {/* フォルダ。行にメモをドラッグして放り込める。 */}
             <div ref={foldersRef} className="scroll-mt-2 mb-2 shrink-0 border border-[#3b3b3b]">
-              <div className="flex items-center justify-between px-2 py-1 bg-gray-50 border-b border-[#3b3b3b]">
-                <span className="yy-mono text-[10px] tracking-[0.12em] uppercase text-gray-500">フォルダ</span>
+              <div className={`flex items-center justify-between px-2 py-1 bg-gray-50 ${foldersOpen ? 'border-b border-[#3b3b3b]' : ''}`}>
+                {/* 押すとフォルダの欄を閉じる・開く（アカウントごとに覚える） */}
                 <button
                   type="button"
-                  onClick={() => setShowFolderInput(v => !v)}
+                  onClick={toggleFoldersOpen}
+                  aria-expanded={foldersOpen}
+                  title={foldersOpen ? 'フォルダを閉じる' : 'フォルダを開く'}
+                  className="flex-1 min-w-0 flex items-center gap-1 text-left bg-transparent border-0 p-0"
+                >
+                  <FiChevronDown className={`w-3 h-3 shrink-0 text-gray-500 transition-transform ${foldersOpen ? '' : '-rotate-90'}`} />
+                  <span className="yy-mono text-[10px] tracking-[0.12em] uppercase text-gray-500">フォルダ</span>
+                  {!foldersOpen && (
+                    // 閉じている間も、いまどのフォルダで絞っているかは見えるように
+                    <span className="ml-1 text-[11px] text-gray-700 truncate">
+                      {showTrash ? 'ゴミ箱' : selectedFolder === ALL_FOLDERS ? 'すべて' : selectedFolder === UNFILED ? '未分類' : selectedFolder}
+                    </span>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { if (!foldersOpen) toggleFoldersOpen(); setShowFolderInput(v => !v); }}
                   className="px-1 text-gray-500 hover:text-gray-900"
                   title="フォルダを追加"
                   aria-label="フォルダを追加"
@@ -1674,7 +1721,7 @@ const MemoTool: React.FC = () => {
                 </button>
               </div>
 
-              {showFolderInput && (
+              {foldersOpen && showFolderInput && (
                 // フォルダ名は物件の台帳から選べる（議事録・現場のような物件でないフォルダもそのまま作れる）
                 <div
                   className="flex gap-1 p-1.5 border-b border-gray-200 items-start"
@@ -1694,6 +1741,7 @@ const MemoTool: React.FC = () => {
                 </div>
               )}
 
+              {foldersOpen && (
               <div className="max-h-[132px] overflow-y-auto">
                 {([ALL_FOLDERS, ...folderNames, UNFILED] as FolderSelection[]).map((folder) => {
                   const isAll = folder === ALL_FOLDERS;
@@ -1763,6 +1811,7 @@ const MemoTool: React.FC = () => {
                   </div>
                 )}
               </div>
+              )}
             </div>
 
             {/* タグの絞り込みと並び順は 1 行に並べる。並び順はアカウントごとに覚える（別の端末でも同じ） */}
