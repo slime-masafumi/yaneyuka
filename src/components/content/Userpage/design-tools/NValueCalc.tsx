@@ -287,10 +287,10 @@ function Notes() {
         <b>考え方</b> 耐力壁が水平力を受けると、壁の端の柱に引抜き力がかかります。N値はその引抜き力を「壁倍率 1 の壁(1.96 kN/m)の高さ 2.7 m ぶん = 5.3 kN」を 1 として表した数です。平屋の柱・2階建ての2階の柱は N = A1 × B1 − L、2階建ての1階の柱は上の2階の柱の分も足して N = A1 × B1 + A2 × B2 − L。A1 = その柱の両側の軸組の壁倍率の差 + 筋かいの補正値、A2 = その柱に連続する2階の柱の同じ値。B は出隅 0.8・その他 0.5(周りの部材の押さえ効果)、L は出隅 0.4・その他 0.6(平屋・2階)、出隅 1.0・その他 1.6(2階建ての1階)で、鉛直荷重の押さえ効果です。出た N値で表三の仕様を選び、その柱の柱頭と柱脚の両方に同じ仕様を使います。
       </p>
       <p>
-        <b>筋かいの補正値</b> 片筋かいは、圧縮側で柱を押し上げる・押し下げる分を足し引きします。30×90・45×90 は柱頭側に付けば +0.5・柱脚側なら −0.5、90×90 は ±2.0、15×90・鉄筋 φ9・たすき掛けは 0。左下 → 右上の片筋かいは、左の柱の柱脚・右の柱の柱頭に付きます。柱の両側に筋かいがあるときはここでは両側の和にしています。告示の両側に付く場合の表で確かめてください(要確認)。2階の柱が1階の柱と同じ位置に無いときは A2 = 0 です(ずれている場合は解説書の按分による)。
+        <b>筋かいの補正値</b> 片筋かいは、圧縮側で柱を押し上げる・押し下げる分を足し引きします。30×90・45×90 は柱頭側に付けば +0.5・柱脚側なら −0.5、90×90 は ±2.0、15×90・鉄筋 φ9・たすき掛けは 0。左下 → 右上の片筋かいは、左の柱の柱脚・右の柱の柱頭に付きます。柱の両側に筋かいがあるときは、国土交通省の確認申請・審査マニュアル 表3-14 によります: 両側とも柱頭側は和、両側とも柱脚側は 0、一方が柱頭側・他方が柱脚側は専用の欄(30×90 どうし 0.5、90×90 どうし 2.0 など。和にはならない)、片筋かいとたすき掛けは片筋かいが柱頭側ならその値・柱脚側なら 0。柱頭側 15×90 と柱脚側 90×90 の欄はマニュアルの印字が「2」なので、安全側の 2.0 を使っています。2階の柱が1階の柱と同じ位置に無いときは A2 = 0 です(ずれている場合は解説書の按分による)。
       </p>
       <p>
-        <b>出典</b> 平成12年建設省告示第1460号 第二号ただし書(N値計算法)・表三(接合部の仕様)。N値の上限は(財)日本住宅・木材技術センター「木造住宅の接合部の設計」の N値計算法の表で、日本木造住宅産業協会の計算例(N = 3.0 → (ち)、1.9 → (と)、1.65 → (へ)、0.9 → (は)、−0.35 → (い))で照合しています。壁倍率は建築基準法施行令第46条 表1(土塗り壁・木ずり・筋かい)と昭和56年建設省告示第1100号(構造用合板・構造用せっこうボード・せっこうボード)の代表値で、どれも書き換えられます。釘の種類・間隔・受材の仕様で倍率は変わるので、図面の仕様で確かめてください。
+        <b>出典</b> 平成12年建設省告示第1460号 第二号ただし書(N値計算法)・表三(接合部の仕様)。筋かいの補正値は国土交通省「2階建ての木造一戸建て住宅(軸組構法)等の確認申請・審査マニュアル」第3章 表3-14(2026-12-06 照合)。N値の上限は(財)日本住宅・木材技術センター「木造住宅の接合部の設計」の N値計算法の表で、日本木造住宅産業協会の計算例(N = 3.0 → (ち)、1.9 → (と)、1.65 → (へ)、0.9 → (は)、−0.35 → (い))で照合しています。壁倍率は建築基準法施行令第46条 表1(土塗り壁・木ずり・筋かい)と昭和56年建設省告示第1100号(構造用合板・構造用せっこうボード・せっこうボード)の代表値で、どれも書き換えられます。釘の種類・間隔・受材の仕様で倍率は変わるので、図面の仕様で確かめてください。
       </p>
       <p>
         <b>注意</b> 金物は表三の仕様と同等以上の性能のもの(Zマーク同等認定品など)を選びます。2025 年 4 月施行の改正で、横架材の上端相互の垂直距離が 3.2 m を超える階は引抜き力の割増(H/2.7)が加わりました。このツールは 3.2 m 以下を前提にしています。存在壁量に算入した準耐力壁等のうち倍率 1.5 を超えるものは、N値計算の対象に入れます(確認申請・審査マニュアル)。
@@ -556,7 +556,7 @@ function StoreyEditor({
                 外す
               </button>
               <span className="basis-full flex items-center gap-1 text-[10px] text-gray-500">
-                補正値 自動 {r ? fsign(r.a.corrAuto) : '—'}
+                <span title={r ? r.a.corrRule : undefined}>補正値 自動 {r ? fsign(r.a.corrAuto) : '—'}</span>
                 <span className="ml-1">手入力</span>
                 <OptNum value={c.corr} set={(v) => updCol(i, { corr: v })} placeholder="自動" aria={`${fl}階 柱${i + 1} の補正値`} cls={`${small} w-16`} />
                 {r && (
@@ -739,7 +739,7 @@ export default function NValueCalc() {
                 <SideEditor title="左側の軸組" s={single.s1} set={(s1) => setSingle({ ...single, s1 })} cap={cap} />
                 <SideEditor title="右側の軸組" s={single.s2} set={(s2) => setSingle({ ...single, s2 })} cap={cap} />
                 <div className="flex items-center gap-1 text-[10px] text-gray-500 border-t border-gray-200 pt-2">
-                  筋かいの補正値 自動 {fsign(sr.a1.corrAuto)}
+                  筋かいの補正値 自動 {fsign(sr.a1.corrAuto)}<span className="text-gray-400">({sr.a1.corrRule})</span>
                   <span className="ml-2">手入力</span>
                   <OptNum value={single.corr1} set={(v) => setSingle({ ...single, corr1: v })} placeholder="自動" aria="1階の柱の補正値の手入力" cls={`${small} w-16`} />
                 </div>
@@ -751,7 +751,7 @@ export default function NValueCalc() {
                   <SideEditor title="左側の軸組" s={single.u1} set={(u1) => setSingle({ ...single, u1 })} cap={cap} />
                   <SideEditor title="右側の軸組" s={single.u2} set={(u2) => setSingle({ ...single, u2 })} cap={cap} />
                   <div className="flex items-center gap-1 text-[10px] text-gray-500 border-t border-gray-200 pt-2">
-                    筋かいの補正値 自動 {sr.a2 ? fsign(sr.a2.corrAuto) : '—'}
+                    筋かいの補正値 自動 {sr.a2 ? fsign(sr.a2.corrAuto) : '—'}{sr.a2 && <span className="text-gray-400">({sr.a2.corrRule})</span>}
                     <span className="ml-2">手入力</span>
                     <OptNum value={single.corr2} set={(v) => setSingle({ ...single, corr2: v })} placeholder="自動" aria="2階の柱の補正値の手入力" cls={`${small} w-16`} />
                   </div>
@@ -1013,7 +1013,7 @@ function LineResult({
                             {r.a.right.capped && <span className="text-[#b4402f]">*</span>}
                           </td>
                           <td className="py-1 text-right font-mono">{f2(r.a.diff, 1)}</td>
-                          <td className="py-1 text-right font-mono whitespace-nowrap" title={`左の区間 ${fsign(r.a.corrLeft)} / 右の区間 ${fsign(r.a.corrRight)}`}>
+                          <td className="py-1 text-right font-mono whitespace-nowrap" title={`${r.a.corrRule}(左の区間だけなら ${fsign(r.a.corrLeft)} / 右の区間だけなら ${fsign(r.a.corrRight)})`}>
                             {fsign(r.a.corr)}
                             {r.a.manual && <span className="text-[10px] text-gray-500"> 手</span>}
                           </td>
@@ -1039,7 +1039,7 @@ function LineResult({
           </table>
         </div>
         <p className="text-[10px] text-gray-400 mt-1">
-          左・右 = 柱の左右の区間の壁倍率(* は上限 {f2(cap.value, 1)} で頭打ち)。補正 = 両側の区間の筋かいの補正値の和(片筋かいが柱頭側 +・柱脚側 −)。1階の A2 は同じ位置の2階の柱の A1。引張力 = N × {TENSION_PER_N} kN。数字にマウスを載せると内訳が出ます。
+          左・右 = 柱の左右の区間の壁倍率(* は上限 {f2(cap.value, 1)} で頭打ち)。補正 = 両側の区間の筋かいの補正値(国交省の審査マニュアル 表3-14。片側だけなら柱頭側 +・柱脚側 −、両側にあるときは表の欄。欄の名前は数字に指を置くと出る)。1階の A2 は同じ位置の2階の柱の A1。引張力 = N × {TENSION_PER_N} kN。数字にマウスを載せると内訳が出ます。
         </p>
       </section>
 

@@ -207,6 +207,7 @@ import {
   PRESETS,
   WOOD_SPECIES,
   allowables,
+  glulamDepthFactor,
   checkBeam,
   evaluate,
   hSection,
@@ -382,6 +383,25 @@ const loads: CaseLoad[] = [
   check('多雪区域の組み合わせ 3 つ', c.r.combos.map((x) => x.combo.id), ['long', 'longSnow', 'short']);
   const R = c.r.reactions[0];
   near('反力 長期(積雪時)= G + P + 0.7S', R.byCombo[1].R, R.byCase.G.R + R.byCase.P.R + 0.7 * R.byCase.S.R, 1e-9);
+}
+
+// 2026-12-06 照合した値
+{
+  const E = (id: string) => WOOD_SPECIES.find((w) => w.id === id)!.E;
+  near('E からまつ 8.0(木質構造設計規準 2006 p.339)', E('karamatsu'), 8000, 1e-9);
+  near('E あかまつ 8.0', E('akamatsu'), 8000, 1e-9);
+  near('E ひば 9.0', E('hiba'), 9000, 1e-9);
+  near('E つが 8.0', E('tsuga'), 8000, 1e-9);
+  near('E かし 10.0', E('kashi'), 10000, 1e-9);
+  near('E けやき 8.0', E('keyaki'), 8000, 1e-9);
+  near('集成材 せい 300 → 1.00', glulamDepthFactor(300), 1.0, 1e-9);
+  near('集成材 せい 360 → 0.96', glulamDepthFactor(360), 0.96, 1e-9);
+  near('集成材 せい 105 → 1.08', glulamDepthFactor(105), 1.08, 1e-9);
+  near('集成材 せい 2000 → 0.80', glulamDepthFactor(2000), 0.8, 1e-9);
+  const gl: Material = { kind: 'wood', name: 'E105-F300', Fb: 30, Fs: 3.6, Fcv: 6, E: 10500, glulam: true };
+  const long = makeCombos(false, false)[0];
+  near('集成材 せい 450 の長期 fb = 1.1×30×0.96/3', allowables(gl, long, true, 450).fb, (1.1 * 30 * 0.96) / 3, 1e-9);
+  near('製材は梁せいで補正しない', allowables({ ...gl, glulam: false }, long, true, 450).fb, (1.1 * 30) / 3, 1e-9);
 }
 
 console.log(bad ? `\n${bad} 件 NG` : '\nすべて ok');

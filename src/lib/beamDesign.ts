@@ -8,11 +8,19 @@
  *   木材の許容応力度   令89条 第1項: 長期 1.1F/3、短期 2F/3。積雪時の構造計算では 長期 ×1.3、短期 ×0.8(同項ただし書。
  *                       木造の設計で「中長期 1.43F/3・中短期 1.6F/3」と呼ぶもの)
  *   製材 無等級材の F  平成12年建設省告示第1452号 第五号(Fb・Fs)
- *   木材の E           日本建築学会「木質構造設計規準」の無等級材: すぎ 7.0・ひのき 9.0・べいまつ 10.0 kN/mm²(当サイトで確認済み)。
- *                       ほかの樹種は同じ欄の値を仮に入れてあり「要確認」
- *   めり込み Fcv        平成13年国土交通省告示第1024号 第三第二号(要確認: 当サイトで告示の表と照合していない)。
- *                       長期 1.5Fcv/3、短期 2Fcv/3
- *   集成材             対称異等級構成 E○-F○: Fb = F/10 N/mm²、E = ○/10 kN/mm²。Fs は樹種で変わるので入力(既定 3.0・要確認)
+ *   木材の E           日本建築学会「木質構造設計規準・同解説」(2006)p.339 普通構造材の基準弾性係数
+ *                       (林野庁「森林土木木製構造物設計等指針」表-4 に再掲。2026-12-06 照合):
+ *                       ひのき・ひば 9.0 / からまつ・くろまつ・あかまつ・つが 8.0 / すぎ・もみ・えぞまつ・とどまつ 7.0 /
+ *                       かし 10.0 / くり・ぶな・けやき・なら 8.0 kN/mm²。べいまつ 10.0 は以前に確認済み。
+ *                       べいひ・べいつが・べにまつ・べいすぎ・スプルースは表に無く、同じ欄の値を仮に入れてあり「要確認」
+ *   製材の Fb・Fs       告示1452号 第五号の表の原文(国土交通省 告示データ 00006531.pdf)と照合済み
+ *   めり込み Fcv        平成13年国土交通省告示第1024号 第三 第一号。長期 1.5Fcv/3、短期 2Fcv/3。
+ *                       針葉樹の 9.0・6.0 は令和8年国住指第4367号に載る同告示の枠組壁工法用製材の表(D Fir-L 9.0・S-P-F 6.0)と一致。
+ *                       製材の表の原文は国土交通省のサイトで見つからず照合できていない(要確認)
+ *   集成材             対称異等級構成 E○-F○: Fb = F/10 N/mm²(積層方向)、E = ○/10 kN/mm²。
+ *                       Fb には積層方向の辺長(梁せい)に応じた係数を掛ける(告示1024号 第三 第二号 表一の Fb 欄の注。
+ *                       2018 年の新旧対照表で確認)。係数は 北海道立林産試験場「木造建築のためのスパン表」表8 の値。
+ *                       Fs は樹種で変わる: べいまつ・からまつ 3.6、えぞまつ・とどまつ・すぎ 3.0(同 表9「告示1024号より抜粋」)
  *   鋼材               令90条・平成12年建設省告示第2464号: F(SS400 等 235、SN490 等 325、BCR295 295。板厚 40mm 以下)
  *                       長期 ft = F/1.5、fs = F/(1.5√3)、短期はその 1.5 倍
  *   鋼材の横座屈       日本建築学会「鋼構造許容応力度設計規準」(2019)・「鋼構造設計規準」(2005)の fb の式
@@ -154,7 +162,7 @@ export function makeCombos(heavySnow: boolean, hasSnow: boolean): Combo[] {
 export type WoodSpecies = { id: string; label: string; group: string; Fb: number; Fs: number; Fcv: number; fcvConfirmed: boolean; E: number; eConfirmed: boolean; rho: number };
 
 const G1 = 'あかまつ・くろまつ・べいまつ';
-const G2 = 'からまつ・ひば・ひのき・べいひ';
+const G2 = 'からまつ・ひば・ひのき・べいひ・べいひば';
 const G3 = 'つが・べいつが';
 const G4 = 'もみ・えぞまつ・とどまつ・べにまつ・すぎ・べいすぎ・スプルース';
 const G5 = 'かし';
@@ -165,26 +173,27 @@ const sp = (id: string, label: string, group: string, Fb: number, Fs: number, Fc
 // 密度(気乾、t/m³)は自重のための目安。すぎ 0.38・ひのき 0.44・べいまつ 0.53 は steelShapes の DENSITIES、ほかは同じ欄の値を仮に使う
 export const WOOD_SPECIES: WoodSpecies[] = [
   sp('beimatsu', 'べいまつ', G1, 28.2, 2.4, 9.0, true, 10000, true, 0.53),
-  sp('akamatsu', 'あかまつ', G1, 28.2, 2.4, 9.0, true, 10000, false, 0.53),
-  sp('kuromatsu', 'くろまつ', G1, 28.2, 2.4, 9.0, true, 10000, false, 0.53),
+  sp('akamatsu', 'あかまつ', G1, 28.2, 2.4, 9.0, true, 8000, true, 0.53),
+  sp('kuromatsu', 'くろまつ', G1, 28.2, 2.4, 9.0, true, 8000, true, 0.53),
   sp('hinoki', 'ひのき', G2, 26.7, 2.1, 7.8, true, 9000, true, 0.44),
-  sp('karamatsu', 'からまつ', G2, 26.7, 2.1, 7.8, true, 9000, false, 0.5),
-  sp('hiba', 'ひば', G2, 26.7, 2.1, 7.8, true, 9000, false, 0.44),
+  sp('karamatsu', 'からまつ', G2, 26.7, 2.1, 7.8, true, 8000, true, 0.5),
+  sp('hiba', 'ひば', G2, 26.7, 2.1, 7.8, true, 9000, true, 0.44),
   sp('beihi', 'べいひ', G2, 26.7, 2.1, 7.8, true, 9000, false, 0.44),
-  sp('tsuga', 'つが', G3, 25.2, 2.1, 6.0, true, 8000, false, 0.5),
+  sp('beihiba', 'べいひば', G2, 26.7, 2.1, 7.8, true, 9000, false, 0.44),
+  sp('tsuga', 'つが', G3, 25.2, 2.1, 6.0, true, 8000, true, 0.5),
   sp('beitsuga', 'べいつが', G3, 25.2, 2.1, 6.0, true, 8000, false, 0.47),
   sp('sugi', 'すぎ', G4, 22.2, 1.8, 6.0, true, 7000, true, 0.38),
-  sp('momi', 'もみ', G4, 22.2, 1.8, 6.0, true, 7000, false, 0.42),
-  sp('ezomatsu', 'えぞまつ', G4, 22.2, 1.8, 6.0, true, 7000, false, 0.42),
-  sp('todomatsu', 'とどまつ', G4, 22.2, 1.8, 6.0, true, 7000, false, 0.42),
+  sp('momi', 'もみ', G4, 22.2, 1.8, 6.0, true, 7000, true, 0.42),
+  sp('ezomatsu', 'えぞまつ', G4, 22.2, 1.8, 6.0, true, 7000, true, 0.42),
+  sp('todomatsu', 'とどまつ', G4, 22.2, 1.8, 6.0, true, 7000, true, 0.42),
   sp('benimatsu', 'べにまつ', G4, 22.2, 1.8, 6.0, true, 7000, false, 0.42),
   sp('beisugi', 'べいすぎ', G4, 22.2, 1.8, 6.0, true, 7000, false, 0.38),
   sp('spruce', 'スプルース', G4, 22.2, 1.8, 6.0, true, 7000, false, 0.42),
-  sp('kashi', 'かし', G5, 38.4, 4.2, 12.0, false, 10000, false, 0.9),
-  sp('kuri', 'くり', G6, 29.4, 3.0, 10.8, false, 8000, false, 0.6),
-  sp('nara', 'なら', G6, 29.4, 3.0, 10.8, false, 8000, false, 0.68),
-  sp('buna', 'ぶな', G6, 29.4, 3.0, 10.8, false, 8000, false, 0.65),
-  sp('keyaki', 'けやき', G6, 29.4, 3.0, 10.8, false, 8000, false, 0.69),
+  sp('kashi', 'かし', G5, 38.4, 4.2, 12.0, false, 10000, true, 0.9),
+  sp('kuri', 'くり', G6, 29.4, 3.0, 10.8, false, 8000, true, 0.6),
+  sp('nara', 'なら', G6, 29.4, 3.0, 10.8, false, 8000, true, 0.68),
+  sp('buna', 'ぶな', G6, 29.4, 3.0, 10.8, false, 8000, true, 0.65),
+  sp('keyaki', 'けやき', G6, 29.4, 3.0, 10.8, false, 8000, true, 0.69),
 ];
 
 /** 集成材 対称異等級構成。Fb = F/10、E = 等級の数字/10 kN/mm² */
@@ -196,6 +205,24 @@ export const GLULAM_GRADES: { id: string; E: number; Fb: number }[] = [
   { id: 'E105-F300', E: 10500, Fb: 30.0 },
   { id: 'E120-F330', E: 12000, Fb: 33.0 },
 ];
+
+/** 集成材のせん断の基準強度 Fs(北海道立林産試験場「木造建築のためのスパン表」表9「告示1024号より抜粋」) */
+export const GLULAM_FS: { id: string; label: string; Fs: number }[] = [
+  { id: 'beimatsu', label: 'べいまつ・からまつ', Fs: 3.6 },
+  { id: 'sugi', label: 'えぞまつ・とどまつ・すぎ', Fs: 3.0 },
+];
+
+/** 集成材の積層方向の辺長(cm)に応じた Fb の係数。上限の辺長と係数 */
+const GLULAM_DEPTH_FACTOR: [number, number][] = [
+  [10, 1.13], [15, 1.08], [20, 1.05], [25, 1.02], [30, 1.0], [45, 0.96], [60, 0.93], [75, 0.91],
+  [90, 0.89], [105, 0.87], [120, 0.86], [135, 0.85], [150, 0.84], [165, 0.83], [180, 0.82],
+];
+/** 集成材の Fb に掛ける係数(h = 梁せい mm)。180cm を超えると 0.80 */
+export function glulamDepthFactor(h: number): number {
+  const cm = h / 10;
+  for (const [lim, k] of GLULAM_DEPTH_FACTOR) if (cm <= lim + 1e-9) return k;
+  return 0.8;
+}
 
 /** 鋼材の F(板厚 40mm 以下)。平成12年建設省告示第2464号 */
 export const STEEL_GRADES: { id: string; F: number }[] = [
@@ -363,8 +390,12 @@ export type Allow = { fb: number; fs: number; fcv: number; fbText: string; fsTex
 
 const r2 = (x: number) => (Math.round(x * 100) / 100).toFixed(2);
 
-export function allowables(mat: Material, combo: Combo, snowAdj: boolean): Allow {
+export function allowables(mat: Material, combo: Combo, snowAdj: boolean, depth?: number): Allow {
   if (mat.kind === 'wood') {
+    // 集成材は梁せいで Fb を補正する
+    const kh = mat.glulam && depth && depth > 0 ? glulamDepthFactor(depth) : 1;
+    const Fb = mat.Fb * kh;
+    const fbIn = kh === 1 ? `${mat.Fb}` : `${mat.Fb}×${kh}(せい ${Math.round(depth!)} の係数)`;
     const long = combo.term === 'long';
     const k = long ? 1.1 / 3 : 2 / 3;
     const kt = long ? '1.1' : '2';
@@ -376,10 +407,10 @@ export function allowables(mat: Material, combo: Combo, snowAdj: boolean): Allow
     const sv = combo.snow && snowAdj && !long ? 0.8 : 1;
     const svt = sv === 1 ? '' : ' × 0.8';
     return {
-      fb: k * mat.Fb * sf,
+      fb: k * Fb * sf,
       fs: k * mat.Fs * sf,
       fcv: kv * mat.Fcv * sv,
-      fbText: `fb = ${kt}Fb/3${st} = ${kt}×${mat.Fb}/3${st} = ${r2(k * mat.Fb * sf)}`,
+      fbText: `fb = ${kt}Fb/3${st} = ${kt}×${fbIn}/3${st} = ${r2(k * Fb * sf)}`,
       fsText: `fs = ${kt}Fs/3${st} = ${kt}×${mat.Fs}/3${st} = ${r2(k * mat.Fs * sf)}`,
       fcvText: `fcv = ${kvt}Fcv/3${svt} = ${kvt}×${mat.Fcv}/3${svt} = ${r2(kv * mat.Fcv * sv)}`,
     };
@@ -588,7 +619,7 @@ export function evaluate(pre: Prepared, mat: Material, sec: Section, opt: Design
   const isWood = mat.kind === 'wood';
   for (const r of results) {
     const c = r.combo;
-    const al = allowables(mat, c, opt.snowAdj);
+    const al = allowables(mat, c, opt.snowAdj, sec.depth);
     const M = Math.abs(r.ex.Mabs.value);
     const sigma = M / sec.Zx;
     rows.push({

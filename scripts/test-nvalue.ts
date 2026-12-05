@@ -5,6 +5,7 @@ import {
   nValue,
   wallValue,
   braceCorrection,
+  pairCorrection,
   segBraceAt,
   computeSingle,
   defaultSingle,
@@ -92,6 +93,26 @@ check('90×90 柱脚', braceCorrection('b90', 'single', 'foot'), -2);
 check('15×90 柱頭', braceCorrection('b15', 'single', 'top'), 0);
 check('φ9 柱脚', braceCorrection('phi9', 'single', 'foot'), 0);
 check('45×90 たすき', braceCorrection('b45', 'cross', 'top'), 0);
+// 表3-14(国交省 確認申請・審査マニュアル)
+{
+  const S = (kind: 'b15' | 'phi9' | 'b30' | 'b45' | 'b90', at: 'top' | 'foot', mode: 'single' | 'cross' = 'single') => ({ kind, mode, at });
+  near('片側だけ 90 柱脚', pairCorrection(S('b90', 'foot'), null).value, -2);
+  near('柱頭 + 柱頭 30/45 = 1.0', pairCorrection(S('b30', 'top'), S('b45', 'top')).value, 1.0);
+  near('柱頭 + 柱頭 90/90 = 4.0', pairCorrection(S('b90', 'top'), S('b90', 'top')).value, 4.0);
+  near('柱頭 + 柱頭 15/90 = 2.0', pairCorrection(S('b15', 'top'), S('b90', 'top')).value, 2.0);
+  near('柱脚 + 柱脚 = 0', pairCorrection(S('b90', 'foot'), S('b90', 'foot')).value, 0);
+  near('柱頭 30 + 柱脚 30 = 0.5', pairCorrection(S('b30', 'top'), S('b30', 'foot')).value, 0.5);
+  near('柱頭 30 + 柱脚 45 = 0', pairCorrection(S('b30', 'top'), S('b45', 'foot')).value, 0);
+  near('柱脚 45 + 柱脚 30 = 0', pairCorrection(S('b45', 'foot'), S('b30', 'foot')).value, 0);
+  near('柱頭 45 + 柱脚 30 = 0.5(順不同)', pairCorrection(S('b30', 'foot'), S('b45', 'top')).value, 0.5);
+  near('柱頭 90 + 柱脚 30 = 1.5', pairCorrection(S('b90', 'top'), S('b30', 'foot')).value, 1.5);
+  near('柱頭 90 + 柱脚 90 = 2.0', pairCorrection(S('b90', 'top'), S('b90', 'foot')).value, 2.0);
+  near('柱頭 15 + 柱脚 30 = −0.5', pairCorrection(S('b15', 'top'), S('b30', 'foot')).value, -0.5);
+  near('柱頭 15 + 柱脚 90 = 2.0(印字どおり・安全側)', pairCorrection(S('phi9', 'top'), S('b90', 'foot')).value, 2.0);
+  near('片筋かい柱頭 90 + たすき = 2.0', pairCorrection(S('b90', 'top'), S('b45', 'top', 'cross')).value, 2.0);
+  near('片筋かい柱脚 45 + たすき = 0', pairCorrection(S('b45', 'foot'), S('b30', 'top', 'cross')).value, 0);
+  near('たすき + たすき = 0', pairCorrection(S('b45', 'top', 'cross'), S('b90', 'top', 'cross')).value, 0);
+}
 check('左下→右上: 左の柱は柱脚', segBraceAt('up', 'left'), 'foot');
 check('左下→右上: 右の柱は柱頭', segBraceAt('up', 'right'), 'top');
 check('左上→右下: 左の柱は柱頭', segBraceAt('down', 'left'), 'top');
@@ -163,7 +184,13 @@ check('左上→右下: 右の柱は柱脚', segBraceAt('down', 'right'), 'foot'
   const both = computeLine({ ...line, f1: { ...st, segs: [seg('b45', 'up'), seg('b45', 'down')] } }).f1;
   near('両側 柱頭 + 柱頭 = +1.0', both[1].a.corr, 1.0);
   near('両側 差 0 + 1.0', both[1].res.A1, 1.0);
-  check('両側の筋かい → 要確認', validateLine({ ...line, f1: { ...st, segs: [seg('b45', 'up'), seg('b45', 'down')] } }).some((m) => m.text.includes('要確認')), true);
+  check('両側の筋かい → 要確認は出さない', validateLine({ ...line, f1: { ...st, segs: [seg('b45', 'up'), seg('b45', 'down')] } }).some((m) => m.text.includes('要確認')), false);
+  // 両側 柱脚 + 柱脚(左の区間 左上→右下・右の区間 左下→右上)→ 0(和の −1.0 ではない)
+  const feet = computeLine({ ...line, f1: { ...st, segs: [seg('b45', 'down'), seg('b45', 'up')] } }).f1;
+  near('両側 柱脚 + 柱脚 = 0', feet[1].a.corr, 0);
+  // 同じ向き(左下→右上が 2 枚)→ 柱2 は左の区間で柱頭・右の区間で柱脚 → 表の欄 45/45 = 0.5
+  const same = computeLine({ ...line, f1: { ...st, segs: [seg('b45', 'up'), seg('b45', 'up')] } }).f1;
+  near('柱頭 45 + 柱脚 45 = 0.5', same[1].a.corr, 0.5);
   // 手入力
   const man = computeLine({ ...line, f1: { ...st, cols: st.cols.map((c, i) => (i === 0 ? { ...c, corr: 0 } : c)) } }).f1;
   near('手入力の補正値 0', man[0].a.corr, 0);

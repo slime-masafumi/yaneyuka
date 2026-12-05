@@ -5,7 +5,10 @@
  * 断面性能計算・梁の検討の両方で使う。値はカタログの値(フィレット r を含む)で、寸法から計算し直していない。
  *   series: HW 広幅 / HM 中幅 / HN 細幅
  *   ib・eta・lb_m: 曲げ応力用の断面性能・横座屈(SN400 の値。括弧の値は SN490)
- *   wtClassColumn / wtClassBeam: 幅厚比の種別(柱 / 梁)
+ *   wtClassColumn / wtClassBeam: 幅厚比の種別(柱 / 梁)。括弧の外 = SN400、括弧内 = SN490。
+ *     2026-12-06: H-175×175・H-200×200・H-200×204 の梁は括弧なしの 'FB'(SN490 の値)が入っていたので 'FA（FB）' に直した。
+ *     フランジ b/tf = 7.95・8.33・8.50 は 昭和55年建設省告示第1791号 第2 第四号の梁 フランジ 9√(235/F) 以下(SN400 で FA)、
+ *     SN490 では 9 × √(235/325) = 7.65 を超えて FB。ほかの括弧つきの欄は全部、寸法からの計算と一致する。
  *   Zp: 塑性断面係数
  */
 export type HSeries = 'HN' | 'HM' | 'HW';
@@ -76,7 +79,7 @@ export const H_BEAM_CATALOG: HBeamCatalogEntry[] = [
     ib_sn400: 4.80, ib_sn490: 4.36, ib_text: '4.80',
     eta_sn400: 4.36, eta_sn490: 4.36, eta_text: '4.36',
     lb_m_sn400: 6.25, lb_m_sn490: 4.52, lb_m_text: '6.25(4.52)',
-    wtClassColumn: 'FA', wtClassBeam: 'FB',
+    wtClassColumn: 'FA', wtClassBeam: 'FA（FB）',
     Zxe_cm3: 331, Zxe_cm3_text: '331', Zye_cm3: 112, Zye_cm3_text: '112', Ae_cm2: 51.43, Ae_cm2_text: '51.43',
     Zpx_cm3: 370, Zpx_cm3_text: '370', Zpy_cm3: 172, Zpy_cm3_text: '172',
     callName: 'H-175×175' },
@@ -88,7 +91,7 @@ export const H_BEAM_CATALOG: HBeamCatalogEntry[] = [
     ib_sn400: 5.50, ib_sn490: 5.50, ib_text: '5.50',
     eta_sn400: 4.59, eta_sn490: 4.59, eta_text: '4.59',
     lb_m_sn400: 6.82, lb_m_sn490: 4.93, lb_m_text: '6.82(4.93)',
-    wtClassColumn: 'FA', wtClassBeam: 'FB',
+    wtClassColumn: 'FA', wtClassBeam: 'FA（FB）',
     Zxe_cm3: 472, Zxe_cm3_text: '472', Zye_cm3: 160, Zye_cm3_text: '160', Ae_cm2: 63.53, Ae_cm2_text: '63.53',
     Zpx_cm3: 525, Zpx_cm3_text: '525', Zpy_cm3: 244, Zpy_cm3_text: '244',
     callName: 'H-200×200' },
@@ -100,7 +103,7 @@ export const H_BEAM_CATALOG: HBeamCatalogEntry[] = [
     ib_sn400: 5.53, ib_sn490: 5.53, ib_text: '5.53',
     eta_sn400: 4.52, eta_sn490: 4.52, eta_text: '4.52',
     lb_m_sn400: 6.95, lb_m_sn490: 5.03, lb_m_text: '6.95(5.03)',
-    wtClassColumn: 'FA', wtClassBeam: 'FB',
+    wtClassColumn: 'FA', wtClassBeam: 'FA（FB）',
     Zxe_cm3: 498, Zxe_cm3_text: '498', Zye_cm3: 167, Zye_cm3_text: '167', Ae_cm2: 71.53, Ae_cm2_text: '71.53',
     Zpx_cm3: 565, Zpx_cm3_text: '565', Zpy_cm3: 257, Zpy_cm3_text: '257',
     callName: 'H-200×200' },

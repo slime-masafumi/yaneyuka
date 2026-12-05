@@ -11,7 +11,12 @@
  *
  * 筋かいの補正値(片側の筋かい・たすき掛けでないもの):
  *   木材 15×90・鉄筋 φ9 = 0 / 30×90・45×90 = 柱頭側 +0.5・柱脚側 −0.5 / 90×90 = 柱頭側 +2.0・柱脚側 −2.0 / たすき掛け = 0
- *   柱の両側に筋かいが付くときは、両側の補正値の和を使う(告示の両側の表で確かめること: 要確認)
+ *   柱の両側に筋かいが付くときは、国土交通省「2階建ての木造一戸建て住宅(軸組構法)等の確認申請・審査マニュアル」
+ *   第3章 表3-14「柱に取り付く筋かいの種類と位置による補正値」(日本木造住宅産業協会の 2025 年改正対応の解説書 p.102 と同じ表)。
+ *     両側とも柱頭側 = 両側の値の和 / 両側とも柱脚側 = 0
+ *     一方が柱頭側・他方が柱脚側 = SPLIT_TABLE(和にならない。30×90 どうしで 0.5 など)
+ *     一方が片筋かい・他方がたすき掛け = 片筋かいが柱頭側なら片筋かいの値、柱脚側なら 0 / 両側ともたすき掛け = 0
+ *   2026-12-06 照合。それまでは両側の和にしていた(柱脚側どうし・柱頭と柱脚の組み合わせで違っていた)。
  *
  * 接合部の仕様と N値の上限(告示1460号 表三 (い)〜(ぬ))。
  *   上限は (財)日本住宅・木材技術センター「木造住宅の接合部の設計」の N値計算法の表。
@@ -198,8 +203,49 @@ export function segBraceAt(lean: Lean, end: 'left' | 'right'): BraceAt {
 export const segCorrection = (s: SegSpec | null, end: 'left' | 'right') =>
   s ? braceCorrection(s.brace, s.braceMode, segBraceAt(s.lean, end)) : 0;
 
-const hasSingleBrace = (w: WallSpec | null) => !!w && w.brace !== 'none' && w.braceMode === 'single';
 const hasBrace = (w: WallSpec | null) => !!w && w.brace !== 'none';
+
+/** 柱の片側の筋かい(無ければ null) */
+export type BraceSide = { kind: BraceKind; mode: BraceMode; at: BraceAt } | null;
+const CORR_INDEX: Record<BraceKind, number> = { none: -1, b15: 0, phi9: 0, b30: 1, b45: 2, b90: 3 };
+/**
+ * 表3-14 柱の両側に片筋かいがあり、一方が柱頭側・他方が柱脚側に付くとき。行 = 柱頭側の筋かい、列 = 柱脚側の筋かい。
+ * 並びは 15×90・φ9 / 30×90 / 45×90 / 90×90。
+ * 柱頭 15×90 × 柱脚 90×90 の欄は審査マニュアルの印字が「2」(同じ行のほかは −0.5 なので −2.0 の誤植の可能性がある)。安全側の 2.0 を使う。
+ */
+export const SPLIT_TABLE: readonly (readonly number[])[] = [
+  [0, -0.5, -0.5, 2.0],
+  [0.5, 0.5, 0, 1.5],
+  [0.5, 0.5, 0.5, 1.5],
+  [2.0, 1.5, 1.5, 2.0],
+];
+
+export type PairCorr = { value: number; rule: string };
+/** 柱の両側の筋かいの補正値(表3-14) */
+export function pairCorrection(a: BraceSide, b: BraceSide): PairCorr {
+  const sides = [a, b].filter((x): x is NonNullable<BraceSide> => !!x && x.kind !== 'none');
+  if (sides.length === 0) return { value: 0, rule: '筋かいなし' };
+  if (sides.length === 1) {
+    const s = sides[0];
+    if (s.mode === 'cross') return { value: 0, rule: '片側にたすき掛け' };
+    return { value: braceCorrection(s.kind, s.mode, s.at), rule: `片側に片筋かい(${s.at === 'top' ? '柱頭側' : '柱脚側'})` };
+  }
+  const [p, q] = sides;
+  if (p.mode === 'cross' && q.mode === 'cross') return { value: 0, rule: '両側ともたすき掛け' };
+  if (p.mode === 'cross' || q.mode === 'cross') {
+    const s = p.mode === 'cross' ? q : p;
+    return s.at === 'top'
+      ? { value: braceType(s.kind).corr, rule: '片筋かい(柱頭側)とたすき掛け' }
+      : { value: 0, rule: '片筋かい(柱脚側)とたすき掛け' };
+  }
+  if (p.at === 'top' && q.at === 'top') return { value: z(braceType(p.kind).corr + braceType(q.kind).corr), rule: '両側とも柱頭側' };
+  if (p.at === 'foot' && q.at === 'foot') return { value: 0, rule: '両側とも柱脚側' };
+  const top = p.at === 'top' ? p : q;
+  const foot = p.at === 'top' ? q : p;
+  return { value: SPLIT_TABLE[CORR_INDEX[top.kind]][CORR_INDEX[foot.kind]], rule: '一方が柱頭側・他方が柱脚側' };
+}
+
+const sideOfWall = (w: WallSpec | null, at: BraceAt): BraceSide => (w && w.brace !== 'none' ? { kind: w.brace, mode: w.braceMode, at } : null);
 
 // ---------------------------------------------------------------- A・N
 
@@ -209,8 +255,10 @@ export type AValue = {
   diff: number;
   corrLeft: number;
   corrRight: number;
-  /** 両側の補正値の和 */
+  /** 表3-14 の補正値 */
   corrAuto: number;
+  /** どの欄を使ったか */
+  corrRule: string;
   /** 計算に使った補正値(手入力があればそれ) */
   corr: number;
   manual: boolean;
@@ -220,14 +268,19 @@ export type AValue = {
 };
 
 /** 柱の両側の壁と補正値から A(A1 または A2)を出す */
-export function aValue(left: WallSpec | null, right: WallSpec | null, corrLeft: number, corrRight: number, override: number | null, cap: CapOpt): AValue {
+export function aValue(left: WallSpec | null, right: WallSpec | null, atLeft: BraceAt, atRight: BraceAt, override: number | null, cap: CapOpt): AValue {
   const l = wallValue(left, cap);
   const r = wallValue(right, cap);
   const diff = Math.abs(l.used - r.used);
-  const corrAuto = z(corrLeft + corrRight);
+  const sl = sideOfWall(left, atLeft);
+  const sr = sideOfWall(right, atRight);
+  const corrLeft = sl ? braceCorrection(sl.kind, sl.mode, sl.at) : 0;
+  const corrRight = sr ? braceCorrection(sr.kind, sr.mode, sr.at) : 0;
+  const pc = pairCorrection(sl, sr);
+  const corrAuto = z(pc.value);
   const manual = override !== null && Number.isFinite(override);
   const corr = manual ? (override as number) : corrAuto;
-  return { left: l, right: r, diff, corrLeft: z(corrLeft), corrRight: z(corrRight), corrAuto, corr, manual, bothBraces: hasBrace(left) && hasBrace(right), A: z(diff + corr) };
+  return { left: l, right: r, diff, corrLeft: z(corrLeft), corrRight: z(corrRight), corrAuto, corrRule: pc.rule, corr, manual, bothBraces: hasBrace(left) && hasBrace(right), A: z(diff + corr) };
 }
 
 export type JointPick = { index: number; spec: JointSpec } | null;
@@ -319,11 +372,9 @@ export const defaultSingle = (): Single => ({
   corr2: null,
 });
 
-const sideCorr = (s: SideSpec) => braceCorrection(s.brace, s.braceMode, s.at);
-
 export function computeSingle(s: Single, cap: CapOpt = DEFAULT_CAP) {
-  const a1 = aValue(s.s1, s.s2, sideCorr(s.s1), sideCorr(s.s2), s.corr1, cap);
-  const a2 = s.kind === 'first' ? aValue(s.u1, s.u2, sideCorr(s.u1), sideCorr(s.u2), s.corr2, cap) : null;
+  const a1 = aValue(s.s1, s.s2, s.s1.at, s.s2.at, s.corr1, cap);
+  const a2 = s.kind === 'first' ? aValue(s.u1, s.u2, s.u1.at, s.u2.at, s.corr2, cap) : null;
   const res = nValue({ kind: s.kind, corner: s.corner, A1: a1.A, A2: a2 ? a2.A : 0 });
   return { a1, a2, res, margin: jointMargin(res.N) };
 }
@@ -345,8 +396,6 @@ export function validateSingle(s: Single, cap: CapOpt = DEFAULT_CAP): Msg[] {
   if (s.kind === 'top' && (wallUsed(s.u1) || wallUsed(s.u2))) {
     out.push({ level: 'info', text: '「平屋の柱・2階建ての2階の柱」を選んでいるので、2階の柱の入力は計算に使っていません。' });
   }
-  if (hasBrace(s.s1) && hasBrace(s.s2)) out.push({ level: 'info', text: 'この柱の両側に筋かいがあります。補正値は両側の和にしています。告示の両側の表で確かめてください(要確認)。' });
-  if (s.kind === 'first' && hasBrace(s.u1) && hasBrace(s.u2)) out.push({ level: 'info', text: '2階の柱の両側に筋かいがあります。補正値は両側の和にしています(要確認)。' });
   if (s.corr1 !== null && !Number.isFinite(s.corr1)) out.push({ level: 'error', text: '補正値の手入力が数字になっていません。' });
   return out;
 }
@@ -378,7 +427,7 @@ function storeyA(st: Storey, cap: CapOpt): AValue[] {
     const left = i > 0 ? segAt(st, i - 1) : null;
     const right = i < st.cols.length - 1 ? segAt(st, i) : null;
     // 左の区間ではこの柱は右端、右の区間では左端
-    return aValue(left, right, segCorrection(left, 'right'), segCorrection(right, 'left'), c.corr, cap);
+    return aValue(left, right, left ? segBraceAt(left.lean, 'right') : 'top', right ? segBraceAt(right.lean, 'left') : 'top', c.corr, cap);
   });
 }
 
@@ -426,12 +475,6 @@ export function validateLine(line: Line, cap: CapOpt = DEFAULT_CAP): Msg[] {
       const name = `${fl} 柱${i + 1}–柱${i + 2}`;
       if (v.negative) out.push({ level: 'error', text: `${name}: 壁倍率がマイナスです。0 以上を入れてください(計算では 0 にしています)。` });
       if (v.capped) out.push({ level: 'info', text: `${name}: 合計 ${f2(v.raw, 1)} は上限 ${f2(cap.value, 1)} で頭打ちにしています。` });
-    });
-    st.cols.forEach((c, i) => {
-      const l = i > 0 ? segAt(st, i - 1) : null;
-      const r = i < st.cols.length - 1 ? segAt(st, i) : null;
-      if (hasBrace(l) && hasBrace(r) && (hasSingleBrace(l) || hasSingleBrace(r)) && c.corr === null)
-        out.push({ level: 'info', text: `${fl} 柱${i + 1}: 両側に筋かいがあります。補正値は両側の和にしています。告示の両側の表で確かめてください(要確認)。` });
     });
   };
   check(line.f1, '1階');
