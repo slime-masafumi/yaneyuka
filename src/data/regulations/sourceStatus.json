@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T01:48:05.417Z",
+  "generatedAt": "2026-12-07T01:42:52.297Z",
   "summary": {
     "documents": 11,
     "changed": 8,
@@ -98,7 +98,7 @@
         "contentHash": "92f83a166bd678b1c30d008af4d3cc94714a8024dcbb29f4e4dcdb394127bbb0"
       },
       "baselineAt": "2026-09-05T10:04:11.570Z",
-      "checkedAt": "2026-11-30T01:48:05.417Z",
+      "checkedAt": "2026-12-07T01:42:52.297Z",
       "httpStatus": 404,
       "error": "HTTP 404"
     },
@@ -118,13 +118,13 @@
       "baselineAt": "2026-09-05T10:04:11.570Z",
       "current": {
         "kind": "html",
-        "lastModified": "Sat, 21 Nov 2026 10:09:10 GMT",
-        "etag": "\"633b-660c68d4a2d55\"",
-        "bytes": 24452,
-        "contentHash": "d38fa8c002a364d92d2029d7cf4b522a4d9ff54cfac428625b6be8e8297a9e06"
+        "lastModified": "Mon, 30 Nov 2026 10:19:32 GMT",
+        "etag": "\"6320-6617bbeec78d9\"",
+        "bytes": 25509,
+        "contentHash": "97c3a14e7eac0012f12ec2620d775c33ea017664492f5e3e2dda7a0120001bca"
       },
       "changedAt": "2026-11-30T01:48:05.417Z",
-      "checkedAt": "2026-11-30T01:48:05.417Z"
+      "checkedAt": "2026-12-07T01:42:52.297Z"
     },
     "https://www.city.sapporo.jp/ryokuka/midori/kisei/hozensyousai/hozensyousai.html": {
       "label": "札幌市 緑保全創出地域制度",
@@ -142,13 +142,13 @@
       "baselineAt": "2026-09-05T10:04:11.570Z",
       "current": {
         "kind": "html",
-        "lastModified": "Sat, 21 Nov 2026 10:08:42 GMT",
-        "etag": "\"62d3-660c68b99b5a9\"",
-        "bytes": 24147,
-        "contentHash": "5140fc3f4005e63e61c855cb34dada842ff27a1cdacbf80ff5e3ee14c0986cbd"
+        "lastModified": "Mon, 30 Nov 2026 10:19:07 GMT",
+        "etag": "\"61e2-6617bbd70f2a7\"",
+        "bytes": 25191,
+        "contentHash": "c52887b5770bde72c5947851fc0a5afef0d3c8d88d2e71648917be06ca5037fb"
       },
       "changedAt": "2026-11-30T01:48:05.417Z",
-      "checkedAt": "2026-11-30T01:48:05.417Z"
+      "checkedAt": "2026-12-07T01:42:52.297Z"
     },
     "https://www.city.sapporo.jp/toshi/k-shido/jourei/jourei-top.html": {
       "label": "札幌市 条例・要綱・取扱様式",
@@ -173,13 +173,13 @@
       "baselineAt": "2026-09-05T10:04:11.570Z",
       "current": {
         "kind": "html",
-        "lastModified": "Mon, 30 Nov 2026 01:30:05 GMT",
-        "etag": "\"c3f8-661745977ee44\"",
-        "bytes": 50302,
-        "contentHash": "03121d4539dfbbae7f0df297ffd1af8edbb1b4819c872d948e1577322702c780"
+        "lastModified": "Mon, 30 Nov 2026 10:19:32 GMT",
+        "etag": "\"c2b9-6617bbeee503b\"",
+        "bytes": 48465,
+        "contentHash": "0f8b2ce79df73c3c8228ea218559f5c2f06297140c56fcb363234dfba83ff578"
       },
       "changedAt": "2026-10-04T22:41:29.371Z",
-      "checkedAt": "2026-11-30T01:48:05.417Z"
+      "checkedAt": "2026-12-07T01:42:52.297Z"
     },
     "https://www.city.sapporo.jp/toshi/k-shido/jourei/documents/kankeikitei-cl_r06.pdf": {
       "label": "札幌市 建築基準関係規定チェックリスト(令和6年9月更新)",
@@ -197,7 +197,7 @@
         "contentHash": "b112ab690c514e7d4b5bfdcf5de641416ba1fece75734fbc788501819cd3138a"
       },
       "baselineAt": "2026-09-05T10:04:11.570Z",
-      "checkedAt": "2026-11-30T01:48:05.417Z",
+      "checkedAt": "2026-12-07T01:42:52.297Z",
       "httpStatus": 404,
       "error": "HTTP 404"
     },
@@ -217,13 +217,13 @@
       "baselineAt": "2026-09-05T10:04:11.570Z",
       "current": {
         "kind": "html",
-        "lastModified": "Tue, 20 Oct 2026 07:15:18 GMT",
-        "etag": "\"e0e6-65e40648be177-gzip\"",
-        "bytes": 57574,
-        "contentHash": "b4eeba21a8a0026c1a6337383e3450de45841f4184370c6b4fb5f27b77bd5ba6"
+        "lastModified": "Tue, 01 Dec 2026 01:01:26 GMT",
+        "etag": "\"dd98-6618810d3b7ea-gzip\"",
+        "bytes": 56728,
+        "contentHash": "ae9d39f4f2fb548b779be7c66560596cb8bf23490e6aad701cdcbe7fcbcad67c"
       },
       "changedAt": "2026-09-20T22:09:02.002Z",
-      "checkedAt": "2026-11-30T01:48:05.417Z"
+      "checkedAt": "2026-12-07T01:42:52.297Z"
     },
     "https://www.city.yokohama.lg.jp/business/bunyabetsu/kankyo-koen-gesui/kyogi/ryokuka/soan.html": {
       "label": "横浜市 緑化地域制度",
@@ -249,7 +249,7 @@
         "contentHash": "2f52a99aaea2ea98236e6a121bc7d4415de2346ade8e862755e999ef5de5b590"
       },
       "changedAt": "2026-09-20T22:09:02.002Z",
-      "checkedAt": "2026-11-30T01:48:05.417Z"
+      "checkedAt": "2026-12-07T01:42:52.297Z"
     },
     "https://www.city.yokohama.lg.jp/business/bunyabetsu/kenchiku/tetsuduki/jorei/machizukuri/barrierfree.html": {
       "label": "横浜市 福祉のまちづくり条例",
@@ -267,13 +267,13 @@
       "baselineAt": "2026-09-05T10:04:11.570Z",
       "current": {
         "kind": "html",
-        "lastModified": "Mon, 19 Oct 2026 08:15:59 GMT",
-        "etag": "\"10c7b-65e2d1fc622c6-gzip\"",
-        "bytes": 68731,
-        "contentHash": "3703c67f399a5dc9cdb6265e7622ff2afc415a4f3d0f0e039b27785564042cce"
+        "lastModified": "Mon, 30 Nov 2026 08:01:18 GMT",
+        "etag": "\"10b83-66179d08f504d-gzip\"",
+        "bytes": 68483,
+        "contentHash": "503447e831aef7d8ad58faefc09ff2f5e201a03d2e4ef2bc3e30310d77e8ef0c"
       },
       "changedAt": "2026-09-20T22:09:02.002Z",
-      "checkedAt": "2026-11-30T01:48:05.417Z"
+      "checkedAt": "2026-12-07T01:42:52.297Z"
     },
     "https://www.city.yokohama.lg.jp/business/bunyabetsu/kenchiku/tetsuduki/jorei/kijunjourei/kijunjourei.files/20260501_joreiall.pdf": {
       "label": "横浜市建築基準条例及び同解説(令和8年5月版)",
@@ -290,7 +290,7 @@
         "contentHash": "af9fa2a6c04acc91e37ac4e695a2ca30d7226e05f0406591ae1ed4dc59a3e696"
       },
       "baselineAt": "2026-09-05T10:04:11.570Z",
-      "checkedAt": "2026-11-30T01:48:05.417Z"
+      "checkedAt": "2026-12-07T01:42:52.297Z"
     },
     "https://www.city.yokohama.lg.jp/business/bunyabetsu/kenchiku/tetsuduki/jorei/": {
       "label": "横浜市 建築に関する条例・規則等",
@@ -317,13 +317,13 @@
       "baselineAt": "2026-09-05T10:04:11.570Z",
       "current": {
         "kind": "html",
-        "lastModified": "Mon, 30 Nov 2026 01:45:17 GMT",
-        "etag": "\"a777-661748fd0256c-gzip\"",
+        "lastModified": "Mon, 07 Dec 2026 01:30:20 GMT",
+        "etag": "\"a777-662012b3ba4b7-gzip\"",
         "bytes": 42871,
         "contentHash": "36e3223e2bb9e7da773beba633ec10e6127ab27c48510bbec7e7de8ac43bd2d9"
       },
       "changedAt": "2026-09-20T22:09:02.002Z",
-      "checkedAt": "2026-11-30T01:48:05.417Z"
+      "checkedAt": "2026-12-07T01:42:52.297Z"
     },
     "https://www.city.yokohama.lg.jp/business/bunyabetsu/kenchiku/tetsuduki/kisoku/toriatsukai.html": {
       "label": "横浜市建築基準法取扱基準集",
@@ -347,11 +347,11 @@
         "contentHash": "f8cb4c370f76aab85e255c867459e89725ea24c4d084245bcf84fe6341b8fb14"
       },
       "changedAt": "2026-09-20T22:09:02.002Z",
-      "checkedAt": "2026-11-30T01:48:05.417Z"
+      "checkedAt": "2026-12-07T01:42:52.297Z"
     }
   },
   "egov": {
-    "watermark": "20261130",
+    "watermark": "20261207",
     "updates": [
       {
         "lawId": "427AC0000000053",
