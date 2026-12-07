@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-07",
   "events": [
     {
       "id": "nikkei-architecture-materials-2026",
@@ -12,7 +12,10 @@
       "region": "tokyo",
       "link": "https://messe.nikkei.co.jp/ac/",
       "isLinkActive": true,
-      "image": "https://messe.nikkei.co.jp/common/images/ogp_ac.gif"
+      "image": "https://messe.nikkei.co.jp/common/images/ogp_ac.gif",
+      "coShows": [
+        "日経メッセ2027 街づくり・店づくり総合展"
+      ]
     },
     {
       "id": "japan-shop-2026",
@@ -142,11 +145,11 @@
     },
     {
       "id": "kensetsu-gijutsu-kinki-2026",
-      "title": "建設技術展 2026 近畿",
+      "title": "建設技術展 2027 近畿",
       "description": "近畿圏の建設新技術展示。",
-      "dateText": "2026年10月28日(水)～29日(木)",
-      "startDate": "2026-10-28",
-      "endDate": "2026-10-29",
+      "dateText": "2027年10月27日～28日",
+      "startDate": "2027-10-27",
+      "endDate": "2027-10-28",
       "venue": "インテックス大阪 6号館Cゾーン",
       "region": "osaka",
       "link": "https://www.kengi-kinki.jp/kengi2026/top.html",
@@ -166,29 +169,16 @@
     },
     {
       "id": "japan-build-tokyo-2026",
-      "title": "JAPAN BUILD TOKYO 2026（東京ショー）",
+      "title": "JAPAN BUILD TOKYO 2027（東京ショー）",
       "description": "建築・建設の大型複合展（建設DX展／スマートビルディング／建物の脱炭素EXPO 等を内包）。",
-      "dateText": "2026年12月2日(水)～4日(金)",
-      "startDate": "2026-12-02",
-      "endDate": "2026-12-04",
+      "dateText": "2027年12月8日～10日",
+      "startDate": "2027-12-08",
+      "endDate": "2027-12-10",
       "venue": "東京ビッグサイト",
       "region": "tokyo",
       "link": "https://www.japan-build.jp/tokyo/ja-jp.html",
       "isLinkActive": true,
-      "image": "https://www.japan-build.jp/content/dam/sitebuilder/rxjp/japan-build/images/jp/hub/common/header/japan-build-thumb-tokyo.png/_jcr_content/renditions/original",
-      "coShows": [
-        "第11回 JAPAN BUILD TOKYO －建築・土木・不動産の先端技術展－",
-        "第11回 建材・設備 EXPO [東京]",
-        "第11回 スマートビルディング EXPO [東京]",
-        "第9回 建物リニューアルEXPO [東京]",
-        "第9回 スマートホーム?EXPO [東京]",
-        "第7回 不動産テックEXPO [東京]",
-        "第6回 建設DX展 [東京]",
-        "第4回 建物の脱炭素 EXPO [東京] -GX BUILD-",
-        "第2回 建設現場イノベーション展 [東京]",
-        "第2回 住宅DX展 [東京]",
-        "第1回 マンション経営・管理支援 EXPO [東京]"
-      ]
+      "image": "https://www.japan-build.jp/content/dam/sitebuilder/rxjp/japan-build/images/jp/hub/common/header/japan-build-thumb-tokyo.png/_jcr_content/renditions/original"
     },
     {
       "id": "auto-bigsight-64a1a9aeca",
@@ -254,6 +244,33 @@
       "venue": "東京ビッグサイト 西1ホール",
       "region": "tokyo",
       "link": "https://www.living-and-design.com/",
+      "isLinkActive": true,
+      "discovered": "bigsight"
+    },
+    {
+      "id": "auto-bigsight-dd31555e71",
+      "title": "第10回 資産運用EXPO【春】",
+      "description": "日本最大級／株式・不動産・保険から現物資産まで、投資商品が一堂に集結。",
+      "dateText": "2027年2月26日～28日",
+      "startDate": "2027-02-26",
+      "endDate": "2027-02-28",
+      "venue": "東京ビッグサイト 南1・2ホール",
+      "region": "tokyo",
+      "link": "https://www.am-expo.jp/tokyo-1/ja-jp.html",
+      "isLinkActive": true,
+      "image": "https://www.bigsight.jp/visitor/event/img/thumbnail/26002601J.jpg",
+      "discovered": "bigsight"
+    },
+    {
+      "id": "auto-bigsight-ce50a65f8d",
+      "title": "HCJ2027 第55回国際ホテル・レストラン・ショー",
+      "description": "外食・宿泊・レジャー業界に向けた 商談専門展",
+      "dateText": "2027年3月16日～19日",
+      "startDate": "2027-03-16",
+      "endDate": "2027-03-19",
+      "venue": "東京ビッグサイト 東1-6ホール",
+      "region": "tokyo",
+      "link": "https://hcj.jma.or.jp/",
       "isLinkActive": true,
       "discovered": "bigsight"
     }
