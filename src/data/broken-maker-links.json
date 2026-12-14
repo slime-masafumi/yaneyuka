@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-14",
   "checked": 2146,
   "summary": {
-    "ok": 1653,
-    "broken": 325,
-    "unreachable": 151,
-    "error": 17
+    "ok": 1631,
+    "broken": 326,
+    "unreachable": 173,
+    "error": 16
   },
   "broken": [
     {
@@ -334,6 +334,21 @@
       "fallback": "https://www.almic.co.jp"
     },
     {
+      "url": "https://www.alpolic.com/japan/download/",
+      "status": 404,
+      "fallback": "https://www.alpolic.com"
+    },
+    {
+      "url": "https://www.alpolic.com/japan/inquiry/index.php",
+      "status": 404,
+      "fallback": "https://www.alpolic.com"
+    },
+    {
+      "url": "https://www.alpolic.com/japan/use/interior.html",
+      "status": 404,
+      "fallback": "https://www.alpolic.com"
+    },
+    {
       "url": "https://www.aronkasei.co.jp/company/base/",
       "status": 404,
       "fallback": "https://www.aronkasei.co.jp"
@@ -342,11 +357,6 @@
       "url": "https://www.aronkasei.co.jp/kanzai/products/",
       "status": 404,
       "fallback": "https://www.aronkasei.co.jp"
-    },
-    {
-      "url": "https://www.atomlt.com/product/knobs/",
-      "status": 404,
-      "fallback": "https://www.atomlt.com"
     },
     {
       "url": "https://www.bestlock.co.jp/catalog/",
@@ -784,21 +794,6 @@
       "fallback": "https://www.kmew.co.jp"
     },
     {
-      "url": "https://www.koizumi-lt.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.koizumi-lt.co.jp"
-    },
-    {
-      "url": "https://www.koizumi-lt.co.jp/contact/",
-      "status": 404,
-      "fallback": "https://www.koizumi-lt.co.jp"
-    },
-    {
-      "url": "https://www.kokensangyo.co.jp/product/masu/",
-      "status": 404,
-      "fallback": "https://www.kokensangyo.co.jp"
-    },
-    {
       "url": "https://www.komatsumatere.co.jp/greenbiz/",
       "status": 404,
       "fallback": "https://www.komatsumatere.co.jp"
@@ -887,6 +882,16 @@
       "url": "https://www.lixil.co.jp/lineup/postbox/",
       "status": 404,
       "fallback": "https://www.lixil.co.jp"
+    },
+    {
+      "url": "https://www.maezawa-k.co.jp/company/office/",
+      "status": 404,
+      "fallback": "https://www.maezawa-k.co.jp"
+    },
+    {
+      "url": "https://www.maezawa-k.co.jp/products/",
+      "status": 404,
+      "fallback": "https://www.maezawa-k.co.jp"
     },
     {
       "url": "https://www.mazroc.co.jp/company/showroom/",
@@ -1648,12 +1653,44 @@
       "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
+      "url": "https://ecomate.am/?page_id=14",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://ecomate.am/?page_id=16",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://ecomate.am/?page_id=8",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://ecomate.am/home/?page_id=531",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://nipponnomado.jp/contact/",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://nipponnomado.jp/wp/showroom.html",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://nipponnomado.jp/wp/woodsash-item01.html",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
       "url": "https://st.sankyo-tateyama.co.jp/inquiry/business/",
       "reason": "ENOTFOUND"
     },
     {
       "url": "https://st.sankyo-tateyama.co.jp/service/catalog/",
       "reason": "ENOTFOUND"
+    },
+    {
+      "url": "https://webcatalog.koizumi-lt.co.jp/iportal/CatalogViewInterfaceStartUpAction.do?method=startUp&mode=PAGE&volumeID=DIGICATA&catalogId=8642230000&pageGroupId=1&catalogCategoryId=",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://www.acosstec.co.jp/company/index.html#outline",
@@ -1876,6 +1913,34 @@
       "reason": "ENOTFOUND"
     },
     {
+      "url": "https://www.koizumi-lt.co.jp/catalog/",
+      "reason": "EAI_AGAIN"
+    },
+    {
+      "url": "https://www.koizumi-lt.co.jp/company/",
+      "reason": "EAI_AGAIN"
+    },
+    {
+      "url": "https://www.koizumi-lt.co.jp/company/office.html",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.koizumi-lt.co.jp/contact/",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.koizumi-lt.co.jp/l-design/",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.koizumi-lt.co.jp/product/",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.koizumi-lt.co.jp/support/",
+      "reason": "EAI_AGAIN"
+    },
+    {
       "url": "https://www.kyowa-kb.co.jp/branch/",
       "reason": "ENOTFOUND"
     },
@@ -1961,6 +2026,22 @@
     },
     {
       "url": "https://www.nozawa-kobe.co.jp/other/inquiry.html",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.okajimawood.co.jp/contact/",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.okajimawood.co.jp/corporate_info/",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.okajimawood.co.jp/products/kdpanel/",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://www.okajimawood.co.jp/products/ribpanel-louver/",
       "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
@@ -2172,8 +2253,20 @@
       "reason": "ERR_TLS_CERT_ALTNAME_INVALID"
     },
     {
-      "url": "https://www.threetack.co.jp/contact-us",
-      "reason": "ENOTFOUND"
+      "url": "https://www.tendo-mokko.co.jp/",
+      "reason": "AbortError"
+    },
+    {
+      "url": "https://www.tendo-mokko.co.jp/catalog/",
+      "reason": "AbortError"
+    },
+    {
+      "url": "https://www.tendo-mokko.co.jp/contact/inquiry/",
+      "reason": "AbortError"
+    },
+    {
+      "url": "https://www.tendo-mokko.co.jp/office/",
+      "reason": "AbortError"
     },
     {
       "url": "https://www.toprise.co.jp/company/01index.html",
@@ -2266,16 +2359,12 @@
       "status": 503
     },
     {
-      "url": "https://www.maezawa-k.co.jp/company/office/",
-      "status": 503
+      "url": "https://www.kawaki-sowa.co.jp/product_search/category03",
+      "status": 500
     },
     {
-      "url": "https://www.maezawa-k.co.jp/contact/",
-      "status": 503
-    },
-    {
-      "url": "https://www.maezawa-k.co.jp/products/",
-      "status": 503
+      "url": "https://www.kokensangyo.co.jp/product/masu/",
+      "status": 500
     },
     {
       "url": "https://www.ohmura-trading.co.jp/products/list?category_id=1",
