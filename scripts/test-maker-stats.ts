@@ -62,7 +62,8 @@ check('重量シャッター(行 17 → 15 社)', n('opening', 'heavy-shutter'),
 check('庇オーニング(行 31 → 26 社)', n('exterior-other', '庇オーニング'), 26);
 check('カーペット(行 12 → 10 社)', n('internal-floor', 'カーペット'), 10);
 check('内装天井ボード(索引に出ていなかった → 6 社)', n('internal-ceiling', '内装天井ボード'), 6);
-check('ALC は 5 社', n('exterior-wall', 'alc'), 5);
+// 2026-12-15: ALC パネル本体の製造・販売を公式ページで確かめられた 3 社だけ(src/data/maker-classification-review.json)
+check('ALC は 3 社', n('exterior-wall', 'alc'), 3);
 
 // 3. 仮の行は数えない・選べない
 check('掲載準備中は仮の行', ['掲載準備中', '旭化成建材', 'YKK AP'].map(isPlaceholderMaker), [true, false, false]);

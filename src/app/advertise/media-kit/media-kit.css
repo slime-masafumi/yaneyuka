@@ -42,10 +42,14 @@
 }
 @media print {
   @page { size: A4 portrait; margin: 0; }
-  html, body { background: #fff !important; overflow: visible !important; height: auto !important; }
+  /* globals.css の印刷用の指定(図面を A3 1 枚に収めるもの)は、html / body を隠して 420×297mm に固定する。
+     そのままだと、この資料は白紙で刷られていた(2026-12-15 に PDF を実際に出して分かった)。資料のページでは打ち消す */
+  html:has(.yy-mkit), html:has(.yy-mkit) body { visibility: visible !important; width: auto !important; height: auto !important; overflow: visible !important; background: #fff !important; }
   /* サイトの枠(左メニュー・上のバー・下のバー・クッキーの案内)は刷らない */
-  #main-layout-container > div:first-child, nav, .yy-topbar, .yy-shell__aside, .yy-mkit__bar, .lg\:hidden, [class*='fixed'] { display: none !important; }
+  #main-layout-container > div:first-child, nav, .yy-topnav, .yy-mhead, .yy-topbar, .yy-shell__aside, .yy-mkit__bar, .lg\:hidden, [class*='fixed'] { display: none !important; }
   .yy-shell__right, .yy-shell__cols, .yy-shell__main, #yy-main-scroll, .yy-adv { padding: 0 !important; margin: 0 !important; max-width: none !important; width: 100% !important; overflow: visible !important; height: auto !important; }
+  /* 上のナビは globals.css が nav.yy-topnav で表示を決めているので、同じ強さ以上で消す */
+  html:has(.yy-mkit) nav.yy-topnav, html:has(.yy-mkit) .yy-mhead { display: none !important; }
   .yy-mkit__sheet { width: 210mm; height: 297mm; aspect-ratio: auto; margin: 0; padding: 18mm 16mm 14mm; border: 0; box-shadow: none; break-after: page; page-break-after: always; font-size: 10.5pt; }
   .yy-mkit__sheet:last-child { break-after: auto; page-break-after: auto; }
   .yy-mkit__table { font-size: 9.5pt; }

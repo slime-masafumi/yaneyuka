@@ -2,26 +2,22 @@
 import React, { useEffect } from 'react';
 import { track } from '@/lib/track';
 import type { ProductDoc } from '@/data/products';
-import { attributionOf, type Attribution } from '@/lib/adAttribution';
+import { actionVia, attributionOf, type Attribution } from '@/lib/adAttribution';
 
-/** いま開いている製品ページへ来た経路(ページを開いたときに 1 回決め、そのページでの資料への遷移にも同じ経路を付ける) */
-const attribution = new Map<string, Attribution>();
-function viaOf(product: string): Attribution {
-  let a = attribution.get(product);
-  if (!a) {
-    a = attributionOf(product);
-    attribution.set(product, a);
-  }
-  return a;
-}
+/**
+ * いま開いている製品ページへ来た経路(ページを開いたときに 1 回決める)。
+ * 資料を開いたときは、この経路をそのまま使わず、押した時刻でもう一度確かめる(actionVia)。
+ * 広告から来たページでも、広告を押してから 30 分を超えた操作は広告の成果にしない。
+ */
+const viaOf = (product: string): Attribution => attributionOf(product);
 
 /** 製品紹介ページを開いたことを 1 回数える(掲載見本は数えない) */
 export function ProductViewTracker({ product, sample }: { product: string; sample: boolean }) {
   useEffect(() => {
     if (sample) return;
-    // ページを開くたびに経路を決め直す(広告から来た閲覧と、検索などから来た閲覧を分ける。src/lib/adAttribution.ts)
-    attribution.delete(product);
-    track('product_view', { product, ...viaOf(product) }, { once: true });
+    // 経路は 1 回のページ表示につき 1 回だけ決まる(src/lib/adAttribution.ts。ページを移れば決め直す)
+    const { via, ad, campaign } = viaOf(product);
+    track('product_view', { product, via, ...(ad ? { ad, campaign } : {}) }, { once: true });
   }, [product, sample]);
   return null;
 }
@@ -39,9 +35,13 @@ export function ProductDocLink({ product, kind, url, sample, sponsored, children
       </span>
     );
   }
-  const onClick = () => track(EVENT[kind as keyof typeof EVENT] ?? 'maker_product_click', { product, resource: RESOURCE[kind], ...viaOf(product) });
+  // 数えるのは、左クリック・Enter(click)と中クリック。右クリックは数えない
+  const onClick = () => {
+    const { via, ad, campaign } = actionVia(viaOf(product), Date.now());
+    track(EVENT[kind as keyof typeof EVENT] ?? 'maker_product_click', { product, resource: RESOURCE[kind], via, ...(ad ? { ad, campaign } : {}) });
+  };
   return (
-    <a className="yy-prod__doc" href={url} target="_blank" rel={`${sponsored ? 'sponsored ' : ''}noopener noreferrer`} onClick={onClick} onAuxClick={onClick}>
+    <a className="yy-prod__doc" href={url} target="_blank" rel={`${sponsored ? 'sponsored ' : ''}noopener noreferrer`} onClick={onClick} onAuxClick={(e) => e.button === 1 && onClick()}>
       {children}
       <span className="yy-prod__docgo">
         メーカーのサイトで開く <span aria-hidden="true">↗</span>

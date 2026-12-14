@@ -64,7 +64,17 @@ export function dropQueue() {
 // ほかのタブで選んだ場合は storage イベントで届く
 if (typeof window !== 'undefined') {
   const onChoice = () => {
-    if (!enabled()) dropQueue();
+    if (enabled()) return;
+    dropQueue();
+    // 拒否したら、広告を押した印・サイト内検索の印も消す(src/lib/adAttribution.ts。あとで同意に戻しても、前の接触を広告の成果にしない)
+    try {
+      if (JSON.parse(localStorage.getItem('consent:v1') || 'null')?.status === 'deny') {
+        localStorage.removeItem('yy-ad-ref');
+        sessionStorage.removeItem('yy-nav-via');
+      }
+    } catch {
+      /* 消せなくても、拒否のあいだは使わない */
+    }
   };
   window.addEventListener('yy-consent', onChoice);
   window.addEventListener('storage', (e) => {

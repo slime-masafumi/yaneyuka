@@ -75,3 +75,49 @@ export function AdvertiseExamples() {
     </div>
   );
 }
+
+/**
+ * URL の #contact などで開いたとき、その節の見出しを画面の上に合わせる。
+ *
+ * 建材ページの「掲載のご案内」は /advertise/?category=…#contact を開く。ブラウザと Next.js は開いた瞬間に 1 回だけ
+ * その位置へ送るが、そのあとで上の写真や掲載見本が組み上がってページの高さが変わるので、フォームの途中に着地していた
+ * (390px 幅で、必須の「ご相談の内容」が画面の上 455px に隠れ、連絡先の欄から見えていた。2026-12-15)。
+ * 高さが落ち着くまで(最長 3 秒)見出しに合わせ直す。利用者が触った(スクロール・タップ・入力)時点でやめる。
+ */
+export function HashScroll({ id }: { id: string }) {
+  useEffect(() => {
+    const target = () => (location.hash === `#${id}` ? document.getElementById(id) : null);
+    let ro: ResizeObserver | null = null;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const EVENTS = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    const stop = () => {
+      ro?.disconnect();
+      ro = null;
+      if (timer) clearTimeout(timer);
+      EVENTS.forEach((e) => window.removeEventListener(e, stop, true));
+    };
+    const start = () => {
+      stop();
+      const el = target();
+      if (!el) return;
+      const go = () => target()?.scrollIntoView({ block: 'start' });
+      go();
+      if (typeof ResizeObserver !== 'undefined') {
+        ro = new ResizeObserver(go);
+        ro.observe(document.body);
+        const main = document.getElementById('yy-main-scroll');
+        if (main) ro.observe(main);
+      }
+      timer = setTimeout(stop, 3000);
+      EVENTS.forEach((e) => window.addEventListener(e, stop, { capture: true, passive: true }));
+    };
+    start();
+    // ページ内の「掲載について相談する」など(同じページでハッシュだけ変わる)
+    window.addEventListener('hashchange', start);
+    return () => {
+      stop();
+      window.removeEventListener('hashchange', start);
+    };
+  }, [id]);
+  return null;
+}

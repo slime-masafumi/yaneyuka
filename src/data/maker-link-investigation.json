@@ -1,0 +1,3775 @@
+{
+ "_": "リンク切れ 263 URL(DNS で引けない 94・404 の 169。2026-12-14 の自動検査)を、各社の公式サイトを開いてたどった調査の記録。fixed = 公式サイトで行き先を確かめて直した / hidden = 該当のページを確かめられず、リンクを外した(推測で埋めない)/ removedRows = 会社の実在か、その分類の建材の取扱いを確かめられず、リンクも残らなかったので一覧から外した行。画面・集計はこのファイルを読まない。",
+ "checked": "2026-12-15",
+ "summary": {
+  "urls": 263,
+  "dns": {
+   "fixed": 33,
+   "hidden": 61
+  },
+  "notFound": {
+   "fixed": 140,
+   "hidden": 29
+  },
+  "removedRows": 27,
+  "softNotFoundFixed": 24
+ },
+ "removedRows": [
+  {
+   "name": "奥岡製作所",
+   "category": "内装その他",
+   "pages": [
+    "点字"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "http://okuoka-net.jp/",
+   "reason": "株式会社奥岡製作所(三重県いなべ市)は実在するグレーチングのメーカー。点字(点字鋲・点字サイン)の取扱いは公式サイトで確かめられない。分類違いの掲載の可能性。 参考(グレーチングのカタログ): http://okuoka-net.jp/catalog.html"
+  },
+  {
+   "name": "協和",
+   "category": "屋根",
+   "pages": [
+    "折板"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "「協和」は同名・類似名の会社が多く(協和工業、協和鉄工所、共和工業所など)、折板を扱う会社と確かめられたものが無い。別会社を当てていない。"
+  },
+  {
+   "name": "タケムラ金属工業",
+   "category": "外壁",
+   "pages": [
+    "metal-panel"
+   ],
+   "group": "アルミ",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "「タケムラ金属工業」という金属パネルの会社は検索で見つからず、公式サイトも確認できない(社名の似た竹村製作所・タカヤマ金属工業は別会社)。実在を確かめられないため掲載そのものが疑わしい。"
+  },
+  {
+   "name": "新日軽",
+   "category": "外部その他",
+   "pages": [
+    "雨どい"
+   ],
+   "group": "",
+   "company": "defunct",
+   "official": "",
+   "reason": "新日軽株式会社は 2010 年に LIXIL グループの子会社になり、2011 年にトステム・INAX・サンウエーブ工業・東洋エクステリアと統合して株式会社 LIXIL になった(LIXIL 公式「LIXILの歩み」https://www.lixil.com/jp/about/history.html に記載)。新日軽としてのサイト・製品ページは存在しない。"
+  },
+  {
+   "name": "シクロケム",
+   "category": "外部その他",
+   "pages": [
+    "雨どい"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "https://www.cyclochem.com/",
+   "reason": "株式会社シクロケム(神戸市、https://www.cyclochem.com/)は実在するが、事業内容は「シクロデキストリンおよび化学工業薬品」で、雨どいを扱っていない。雨どいのメーカーとしての掲載は誤りとみられる。"
+  },
+  {
+   "name": "日本雨どい工業協会",
+   "category": "外部その他",
+   "pages": [
+    "雨どい"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "「日本雨どい工業協会」という団体の公式サイトは検索で見つからず、実在を確かめられない。名称からもメーカーではなく団体であり、メーカー一覧への掲載が疑わしい。"
+  },
+  {
+   "name": "プラスワン",
+   "category": "外部その他",
+   "pages": [
+    "雨どい"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "検索に出る「プラスワン株式会社」は自動車電装部品の商社で別会社。別会社を当てていない。"
+  },
+  {
+   "name": "丸一鋼管",
+   "category": "外部その他",
+   "pages": [
+    "雨どい"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "https://www.maruichikokan.co.jp/",
+   "reason": "会社は実在(鋼管メーカー)だが、雨どいの取扱いを公式サイトで確かめられない。分類違いの掲載の可能性。 参考(雨どい以外のカタログ): https://www.maruichikokan.co.jp/products/catalog/ 「全カタログ一覧」"
+  },
+  {
+   "name": "アトリエテクニカ",
+   "category": "外部その他",
+   "pages": [
+    "ハト小屋"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "「アトリエテクニカ」というハト小屋を扱う会社は検索で見つからず、公式サイトも確認できない。実在を確かめられないため掲載そのものが疑わしい。"
+  },
+  {
+   "name": "建築資材",
+   "category": "外部その他",
+   "pages": [
+    "ハト小屋"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "「建築資材」は一般名詞で、この名のハト小屋メーカーを特定できない。公式サイトも確認できず、掲載そのものが疑わしい(既製ハト小屋として検索に出るのは別会社の「ハトコット」)。"
+  },
+  {
+   "name": "新日軽",
+   "category": "外部その他",
+   "pages": [
+    "手摺"
+   ],
+   "group": "",
+   "company": "defunct",
+   "official": "",
+   "reason": "新日軽株式会社は 2010 年に LIXIL グループの子会社になり、2011 年にトステム・INAX・サンウエーブ工業・東洋エクステリアと統合して株式会社 LIXIL になった(LIXIL 公式「LIXILの歩み」https://www.lixil.com/jp/about/history.html に記載)。新日軽としてのサイト・製品ページは存在しない。"
+  },
+  {
+   "name": "日本システムアート",
+   "category": "内部床",
+   "pages": [
+    "巾木床見切"
+   ],
+   "group": "床見切",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "検索に出るのはアート・システム(IT)、システムアート(放送機器)など別会社のみ。別会社を当てていない。"
+  },
+  {
+   "name": "日本プロテクト",
+   "category": "内部床",
+   "pages": [
+    "内装床その他"
+   ],
+   "group": "フロアコーティング",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "検索に出るのは日本プロトン、日本プロテック、新日本プロテクティブ、プロテクト株式会社など別会社のみ。別会社を当てていない。"
+  },
+  {
+   "name": "ウレタン工業",
+   "category": "内部床",
+   "pages": [
+    "内装床その他"
+   ],
+   "group": "フロアコーティング",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "検索に出るのは中外商工、シーカ・ジャパン、愛知レジンなど別会社のウレタン床材のみ。別会社を当てていない。"
+  },
+  {
+   "name": "アシスト",
+   "category": "内装その他",
+   "pages": [
+    "内装シャッター"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "残っていたリンクは assipie.jp(階段滑り止め・床金物の株式会社アシスト)で、内装シャッターを扱っていない。同じ会社と確かめられない",
+   "links": {
+    "office": "https://www.assipie.jp/company/",
+    "contact": "https://www.assipie.jp/contact/"
+   }
+  },
+  {
+   "name": "川口技研",
+   "category": "外部その他",
+   "pages": [
+    "手摺"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "会社は実在(kawaguchigiken.co.jp。物干・網戸・ドアノブなど)。手摺の取扱いを公式サイトで確かめられない",
+   "links": {
+    "catalog": "https://www.kawaguchigiken.co.jp/catalog/",
+    "contact": "https://www.kawaguchigiken.co.jp/contact/"
+   }
+  },
+  {
+   "name": "竹中製作所",
+   "category": "外部その他",
+   "pages": [
+    "雨どい"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "takenaka-ss.co.jp は板金加工の会社で、雨どいの製品が見当たらない",
+   "links": {
+    "contact": "https://www.takenaka-ss.co.jp/contact/"
+   }
+  },
+  {
+   "name": "パナソニック",
+   "category": "エクステリア",
+   "pages": [
+    "表札"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "表札を扱うページを公式サイトで確かめられない(宅配ボックス・郵便受けの行は残す)",
+   "links": {
+    "catalog": "https://sumai.panasonic.jp/catalog/",
+    "office": "https://sumai.panasonic.jp/sr_contents2/",
+    "contact": "https://panasonic.jp/support/contact/"
+   }
+  },
+  {
+   "name": "ケイミュー",
+   "category": "外部その他",
+   "pages": [
+    "手摺"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "扱う製品は外壁材・屋根材・雨とい。手摺は無い",
+   "links": {
+    "catalog": "https://www.kmew.co.jp/catalog/",
+    "office": "https://www.kmew.co.jp/showroom/",
+    "contact": "https://www.kmew.co.jp/inquiry/"
+   }
+  },
+  {
+   "name": "マツ六",
+   "category": "内部床",
+   "pages": [
+    "巾木床見切"
+   ],
+   "group": "巾木",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "巾木・床見切の製品を公式サイトで確かめられない",
+   "links": {
+    "catalog": "https://www.mazroc.co.jp/catalog/",
+    "office": "https://www.mazroc.co.jp/company/eigyossho.html",
+    "contact": "https://www.mazroc.co.jp/contact/"
+   }
+  },
+  {
+   "name": "ニッコー",
+   "category": "内装その他",
+   "pages": [
+    "トイレブース"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "nikko-company.co.jp のニッコーは浄化槽・バス・陶磁器。トイレブースを確かめられない",
+   "links": {
+    "office": "https://www.nikko-company.co.jp/company/",
+    "contact": "https://www.nikko-company.co.jp/contact/"
+   }
+  },
+  {
+   "name": "フジタ",
+   "category": "外部その他",
+   "pages": [
+    "ハト小屋"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "fujita.co.jp は総合建設会社。ハト小屋のメーカーとは確かめられない",
+   "links": {
+    "office": "https://www.fujita.co.jp/company/office/",
+    "contact": "https://www.fujita.co.jp/contact/"
+   }
+  },
+  {
+   "name": "小松マテーレ",
+   "category": "外構",
+   "pages": [
+    "外構舗装"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "現在の製品情報に舗装材が無く、取扱いを確かめられない",
+   "links": {
+    "office": "https://www.komatsumatere.co.jp/company/base/",
+    "contact": "https://www.komatsumatere.co.jp/greenbiz/contact/"
+   }
+  },
+  {
+   "name": "正和産業",
+   "category": "外構",
+   "pages": [
+    "縁石"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "リンク先の seiwasangyo.co.jp は別会社(工業薬品の商社「成和産業」)。縁石の正和産業の公式サイトは見つからない",
+   "links": {
+    "office": "https://www.seiwasangyo.co.jp/company/",
+    "contact": "https://www.seiwasangyo.co.jp/contact/"
+   }
+  },
+  {
+   "name": "大建工業",
+   "category": "外壁",
+   "pages": [
+    "decorative"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "外壁の装飾部材の製品ページが公式サイト(daiken.jp)に無い。ほかの分類の行は残す",
+   "links": {
+    "catalog": "https://www.daiken.jp/catalog/",
+    "office": "https://www.daiken.jp/showroom/",
+    "contact": "https://faq.daiken.jp/faq/show/948?site_domain=user",
+    "cad": "https://www.daiken.jp/product/DispCate.do?volumeName=00001&pageType=dataSearch&para=cad"
+   }
+  },
+  {
+   "name": "ブライトン",
+   "category": "外壁",
+   "pages": [
+    "plaster"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "brigh-ton.co.jp がトップを含めて全部 404。移転先を確かめられない",
+   "links": {}
+  },
+  {
+   "name": "ブライトン",
+   "category": "内装壁材",
+   "pages": [
+    "内装壁塗り壁"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "brigh-ton.co.jp がトップを含めて全部 404。移転先を確かめられない",
+   "links": {}
+  }
+ ],
+ "needsReview": [
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "metal-panel",
+   "company": "defunct",
+   "note": "旭トステム外装は LIXIL に統合済み。at.lixil.co.jp のお問い合わせページに「Danサイディング、WALL-Jは旧旭トステム外装株式会社の商品です」と明記。掲載名は LIXIL(旧 旭トステム外装)とするのが実態に合う。"
+  },
+  {
+   "name": "三晃金属工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "company": "confirmed",
+   "note": "金属サンドイッチパネルは別ページ「外壁｜サンドイッチパネル」https://www.sankometal.co.jp/products/list/detail.php?p=550 (これも開いて確認済み)。旧 URL のアルミ製品ページに当たるものは無い。"
+  },
+  {
+   "name": "タケムラ金属工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "company": "unconfirmed",
+   "note": "「タケムラ金属工業」という金属パネルの会社は検索で見つからず、公式サイトも確認できない(社名の似た竹村製作所・タカヤマ金属工業は別会社)。実在を確かめられないため掲載そのものが疑わしい。"
+  },
+  {
+   "name": "新日軽",
+   "category": "外部その他",
+   "page": "雨どい、手摺",
+   "company": "defunct",
+   "note": "新日軽株式会社は 2010 年に LIXIL グループの子会社になり、2011 年にトステム・INAX・サンウエーブ工業・東洋エクステリアと統合して株式会社 LIXIL になった(LIXIL 公式「LIXILの歩み」https://www.lixil.com/jp/about/history.html に記載)。新日軽としてのサイト・製品ページは存在しない。"
+  },
+  {
+   "name": "新日軽",
+   "category": "外部その他",
+   "page": "雨どい",
+   "company": "defunct",
+   "note": "新日軽株式会社は 2010 年に LIXIL グループの子会社になり、2011 年にトステム・INAX・サンウエーブ工業・東洋エクステリアと統合して株式会社 LIXIL になった(LIXIL 公式「LIXILの歩み」https://www.lixil.com/jp/about/history.html に記載)。新日軽としてのサイト・製品ページは存在しない。"
+  },
+  {
+   "name": "新日軽",
+   "category": "外部その他",
+   "page": "手摺",
+   "company": "defunct",
+   "note": "新日軽株式会社は 2010 年に LIXIL グループの子会社になり、2011 年にトステム・INAX・サンウエーブ工業・東洋エクステリアと統合して株式会社 LIXIL になった(LIXIL 公式「LIXILの歩み」https://www.lixil.com/jp/about/history.html に記載)。新日軽としてのサイト・製品ページは存在しない。"
+  },
+  {
+   "name": "日本雨どい工業協会",
+   "category": "外部その他",
+   "page": "雨どい",
+   "company": "unconfirmed",
+   "note": "「日本雨どい工業協会」という団体の公式サイトは検索で見つからず、実在を確かめられない。名称からもメーカーではなく団体であり、メーカー一覧への掲載が疑わしい。"
+  },
+  {
+   "name": "アトリエテクニカ",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "company": "unconfirmed",
+   "note": "「アトリエテクニカ」というハト小屋を扱う会社は検索で見つからず、公式サイトも確認できない。実在を確かめられないため掲載そのものが疑わしい。"
+  },
+  {
+   "name": "シクロケム",
+   "category": "外部その他",
+   "page": "雨どい",
+   "company": "unconfirmed",
+   "note": "株式会社シクロケム(神戸市、https://www.cyclochem.com/)は実在するが、事業内容は「シクロデキストリンおよび化学工業薬品」で、雨どいを扱っていない。雨どいのメーカーとしての掲載は誤りとみられる。"
+  },
+  {
+   "name": "ジャパン建材",
+   "category": "内部床",
+   "page": "内装床その他",
+   "company": "confirmed",
+   "note": "現在はフォーム受付停止の告知(2026-11-04〜再開未定)が表示される。URL 自体は正しい問い合わせ窓口。 正しいドメインは jkenzai.co.jp。ジャパン建材株式会社は「総合建材卸売の専門商社」でありメーカーではない(プライベートブランド Bulls はある)。"
+  },
+  {
+   "name": "建築資材",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "company": "unconfirmed",
+   "note": "「建築資材」は一般名詞で、この名のハト小屋メーカーを特定できない。公式サイトも確認できず、掲載そのものが疑わしい(既製ハト小屋として検索に出るのは別会社の「ハトコット」)。"
+  },
+  {
+   "name": "協和",
+   "category": "屋根",
+   "page": "折板",
+   "company": "unconfirmed",
+   "note": "「協和」は同名・類似名の会社が多く(協和工業、協和鉄工所、共和工業所など)、折板を扱う会社と確かめられたものが無い。別会社を当てていない。"
+  },
+  {
+   "name": "丸一鋼管",
+   "category": "外部その他",
+   "page": "雨どい",
+   "company": "unconfirmed",
+   "note": "会社は実在(鋼管メーカー)だが、雨どいの取扱いを公式サイトで確かめられない。分類違いの掲載の可能性。 参考: https://www.maruichikokan.co.jp/contact/ 「お問い合わせ」(トップのリンクで確認、中身は未読)"
+  },
+  {
+   "name": "日本プロテクト",
+   "category": "内部床",
+   "page": "内装床その他",
+   "company": "unconfirmed",
+   "note": "検索に出るのは日本プロトン、日本プロテック、新日本プロテクティブ、プロテクト株式会社など別会社のみ。別会社を当てていない。"
+  },
+  {
+   "name": "奥岡製作所",
+   "category": "内装その他",
+   "page": "点字",
+   "company": "unconfirmed",
+   "note": "株式会社奥岡製作所(三重県いなべ市)は実在するグレーチングのメーカー。点字(点字鋲・点字サイン)の取扱いは公式サイトで確かめられない。分類違いの掲載の可能性。 参考: http://okuoka-net.jp/contact/ 「お問い合わせ」(トップのリンクで確認、中身は未読)"
+  },
+  {
+   "name": "プラスワン",
+   "category": "外部その他",
+   "page": "雨どい",
+   "company": "unconfirmed",
+   "note": "検索に出る「プラスワン株式会社」は自動車電装部品の商社で別会社。別会社を当てていない。"
+  },
+  {
+   "name": "日本システムアート",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "company": "unconfirmed",
+   "note": "検索に出るのはアート・システム(IT)、システムアート(放送機器)など別会社のみ。別会社を当てていない。"
+  },
+  {
+   "name": "東芝エネルギーシステムズ",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "company": "defunct",
+   "note": "東芝エネルギーシステムズ株式会社は株式会社東芝に統合済み(東芝サイトの「会社統合のお知らせ」、2025年4月発表)。旧サイトの内容は東芝のサイト(global.toshiba)へ移っている。社名の表記は要見直し。"
+  },
+  {
+   "name": "ウレタン工業",
+   "category": "内部床",
+   "page": "内装床その他",
+   "company": "unconfirmed",
+   "note": "検索に出るのは中外商工、シーカ・ジャパン、愛知レジンなど別会社のウレタン床材のみ。別会社を当てていない。"
+  },
+  {
+   "name": "太平洋プレコン工業",
+   "category": "外構",
+   "page": "縁石",
+   "company": "confirmed",
+   "note": "会社概要で社名「太平洋プレコン工業株式会社」(太平洋セメント 100% 子会社、本社 新宿)を確認。t-pc.co.jp が同社の公式サイト。"
+  },
+  {
+   "name": "竹村工業",
+   "category": "外壁",
+   "page": "wood-board、stone-brick",
+   "company": "confirmed",
+   "note": "外壁の仕上げ材の専用ページは無いので製品一覧のトップ。製品は木毛セメント板・TSボード(屋根下地)・カベボー(木造の外壁下地の耐力面材)・内装材で、石・レンガ系は無い。 竹村工業株式会社(長野県松川町、木毛セメント板のメーカー)。長野県の認定製品ページにも公式サイトとして takemura.co.jp が載っている。"
+  },
+  {
+   "name": "アシスト",
+   "category": "内装その他",
+   "page": "内装シャッター",
+   "company": "unconfirmed",
+   "note": "assipie.jp の株式会社アシストは階段滑り止め・床金物のメーカーで、内装シャッターを扱っていない。assist777.co.jp の「アシスト」と同じ会社とは確かめられないので当てていない。内装シャッターを扱う「アシスト」は検索でも特定できなかった。"
+  },
+  {
+   "name": "川口技研",
+   "category": "外部その他",
+   "page": "手摺",
+   "company": "unconfirmed",
+   "note": "株式会社川口技研は実在し kawaguchigiken.co.jp が公式サイトだが、手摺の取扱いを公式サイトで確かめられない。分類違いの掲載の可能性。"
+  },
+  {
+   "name": "三菱電機",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "company": "confirmed",
+   "note": "太陽光発電システムの製造・販売を終了している(同ページの告知)。商品のページは無い。"
+  },
+  {
+   "name": "竹中製作所",
+   "category": "外部その他",
+   "page": "雨どい",
+   "company": "unconfirmed",
+   "note": "雨どいを扱う会社だと確かめられなかった(板金加工の会社)。同社の残りのリンク(問合せ)も、雨どいメーカーとしての掲載が正しいか要確認。"
+  },
+  {
+   "name": "ブライトン",
+   "category": "外壁、内装壁材",
+   "page": "plaster、内装壁塗り壁",
+   "company": "unconfirmed",
+   "note": "公式サイト全体が開けない状態。移転先は見つからない。"
+  },
+  {
+   "name": "ダイケン",
+   "category": "内装その他",
+   "page": "内装サッシ",
+   "company": "confirmed",
+   "note": "同社の製品情報にサッシそのものの分類は無い。扉まわりの製品(ハンガーレール・引戸クローザー・インテリアドアハンガー)のページを入れた。製品一覧のトップは https://www.daiken.ne.jp/products/index.html 。"
+  },
+  {
+   "name": "ダントー",
+   "category": "外部床",
+   "page": "external-finish",
+   "company": "confirmed",
+   "note": "www.danto.co.jp は持株会社(ダントーホールディングス)のサイトになった。タイル事業の会社は株式会社淡陶社(旧 東日本ダントータイル。社名変更)で、サイトは danto.jp。ショールームは https://danto.jp/companyinfo/showroom/ 。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "エクステリア",
+   "page": "表札",
+   "company": "unconfirmed",
+   "note": "パナソニック自体は実在。表札を扱うページを公式サイトで確かめられなかった。"
+  },
+  {
+   "name": "淀川製鋼所",
+   "category": "外壁",
+   "page": "metal-panel",
+   "company": "confirmed",
+   "note": "公式サイトの社名は「株式会社ヨドコウ」(沿革に商号変更の記載あり。旧 淀川製鋼所)。建材の商品情報は別ドメイン yodokokenzai.jp(公式からリンク)。コーポレート側の入口は https://www.yodoko.co.jp/product/kenzai/。"
+  },
+  {
+   "name": "日軽エンジニアリング",
+   "category": "外部その他",
+   "page": "庇オーニング",
+   "company": "confirmed",
+   "note": "問い合わせフォームは日本軽金属グループのドメイン nikkeikingroup.jp にある。sne.co.jp 内に問い合わせページは無い。"
+  },
+  {
+   "name": "ケイミュー",
+   "category": "外部その他",
+   "page": "手摺",
+   "company": "unconfirmed",
+   "note": "ケイミュー自体は実在するが、扱う製品(外壁材・屋根材・雨とい)が分類(手摺)と違う。"
+  },
+  {
+   "name": "マツ六",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "company": "unconfirmed",
+   "note": "巾木・床見切の製品を扱うことを公式サイトで確かめられない(候補: https://www.mazroc.co.jp/products_1/)。製品一覧のトップ。巾木・床見切の製品ページは見つからず(場所別ページ 3 つに記載なし)、この分類の建材を扱うことは確かめられていない。マツ六は建築金物の商社・手摺のメーカー。"
+  },
+  {
+   "name": "ニッコー",
+   "category": "内装その他",
+   "page": "トイレブース",
+   "company": "unconfirmed",
+   "note": "このサイトのニッコー(石川県白山市。浄化槽・バス・陶磁器・機能性セラミック)がトイレブースを扱うことを確かめられなかった。"
+  },
+  {
+   "name": "フジタ",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "company": "unconfirmed",
+   "note": "fujita.co.jp は総合建設会社の株式会社フジタ(大和ハウスグループ)。ハト小屋を扱う「フジタ」がこの会社だとは確かめられない。"
+  },
+  {
+   "name": "イケヒコ・コーポレーション",
+   "category": "内部床",
+   "page": "畳",
+   "company": "confirmed",
+   "note": "製品一覧のトップ。畳だけのページは無い。"
+  },
+  {
+   "name": "アルミック",
+   "category": "外壁",
+   "page": "decorative",
+   "company": "confirmed",
+   "note": "製品一覧のページ。分類ごとの個別ページは無い。"
+  },
+  {
+   "name": "アルミック",
+   "category": "外壁",
+   "page": "metal-panel",
+   "company": "confirmed",
+   "note": "製品一覧のページ。分類ごとの個別ページは無い。"
+  },
+  {
+   "name": "城東テクノ",
+   "category": "内部床",
+   "page": "内装床その他",
+   "company": "confirmed",
+   "note": "床断熱の単独ページは現在無い。内装建材の一覧(床下点検口・防音対策・見切りなど)を入れた。基礎断熱工法部材は /product/kiso/kdp-series/ に別にある。"
+  },
+  {
+   "name": "フクビ化学工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "company": "confirmed",
+   "note": "金属パネル(metal-panel)そのものの製品ページは見当たらない。外装の分類トップ(FRP 系・ウレタン系・窯業系外装材など)にした。扱う製品が分類と合っていない。"
+  },
+  {
+   "name": "カンペハピオ",
+   "category": "外壁",
+   "page": "metal-panel",
+   "company": "confirmed",
+   "note": "製品一覧のトップ。家庭用塗料(外壁用・鉄部用など)の会社で、金属パネル(metal-panel)は扱っていない。分類と合っていない。"
+  },
+  {
+   "name": "大建工業",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "company": "defunct",
+   "note": "社名変更: 公式サイトの表記は「DAIKEN株式会社」(旧 大建工業)。サイトは同じ daiken.jp で続いている。"
+  },
+  {
+   "name": "大建工業",
+   "category": "内部床",
+   "page": "内装床機能性",
+   "company": "defunct",
+   "note": "社名変更: 公式サイトの表記は「DAIKEN株式会社」(旧 大建工業)。"
+  },
+  {
+   "name": "大建工業",
+   "category": "外壁",
+   "page": "decorative",
+   "company": "defunct",
+   "note": "社名変更: 公式サイトの表記は「DAIKEN株式会社」(旧 大建工業)。外壁の装飾部材(decorative)の製品ページは公式サイトに見当たらない。"
+  },
+  {
+   "name": "三和シヤッター工業、三和シャッター工業",
+   "category": "開口部",
+   "page": "light-shutter、heavy-shutter",
+   "company": "confirmed",
+   "note": "お知らせに、セキュリティ対策のため一部ページの公開を停止中とある。CAD のページは一時的に閉じられているとみられ、再開すれば旧 URL がそのまま使える可能性がある。正式な社名表記は「三和シヤッター工業」。"
+  },
+  {
+   "name": "JFE建材",
+   "category": "外壁",
+   "page": "metal-panel",
+   "company": "confirmed",
+   "note": "製品一覧のトップ。分類はデッキ・道路・防音・フェンス・ホーロー・土木などで、ガルバリウム鋼板の外壁材(metal-panel)の製品ページは見当たらない。「外装板」は防音壁などの構造物向けで建物の外壁材ではない。扱う製品が分類と合っていない。www なしの jfe-kenzai.co.jp へ転送される。"
+  },
+  {
+   "name": "小松マテーレ",
+   "category": "外構",
+   "page": "外構舗装",
+   "company": "unconfirmed",
+   "note": "現在の製品情報はファブリック・炭素繊維複合材料・バイオ製剤だけで、舗装材(グリーンビズ・グラウンド)をいまも扱っているかを公式サイトで確かめられない。"
+  },
+  {
+   "name": "正和産業",
+   "category": "外構",
+   "page": "縁石",
+   "company": "unconfirmed",
+   "note": "旧 URL のホストは工業薬品の商社「成和産業」で、縁石を扱う「正和産業」ではない。縁石を扱う正和産業の公式サイトは検索でも見つからなかった。"
+  }
+ ],
+ "hidden": [
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "営業所",
+   "old": "https://www.ats-v.co.jp/sales/index.html",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "該当ページなし。 旭トステム外装は LIXIL に統合済み。at.lixil.co.jp のお問い合わせページに「Danサイディング、WALL-Jは旧旭トステム外装株式会社の商品です」と明記。掲載名は LIXIL(旧 旭トステム外装)とするのが実態に合う。 / "
+  },
+  {
+   "name": "タケムラ金属工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "カタログ",
+   "old": "https://www.takemura-kinzoku.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「タケムラ金属工業」という金属パネルの会社は検索で見つからず、公式サイトも確認できない(社名の似た竹村製作所・タカヤマ金属工業は別会社)。実在を確かめられないため掲載そのものが疑わしい。 / "
+  },
+  {
+   "name": "タケムラ金属工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "営業所",
+   "old": "https://www.takemura-kinzoku.co.jp/company/access/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「タケムラ金属工業」という金属パネルの会社は検索で見つからず、公式サイトも確認できない(社名の似た竹村製作所・タカヤマ金属工業は別会社)。実在を確かめられないため掲載そのものが疑わしい。 / "
+  },
+  {
+   "name": "タケムラ金属工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "商品",
+   "old": "https://www.takemura-kinzoku.co.jp/products/wall/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「タケムラ金属工業」という金属パネルの会社は検索で見つからず、公式サイトも確認できない(社名の似た竹村製作所・タカヤマ金属工業は別会社)。実在を確かめられないため掲載そのものが疑わしい。 / "
+  },
+  {
+   "name": "タケムラ金属工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "問合せ",
+   "old": "https://www.takemura-kinzoku.co.jp/contact/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「タケムラ金属工業」という金属パネルの会社は検索で見つからず、公式サイトも確認できない(社名の似た竹村製作所・タカヤマ金属工業は別会社)。実在を確かめられないため掲載そのものが疑わしい。 / "
+  },
+  {
+   "name": "新日軽",
+   "category": "外部その他",
+   "page": "雨どい、手摺",
+   "slot": "カタログ",
+   "old": "https://www.shin-nikkei.co.jp/support/catalog/",
+   "company": "defunct",
+   "official": "",
+   "note": "新日軽株式会社は 2010 年に LIXIL グループの子会社になり、2011 年にトステム・INAX・サンウエーブ工業・東洋エクステリアと統合して株式会社 LIXIL になった(LIXIL 公式「LIXILの歩み」https://www.lixil.com/jp/about/history.html に記載)。新日軽としてのサイト・製品ページは存在しない。 / "
+  },
+  {
+   "name": "新日軽",
+   "category": "外部その他",
+   "page": "雨どい、手摺",
+   "slot": "営業所",
+   "old": "https://www.shin-nikkei.co.jp/company/office/",
+   "company": "defunct",
+   "official": "",
+   "note": "新日軽株式会社は 2010 年に LIXIL グループの子会社になり、2011 年にトステム・INAX・サンウエーブ工業・東洋エクステリアと統合して株式会社 LIXIL になった(LIXIL 公式「LIXILの歩み」https://www.lixil.com/jp/about/history.html に記載)。新日軽としてのサイト・製品ページは存在しない。 / "
+  },
+  {
+   "name": "新日軽",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "商品",
+   "old": "https://www.shin-nikkei.co.jp/products/amadoi/",
+   "company": "defunct",
+   "official": "",
+   "note": "新日軽株式会社は 2010 年に LIXIL グループの子会社になり、2011 年にトステム・INAX・サンウエーブ工業・東洋エクステリアと統合して株式会社 LIXIL になった(LIXIL 公式「LIXILの歩み」https://www.lixil.com/jp/about/history.html に記載)。新日軽としてのサイト・製品ページは存在しない。 / "
+  },
+  {
+   "name": "新日軽",
+   "category": "外部その他",
+   "page": "手摺",
+   "slot": "商品",
+   "old": "https://www.shin-nikkei.co.jp/products/handrail/",
+   "company": "defunct",
+   "official": "",
+   "note": "新日軽株式会社は 2010 年に LIXIL グループの子会社になり、2011 年にトステム・INAX・サンウエーブ工業・東洋エクステリアと統合して株式会社 LIXIL になった(LIXIL 公式「LIXILの歩み」https://www.lixil.com/jp/about/history.html に記載)。新日軽としてのサイト・製品ページは存在しない。 / "
+  },
+  {
+   "name": "新日軽",
+   "category": "外部その他",
+   "page": "雨どい、手摺",
+   "slot": "問合せ",
+   "old": "https://www.shin-nikkei.co.jp/contact/",
+   "company": "defunct",
+   "official": "",
+   "note": "新日軽株式会社は 2010 年に LIXIL グループの子会社になり、2011 年にトステム・INAX・サンウエーブ工業・東洋エクステリアと統合して株式会社 LIXIL になった(LIXIL 公式「LIXILの歩み」https://www.lixil.com/jp/about/history.html に記載)。新日軽としてのサイト・製品ページは存在しない。 / "
+  },
+  {
+   "name": "日本雨どい工業協会",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "カタログ",
+   "old": "https://www.amadoi.or.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「日本雨どい工業協会」という団体の公式サイトは検索で見つからず、実在を確かめられない。名称からもメーカーではなく団体であり、メーカー一覧への掲載が疑わしい。 / "
+  },
+  {
+   "name": "日本雨どい工業協会",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "営業所",
+   "old": "https://www.amadoi.or.jp/members/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「日本雨どい工業協会」という団体の公式サイトは検索で見つからず、実在を確かめられない。名称からもメーカーではなく団体であり、メーカー一覧への掲載が疑わしい。 / "
+  },
+  {
+   "name": "日本雨どい工業協会",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "商品",
+   "old": "https://www.amadoi.or.jp/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「日本雨どい工業協会」という団体の公式サイトは検索で見つからず、実在を確かめられない。名称からもメーカーではなく団体であり、メーカー一覧への掲載が疑わしい。 / "
+  },
+  {
+   "name": "日本雨どい工業協会",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "問合せ",
+   "old": "https://www.amadoi.or.jp/contact/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「日本雨どい工業協会」という団体の公式サイトは検索で見つからず、実在を確かめられない。名称からもメーカーではなく団体であり、メーカー一覧への掲載が疑わしい。 / "
+  },
+  {
+   "name": "アトリエテクニカ",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "slot": "カタログ",
+   "old": "https://www.ateliertekhnika.com/catalog/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「アトリエテクニカ」というハト小屋を扱う会社は検索で見つからず、公式サイトも確認できない。実在を確かめられないため掲載そのものが疑わしい。 / "
+  },
+  {
+   "name": "アトリエテクニカ",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "slot": "営業所",
+   "old": "https://www.ateliertekhnika.com/company/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「アトリエテクニカ」というハト小屋を扱う会社は検索で見つからず、公式サイトも確認できない。実在を確かめられないため掲載そのものが疑わしい。 / "
+  },
+  {
+   "name": "アトリエテクニカ",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "slot": "商品",
+   "old": "https://www.ateliertekhnika.com/products/pigeon-house/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「アトリエテクニカ」というハト小屋を扱う会社は検索で見つからず、公式サイトも確認できない。実在を確かめられないため掲載そのものが疑わしい。 / "
+  },
+  {
+   "name": "アトリエテクニカ",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "slot": "問合せ",
+   "old": "https://www.ateliertekhnika.com/contact/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「アトリエテクニカ」というハト小屋を扱う会社は検索で見つからず、公式サイトも確認できない。実在を確かめられないため掲載そのものが疑わしい。 / "
+  },
+  {
+   "name": "シクロケム",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "カタログ",
+   "old": "https://www.cyclochem.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "https://www.cyclochem.com/",
+   "note": "株式会社シクロケム(神戸市、https://www.cyclochem.com/)は実在するが、事業内容は「シクロデキストリンおよび化学工業薬品」で、雨どいを扱っていない。雨どいのメーカーとしての掲載は誤りとみられる。 / "
+  },
+  {
+   "name": "シクロケム",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "営業所",
+   "old": "https://www.cyclochem.co.jp/company/office/",
+   "company": "unconfirmed",
+   "official": "https://www.cyclochem.com/",
+   "note": "株式会社シクロケム(神戸市、https://www.cyclochem.com/)は実在するが、事業内容は「シクロデキストリンおよび化学工業薬品」で、雨どいを扱っていない。雨どいのメーカーとしての掲載は誤りとみられる。 / "
+  },
+  {
+   "name": "シクロケム",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "商品",
+   "old": "https://www.cyclochem.co.jp/product/amadoi/",
+   "company": "unconfirmed",
+   "official": "https://www.cyclochem.com/",
+   "note": "株式会社シクロケム(神戸市、https://www.cyclochem.com/)は実在するが、事業内容は「シクロデキストリンおよび化学工業薬品」で、雨どいを扱っていない。雨どいのメーカーとしての掲載は誤りとみられる。 / "
+  },
+  {
+   "name": "シクロケム",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "問合せ",
+   "old": "https://www.cyclochem.co.jp/contact/",
+   "company": "unconfirmed",
+   "official": "https://www.cyclochem.com/",
+   "note": "株式会社シクロケム(神戸市、https://www.cyclochem.com/)は実在するが、事業内容は「シクロデキストリンおよび化学工業薬品」で、雨どいを扱っていない。雨どいのメーカーとしての掲載は誤りとみられる。 / "
+  },
+  {
+   "name": "ハウテック",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "カタログ",
+   "old": "https://www.hautec.co.jp/catalog/",
+   "company": "confirmed",
+   "official": "https://www.hou-tech.jp/",
+   "note": "該当ページなし。 正しいドメインは hou-tech.jp。株式会社ハウテック(岐阜県下呂市)。事業内容は「室内ドア・システム収納・内装部材の製造および販売」で、木製建具の OEM 製造が中心。法人取引のみ。 / "
+  },
+  {
+   "name": "ジャパン建材",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "カタログ",
+   "old": "https://www.japan-kenzai.co.jp/catalog/",
+   "company": "confirmed",
+   "official": "https://www.jkenzai.co.jp/",
+   "note": "外部のカタログ閲覧サービス上のページで、公式サイトのカタログ請求は受付停止中(候補: https://www.catalabo.org/iportal/CatalogViewInterfaceStartUpAction.do?method=startUp&mode=PAGE&catalogCategoryId=&catalogId=87771040000&pageGroupId=1&volumeID=CATALABO&keyword=&categoryID=5990000&sortKey=CatalogMain610000&sortOrder=DESC&designID=&designConf"
+  },
+  {
+   "name": "ジャパン建材",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "商品",
+   "old": "https://www.japan-kenzai.co.jp/product/floor/",
+   "company": "confirmed",
+   "official": "https://www.jkenzai.co.jp/",
+   "note": "卸売商社のため製品ページが無い。 正しいドメインは jkenzai.co.jp。ジャパン建材株式会社は「総合建材卸売の専門商社」でありメーカーではない(プライベートブランド Bulls はある)。 / "
+  },
+  {
+   "name": "建築資材",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "slot": "カタログ",
+   "old": "https://www.kenchiku-shizai.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「建築資材」は一般名詞で、この名のハト小屋メーカーを特定できない。公式サイトも確認できず、掲載そのものが疑わしい(既製ハト小屋として検索に出るのは別会社の「ハトコット」)。 / "
+  },
+  {
+   "name": "建築資材",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "slot": "営業所",
+   "old": "https://www.kenchiku-shizai.co.jp/company/office/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「建築資材」は一般名詞で、この名のハト小屋メーカーを特定できない。公式サイトも確認できず、掲載そのものが疑わしい(既製ハト小屋として検索に出るのは別会社の「ハトコット」)。 / "
+  },
+  {
+   "name": "建築資材",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "slot": "商品",
+   "old": "https://www.kenchiku-shizai.co.jp/pigeon/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「建築資材」は一般名詞で、この名のハト小屋メーカーを特定できない。公式サイトも確認できず、掲載そのものが疑わしい(既製ハト小屋として検索に出るのは別会社の「ハトコット」)。 / "
+  },
+  {
+   "name": "建築資材",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "slot": "問合せ",
+   "old": "https://www.kenchiku-shizai.co.jp/contact/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「建築資材」は一般名詞で、この名のハト小屋メーカーを特定できない。公式サイトも確認できず、掲載そのものが疑わしい(既製ハト小屋として検索に出るのは別会社の「ハトコット」)。 / "
+  },
+  {
+   "name": "協和",
+   "category": "屋根",
+   "page": "折板",
+   "slot": "カタログ",
+   "old": "https://www.kyowa-kb.co.jp/search/?query_word=&query_cat%5B%5D=seppan#search_result",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「協和」は同名・類似名の会社が多く(協和工業、協和鉄工所、共和工業所など)、折板を扱う会社と確かめられたものが無い。別会社を当てていない。 / "
+  },
+  {
+   "name": "協和",
+   "category": "屋根",
+   "page": "折板",
+   "slot": "営業所",
+   "old": "https://www.kyowa-kb.co.jp/branch/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「協和」は同名・類似名の会社が多く(協和工業、協和鉄工所、共和工業所など)、折板を扱う会社と確かめられたものが無い。別会社を当てていない。 / "
+  },
+  {
+   "name": "協和",
+   "category": "屋根",
+   "page": "折板",
+   "slot": "商品",
+   "old": "https://www.kyowa-kb.co.jp/products/seppan/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「協和」は同名・類似名の会社が多く(協和工業、協和鉄工所、共和工業所など)、折板を扱う会社と確かめられたものが無い。別会社を当てていない。 / "
+  },
+  {
+   "name": "協和",
+   "category": "屋根",
+   "page": "折板",
+   "slot": "問合せ",
+   "old": "https://www.kyowa-kb.co.jp/form/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "「協和」は同名・類似名の会社が多く(協和工業、協和鉄工所、共和工業所など)、折板を扱う会社と確かめられたものが無い。別会社を当てていない。 / "
+  },
+  {
+   "name": "丸一鋼管",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "カタログ",
+   "old": "https://www.maruichi-kokan.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "https://www.maruichikokan.co.jp/",
+   "note": "会社は実在(鋼管メーカー)だが、雨どいの取扱いを公式サイトで確かめられない。分類違いの掲載の可能性。 参考(雨どい以外のカタログ): https://www.maruichikokan.co.jp/products/catalog/ 「全カタログ一覧」 / "
+  },
+  {
+   "name": "丸一鋼管",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "営業所",
+   "old": "https://www.maruichi-kokan.co.jp/company/office/",
+   "company": "unconfirmed",
+   "official": "https://www.maruichikokan.co.jp/",
+   "note": "会社は実在(鋼管メーカー)だが、雨どいの取扱いを公式サイトで確かめられない。分類違いの掲載の可能性。 参考: https://www.maruichikokan.co.jp/company/associate/ 「営業生産拠点・関連会社案内」(トップのリンクで確認、中身は未読) / "
+  },
+  {
+   "name": "丸一鋼管",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "商品",
+   "old": "https://www.maruichi-kokan.co.jp/amadoi/",
+   "company": "unconfirmed",
+   "official": "https://www.maruichikokan.co.jp/",
+   "note": "会社は実在(鋼管メーカー)だが、雨どいの取扱いを公式サイトで確かめられない。分類違いの掲載の可能性。 / "
+  },
+  {
+   "name": "丸一鋼管",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "問合せ",
+   "old": "https://www.maruichi-kokan.co.jp/contact/",
+   "company": "unconfirmed",
+   "official": "https://www.maruichikokan.co.jp/",
+   "note": "会社は実在(鋼管メーカー)だが、雨どいの取扱いを公式サイトで確かめられない。分類違いの掲載の可能性。 参考: https://www.maruichikokan.co.jp/contact/ 「お問い合わせ」(トップのリンクで確認、中身は未読) / "
+  },
+  {
+   "name": "日本プロテクト",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "カタログ",
+   "old": "https://www.nihon-protect.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのは日本プロトン、日本プロテック、新日本プロテクティブ、プロテクト株式会社など別会社のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "日本プロテクト",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "営業所",
+   "old": "https://www.nihon-protect.co.jp/company/office/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのは日本プロトン、日本プロテック、新日本プロテクティブ、プロテクト株式会社など別会社のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "日本プロテクト",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "商品",
+   "old": "https://www.nihon-protect.co.jp/service/floor-coating/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのは日本プロトン、日本プロテック、新日本プロテクティブ、プロテクト株式会社など別会社のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "日本プロテクト",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "問合せ",
+   "old": "https://www.nihon-protect.co.jp/contact/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのは日本プロトン、日本プロテック、新日本プロテクティブ、プロテクト株式会社など別会社のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "奥岡製作所",
+   "category": "内装その他",
+   "page": "点字",
+   "slot": "カタログ",
+   "old": "https://www.okuoka.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "http://okuoka-net.jp/",
+   "note": "株式会社奥岡製作所(三重県いなべ市)は実在するグレーチングのメーカー。点字(点字鋲・点字サイン)の取扱いは公式サイトで確かめられない。分類違いの掲載の可能性。 参考(グレーチングのカタログ): http://okuoka-net.jp/catalog.html / "
+  },
+  {
+   "name": "奥岡製作所",
+   "category": "内装その他",
+   "page": "点字",
+   "slot": "営業所",
+   "old": "https://www.okuoka.co.jp/company/",
+   "company": "unconfirmed",
+   "official": "http://okuoka-net.jp/",
+   "note": "株式会社奥岡製作所(三重県いなべ市)は実在するグレーチングのメーカー。点字(点字鋲・点字サイン)の取扱いは公式サイトで確かめられない。分類違いの掲載の可能性。 参考: http://okuoka-net.jp/corp.html 「会社概要」(本社工場・桑名工場) / "
+  },
+  {
+   "name": "奥岡製作所",
+   "category": "内装その他",
+   "page": "点字",
+   "slot": "商品",
+   "old": "https://www.okuoka.co.jp/product/",
+   "company": "unconfirmed",
+   "official": "http://okuoka-net.jp/",
+   "note": "株式会社奥岡製作所(三重県いなべ市)は実在するグレーチングのメーカー。点字(点字鋲・点字サイン)の取扱いは公式サイトで確かめられない。分類違いの掲載の可能性。 参考(グレーチング): http://okuoka-net.jp/lineup.html 「ラインナップ」 / "
+  },
+  {
+   "name": "奥岡製作所",
+   "category": "内装その他",
+   "page": "点字",
+   "slot": "問合せ",
+   "old": "https://www.okuoka.co.jp/contact/",
+   "company": "unconfirmed",
+   "official": "http://okuoka-net.jp/",
+   "note": "株式会社奥岡製作所(三重県いなべ市)は実在するグレーチングのメーカー。点字(点字鋲・点字サイン)の取扱いは公式サイトで確かめられない。分類違いの掲載の可能性。 参考: http://okuoka-net.jp/contact/ 「お問い合わせ」(トップのリンクで確認、中身は未読) / "
+  },
+  {
+   "name": "プラスワン",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "カタログ",
+   "old": "https://www.plusone-gutter.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出る「プラスワン株式会社」は自動車電装部品の商社で別会社。別会社を当てていない。 / "
+  },
+  {
+   "name": "プラスワン",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "営業所",
+   "old": "https://www.plusone-gutter.co.jp/company/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出る「プラスワン株式会社」は自動車電装部品の商社で別会社。別会社を当てていない。 / "
+  },
+  {
+   "name": "プラスワン",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "商品",
+   "old": "https://www.plusone-gutter.co.jp/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出る「プラスワン株式会社」は自動車電装部品の商社で別会社。別会社を当てていない。 / "
+  },
+  {
+   "name": "プラスワン",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "問合せ",
+   "old": "https://www.plusone-gutter.co.jp/contact/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出る「プラスワン株式会社」は自動車電装部品の商社で別会社。別会社を当てていない。 / "
+  },
+  {
+   "name": "日本システムアート",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "カタログ",
+   "old": "https://www.system-art.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのはアート・システム(IT)、システムアート(放送機器)など別会社のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "日本システムアート",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "営業所",
+   "old": "https://www.system-art.co.jp/company/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのはアート・システム(IT)、システムアート(放送機器)など別会社のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "日本システムアート",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "商品",
+   "old": "https://www.system-art.co.jp/products/trim/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのはアート・システム(IT)、システムアート(放送機器)など別会社のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "日本システムアート",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "問合せ",
+   "old": "https://www.system-art.co.jp/contact/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのはアート・システム(IT)、システムアート(放送機器)など別会社のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "ウレタン工業",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "カタログ",
+   "old": "https://www.urethane-kogyo.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのは中外商工、シーカ・ジャパン、愛知レジンなど別会社のウレタン床材のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "ウレタン工業",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "営業所",
+   "old": "https://www.urethane-kogyo.co.jp/company/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのは中外商工、シーカ・ジャパン、愛知レジンなど別会社のウレタン床材のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "ウレタン工業",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "商品",
+   "old": "https://www.urethane-kogyo.co.jp/products/floor-coating/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのは中外商工、シーカ・ジャパン、愛知レジンなど別会社のウレタン床材のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "ウレタン工業",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "問合せ",
+   "old": "https://www.urethane-kogyo.co.jp/contact/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "検索に出るのは中外商工、シーカ・ジャパン、愛知レジンなど別会社のウレタン床材のみ。別会社を当てていない。 / "
+  },
+  {
+   "name": "アシスト",
+   "category": "内装その他",
+   "page": "内装シャッター",
+   "slot": "カタログ",
+   "old": "https://www.assist777.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "assipie.jp の株式会社アシストは階段滑り止め・床金物のメーカーで、内装シャッターを扱っていない。assist777.co.jp の「アシスト」と同じ会社とは確かめられないので当てていない。内装シャッターを扱う「アシスト」は検索でも特定できなかった。 / "
+  },
+  {
+   "name": "アシスト",
+   "category": "内装その他",
+   "page": "内装シャッター",
+   "slot": "商品",
+   "old": "https://www.assist777.co.jp/product/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "assipie.jp の株式会社アシストは階段滑り止め・床金物のメーカーで、内装シャッターを扱っていない。assist777.co.jp の「アシスト」と同じ会社とは確かめられないので当てていない。内装シャッターを扱う「アシスト」は検索でも特定できなかった。 / "
+  },
+  {
+   "name": "川口技研",
+   "category": "外部その他",
+   "page": "手摺",
+   "slot": "営業所",
+   "old": "https://www.kawaguchi-giken.co.jp/company/office/",
+   "company": "unconfirmed",
+   "official": "https://www.kawaguchigiken.co.jp/",
+   "note": "株式会社川口技研は実在し kawaguchigiken.co.jp が公式サイトだが、手摺の取扱いを公式サイトで確かめられない。分類違いの掲載の可能性。 参考: https://www.kawaguchigiken.co.jp/corporate/base/ 題「営業拠点 | 川口技研」(開いて確認済み) / "
+  },
+  {
+   "name": "川口技研",
+   "category": "外部その他",
+   "page": "手摺",
+   "slot": "商品",
+   "old": "https://www.kawaguchi-giken.co.jp/products/handrail/",
+   "company": "unconfirmed",
+   "official": "https://www.kawaguchigiken.co.jp/",
+   "note": "株式会社川口技研は実在し kawaguchigiken.co.jp が公式サイトだが、手摺の取扱いを公式サイトで確かめられない。分類違いの掲載の可能性。 / "
+  },
+  {
+   "name": "三菱電機",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "カタログ",
+   "old": "https://www.mitsubishielectric.co.jp/service/taiyo/catalog/",
+   "company": "confirmed",
+   "official": "https://www.mitsubishielectric.co.jp/",
+   "note": "同ページに「当社ブランド太陽光発電システムの製造・販売修理終了について」の告知がある。太陽光パネルの製造・販売を終了しており、カタログのページは無い。 / "
+  },
+  {
+   "name": "三菱電機",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "商品",
+   "old": "https://www.mitsubishielectric.co.jp/service/taiyo/lineup/",
+   "company": "confirmed",
+   "official": "https://www.mitsubishielectric.co.jp/",
+   "note": "太陽光発電システムの製造・販売を終了している(同ページの告知)。商品のページは無い。 / "
+  },
+  {
+   "name": "竹中製作所",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "カタログ",
+   "old": "https://www.takenaka-ss.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "このサイトの竹中製作所は板金加工(レーザー・タレパン・曲げ・溶接・塗装)の会社で、雨どいの製品は見当たらない。雨どいを扱う「竹中製作所」は検索でも確かめられなかった。 / "
+  },
+  {
+   "name": "竹中製作所",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "営業所",
+   "old": "https://www.takenaka-ss.co.jp/company/office/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "雨どいを扱う会社だと確かめられなかった(板金加工の会社)。 / "
+  },
+  {
+   "name": "竹中製作所",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "商品",
+   "old": "https://www.takenaka-ss.co.jp/product/amadoi/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "雨どいを扱う会社だと確かめられなかった(板金加工の会社)。同社の残りのリンク(問合せ)も、雨どいメーカーとしての掲載が正しいか要確認。 / "
+  },
+  {
+   "name": "ブライトン",
+   "category": "外壁、内装壁材",
+   "page": "plaster、内装壁塗り壁",
+   "slot": "カタログ",
+   "old": "https://form.k3r.jp/brighton/huntington-wall-catalog",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "公式サイト(brigh-ton.co.jp)が全体で 404。フォーム(form.k3r.jp/brighton/)も 404。イプロスにはハンティントンウォールを扱うブライトン株式会社(東京都品川区)の掲載があるが、公式サイトでは確かめられなかった。同社の商品・営業所の欄(brigh-ton.co.jp)も切れている。 / "
+  },
+  {
+   "name": "ブライトン",
+   "category": "外壁、内装壁材",
+   "page": "plaster、内装壁塗り壁",
+   "slot": "問合せ",
+   "old": "https://form.k3r.jp/brighton/contact",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "公式サイト(brigh-ton.co.jp)が全体で 404。フォーム(form.k3r.jp/brighton/)も 404。問い合わせ窓口のページを確かめられなかった。 / "
+  },
+  {
+   "name": "セラコア",
+   "category": "内部床、内装壁材",
+   "page": "内装タイル、内装床石レンガ、内装壁タイル、内装壁石レンガ",
+   "slot": "問合せ",
+   "old": "https://www.ceracore.net/ssl/contact/",
+   "company": "confirmed",
+   "official": "https://www.ceracore.net/",
+   "note": "問い合わせフォームは直接開くと 500。会社概要は問い合わせ窓口ではない(候補: https://www.ceracore.net/view/company)。問い合わせフォーム(/ssl/contact/)は、サイト内のボタン(スクリプトで開く)専用で、リンクとして直接開くと 500 エラーになる。直接開ける窓口として、連絡先が載る会社概要を入れた。フォームでなければならないなら hide。 / "
+  },
+  {
+   "name": "パナソニック",
+   "category": "エクステリア",
+   "page": "表札",
+   "slot": "商品",
+   "old": "https://panasonic.jp/door/nameplate/",
+   "company": "unconfirmed",
+   "official": "https://sumai.panasonic.jp/",
+   "note": "パナソニック自体は実在。表札を扱うページを公式サイトで確かめられなかった。 / "
+  },
+  {
+   "name": "名古屋モザイク",
+   "category": "外部床",
+   "page": "external-finish",
+   "slot": "問合せ",
+   "old": "https://www.nagoya-mosaic.co.jp/contact/",
+   "company": "confirmed",
+   "official": "https://www.nagoya-mosaic.co.jp/",
+   "note": "会員ログイン画面を経由し、その先を確かめられない(候補: https://www.nagoya-mosaic.co.jp/member/login_ctrl?contactfrm2)。問合せフォームは会員ログイン画面を経由する。先の画面は POST のため開いていない。 / "
+  },
+  {
+   "name": "上手工作所",
+   "category": "内装その他、金物、ファニチャー、電気設備",
+   "page": "内装手摺、ハンドル、引棒、家具、照明、外構照明",
+   "slot": "問合せ",
+   "old": "https://www.jo-zu-works.com/ssl/contact/",
+   "company": "confirmed",
+   "official": "https://www.jo-zu-works.com/",
+   "note": "元の URL はサイト自身が今も使う送信先だが、リンクでは開けない。会社概要は https://www.jo-zu-works.com/view/page/company 。 / "
+  },
+  {
+   "name": "ケイミュー",
+   "category": "外部その他",
+   "page": "手摺",
+   "slot": "商品",
+   "old": "https://www.kmew.co.jp/products/handrail/",
+   "company": "unconfirmed",
+   "official": "https://www.kmew.co.jp/",
+   "note": "ケイミュー自体は実在するが、扱う製品(外壁材・屋根材・雨とい)が分類(手摺)と違う。 / "
+  },
+  {
+   "name": "マツ六",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "商品",
+   "old": "https://www.mazroc.co.jp/products/interior/baseboard/",
+   "company": "unconfirmed",
+   "official": "https://www.mazroc.co.jp/",
+   "note": "巾木・床見切の製品を扱うことを公式サイトで確かめられない(候補: https://www.mazroc.co.jp/products_1/)。製品一覧のトップ。巾木・床見切の製品ページは見つからず(場所別ページ 3 つに記載なし)、この分類の建材を扱うことは確かめられていない。マツ六は建築金物の商社・手摺のメーカー。 / "
+  },
+  {
+   "name": "ニッコー",
+   "category": "内装その他",
+   "page": "トイレブース",
+   "slot": "商品",
+   "old": "https://www.nikko-company.co.jp/products/",
+   "company": "unconfirmed",
+   "official": "https://www.nikko-company.co.jp/",
+   "note": "このサイトのニッコー(石川県白山市。浄化槽・バス・陶磁器・機能性セラミック)がトイレブースを扱うことを確かめられなかった。 / "
+  },
+  {
+   "name": "積水化学工業",
+   "category": "内部床",
+   "page": "内装床機能性",
+   "slot": "カタログ",
+   "old": "https://www.sekisui.co.jp/catalog/",
+   "company": "confirmed",
+   "official": "https://www.sekisui.co.jp/",
+   "note": "カタログは事業別サイトごと(例: エスロンタイムズ建材)。内装床向けのカタログページは確かめられず。 / "
+  },
+  {
+   "name": "積水化学工業",
+   "category": "内部床",
+   "page": "内装床機能性",
+   "slot": "営業所",
+   "old": "https://www.sekisui.co.jp/company/office/",
+   "company": "confirmed",
+   "official": "https://www.sekisui.co.jp/",
+   "note": "営業所の一覧ではなく、工場・研究所・グループ企業への入口(候補: https://www.sekisuichemical.com/about/network/)。営業所の一覧ではなく、国内工場・国内研究所・グループ企業への入口のページ。ホストは sekisuichemical.com(グループ公式)に変わる。 / "
+  },
+  {
+   "name": "積水化学工業",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "営業所",
+   "old": "https://www.sekisui.co.jp/company/offices/",
+   "company": "confirmed",
+   "official": "https://www.sekisui.co.jp/",
+   "note": "営業所の一覧ではなく、工場・研究所・グループ企業への入口(候補: https://www.sekisuichemical.com/about/network/)。営業所の一覧ではなく、国内工場・国内研究所・グループ企業への入口のページ。ホストは sekisuichemical.com(グループ公式)に変わる。 / "
+  },
+  {
+   "name": "積水化学工業",
+   "category": "内部床",
+   "page": "内装床機能性",
+   "slot": "商品",
+   "old": "https://www.sekisui.co.jp/products/housing/sound-insulation/",
+   "company": "confirmed",
+   "official": "https://www.sekisui.co.jp/",
+   "note": "行き先が元と同じ製品か確かめられない(候補: https://www.sekisuichemical-hppc.com/products/detail/49/)。別ホスト(sekisuichemical-hppc.com)。床の遮音・防振シートの製品ページ。元のページと同じ製品かは確かめられない。 / "
+  },
+  {
+   "name": "フジタ",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "slot": "カタログ",
+   "old": "https://www.fujita.co.jp/catalog/",
+   "company": "unconfirmed",
+   "official": "https://www.fujita.co.jp/",
+   "note": "fujita.co.jp は総合建設会社の株式会社フジタ(大和ハウスグループ)。ハト小屋を扱う「フジタ」がこの会社だとは確かめられない。 / "
+  },
+  {
+   "name": "フジタ",
+   "category": "外部その他",
+   "page": "ハト小屋",
+   "slot": "商品",
+   "old": "https://www.fujita.co.jp/products/pigeon-house/",
+   "company": "unconfirmed",
+   "official": "https://www.fujita.co.jp/",
+   "note": "fujita.co.jp は総合建設会社の株式会社フジタ(大和ハウスグループ)。ハト小屋を扱う「フジタ」がこの会社だとは確かめられない。 / "
+  },
+  {
+   "name": "カンペハピオ",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "カタログ",
+   "old": "https://www.kanpe.co.jp/downloads/",
+   "company": "confirmed",
+   "official": "https://www.kanpe.co.jp/",
+   "note": "公式サイト自身のカタログへのリンクが切れており、開けるカタログのページを確かめられない。家庭用塗料の会社で、分類(外壁の金属パネル)とは合っていない。 / "
+  },
+  {
+   "name": "大建工業",
+   "category": "外壁",
+   "page": "decorative",
+   "slot": "商品",
+   "old": "https://www.daiken.jp/products/kenzai/exterior/parts/",
+   "company": "defunct",
+   "official": "https://www.daiken.jp/",
+   "note": "社名変更: 公式サイトの表記は「DAIKEN株式会社」(旧 大建工業)。外壁の装飾部材(decorative)の製品ページは公式サイトに見当たらない。 / "
+  },
+  {
+   "name": "日之出水道機器",
+   "category": "外構",
+   "page": "桝蓋",
+   "slot": "問合せ",
+   "old": "https://www.hinodesuido.co.jp/contact/",
+   "company": "confirmed",
+   "official": "https://hinodesuido.co.jp/",
+   "note": "www なしの hinodesuido.co.jp へ転送される。問い合わせ専用のページは確かめられなかった。 / "
+  },
+  {
+   "name": "ブライトン",
+   "category": "外壁、内装壁材",
+   "page": "plaster、内装壁塗り壁",
+   "slot": "営業所",
+   "old": "https://www.brigh-ton.co.jp/company",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "公式サイト全体が開けない状態。移転先は見つからず、会社の現況を公式サイトで確かめられない。 / "
+  },
+  {
+   "name": "ブライトン",
+   "category": "外壁、内装壁材",
+   "page": "plaster、内装壁塗り壁",
+   "slot": "商品",
+   "old": "https://www.brigh-ton.co.jp/huntington-wall",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "公式サイト全体が開けない状態。移転先は見つからない。 / "
+  },
+  {
+   "name": "三和シヤッター工業、三和シャッター工業",
+   "category": "開口部",
+   "page": "light-shutter、heavy-shutter",
+   "slot": "CAD",
+   "old": "https://www.sanwa-ss.co.jp/professional/cad/login/members?url=https://www.sanwa-ss.co.jp/professional/cad/weight_shutter/fire_shutter/",
+   "company": "confirmed",
+   "official": "https://www.sanwa-ss.co.jp/",
+   "note": "お知らせに、セキュリティ対策のため一部ページの公開を停止中とある。CAD のページは一時的に閉じられているとみられ、再開すれば旧 URL がそのまま使える可能性がある。正式な社名表記は「三和シヤッター工業」。 / "
+  },
+  {
+   "name": "小松マテーレ",
+   "category": "外構",
+   "page": "外構舗装",
+   "slot": "商品",
+   "old": "https://www.komatsumatere.co.jp/greenbiz/category/ground/",
+   "company": "unconfirmed",
+   "official": "https://www.komatsumatere.co.jp/",
+   "note": "現在の製品情報はファブリック・炭素繊維複合材料・バイオ製剤だけで、舗装材(グリーンビズ・グラウンド)をいまも扱っているかを公式サイトで確かめられない。 / "
+  },
+  {
+   "name": "名古屋モザイク工業",
+   "category": "内装壁材",
+   "page": "内装壁壁見切",
+   "slot": "商品",
+   "old": "https://www.nagoya-mosaic.com/products/series/s1074",
+   "company": "confirmed",
+   "official": "https://www.nagoya-mosaic.co.jp/",
+   "note": "元のシリーズは無くなっており、候補が後継かどうか確かめられない(候補: https://www.nagoya-mosaic.com/products/series/s1643)。旧シリーズ s1074 は商品検索から無くなっている。後継かどうかは確かめられないので、副資材の一覧 https://www.nagoya-mosaic.com/products/search?cat=180 でもよい。会社サイトのトップは nagoya-mosaic.co.jp へ移り、商品検索だけ nagoya-mosaic.com に残っている。 / "
+  },
+  {
+   "name": "正和産業",
+   "category": "外構",
+   "page": "縁石",
+   "slot": "商品",
+   "old": "https://www.seiwasangyo.co.jp/products/",
+   "company": "unconfirmed",
+   "official": "",
+   "note": "旧 URL のホストは工業薬品の商社「成和産業」で、縁石を扱う「正和産業」ではない。縁石を扱う正和産業の公式サイトは検索でも見つからなかった。 / "
+  }
+ ],
+ "fixed": [
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "カタログ",
+   "old": "https://www.ats-v.co.jp/catalog/view.html",
+   "to": "https://www.lixil.co.jp/catalog/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "LIXIL 全体のカタログ検索ページ(金属サイディング専用ではない)。 旭トステム外装は LIXIL に統合済み。at.lixil.co.jp のお問い合わせページに「Danサイディング、WALL-Jは旧旭トステム外装株式会社の商品です」と明記。掲載名は LIXIL(旧 旭トステム外装)とするのが実態に合う。 / at.lixil.co.jp(題「商品案内｜LIXIL」)のヘッダー「Webカタログ」から。開いたページの題は「LIXIL | カタログ」。"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "商品",
+   "old": "https://www.ats-v.co.jp/product/category/103.html",
+   "to": "https://at.lixil.co.jp/dan/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旭トステム外装は LIXIL に統合済み。at.lixil.co.jp のお問い合わせページに「Danサイディング、WALL-Jは旧旭トステム外装株式会社の商品です」と明記。掲載名は LIXIL(旧 旭トステム外装)とするのが実態に合う。 / at.lixil.co.jp トップの「Danサイディング 金属」から。開いたページの題は「Danサイディング｜LIXIL」(金属サイディング)。"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "問合せ",
+   "old": "https://www.ats-v.co.jp/contact/index.html",
+   "to": "https://at.lixil.co.jp/contact/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旭トステム外装は LIXIL に統合済み。at.lixil.co.jp のお問い合わせページに「Danサイディング、WALL-Jは旧旭トステム外装株式会社の商品です」と明記。掲載名は LIXIL(旧 旭トステム外装)とするのが実態に合う。 / at.lixil.co.jp のメニュー「お問い合わせ」から。開いたページの題は「お問い合わせ｜LIXIL」(Danサイディング・WALL-J の窓口)。"
+  },
+  {
+   "name": "アイジー工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "カタログ",
+   "old": "https://www.ig-kogyou.co.jp/info_material/document/cat_list/",
+   "to": "https://www.igkogyo.co.jp/catalog/",
+   "company": "confirmed",
+   "official": "https://www.igkogyo.co.jp/",
+   "note": "www.igkogyo.co.jp トップの「カタログを見る」から。開いたページの題は「カタログを見る｜アイジー工業株式会社」。"
+  },
+  {
+   "name": "アイジー工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "営業所",
+   "old": "https://www.ig-kogyou.co.jp/company/locations/",
+   "to": "https://www.igkogyo.co.jp/company/kyoten.html",
+   "company": "confirmed",
+   "official": "https://www.igkogyo.co.jp/",
+   "note": "トップの会社情報「事業拠点」から。開いたページの題は「事業拠点｜会社情報｜アイジー工業株式会社」(本社・各営業所の一覧)。"
+  },
+  {
+   "name": "アイジー工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "商品",
+   "old": "https://www.ig-kogyou.co.jp/products/galvarium/",
+   "to": "https://www.igkogyo.co.jp/syohin/wand/",
+   "company": "confirmed",
+   "official": "https://www.igkogyo.co.jp/",
+   "note": "金属サンドイッチパネルのページ。住宅向け金属サイディングは https://www.igkogyo.co.jp/syohin/siding/ 。 / トップの商品情報「アイジーヴァンド(鉄骨造非住宅向け外壁材)」から。開いたページの題は「アイジーヴァンド 商品の特長｜商品情報｜アイジー工業株式会社」。"
+  },
+  {
+   "name": "アイジー工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "問合せ",
+   "old": "https://www.ig-kogyou.co.jp/contact/",
+   "to": "https://www.igkogyo.co.jp/inquiry/",
+   "company": "confirmed",
+   "official": "https://www.igkogyo.co.jp/",
+   "note": "トップの「各種お問い合わせ」から。開いたページの題は「各種お問い合わせ｜アイジー工業株式会社」。"
+  },
+  {
+   "name": "三晃金属工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "カタログ",
+   "old": "https://www.sanko-k.co.jp/support/catalog/",
+   "to": "https://www.sankometal.co.jp/webcatalog01/#target/page_no=1",
+   "company": "confirmed",
+   "official": "https://www.sankometal.co.jp/",
+   "note": "JavaScript で動くデジタルカタログ。 / www.sankometal.co.jp トップの製品情報「WEBカタログ」から。開いたページの題は「総合カタログ第21版改訂」。"
+  },
+  {
+   "name": "三晃金属工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "営業所",
+   "old": "https://www.sanko-k.co.jp/company/office/",
+   "to": "https://www.sankometal.co.jp/corporate/list/",
+   "company": "confirmed",
+   "official": "https://www.sankometal.co.jp/",
+   "note": "トップの企業情報「事業場一覧」から。開いたページの題は「事業場一覧｜企業情報｜三晃金属工業株式会社」(支店・営業所の一覧)。"
+  },
+  {
+   "name": "三晃金属工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "商品",
+   "old": "https://www.sanko-k.co.jp/products/aluminum/",
+   "to": "https://www.sankometal.co.jp/products/list/detail.php?p=553",
+   "company": "confirmed",
+   "official": "https://www.sankometal.co.jp/",
+   "note": "金属サンドイッチパネルは別ページ「外壁｜サンドイッチパネル」https://www.sankometal.co.jp/products/list/detail.php?p=550 (これも開いて確認済み)。旧 URL のアルミ製品ページに当たるものは無い。 / 製品情報一覧(/products/list/)の「外壁｜サイディング」の「詳細説明」から。開いたページの題は「外壁｜サイディング｜製品情報｜三晃金属工業株式会社」。"
+  },
+  {
+   "name": "三晃金属工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "問合せ",
+   "old": "https://www.sanko-k.co.jp/contact/",
+   "to": "https://www.sankometal.co.jp/contact/",
+   "company": "confirmed",
+   "official": "https://www.sankometal.co.jp/",
+   "note": "トップのメニュー「お問い合わせ」から。開いたページの題は「お問い合わせ｜三晃金属工業株式会社」。"
+  },
+  {
+   "name": "三協立山",
+   "category": "外壁",
+   "page": "metal-panel、decorative",
+   "slot": "カタログ",
+   "old": "https://st.sankyo-tateyama.co.jp/service/catalog/",
+   "to": "https://alumi.st-grp.co.jp/catalog/",
+   "company": "confirmed",
+   "official": "https://alumi.st-grp.co.jp/",
+   "note": "ビル建材だけの WEB カタログは https://buildingsash.net/catalog/ (題「【三協アルミ ビル建材】WEBカタログ」、内外装建材の区分あり。開いて確認済み)。 alumi.st-grp.co.jp の題は「三協アルミ｜三協立山株式会社」。ビル用の内外装建材(外装ルーバー・スパンドレル等)は同社のビル建材サイト buildingsash.net に掲載。 / alumi.st-grp.co.jp トップのヘッダー「カタログ」から。開いたページの題は「カタログ｜三協アルミ」(WEBカタログ閲覧とカタログ請求。ビル建材を含む)。"
+  },
+  {
+   "name": "三協立山",
+   "category": "外壁",
+   "page": "metal-panel、decorative",
+   "slot": "問合せ",
+   "old": "https://st.sankyo-tateyama.co.jp/inquiry/business/",
+   "to": "https://alumi.st-grp.co.jp/inquiry/",
+   "company": "confirmed",
+   "official": "https://alumi.st-grp.co.jp/",
+   "note": "旧 URL の法人向け専用窓口に当たるページは見当たらず、共通の窓口。 alumi.st-grp.co.jp の題は「三協アルミ｜三協立山株式会社」。ビル用の内外装建材(外装ルーバー・スパンドレル等)は同社のビル建材サイト buildingsash.net に掲載。 / alumi.st-grp.co.jp トップの「お客様サポート」および buildingsash.net の「お問い合わせ」から。開いたページの題は「お客様サポート｜三協アルミ」(メール・電話の問い合わせ窓口)。"
+  },
+  {
+   "name": "福彫",
+   "category": "エクステリア",
+   "page": "表札",
+   "slot": "カタログ",
+   "old": "https://www.fukuchou.jp/catalog/",
+   "to": "https://fukucyo.co.jp/catalog",
+   "company": "confirmed",
+   "official": "https://fukucyo.co.jp/",
+   "note": "正しいドメインは fukucyo.co.jp(fukuchou.jp ではない)。www.fukucyo.co.jp は fukucyo.co.jp へ転送される。会社概要に「表札・銘板の総合メーカー」と記載。 / fukucyo.co.jp トップのメニュー「カタログ」から。開いたページの題は「カタログダウンロード | 株式会社福彫」(WEB カタログ閲覧)。"
+  },
+  {
+   "name": "福彫",
+   "category": "エクステリア",
+   "page": "表札",
+   "slot": "営業所",
+   "old": "https://www.fukuchou.jp/company/",
+   "to": "https://fukucyo.co.jp/about",
+   "company": "confirmed",
+   "official": "https://fukucyo.co.jp/",
+   "note": "営業所一覧のページは無く、会社概要に本社所在地のみ。 正しいドメインは fukucyo.co.jp(fukuchou.jp ではない)。www.fukucyo.co.jp は fukucyo.co.jp へ転送される。会社概要に「表札・銘板の総合メーカー」と記載。 / トップのメニュー「会社概要」から。開いたページの題は「会社概要 | 株式会社福彫」(所在地: 福岡県春日市)。"
+  },
+  {
+   "name": "福彫",
+   "category": "エクステリア",
+   "page": "表札",
+   "slot": "商品",
+   "old": "https://www.fukuchou.jp/products/",
+   "to": "https://fukucyo.co.jp/product_c?product01",
+   "company": "confirmed",
+   "official": "https://fukucyo.co.jp/",
+   "note": "商品検索の入口は https://fukucyo.co.jp/search 。 正しいドメインは fukucyo.co.jp(fukuchou.jp ではない)。www.fukucyo.co.jp は fukucyo.co.jp へ転送される。会社概要に「表札・銘板の総合メーカー」と記載。 / トップの商品分類の 1 つ目(表札)のリンクから。開いたページの題は「商品一覧(分類) | 株式会社福彫」、見出しは「表札」。"
+  },
+  {
+   "name": "福彫",
+   "category": "エクステリア",
+   "page": "表札",
+   "slot": "問合せ",
+   "old": "https://www.fukuchou.jp/contact/",
+   "to": "https://form.fukucyo.co.jp/@fukucyo-contact",
+   "company": "confirmed",
+   "official": "https://fukucyo.co.jp/",
+   "note": "正しいドメインは fukucyo.co.jp(fukuchou.jp ではない)。www.fukucyo.co.jp は fukucyo.co.jp へ転送される。会社概要に「表札・銘板の総合メーカー」と記載。 / トップのメニュー「お問い合わせ」から。開いたページの題は「お問い合わせ」(福彫のフォーム用サブドメイン)。"
+  },
+  {
+   "name": "ハウテック",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "営業所",
+   "old": "https://www.hautec.co.jp/showroom/",
+   "to": "https://www.hou-tech.jp/company/access/",
+   "company": "confirmed",
+   "official": "https://www.hou-tech.jp/",
+   "note": "ショールームのページではなく、本社・工場の所在地一覧。 正しいドメインは hou-tech.jp。株式会社ハウテック(岐阜県下呂市)。事業内容は「室内ドア・システム収納・内装部材の製造および販売」で、木製建具の OEM 製造が中心。法人取引のみ。 / www.hou-tech.jp の会社案内「事業所・アクセス」から。開いたページの題は「事業所・アクセス | 株式会社ハウテック | 木製建具の企画・製造」。"
+  },
+  {
+   "name": "ハウテック",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "商品",
+   "old": "https://www.hautec.co.jp/products/interior/baseboard/",
+   "to": "https://www.hou-tech.jp/products/",
+   "company": "confirmed",
+   "official": "https://www.hou-tech.jp/",
+   "note": "製品一覧のトップ。掲載は洋室建具・和室建具・収納で、巾木・床見切のページは無い(事業内容に「内装部材」とあるのみ)。 正しいドメインは hou-tech.jp。株式会社ハウテック(岐阜県下呂市)。事業内容は「室内ドア・システム収納・内装部材の製造および販売」で、木製建具の OEM 製造が中心。法人取引のみ。 / トップのメニュー「PRODUCTS」から。開いたページの題は「製品紹介 | 株式会社ハウテック | 木製建具の企画・製造」。"
+  },
+  {
+   "name": "ハウテック",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "問合せ",
+   "old": "https://www.hautec.co.jp/contact/",
+   "to": "https://www.hou-tech.jp/contact/",
+   "company": "confirmed",
+   "official": "https://www.hou-tech.jp/",
+   "note": "法人のみ受付と明記されている。 正しいドメインは hou-tech.jp。株式会社ハウテック(岐阜県下呂市)。事業内容は「室内ドア・システム収納・内装部材の製造および販売」で、木製建具の OEM 製造が中心。法人取引のみ。 / トップのメニュー「お問い合わせ」から。開いたページの題は「お問い合わせ | 株式会社ハウテック | 木製建具の企画・製造」。"
+  },
+  {
+   "name": "ジャパン建材",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "営業所",
+   "old": "https://www.japan-kenzai.co.jp/company/office/",
+   "to": "https://www.jkenzai.co.jp/corporate/office-search/",
+   "company": "confirmed",
+   "official": "https://www.jkenzai.co.jp/",
+   "note": "正しいドメインは jkenzai.co.jp。ジャパン建材株式会社は「総合建材卸売の専門商社」でありメーカーではない(プライベートブランド Bulls はある)。 / 公式サイトのナビ(会社案内 > 営業所検索)から。開いたページの題は「営業所検索｜企業情報｜ジャパン建材株式会社」。"
+  },
+  {
+   "name": "ジャパン建材",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "問合せ",
+   "old": "https://www.japan-kenzai.co.jp/contact/",
+   "to": "https://www.jkenzai.co.jp/contact/",
+   "company": "confirmed",
+   "official": "https://www.jkenzai.co.jp/",
+   "note": "現在はフォーム受付停止の告知(2026-11-04〜再開未定)が表示される。URL 自体は正しい問い合わせ窓口。 正しいドメインは jkenzai.co.jp。ジャパン建材株式会社は「総合建材卸売の専門商社」でありメーカーではない(プライベートブランド Bulls はある)。 / 公式サイトのナビ「お問い合わせ」から。開いたページの題は「フォーム一時受付停止のお知らせ｜ジャパン建材株式会社」。"
+  },
+  {
+   "name": "東芝エネルギーシステムズ",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "カタログ",
+   "old": "https://www.toshiba-energy.com/renewable-energy/solar-pv/catalog.htm",
+   "to": "https://www.global.toshiba/jp/products-solutions/renewable-energy/products-technical-services/solar-power/solar/download.html",
+   "company": "defunct",
+   "official": "https://www.global.toshiba/jp/company/energy.html",
+   "note": "東芝エネルギーシステムズ株式会社は株式会社東芝に統合済み(東芝サイトの「会社統合のお知らせ」、2025年4月発表)。旧サイトの内容は東芝のサイト(global.toshiba)へ移っている。社名の表記は要見直し。 / 東芝の「電力・産業用太陽光発電システム」のページにある「カタログ・リーフレットダウンロード」のリンクから。題「カタログ・リーフレットダウンロード | 電力・産業用太陽光発電システム | 東芝」。"
+  },
+  {
+   "name": "東芝エネルギーシステムズ",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "営業所",
+   "old": "https://www.toshiba-energy.com/company/office.htm",
+   "to": "https://www.global.toshiba/jp/outline/corporate/location/branch.html",
+   "company": "defunct",
+   "official": "https://www.global.toshiba/jp/company/energy.html",
+   "note": "統合後の株式会社東芝の全社の拠点一覧(太陽光専用ではない)。 東芝エネルギーシステムズ株式会社は株式会社東芝に統合済み(東芝サイトの「会社統合のお知らせ」、2025年4月発表)。旧サイトの内容は東芝のサイト(global.toshiba)へ移っている。社名の表記は要見直し。 / 「会社統合のお知らせ」ページの「拠点情報」→「支社・支店・営業所」。題「支社・支店・営業所 | 会社概要 | 東芝」。"
+  },
+  {
+   "name": "東芝エネルギーシステムズ",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "商品",
+   "old": "https://www.toshiba-energy.com/renewable-energy/solar-pv/lineup.htm",
+   "to": "https://www.global.toshiba/jp/products-solutions/renewable-energy/products-technical-services/solar-power/solar.html",
+   "company": "defunct",
+   "official": "https://www.global.toshiba/jp/company/energy.html",
+   "note": "電力・産業用(発電所・屋根置き)向け。住宅用ではない。 東芝エネルギーシステムズ株式会社は株式会社東芝に統合済み(東芝サイトの「会社統合のお知らせ」、2025年4月発表)。旧サイトの内容は東芝のサイト(global.toshiba)へ移っている。社名の表記は要見直し。 / 東芝「再生可能エネルギー・VPP」→「太陽光発電」→「より詳しい情報へ」。題「電力・産業用太陽光発電システム | 東芝」。太陽電池モジュールの仕様書が並ぶ。"
+  },
+  {
+   "name": "東芝エネルギーシステムズ",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "問合せ",
+   "old": "https://www.toshiba-energy.com/renewable-energy/solar-pv/contact.htm",
+   "to": "https://www.global.toshiba/jp/products-solutions/renewable-energy/products-technical-services/solar-power/solar/contact.html",
+   "company": "defunct",
+   "official": "https://www.global.toshiba/jp/company/energy.html",
+   "note": "東芝エネルギーシステムズ株式会社は株式会社東芝に統合済み(東芝サイトの「会社統合のお知らせ」、2025年4月発表)。旧サイトの内容は東芝のサイト(global.toshiba)へ移っている。社名の表記は要見直し。 / 「電力・産業用太陽光発電システム」のページの「お問い合わせ」のリンクから。題「お問い合わせ | 電力・産業用太陽光発電システム | 東芝」。"
+  },
+  {
+   "name": "太平洋プレコン工業",
+   "category": "外構",
+   "page": "縁石",
+   "slot": "営業所",
+   "old": "https://www.pacific-precon.co.jp/company/office/",
+   "to": "https://www.t-pc.co.jp/company/",
+   "company": "confirmed",
+   "official": "https://www.t-pc.co.jp/",
+   "note": "事業所一覧は企業情報ページの中の一節(専用ページは無い)。 会社概要で社名「太平洋プレコン工業株式会社」(太平洋セメント 100% 子会社、本社 新宿)を確認。t-pc.co.jp が同社の公式サイト。 / t-pc.co.jp のトップの「COMPANY 企業情報」から。題「企業情報 | 太平洋プレコン工業株式会社」。ページ下部に「事業所一覧」(営業本部・東京支店ほか)がある。"
+  },
+  {
+   "name": "太平洋プレコン工業",
+   "category": "外構",
+   "page": "縁石",
+   "slot": "商品",
+   "old": "https://www.pacific-precon.co.jp/products/",
+   "to": "https://www.t-pc.co.jp/product-detail/landscape/roadway/index.html",
+   "company": "confirmed",
+   "official": "https://www.t-pc.co.jp/",
+   "note": "縁石は「歩車道タイプ」のほか「地先タイプ」(https://www.t-pc.co.jp/product-detail/landscape/chisaki/)もある。 会社概要で社名「太平洋プレコン工業株式会社」(太平洋セメント 100% 子会社、本社 新宿)を確認。t-pc.co.jp が同社の公式サイト。 / トップの「PRODUCT 製品一覧」→「歩車道タイプ」。題「歩車道タイプ | 太平洋プレコン工業株式会社」。歩道と車道の境界ブロック(ケルブ)のページ。"
+  },
+  {
+   "name": "太平洋プレコン工業",
+   "category": "外構",
+   "page": "縁石",
+   "slot": "問合せ",
+   "old": "https://www.pacific-precon.co.jp/contact/",
+   "to": "https://www.t-pc.co.jp/contact/",
+   "company": "confirmed",
+   "official": "https://www.t-pc.co.jp/",
+   "note": "会社概要で社名「太平洋プレコン工業株式会社」(太平洋セメント 100% 子会社、本社 新宿)を確認。t-pc.co.jp が同社の公式サイト。 / トップの「CONTACT お問合せ」から。題「お問合せ | 太平洋プレコン工業株式会社」。"
+  },
+  {
+   "name": "竹村工業",
+   "category": "外壁",
+   "page": "wood-board、stone-brick",
+   "slot": "営業所",
+   "old": "https://www.takemura-k.co.jp/company/",
+   "to": "https://takemura.co.jp/companyprofile/",
+   "company": "confirmed",
+   "official": "https://takemura.co.jp/",
+   "note": "営業所の専用ページは無く、会社概要の「部署一覧」。 竹村工業株式会社(長野県松川町、木毛セメント板のメーカー)。長野県の認定製品ページにも公式サイトとして takemura.co.jp が載っている。 / takemura.co.jp のトップの「会社概要」から。題「会社概要|竹村工業株式会社」。「部署一覧」に本社・営業部・長野工場・山口工場がある。"
+  },
+  {
+   "name": "竹村工業",
+   "category": "外壁",
+   "page": "wood-board、stone-brick",
+   "slot": "商品",
+   "old": "https://www.takemura-k.co.jp/products/",
+   "to": "https://takemura.co.jp/products/productslist/",
+   "company": "confirmed",
+   "official": "https://takemura.co.jp/",
+   "note": "外壁の仕上げ材の専用ページは無いので製品一覧のトップ。製品は木毛セメント板・TSボード(屋根下地)・カベボー(木造の外壁下地の耐力面材)・内装材で、石・レンガ系は無い。 竹村工業株式会社(長野県松川町、木毛セメント板のメーカー)。長野県の認定製品ページにも公式サイトとして takemura.co.jp が載っている。 / トップの「製品一覧」から。題「製品一覧|竹村工業株式会社」。"
+  },
+  {
+   "name": "竹村工業",
+   "category": "外壁",
+   "page": "wood-board、stone-brick",
+   "slot": "問合せ",
+   "old": "https://www.takemura-k.co.jp/contact/",
+   "to": "https://takemura.co.jp/ctc_t/smy_ctc/",
+   "company": "confirmed",
+   "official": "https://takemura.co.jp/",
+   "note": "竹村工業株式会社(長野県松川町、木毛セメント板のメーカー)。長野県の認定製品ページにも公式サイトとして takemura.co.jp が載っている。 / トップの「資料請求・お問い合わせ」→資料請求サイトの「お問い合わせ」。題「お問い合わせ | 竹村工業株式会社 資料請求サイト」。"
+  },
+  {
+   "name": "理研軽金属工業",
+   "category": "内装天井材",
+   "page": "ボード、化粧材、その他",
+   "slot": "問合せ",
+   "old": "https://www.rfriken.co.jp/contact/",
+   "to": "https://www.rikenkeikinzoku.co.jp/company/inquiry/index.html",
+   "company": "confirmed",
+   "official": "https://www.rikenkeikinzoku.co.jp/",
+   "note": "題「理研軽金属工業株式会社」。スパンドレル(天井・壁)、内装ルーバー、天井点検口を扱うことを同サイトで確認。 / rikenkeikinzoku.co.jp のトップの「お問い合わせ」から。題「お問い合わせ | 理研軽金属工業株式会社」。内外装建材・産業製品・本社工場の窓口が並ぶ。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "カタログ",
+   "old": "https://www2.panasonic.biz/jp/solar/catalog/",
+   "to": "https://esctlg.panasonic.biz/iportal/CatalogSearch.do?method=catalogSearchByAnyCategories&volumeID=PEWJ0001&categoryID=352900000&designID=",
+   "company": "confirmed",
+   "official": "https://www2.panasonic.biz/jp/",
+   "note": "旧 /jp/solar/ 配下は無くなり、太陽光は /jp/energy/ に移っている。カタログは同社の WEB カタログ(esctlg.panasonic.biz)の「太陽光・蓄電」分類。 / www2.panasonic.biz/jp/energy/(題「太陽光発電・蓄電システム | Panasonic」)の「カタログダウンロード」「WEBカタログ」からたどった。開いたページの題は「WEBカタログ | Panasonic」で、住宅用・公共産業用の太陽光発電システムのカタログが並ぶ。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "カタログ",
+   "old": "https://www2.panasonic.biz/sumai/exterior/gutters/catalog.html",
+   "to": "https://sumai.panasonic.jp/catalog/outside.html",
+   "company": "confirmed",
+   "official": "https://www2.panasonic.biz/jp/",
+   "note": "雨といのページは sumai.panasonic.jp(同社の住まいの設備と建材サイト)にある。 / www2.panasonic.biz/jp/products/ の「雨とい・雨水貯留タンク」→ sumai.panasonic.jp/amatoi/ の「カタログ・動画」内「外まわり・雨とい」からたどった。題は「外まわり | カタログ | Panasonic」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "電気設備",
+   "page": "発電機",
+   "slot": "問合せ",
+   "old": "https://www2.panasonic.biz/jp/contact/",
+   "to": "https://www2.panasonic.biz/jp/support/call/",
+   "company": "confirmed",
+   "official": "https://www2.panasonic.biz/jp/",
+   "note": "電気・建築設備(ビジネス)全体の問い合わせ窓口。発電機に限った窓口ではない。 / www2.panasonic.biz/jp/ の「お客様サポート」→ /jp/support/ の「電話・チャット・メールでのお問い合わせ」からたどった。題は「電話・チャット・メールでのお問い合わせ - 電気・建築設備（ビジネス） - Panasonic」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "問合せ",
+   "old": "https://www2.panasonic.biz/jp/solar/contact/",
+   "to": "https://www2.panasonic.biz/jp/support/energy/",
+   "company": "confirmed",
+   "official": "https://www2.panasonic.biz/jp/",
+   "note": "太陽光・蓄電のサポート(問い合わせの節を含む)ページ。 / www2.panasonic.biz/jp/energy/ のヘッダー「サポート > 太陽光・蓄電」からたどった。題は「太陽光発電・蓄電システム（ビジネス）| お客様サポート | Panasonic」で、ページ内に「お問い合わせ」の節がある。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "問合せ",
+   "old": "https://www2.panasonic.biz/sumai/exterior/gutters/contact.html",
+   "to": "https://sumai.panasonic.jp/support/call/",
+   "company": "confirmed",
+   "official": "https://www2.panasonic.biz/jp/",
+   "note": "雨といのページには、見積り・購入はケイミュー株式会社へという案内もある。 / sumai.panasonic.jp/amatoi/(題「雨とい（雨どい/雨樋） 雨水貯留タンク | 外まわり・構造材 | Panasonic」)の「商品についてのお問い合わせ」からたどった。題は「照明と住まいの設備・建材お客様ご相談センター」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "営業所",
+   "old": "https://www2.panasonic.biz/jp/solar/showroom/",
+   "to": "https://www2.panasonic.biz/jp/sr/",
+   "company": "confirmed",
+   "official": "https://www2.panasonic.biz/jp/",
+   "note": "太陽光に限らない、ビジネス向けのショウルーム・展示施設の一覧。 / www2.panasonic.biz/jp/ の「ショウルーム・展示施設」からたどった。題は「ショウルーム・展示施設情報 | 電気・建築設備（ビジネス） | Panasonic」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "営業所",
+   "old": "https://www2.panasonic.biz/sumai/exterior/gutters/showroom.html",
+   "to": "https://sumai.panasonic.jp/sr_contents2/srlist.html",
+   "company": "confirmed",
+   "official": "https://www2.panasonic.biz/jp/",
+   "note": "sumai.panasonic.jp/amatoi/ の「ショウルーム > ショールーム一覧」からたどった。題は「全国ショールーム一覧 | パナソニック ショウルーム | Panasonic」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "商品",
+   "old": "https://www2.panasonic.biz/jp/solar/lineup/",
+   "to": "https://www2.panasonic.biz/jp/energy/solar_industrial/module.html",
+   "company": "confirmed",
+   "official": "https://www2.panasonic.biz/jp/",
+   "note": "公共・産業用の太陽電池モジュール。住宅用は sumai.panasonic.jp/solar/ に分かれている。太陽光・蓄電の全体は https://www2.panasonic.biz/jp/energy/ 。 / www2.panasonic.biz/jp/energy/ の「[公共・産業用]太陽電池モジュール」→ /jp/energy/solar_industrial/ の「太陽電池モジュールラインアップ」からたどった。題は「太陽電池モジュール ラインアップ | 公共・産業用 太陽光発電システム」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "商品",
+   "old": "https://www2.panasonic.biz/sumai/exterior/gutters/",
+   "to": "https://sumai.panasonic.jp/amatoi/",
+   "company": "confirmed",
+   "official": "https://www2.panasonic.biz/jp/",
+   "note": "www2.panasonic.biz/jp/products/(題「商品一覧 | 電気・建築設備 | Panasonic」)の「雨とい・雨水貯留タンク」からたどった。題は「雨とい（雨どい/雨樋） 雨水貯留タンク | 外まわり・構造材 | Panasonic」。"
+  },
+  {
+   "name": "三菱電機",
+   "category": "機械設備",
+   "page": "空調機・機械設備その他",
+   "slot": "カタログ",
+   "old": "https://www.mitsubishielectric.co.jp/catalog/",
+   "to": "https://www.mitsubishielectric.co.jp/ldg/wink/ssl/webCatalogTop.do",
+   "company": "confirmed",
+   "official": "https://www.mitsubishielectric.co.jp/",
+   "note": "業務用の空調・換気だけなら https://www.mitsubishielectric.co.jp/ldg/wink/ssl/searchWebCatalog.do?cid=8 (題「[業務用]空調・換気Webカタログ」)。 / www.mitsubishielectric.co.jp/support/ の「最新カタログダウンロード」→ カタログ一覧の「Webカタログ」からたどった。題は「Webカタログ｜三菱電機WIN2K」で、業務用の「空調・換気」「低温・給湯・産業冷熱」などの分類が並ぶ。"
+  },
+  {
+   "name": "三菱電機",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "問合せ",
+   "old": "https://www.mitsubishielectric.co.jp/service/taiyo/contact/",
+   "to": "https://www.mitsubishielectric.co.jp/service/taiyo/support/inquiry/index.html",
+   "company": "confirmed",
+   "official": "https://www.mitsubishielectric.co.jp/",
+   "note": "太陽光発電システムは製造・販売を終了している。利用中の人向けのサポート窓口。 / www.mitsubishielectric.co.jp/service/taiyo/index.html の「お問い合わせ窓口」からたどった。題は「お問い合わせ窓口｜三菱太陽光発電システム｜三菱電機」。"
+  },
+  {
+   "name": "フロント",
+   "category": "内装壁材",
+   "page": "内装壁化粧パネル",
+   "slot": "問合せ",
+   "old": "https://nagomi-artsteel.com/contact-nagomi/",
+   "to": "https://arc-front.co.jp/?page_id=8049",
+   "company": "confirmed",
+   "official": "https://arc-front.co.jp/",
+   "note": "nagomi-artsteel.com(株式会社フロント NAGOMI 事業部)は、いまは集合玄関機 TOUL だけのサイトになり、アートパネルのページが無くなった。金属パネルは同社の本サイト arc-front.co.jp にある。 / nagomi-artsteel.com の「株式会社フロント」リンク → arc-front.co.jp の「CONTACT」からたどった。題は「お問合せ - 株式会社フロント」。"
+  },
+  {
+   "name": "フロント",
+   "category": "内装壁材",
+   "page": "内装壁化粧パネル",
+   "slot": "営業所",
+   "old": "https://nagomi-artsteel.com/frontline-roppongi/",
+   "to": "https://arc-front.co.jp/?page_id=7959",
+   "company": "confirmed",
+   "official": "https://arc-front.co.jp/",
+   "note": "六本木のショールーム単独のページは無くなった。会社概要のページに拠点がまとめて載っている。 / arc-front.co.jp の「COMPANY」→「会社概要／アクセス」からたどった。題は「会社概要 - 株式会社フロント」で、本社(新宿区高田馬場)・NAGOMI 事業部(港区六本木)・大阪営業所の所在地が載る。"
+  },
+  {
+   "name": "フロント",
+   "category": "内装壁材",
+   "page": "内装壁化粧パネル",
+   "slot": "商品",
+   "old": "https://nagomi-artsteel.com/art-panel/cazl-artpanel/",
+   "to": "https://arc-front.co.jp/?page_id=8649",
+   "company": "confirmed",
+   "official": "https://arc-front.co.jp/",
+   "note": "元の CAZL アートパネルのページは NAGOMI サイトから無くなった。同社本サイトの金属パネル(壁パネル)のページを入れた。製品一覧は https://arc-front.co.jp/?page_id=12877 。 / arc-front.co.jp のフッター「加工で選ぶ > 金属パネル」からたどった。題は「金属パネル - 株式会社フロント」で、壁パネルなどの施工事例が並ぶ。"
+  },
+  {
+   "name": "三菱ケミカルインフラテック",
+   "category": "内装壁材",
+   "page": "内装壁金属板",
+   "slot": "カタログ",
+   "old": "https://www.alpolic.com/japan/download/",
+   "to": "https://www.alpolic.com/japan/documents/product-lineup/",
+   "company": "confirmed",
+   "official": "https://www.alpolic.com/japan/",
+   "note": "サイト下部に「ALPOLIC は三菱ケミカルインフラテック（株）の登録商標」と記載がある。 / www.alpolic.com/japan/ のヘッダー「資料ダウンロード」からたどった。題は「製品・ラインナップ | アルミ複合板多機能建材パネル-アルポリック(ALPOLIC)」(資料ダウンロードの製品カタログのページ)。"
+  },
+  {
+   "name": "三菱ケミカルインフラテック",
+   "category": "内装壁材",
+   "page": "内装壁金属板",
+   "slot": "商品",
+   "old": "https://www.alpolic.com/japan/use/interior.html",
+   "to": "https://www.alpolic.com/japan/use/interior/",
+   "company": "confirmed",
+   "official": "https://www.alpolic.com/japan/",
+   "note": "内装専用の製品(fr RF シリーズなど)は https://www.alpolic.com/japan/products/ の製品一覧にもある。 / www.alpolic.com/japan/ の「用途からさがす > 店舗内装・ディスプレイ」からたどった。題は「店舗内装・ディスプレイ | アルミ複合板多機能建材パネル-アルポリック(ALPOLIC)」。"
+  },
+  {
+   "name": "京セラ",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "問合せ",
+   "old": "https://www.kyocera.co.jp/solar/contact/",
+   "to": "https://www.kyocera.co.jp/solar/inquiry/",
+   "company": "confirmed",
+   "official": "https://www.kyocera.co.jp/solar/",
+   "note": "www.kyocera.co.jp/solar/(題「太陽光発電・蓄電池 | 京セラ」)の「お問い合わせ・サポート > お問い合わせ・資料請求」からたどった。題は「お問い合わせ・資料請求 | 太陽光発電・蓄電池 | 京セラ」。"
+  },
+  {
+   "name": "京セラ",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "商品",
+   "old": "https://www.kyocera.co.jp/solar/lineup/",
+   "to": "https://www.kyocera.co.jp/solar/products/",
+   "company": "confirmed",
+   "official": "https://www.kyocera.co.jp/solar/",
+   "note": "www.kyocera.co.jp/solar/ の「製品情報」からたどった。題は「製品情報 | 太陽光発電・蓄電池 | 京セラ」で、住宅用・産業用の太陽光パネルが並ぶ。"
+  },
+  {
+   "name": "ウッドワン",
+   "category": "内装壁材",
+   "page": "内装壁装飾材",
+   "slot": "問合せ",
+   "old": "https://www.woodone.co.jp/contact/",
+   "to": "https://www.woodone.co.jp/support/",
+   "company": "confirmed",
+   "official": "https://www.woodone.co.jp/",
+   "note": "www.woodone.co.jp のヘッダー「お問い合わせ」からたどった。題は「お問い合わせ・サポート | WOODONE」で、お問い合わせフォームへの入口がある。"
+  },
+  {
+   "name": "ウッドワン",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "商品",
+   "old": "https://www.woodone.co.jp/product/item/housing_cat/baseboard/",
+   "to": "https://www.woodone.co.jp/product/item/",
+   "company": "confirmed",
+   "official": "https://www.woodone.co.jp/",
+   "note": "巾木・床見切の単独ページは、商品情報のカテゴリ(床材・壁材・建具・階段)やサイトマップからは見つからなかった。製品一覧のトップを入れた。 / www.woodone.co.jp の「商品情報TOP」からたどった。題は「商品情報｜WOODONE」。"
+  },
+  {
+   "name": "リンナイ",
+   "category": "内部床",
+   "page": "内装床機能性",
+   "slot": "営業所",
+   "old": "https://rinnai.jp/company/office/",
+   "to": "https://www.rinnai.co.jp/corp/office/",
+   "company": "confirmed",
+   "official": "https://rinnai.jp/",
+   "note": "事業所の一覧は商品サイト(rinnai.jp)ではなく、同社の企業情報サイト(www.rinnai.co.jp)にある。 / rinnai.jp の「会社概要」→ www.rinnai.co.jp(題「リンナイ株式会社 企業情報サイト」)の「事業所紹介」からたどった。題は「事業所紹介 | 企業情報 | リンナイ株式会社」で、支社・支店・営業所の一覧が載る。"
+  },
+  {
+   "name": "リンナイ",
+   "category": "内部床",
+   "page": "内装床機能性",
+   "slot": "商品",
+   "old": "https://rinnai.jp/products/floor_heating/",
+   "to": "https://rinnai.jp/products/living/floor_heater/flh_point",
+   "company": "confirmed",
+   "official": "https://rinnai.jp/",
+   "note": "rinnai.jp トップの「居室暖房 > 床暖房」からたどった。題は「ガス温水式床暖房 - リンナイ」。"
+  },
+  {
+   "name": "ダイケン",
+   "category": "内装その他",
+   "page": "内装サッシ、内装その他製品、保護材",
+   "slot": "営業所",
+   "old": "https://www.daiken.ne.jp/company/office/",
+   "to": "https://www.daiken.ne.jp/profile/officelist.html",
+   "company": "confirmed",
+   "official": "https://www.daiken.ne.jp/",
+   "note": "株式会社ダイケン(建築金物総合メーカー。大建工業とは別の会社)。 / www.daiken.ne.jp の「会社案内」→「営業店所一覧」からたどった。題は「営業店所一覧|会社案内|株式会社ダイケン」。"
+  },
+  {
+   "name": "ダイケン",
+   "category": "内装その他",
+   "page": "内装サッシ",
+   "slot": "商品",
+   "old": "https://www.daiken.ne.jp/product/door/",
+   "to": "https://www.daiken.ne.jp/products/fittings.html",
+   "company": "confirmed",
+   "official": "https://www.daiken.ne.jp/",
+   "note": "同社の製品情報にサッシそのものの分類は無い。扉まわりの製品(ハンガーレール・引戸クローザー・インテリアドアハンガー)のページを入れた。製品一覧のトップは https://www.daiken.ne.jp/products/index.html 。 / www.daiken.ne.jp の「製品情報」→「建具金物・ハンガーレール」からたどった。題は「引戸クローザー建具金物｜工場扉ハンガーレールシリーズ｜ダイケン」。"
+  },
+  {
+   "name": "ニチハ（破風/幕板）",
+   "category": "外壁",
+   "page": "decorative",
+   "slot": "商品",
+   "old": "https://www.nichiha.co.jp/component/parts/hafu-makuita/",
+   "to": "https://www.nichiha.co.jp/products/outy/",
+   "company": "confirmed",
+   "official": "https://www.nichiha.co.jp/",
+   "note": "www.nichiha.co.jp の「商品情報 > 外装部材」からたどった。題は「外装部材｜商品情報｜ニチハ株式会社」で、破風・破風コーナー、幕板・幕板コーナーが並ぶ。"
+  },
+  {
+   "name": "ニチハ",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "商品",
+   "old": "https://www.nichiha.co.jp/wall/metal/lineup/",
+   "to": "https://www.nichiha.co.jp/products/center-siding-roof/",
+   "company": "confirmed",
+   "official": "https://www.nichiha.co.jp/",
+   "note": "www.nichiha.co.jp の「商品情報 > 金属製外壁材・屋根材」からたどった。題は「金属製外壁材 センターサイディング｜商品情報｜ニチハ株式会社」。"
+  },
+  {
+   "name": "シャープ",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "商品",
+   "old": "https://jp.sharp/sunvista/lineup/",
+   "to": "https://jp.sharp/sunvista/solar/module/lineup/",
+   "company": "confirmed",
+   "official": "https://jp.sharp/sunvista/",
+   "note": "全製品の一覧は https://jp.sharp/sunvista/products-lineup/ 。 / jp.sharp/sunvista/(題「太陽光発電・蓄電池・V2Hシステム｜住宅用太陽光：シャープ」)の「太陽電池モジュール 製品を表示」からたどった。題は「製品一覧 | 太陽電池モジュール：シャープ」。"
+  },
+  {
+   "name": "ダントー",
+   "category": "外部床",
+   "page": "external-finish",
+   "slot": "営業所",
+   "old": "https://www.danto.co.jp/company/base/",
+   "to": "https://danto.jp/companyinfo/office/",
+   "company": "confirmed",
+   "official": "https://danto.jp/",
+   "note": "www.danto.co.jp は持株会社(ダントーホールディングス)のサイトになった。タイル事業の会社は株式会社淡陶社(旧 東日本ダントータイル。社名変更)で、サイトは danto.jp。ショールームは https://danto.jp/companyinfo/showroom/ 。 / www.danto.co.jp(題「ダントーホールディングス株式会社」)の「事業会社」→ danto.jp(題「淡陶社（旧 東日本ダントータイル）」)の「企業情報 > 事業拠点」からたどった。題は「事業拠点 | 淡陶社」で、東京・名古屋・大阪の営業所が載る。"
+  },
+  {
+   "name": "川島織物セルコン",
+   "category": "ファニチャー",
+   "page": "ファニチャーその他",
+   "slot": "商品",
+   "old": "https://www.kawashimaselkon.co.jp/curtain/",
+   "to": "https://www.kawashimaselkon.co.jp/product/curtain/",
+   "company": "confirmed",
+   "official": "https://www.kawashimaselkon.co.jp/",
+   "note": "www.kawashimaselkon.co.jp の「商品を見る > カーテン」からたどった。題は「オーダーカーテン 各種ブランド カーテン専門｜川島織物セルコン」。"
+  },
+  {
+   "name": "前澤化成工業",
+   "category": "外構",
+   "page": "雨水桝",
+   "slot": "商品",
+   "old": "https://www.maezawa-k.co.jp/products/",
+   "to": "https://www.maezawa-k.co.jp/product/21/",
+   "company": "confirmed",
+   "official": "https://www.maezawa-k.co.jp/",
+   "note": "製品情報のトップは https://www.maezawa-k.co.jp/product/ (元の /products/ から /product/ に変わった)。 / www.maezawa-k.co.jp の「製品情報」(/product/)→「雨水マス／雨水浸透マス」からたどった。題は「雨水マス／雨水浸透マス｜前澤化成工業株式会社」。"
+  },
+  {
+   "name": "ナカ工業",
+   "category": "内装その他",
+   "page": "内装シャッター、保護材",
+   "slot": "商品",
+   "old": "https://www.naka-kogyo.co.jp/product/",
+   "to": "https://www.naka-kogyo.co.jp/products/",
+   "company": "confirmed",
+   "official": "https://www.naka-kogyo.co.jp/",
+   "note": "製品一覧のトップ。保護材は https://www.naka-kogyo.co.jp/products/category-products/wall-and-corner-protection 。シャッターのカテゴリは製品情報の一覧からは確かめていない。 / www.naka-kogyo.co.jp の「製品情報」からたどった。題は「製品情報｜ナカ工業株式会社」で、柱・壁保護材などのカテゴリが並ぶ。"
+  },
+  {
+   "name": "乃村工藝社",
+   "category": "内装その他",
+   "page": "ディスプレイ",
+   "slot": "商品",
+   "old": "https://www.nomurakougei.co.jp/works/",
+   "to": "https://www.nomurakougei.co.jp/achievements/",
+   "company": "confirmed",
+   "official": "https://www.nomurakougei.co.jp/",
+   "note": "製品ではなく実績(施工事例)の一覧。元のリンク(/works/)と同じ内容の現行ページ。 / www.nomurakougei.co.jp の「実績紹介」からたどった。題は「実績一覧 | 株式会社乃村工藝社」。"
+  },
+  {
+   "name": "リンテックサインシステム",
+   "category": "内装壁材",
+   "page": "内装壁化粧シート",
+   "slot": "商品",
+   "old": "https://www.sign-japan.com/html/product.html",
+   "to": "https://www.sign-japan.com/products/paroi/",
+   "company": "confirmed",
+   "official": "https://www.sign-japan.com/",
+   "note": "内装用の粘着剤付化粧フィルム「パロア」のページ。製品情報のトップは https://www.sign-japan.com/products/ 。 / www.sign-japan.com の「製品情報 > パロア」からたどった。題は「パロア 粘着剤付化粧フィルム｜リンテックサインシステム株式会社」。"
+  },
+  {
+   "name": "タキロンシーアイ",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "商品",
+   "old": "https://www.takiron-ci.co.jp/product/suidou/amadoi/",
+   "to": "https://www.takiron-ci.co.jp/product/product_02/index.php",
+   "company": "confirmed",
+   "official": "https://www.takiron-ci.co.jp/",
+   "note": "雨どいだけの単独ページは無く、住宅資材のページの中に雨どいの節がある。 / www.takiron-ci.co.jp の「製品情報 > 住宅資材」からたどった。題は「住宅資材 | 製品情報 | タキロンシーアイ株式会社」で、サイホン雨どいシステム(ジェットライン)・住宅用雨どい・非住宅用雨どい(大型角どい)が並ぶ。"
+  },
+  {
+   "name": "朝日ウッドテック",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "商品",
+   "old": "https://www.woodtec.co.jp/products/public/baseboard/",
+   "to": "https://www.woodtec.co.jp/products/lineup/fixtures/",
+   "company": "confirmed",
+   "official": "https://www.woodtec.co.jp/",
+   "note": "巾木の単独ページは無く、玄関部材・造作材のページに含まれる(詳細はデジタルカタログへの案内)。 / www.woodtec.co.jp/products/(題「商品情報｜朝日ウッドテック」)の「玄関部材・造作材」からたどった。題は「[玄関部材・造作材] | 朝日ウッドテック」で、造作材「インターフィット（巾木、床見切り）」が載る。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "機械設備、エクステリア、内部床",
+   "page": "空調機・機械設備その他、宅配ボックス、郵便受け、表札、内装床機能性",
+   "slot": "営業所",
+   "old": "https://panasonic.jp/showroom/",
+   "to": "https://sumai.panasonic.jp/sr_contents2/",
+   "company": "confirmed",
+   "official": "https://sumai.panasonic.jp/",
+   "note": "住宅設備・建材は panasonic.jp から sumai.panasonic.jp へ移っている。住まいの設備・建材のショウルーム案内。空調機専用の拠点一覧ではない。 / 「住まいの設備と建材」トップの「ショウルーム」(/sr/)から転送されて着く。題「住まいのショウルーム パナソニック ショウルーム | Panasonic」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "機械設備",
+   "page": "衛生機器、住宅設備、キッチン",
+   "slot": "営業所",
+   "old": "https://panasonic.jp/sumai/showroom/",
+   "to": "https://sumai.panasonic.jp/sr_contents2/",
+   "company": "confirmed",
+   "official": "https://sumai.panasonic.jp/",
+   "note": "住宅設備・建材は panasonic.jp から sumai.panasonic.jp へ移っている。 / 「住まいの設備と建材」トップの「ショウルーム」(/sr/)から転送されて着く。題「住まいのショウルーム パナソニック ショウルーム | Panasonic」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "エクステリア",
+   "page": "郵便受け",
+   "slot": "商品",
+   "old": "https://panasonic.jp/door/postbox/",
+   "to": "https://sumai.panasonic.jp/exterior/signpost/",
+   "company": "confirmed",
+   "official": "https://sumai.panasonic.jp/",
+   "note": "住宅設備・建材は panasonic.jp から sumai.panasonic.jp へ移っている。郵便受けは「サインポスト」の名称。 / トップ→「宅配ボックス・ポスト」→「サインポスト」。題「サインポスト | エクステリア | 外まわり・構造材 | Panasonic」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "エクステリア",
+   "page": "宅配ボックス",
+   "slot": "商品",
+   "old": "https://panasonic.jp/door/takuhai/",
+   "to": "https://sumai.panasonic.jp/exterior/takuhai/combo/",
+   "company": "confirmed",
+   "official": "https://sumai.panasonic.jp/",
+   "note": "住宅設備・建材は panasonic.jp から sumai.panasonic.jp へ移っている。 / トップ→「宅配ボックス・ポスト」→「宅配ボックス」。題「宅配ボックス コンボ | エクステリア | 外まわり・構造材 | Panasonic」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "機械設備",
+   "page": "住宅設備",
+   "slot": "商品",
+   "old": "https://panasonic.jp/sumai/",
+   "to": "https://sumai.panasonic.jp/",
+   "company": "confirmed",
+   "official": "https://sumai.panasonic.jp/",
+   "note": "住宅設備・建材は panasonic.jp から sumai.panasonic.jp へ移っている。住宅設備全体のトップ。 / 直接開いて確認。題「住まいの設備と建材 | Panasonic」。キッチン・トイレ・エクステリア等への入口がある。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "内部床",
+   "page": "内装床機能性",
+   "slot": "商品",
+   "old": "https://panasonic.jp/sumai/floor_heating/",
+   "to": "https://sumai.panasonic.jp/water/hpyukadan/",
+   "company": "confirmed",
+   "official": "https://sumai.panasonic.jp/",
+   "note": "住宅設備・建材は panasonic.jp から sumai.panasonic.jp へ移っている。 / トップ→「給湯・キッチン機器」→「温水床暖房システム」。題「家庭用ヒートポンプ式温水床暖房システム | 給湯機器 | Panasonic」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "機械設備",
+   "page": "キッチン",
+   "slot": "商品",
+   "old": "https://panasonic.jp/sumai/kitchen/",
+   "to": "https://sumai.panasonic.jp/kitchen/",
+   "company": "confirmed",
+   "official": "https://sumai.panasonic.jp/",
+   "note": "住宅設備・建材は panasonic.jp から sumai.panasonic.jp へ移っている。 / トップの「キッチン(台所)」。題「システムキッチン | 住まいの設備と建材 | Panasonic」。"
+  },
+  {
+   "name": "パナソニック",
+   "category": "機械設備",
+   "page": "衛生機器",
+   "slot": "商品",
+   "old": "https://panasonic.jp/sumai/toilet/",
+   "to": "https://sumai.panasonic.jp/toilet/",
+   "company": "confirmed",
+   "official": "https://sumai.panasonic.jp/",
+   "note": "住宅設備・建材は panasonic.jp から sumai.panasonic.jp へ移っている。 / トップの「トイレ」。題「タンクレストイレ | Panasonic」。"
+  },
+  {
+   "name": "TOTO",
+   "category": "金物",
+   "page": "サニタリー",
+   "slot": "カタログ",
+   "old": "https://www.toto.co.jp/catalog/",
+   "to": "https://catalog.jp.toto.com/",
+   "company": "confirmed",
+   "official": "https://jp.toto.com/",
+   "note": "www.toto.co.jp は jp.toto.com へ転送される(サイト移転)。 / 総合トップの「カタログ」。題「カタログを見る・取り寄せる | TOTO株式会社」。"
+  },
+  {
+   "name": "TOTO",
+   "category": "金物",
+   "page": "サニタリー",
+   "slot": "問合せ",
+   "old": "https://www.toto.co.jp/contact/",
+   "to": "https://jp.toto.com/support/contact/",
+   "company": "confirmed",
+   "official": "https://jp.toto.com/",
+   "note": "www.toto.co.jp は jp.toto.com へ転送される(サイト移転)。 / 総合トップの「お問い合わせ」。題「お問い合わせ | お客様サポート | TOTO株式会社」。"
+  },
+  {
+   "name": "TOTO",
+   "category": "金物",
+   "page": "サニタリー",
+   "slot": "営業所",
+   "old": "https://www.toto.co.jp/showroom/",
+   "to": "https://jp.toto.com/showroom/",
+   "company": "confirmed",
+   "official": "https://jp.toto.com/",
+   "note": "www.toto.co.jp は jp.toto.com へ転送される(サイト移転)。 / 総合トップの「ショールーム」。題「ショールームトップ | TOTO株式会社」。"
+  },
+  {
+   "name": "TOTO",
+   "category": "金物",
+   "page": "サニタリー",
+   "slot": "商品",
+   "old": "https://www.toto.co.jp/products/",
+   "to": "https://jp.toto.com/products/accessory/",
+   "company": "confirmed",
+   "official": "https://jp.toto.com/",
+   "note": "www.toto.co.jp は jp.toto.com へ転送される(サイト移転)。商品情報全体のトップは https://jp.toto.com/products/(これも開いて確認済み)。 / 総合トップ→「商品を探す」内の「アクセサリー」。題「アクセサリー(紙巻器・タオルリング他) | アクセサリー | 商品情報 | TOTO株式会社」。"
+  },
+  {
+   "name": "神島化学工業",
+   "category": "外壁",
+   "page": "decorative",
+   "slot": "カタログ",
+   "old": "https://www.kamishima.co.jp/catalog/",
+   "to": "https://www.konoshima.co.jp/web_catalog/index.html",
+   "company": "confirmed",
+   "official": "https://www.konoshima.co.jp/",
+   "note": "旧ホスト kamishima.co.jp は現在、別会社(北海道帯広市の自動車販売店「上嶋自動車」)のサイト。神島化学工業の公式は konoshima.co.jp。カタログ請求は https://www.konoshima.co.jp/contact/catalog-bm.html(確認済み)。 / 神島化学工業トップのメニュー「建材電子カタログ」。題「建材電子カタログ【神島化学工業株式会社】」。"
+  },
+  {
+   "name": "神島化学工業",
+   "category": "外壁",
+   "page": "decorative",
+   "slot": "営業所",
+   "old": "https://www.kamishima.co.jp/company/office/",
+   "to": "https://www.konoshima.co.jp/corporate/base.html",
+   "company": "confirmed",
+   "official": "https://www.konoshima.co.jp/",
+   "note": "旧ホスト kamishima.co.jp は現在、別会社(北海道帯広市の自動車販売店「上嶋自動車」)のサイト。神島化学工業の公式は konoshima.co.jp。 / 神島化学工業トップ→会社案内の「事業所一覧」。題「事業所一覧【神島化学工業株式会社】」。"
+  },
+  {
+   "name": "神島化学工業",
+   "category": "外壁",
+   "page": "decorative",
+   "slot": "商品",
+   "old": "https://www.kamishima.co.jp/products/decorative/",
+   "to": "https://www.konoshima.co.jp/bm/exterior/index.html",
+   "company": "confirmed",
+   "official": "https://www.konoshima.co.jp/",
+   "note": "旧ホスト kamishima.co.jp は現在、別会社(北海道帯広市の自動車販売店「上嶋自動車」)のサイト。神島化学工業の公式は konoshima.co.jp。 / 神島化学工業トップ→建材の「不燃外装材DRESSE」。題「不燃外装材DRESSE|窯業系防火サイディング(外壁材)/軒天井ボード/破風板/化粧材【神島化学工業株式会社】」。"
+  },
+  {
+   "name": "淀川製鋼所",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "カタログ",
+   "old": "https://www.yodoko.co.jp/info/catalog/",
+   "to": "https://www.yodoko.co.jp/product/catalog/",
+   "company": "confirmed",
+   "official": "https://www.yodoko.co.jp/",
+   "note": "公式サイトの社名は「株式会社ヨドコウ」(沿革に商号変更の記載あり。旧 淀川製鋼所)。 / トップの「カタログ」。題「デジタルカタログ一覧 | 株式会社ヨドコウ」。"
+  },
+  {
+   "name": "淀川製鋼所",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "営業所",
+   "old": "https://www.yodoko.co.jp/company/network/",
+   "to": "https://www.yodoko.co.jp/company/branch.html",
+   "company": "confirmed",
+   "official": "https://www.yodoko.co.jp/",
+   "note": "公式サイトの社名は「株式会社ヨドコウ」(沿革に商号変更の記載あり。旧 淀川製鋼所)。 / トップの「事業所一覧」。題「事業所一覧 | 株式会社ヨドコウ」。"
+  },
+  {
+   "name": "淀川製鋼所",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "商品",
+   "old": "https://www.yodoko.co.jp/products/exterior_wall/",
+   "to": "https://yodokokenzai.jp/product/#siding",
+   "company": "confirmed",
+   "official": "https://www.yodoko.co.jp/",
+   "note": "公式サイトの社名は「株式会社ヨドコウ」(沿革に商号変更の記載あり。旧 淀川製鋼所)。建材の商品情報は別ドメイン yodokokenzai.jp(公式からリンク)。コーポレート側の入口は https://www.yodoko.co.jp/product/kenzai/。 / トップ→「金属屋根・壁材」→「建材の商品情報はこちら」(yodokokenzai.jp)→「壁材・パネル」。題「製品情報|【YODOKO】金属屋根・壁材」。"
+  },
+  {
+   "name": "日軽エンジニアリング",
+   "category": "外部その他",
+   "page": "庇オーニング",
+   "slot": "問合せ",
+   "old": "https://sne.co.jp/contact/",
+   "to": "https://www.nikkeikingroup.jp/webapp/form/25623_nxlb_40/index.do",
+   "company": "confirmed",
+   "official": "https://sne.co.jp/",
+   "note": "問い合わせフォームは日本軽金属グループのドメイン nikkeikingroup.jp にある。sne.co.jp 内に問い合わせページは無い。 / トップ・会社概要の「お問い合わせ」のリンク先(リンクは Outlook の safelinks 経由になっており、その中の行き先を開いた)。題「日軽エンジニアリング株式会社 お問い合わせ」。"
+  },
+  {
+   "name": "日軽エンジニアリング",
+   "category": "外部その他",
+   "page": "庇オーニング",
+   "slot": "商品",
+   "old": "https://sne.co.jp/products/sst37.html",
+   "to": "https://sne.co.jp/products/category2_01/item_c_101/",
+   "company": "confirmed",
+   "official": "https://sne.co.jp/",
+   "note": "旧ページの製品名(sst37)と同じ個別ページは見つからず、庇を含む建築施設製品のページ。 / トップ→「製品紹介」→都市景観・建築の「建築施設製品」。題「建築施設製品 - 日軽エンジニアリング株式会社」。アルミハニカムパネルの庇・屋根、ライトシェルフ(中庇)の記載あり。"
+  },
+  {
+   "name": "ダイキン工業",
+   "category": "機械設備",
+   "page": "空調機",
+   "slot": "カタログ",
+   "old": "https://www.daikin.co.jp/catalog/",
+   "to": "https://ec.daikinaircon.com/ecatalog/",
+   "company": "confirmed",
+   "official": "https://www.daikin.co.jp/",
+   "note": "Web カタログは別ドメイン ec.daikinaircon.com(公式からリンク)。 / ダイキン工業トップ→「空調製品を探す」(www.ac.daikin.co.jp/products)の「製品カタログ/Webカタログ閲覧」。題「空調製品カタログトップ|ダイキン工業株式会社|」。"
+  },
+  {
+   "name": "ダイキン工業",
+   "category": "機械設備",
+   "page": "空調機",
+   "slot": "商品",
+   "old": "https://www.daikin.co.jp/products/",
+   "to": "https://www.ac.daikin.co.jp/products",
+   "company": "confirmed",
+   "official": "https://www.daikin.co.jp/",
+   "note": "ダイキン工業トップの「空調製品を探す」。題「ダイキンの空調製品(空調機)|ダイキン工業株式会社」。"
+  },
+  {
+   "name": "名古屋モザイク",
+   "category": "外部床",
+   "page": "external-finish",
+   "slot": "商品",
+   "old": "https://www.nagoya-mosaic.co.jp/product/",
+   "to": "https://www.nagoya-mosaic.com/products/",
+   "company": "confirmed",
+   "official": "https://www.nagoya-mosaic.co.jp/",
+   "note": "商品検索は別ドメイン nagoya-mosaic.com(公式からリンク)。外部床専用のページではなく商品検索のトップ。屋外床向けは https://www.nagoya-mosaic.co.jp/pickup/outdoor20mm/top.html(20mm厚タイル、確認済み)もある。 / トップの「タイルを探す」。題「商品検索|タイルの名古屋モザイク工業株式会社」。"
+  },
+  {
+   "name": "三協アルミ",
+   "category": "エクステリア",
+   "page": "門扉・大型引戸、フェンス、カーポート、ウッドデッキ",
+   "slot": "営業所",
+   "old": "https://alumi.st-grp.co.jp/showroom/",
+   "to": "https://alumi.st-grp.co.jp/shr/",
+   "company": "confirmed",
+   "official": "https://alumi.st-grp.co.jp/",
+   "note": "トップの「ショウルーム」。題「ショウルーム|三協アルミ」。"
+  },
+  {
+   "name": "三協アルミ",
+   "category": "外部その他",
+   "page": "手摺",
+   "slot": "営業所",
+   "old": "https://alumi.st-grp.co.jp/support/showroom/",
+   "to": "https://alumi.st-grp.co.jp/shr/",
+   "company": "confirmed",
+   "official": "https://alumi.st-grp.co.jp/",
+   "note": "トップの「ショウルーム」。題「ショウルーム|三協アルミ」。"
+  },
+  {
+   "name": "アイカ工業",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "商品",
+   "old": "https://www.aica.co.jp/products/chemical/adhesive/floor/",
+   "to": "https://www.aica.co.jp/products/adhesives/building-material/",
+   "company": "confirmed",
+   "official": "https://www.aica.co.jp/",
+   "note": "床用接着剤だけのページは無く、建築用接着剤の一覧(ビニル床タイル・木質フローリング・床下地などの用途別に分かれる)。 / 「商品情報」→接着剤の「建築用接着剤」。題「接着剤 | アイカ工業株式会社」。"
+  },
+  {
+   "name": "アイカ工業",
+   "category": "内装その他",
+   "page": "トイレブース",
+   "slot": "商品",
+   "old": "https://www.aica.co.jp/products/veneer/toilet/",
+   "to": "https://www.aica.co.jp/products/wc-booth/toilet/",
+   "company": "confirmed",
+   "official": "https://www.aica.co.jp/",
+   "note": "「商品情報」の「トイレブース」。題「トイレブース | アイカ工業株式会社」。"
+  },
+  {
+   "name": "不二サッシ",
+   "category": "内装その他",
+   "page": "内装サッシ",
+   "slot": "営業所",
+   "old": "https://www.fujisash.co.jp/hp/company/office/",
+   "to": "https://www.fujisash.co.jp/hp/company/place/",
+   "company": "confirmed",
+   "official": "https://www.fujisash.co.jp/",
+   "note": "サイトマップの「主要拠点」。題「主要拠点 | 企業情報 | 不二サッシ株式会社」。"
+  },
+  {
+   "name": "不二サッシ",
+   "category": "内装その他",
+   "page": "内装サッシ",
+   "slot": "商品",
+   "old": "https://www.fujisash.co.jp/hp/products/",
+   "to": "https://www.fujisash.co.jp/hp/product/",
+   "company": "confirmed",
+   "official": "https://www.fujisash.co.jp/",
+   "note": "内装サッシ専用のページは見当たらず、商品情報のトップ(ビルサッシ・フロントサッシ・住宅サッシ等)。 / サイトマップの「商品情報」。題「商品情報 | 不二サッシ株式会社」。"
+  },
+  {
+   "name": "オカムラ",
+   "category": "内装その他",
+   "page": "隔壁",
+   "slot": "商品",
+   "old": "https://www.okamura.co.jp/product/partition/",
+   "to": "https://product.okamura.co.jp/ext/DispCate.do?volumeName=00001&hc=C&h1=%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%BB%E9%96%93%E4%BB%95%E5%88%87",
+   "company": "confirmed",
+   "official": "https://www.okamura.co.jp/",
+   "note": "製品情報は product.okamura.co.jp(公式からリンク)。 / オカムラのトップ→オフィス製品情報の「パーティション・間仕切」。題「パーティション・間仕切|オフィス|製品情報|株式会社オカムラ」。"
+  },
+  {
+   "name": "オカムラ",
+   "category": "内装その他",
+   "page": "トイレブース",
+   "slot": "商品",
+   "old": "https://www.okamura.co.jp/product/toilet/",
+   "to": "https://product.okamura.co.jp/ext/DispCate.do?volumeName=00001&hc=C&h1=%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%BB%E9%96%93%E4%BB%95%E5%88%87&h2=%E3%83%88%E3%82%A4%E3%83%AC%E3%83%96%E3%83%BC%E3%82%B9",
+   "company": "confirmed",
+   "official": "https://www.okamura.co.jp/",
+   "note": "製品情報は product.okamura.co.jp(公式からリンク)。 / 「パーティション・間仕切」のページ内の「トイレブース」。題「トイレブース|オフィス|製品情報|株式会社オカムラ」。"
+  },
+  {
+   "name": "アロン化成",
+   "category": "外構",
+   "page": "雨水桝",
+   "slot": "商品",
+   "old": "https://www.aronkasei.co.jp/kanzai/products/",
+   "to": "https://kankyo-is.aronkasei.co.jp/product.php/3/",
+   "company": "confirmed",
+   "official": "https://www.aronkasei.co.jp/",
+   "note": "管材の製品情報は kankyo-is.aronkasei.co.jp へ移っている。 / 旧 URL の転送先 kankyo-is.aronkasei.co.jp(環境インフラシステム製品サイト)のトップ→製品情報の「雨水マス・雨水浸透マス」。題「雨水マス・雨水浸透マス | アロン化成 環境インフラシステム製品サイト」。"
+  },
+  {
+   "name": "永大産業",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "商品",
+   "old": "https://www.eidai.com/product/flooring/baseboard/",
+   "to": "https://www.eidai.com/product/flooring/#yuka_anc",
+   "company": "confirmed",
+   "official": "https://www.eidai.com/",
+   "note": "巾木だけのページは無く、フローリングのページ内の床造作材の節。 / トップ→製品情報「フローリング・壁材」→ページ内の「床造作材」。題「フローリング・壁材・床造作材 | EIDAI」。「床造作材(上がり框、玄関幅木 等)」の記載あり。"
+  },
+  {
+   "name": "オーウェンスコーニングジャパン",
+   "category": "屋根",
+   "page": "屋根その他",
+   "slot": "営業所",
+   "old": "https://www.owenscorning.jp/company/profile.html",
+   "to": "https://owenscorning.jp/company/",
+   "company": "confirmed",
+   "official": "https://owenscorning.jp/",
+   "note": "サイト名は「オーウェンスコーニング・アジアパシフィック」。運営体制の変更に伴いサイトを作り直したとの告知あり。営業所の一覧ではなく会社案内(所在地 1 か所)。屋根材(アスファルトシングル)を扱う。 / トップの「会社案内」。題「会社案内 | オーウェンスコーニング・アジアパシフィック 公式サイト」。住所(東京都港区港南)の記載あり。"
+  },
+  {
+   "name": "エスケー化研",
+   "category": "内装その他",
+   "page": "内装緑化",
+   "slot": "営業所",
+   "old": "https://www.sk-kaken.co.jp/company/base/",
+   "to": "https://www.sk-kaken.co.jp/business-bases/",
+   "company": "confirmed",
+   "official": "https://www.sk-kaken.co.jp/",
+   "note": "建築用塗料・仕上材のメーカー。分類(内装緑化)の製品を扱うかは今回は確かめていない(営業所の行のため)。 / トップの「国内拠点/国内事業所一覧」。題「国内拠点 | エスケー化研株式会社」。"
+  },
+  {
+   "name": "田中金属",
+   "category": "外部その他",
+   "page": "手摺",
+   "slot": "商品",
+   "old": "https://www.tanakametal.co.jp/products/handrail/",
+   "to": "https://www.tanakametal.co.jp/altanatokyo/",
+   "company": "confirmed",
+   "official": "https://www.tanakametal.co.jp/",
+   "note": "手摺だけの製品ページは無く、手摺を含む製作金物のページ。 / トップの製品情報「製作金物・金属工事」。題「製作金物・金属工事 - 田中金属株式会社」。ステンレス・スチール・アルミの手摺・笠木の記載あり。"
+  },
+  {
+   "name": "積水化学工業",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "カタログ",
+   "old": "https://www.sekisui.co.jp/products/exterior/gutters/catalog/",
+   "to": "https://www.eslontimes.com/kenzai/catalog/",
+   "company": "confirmed",
+   "official": "https://www.sekisui.co.jp/",
+   "note": "雨といは積水化学の建材サイト eslontimes.com/kenzai/ に載っている(別ホスト)。 / 公式の製品一覧にある「エスロンタイムズ建材」→ 上部の「カタログ・価格表・動画を見る」。題「積水化学｜カタログ・価格表・動画を見る | 雨樋、軒樋、竪樋、デッキ材などの建材製品」。"
+  },
+  {
+   "name": "積水化学工業",
+   "category": "外部その他",
+   "page": "雨どい",
+   "slot": "商品",
+   "old": "https://www.sekisui.co.jp/products/exterior/gutters/",
+   "to": "https://www.eslontimes.com/kenzai/housing/item.html",
+   "company": "confirmed",
+   "official": "https://www.sekisui.co.jp/",
+   "note": "別ホスト(eslontimes.com)。大型建物用雨といは /kenzai/large_buildings/item.html に別にある。 / 公式の製品一覧にある「エスロンタイムズ建材」→「住宅用雨とい 製品情報・データ一覧」。題「積水化学｜エスロン雨とい / 住宅用雨とい」。"
+  },
+  {
+   "name": "LIXIL",
+   "category": "エクステリア",
+   "page": "カーポート",
+   "slot": "商品",
+   "old": "https://www.lixil.co.jp/lineup/carport/",
+   "to": "https://www.lixil.co.jp/lineup/carspace/garage/",
+   "company": "confirmed",
+   "official": "https://www.lixil.co.jp/",
+   "note": "商品ラインアップ →「カースペース」→「カーポート・ガレージの商品ラインアップをみる」。題「カースペース | カーポート・シャッターガレージ」。"
+  },
+  {
+   "name": "LIXIL",
+   "category": "外壁",
+   "page": "decorative",
+   "slot": "商品",
+   "old": "https://www.lixil.co.jp/lineup/construction/exterior_wall/accessories/",
+   "to": "https://www.lixil.co.jp/lineup/solar_roof_outerwall/outerwall/",
+   "company": "confirmed",
+   "official": "https://www.lixil.co.jp/",
+   "note": "外壁の付属部材・化粧材だけのページは見当たらず、外装材の一覧(Danサイディング・WALL-J)を入れた。 / 商品ラインアップ →「太陽光発電・外壁・屋根」→「外壁」。題「太陽光発電・外壁・屋根 | 外装材」。"
+  },
+  {
+   "name": "LIXIL",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "商品",
+   "old": "https://www.lixil.co.jp/lineup/construction/exterior_wall/metal_siding/dannetsu_metal/",
+   "to": "https://at.lixil.co.jp/dan/",
+   "company": "confirmed",
+   "official": "https://www.lixil.co.jp/",
+   "note": "ホストは at.lixil.co.jp(LIXIL 公式の別ホスト)。 / 商品ラインアップ →「太陽光発電・外壁・屋根」→「Danサイディング(金属サイディング)」。題「Danサイディング｜LIXIL」。"
+  },
+  {
+   "name": "LIXIL",
+   "category": "エクステリア",
+   "page": "ウッドデッキ",
+   "slot": "商品",
+   "old": "https://www.lixil.co.jp/lineup/garden/deck/",
+   "to": "https://www.lixil.co.jp/lineup/gardenspace/deck/",
+   "company": "confirmed",
+   "official": "https://www.lixil.co.jp/",
+   "note": "商品ラインアップ →「ガーデンスペース」→「ウッドデッキ・タイルデッキの商品ラインアップを見る」。題「ガーデンスペース | ウッドデッキ・デッキ・庭」。"
+  },
+  {
+   "name": "LIXIL",
+   "category": "エクステリア",
+   "page": "宅配ボックス、郵便受け",
+   "slot": "商品",
+   "old": "https://www.lixil.co.jp/lineup/postbox/",
+   "to": "https://www.lixil.co.jp/lineup/gate_fence/post/",
+   "company": "confirmed",
+   "official": "https://www.lixil.co.jp/",
+   "note": "宅配ボックスは別ページ /lineup/gate_fence/deliverybox/(題「宅配ボックス」)にある。 / 商品ラインアップ →「門まわり・塀・フェンス」→「ポスト・機能門柱の商品ラインアップを見る」。題「門まわり・塀・フェンス | ポスト・機能門柱」。"
+  },
+  {
+   "name": "シンコール",
+   "category": "内部床",
+   "page": "カーペット",
+   "slot": "商品",
+   "old": "https://www.sincol.co.jp/products/carpet.html",
+   "to": "https://www.sincol.co.jp/search/list?item_type=carpet&comkey[]=%E3%82%AB%E3%83%BC%E3%83%9A%E3%83%83%E3%83%88",
+   "company": "confirmed",
+   "official": "https://www.sincol.co.jp/",
+   "note": "商品検索の絞り込み結果のページ(クエリ付き URL)。 / トップ →「カテゴリ・条件で探す」→「カーペット」。題「検索結果｜商品を探す｜シンコール株式会社」。"
+  },
+  {
+   "name": "シンコール",
+   "category": "ファニチャー",
+   "page": "カーテン",
+   "slot": "商品",
+   "old": "https://www.sincol.co.jp/products/curtain.html",
+   "to": "https://www.sincol.co.jp/search/list?item_type=curtain&comkey[]=%E3%82%AB%E3%83%BC%E3%83%86%E3%83%B3",
+   "company": "confirmed",
+   "official": "https://www.sincol.co.jp/",
+   "note": "商品検索の絞り込み結果のページ(クエリ付き URL)。 / トップ →「カテゴリ・条件で探す」→「カーテン」。題「検索結果｜商品を探す｜シンコール株式会社」。"
+  },
+  {
+   "name": "シンコール",
+   "category": "ファニチャー",
+   "page": "生地",
+   "slot": "商品",
+   "old": "https://www.sincol.co.jp/products/fabric.html",
+   "to": "https://www.sincol.co.jp/search/list?item_type=chair&comkey[]=%E6%A4%85%E5%AD%90%E5%BC%B5",
+   "company": "confirmed",
+   "official": "https://www.sincol.co.jp/",
+   "note": "生地にあたる現在の区分は「椅子張り・家具」(椅子生地)。商品検索の絞り込み結果のページ。 / トップ →「カテゴリ・条件で探す」→「椅子張り・家具」。題「検索結果｜商品を探す｜シンコール株式会社」。"
+  },
+  {
+   "name": "シンコール",
+   "category": "内装壁材",
+   "page": "内装壁壁紙",
+   "slot": "商品",
+   "old": "https://www.sincol.co.jp/products/wallcvr.html",
+   "to": "https://www.sincol.co.jp/search/list?item_type=wallpaper&comkey[]=%E5%A3%81%E7%B4%99",
+   "company": "confirmed",
+   "official": "https://www.sincol.co.jp/",
+   "note": "商品検索の絞り込み結果のページ(クエリ付き URL)。 / トップ →「カテゴリ・条件で探す」→「壁装材」。題「検索結果｜商品を探す｜シンコール株式会社」。"
+  },
+  {
+   "name": "オリエンタルメタル",
+   "category": "屋根",
+   "page": "折板、金属屋根",
+   "slot": "問合せ",
+   "old": "http://www.orimeta.co.jp/contact.html",
+   "to": "https://orimeta.co.jp/contact",
+   "company": "confirmed",
+   "official": "https://orimeta.co.jp/",
+   "note": "サイト改装で www なし・https・拡張子なしの URL に変わった。JavaScript で描くサイト。 / 公式サイトのサイトマップ(sitemap-static.xml)に載る /contact をブラウザで開いた。題「お問い合わせ| オリエンタルメタル株式会社」。"
+  },
+  {
+   "name": "オリエンタルメタル",
+   "category": "屋根",
+   "page": "折板、金属屋根",
+   "slot": "営業所",
+   "old": "http://www.orimeta.co.jp/company.html",
+   "to": "https://orimeta.co.jp/company",
+   "company": "confirmed",
+   "official": "https://orimeta.co.jp/",
+   "note": "営業所だけの独立ページは無く、会社概要の中の「事業所」欄。 / サイトマップに載る /company をブラウザで開いた。題「会社概要 | オリエンタルメタル株式会社」。事業所(本社営業部・埼玉・熊谷・東北・西日本営業所・熊谷工場)の欄がある。"
+  },
+  {
+   "name": "オリエンタルメタル",
+   "category": "屋根",
+   "page": "折板、金属屋根",
+   "slot": "商品",
+   "old": "http://www.orimeta.co.jp/product.html",
+   "to": "https://orimeta.co.jp/products",
+   "company": "confirmed",
+   "official": "https://orimeta.co.jp/",
+   "note": "製品一覧のトップ。屋根材(V-500BL ほか)は会社概要の営業品目で確かめた。 / サイトマップに載る /products をブラウザで開いた。題「製品情報 | オリエンタルメタル株式会社」。"
+  },
+  {
+   "name": "難波金属",
+   "category": "内装天井材",
+   "page": "化粧材、装飾材",
+   "slot": "営業所",
+   "old": "https://www.naniwa-kinzoku.co.jp/cp.html",
+   "to": "https://www.naniwa-kinzoku.co.jp/company/info",
+   "company": "confirmed",
+   "official": "https://www.naniwa-kinzoku.co.jp/",
+   "note": "トップ →「会社情報」→「会社概要」。題「会社概要」。拠点情報に本社(尼崎)と福岡営業所。"
+  },
+  {
+   "name": "難波金属",
+   "category": "内装天井材",
+   "page": "化粧材",
+   "slot": "商品",
+   "old": "https://www.naniwa-kinzoku.co.jp/pro1.html",
+   "to": "https://www.naniwa-kinzoku.co.jp/products/spandrel",
+   "company": "confirmed",
+   "official": "https://www.naniwa-kinzoku.co.jp/",
+   "note": "元の pro1.html の中身は確かめられない。天井の化粧材にあたる主力製品としてスパンドレルを入れた。製品一覧のトップは /products。 / トップ →「製品情報」→「スパンドレル」。題「スパンドレル / 製品情報 / 難波金属株式会社」。"
+  },
+  {
+   "name": "難波金属",
+   "category": "内装天井材",
+   "page": "装飾材",
+   "slot": "商品",
+   "old": "https://www.naniwa-kinzoku.co.jp/pro2.html",
+   "to": "https://www.naniwa-kinzoku.co.jp/products/louver",
+   "company": "confirmed",
+   "official": "https://www.naniwa-kinzoku.co.jp/",
+   "note": "元の pro2.html の中身は確かめられない。天井の装飾材にあたる製品としてルーバーを入れた。製品一覧のトップは /products。 / トップ →「製品情報」→「ルーバー」。題「ルーバー / 製品情報 / 難波金属株式会社」(天井ルーバー)。"
+  },
+  {
+   "name": "ニチベイ",
+   "category": "ファニチャー",
+   "page": "ファニチャーその他",
+   "slot": "カタログ",
+   "old": "https://www.nichi-bei.co.jp/catalog/",
+   "to": "https://www.nichi-bei.co.jp/jsp/dbook/",
+   "company": "confirmed",
+   "official": "https://www.nichi-bei.co.jp/",
+   "note": "冊子の請求は別に「資料請求」(/jsp/contact/demand.jsp)がある。 / トップのメニュー「デジタルブック」。題「デジタルブック｜ブラインドのニチベイ」。"
+  },
+  {
+   "name": "ニチベイ",
+   "category": "ファニチャー",
+   "page": "ファニチャーその他",
+   "slot": "商品",
+   "old": "https://www.nichi-bei.co.jp/products/",
+   "to": "https://www.nichi-bei.co.jp/jsp/category/",
+   "company": "confirmed",
+   "official": "https://www.nichi-bei.co.jp/",
+   "note": "製品一覧のトップ(ブラインド・ロールスクリーン・間仕切など)。 / トップのメニュー「ホームユース商品ラインナップ」。題「ホームユース商品｜ブラインドのニチベイ」。"
+  },
+  {
+   "name": "イケヒコ・コーポレーション",
+   "category": "内部床",
+   "page": "畳",
+   "slot": "営業所",
+   "old": "https://ikehiko.net/company/aboutus/",
+   "to": "https://ikehiko.net/about/",
+   "company": "confirmed",
+   "official": "https://ikehiko.net/",
+   "note": "拠点だけの独立ページは無く、企業情報の中の欄。 / トップ →「企業情報」。題「企業情報 – 株式会社イケヒコ・コーポレーション」。会社概要に「事業所・拠点」(東京支店・大阪支店・札幌営業所・八代支店ほか)。"
+  },
+  {
+   "name": "イケヒコ・コーポレーション",
+   "category": "内部床",
+   "page": "畳",
+   "slot": "商品",
+   "old": "https://ikehiko.net/product_category/products/",
+   "to": "https://ikehiko.net/product/",
+   "company": "confirmed",
+   "official": "https://ikehiko.net/",
+   "note": "製品一覧のトップ。畳だけのページは無い。 / トップ →「製品・ブランド」。題「製品・ブランド – 株式会社イケヒコ・コーポレーション」。製品カテゴリに「畳表」がある。"
+  },
+  {
+   "name": "アルミック",
+   "category": "外壁",
+   "page": "decorative",
+   "slot": "商品",
+   "old": "https://www.almic.co.jp/products/decorative/",
+   "to": "https://www.almic.co.jp/item.html",
+   "company": "confirmed",
+   "official": "https://www.almic.co.jp/",
+   "note": "製品一覧のページ。分類ごとの個別ページは無い。 / トップ →「取扱品目」。題「取扱品目(手摺・ルーバー)｜株式会社アルミック」。手摺・ルーバー・パネル(外装パネル)を載せている。"
+  },
+  {
+   "name": "アルミック",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "商品",
+   "old": "https://www.almic.co.jp/products/exterior/",
+   "to": "https://www.almic.co.jp/item.html",
+   "company": "confirmed",
+   "official": "https://www.almic.co.jp/",
+   "note": "製品一覧のページ。分類ごとの個別ページは無い。 / トップ →「取扱品目」。題「取扱品目(手摺・ルーバー)｜株式会社アルミック」。「取扱品目 パネル」にオーダーメイドの外装パネルの記載。"
+  },
+  {
+   "name": "城東テクノ",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "商品",
+   "old": "https://www.joto.com/product/floor-insulation/",
+   "to": "https://www.joto.com/product/naisou/",
+   "company": "confirmed",
+   "official": "https://www.joto.com/",
+   "note": "床断熱の単独ページは現在無い。内装建材の一覧(床下点検口・防音対策・見切りなど)を入れた。基礎断熱工法部材は /product/kiso/kdp-series/ に別にある。 / トップ →「製品情報」→「内装建材」。題「内装建材 | 製品情報| 城東テクノ株式会社」。"
+  },
+  {
+   "name": "城東テクノ",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "商品",
+   "old": "https://www.joto.com/product/floor-trim/",
+   "to": "https://www.joto.com/product/naisou/mikiri/",
+   "company": "confirmed",
+   "official": "https://www.joto.com/",
+   "note": "トップ →「製品情報」→「内装建材」→「見切り」。題「見切り | 内装建材| 製品情報| 城東テクノ株式会社」。"
+  },
+  {
+   "name": "ソーラーフロンティア",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "営業所",
+   "old": "https://www.solar-frontier.com/jpn/company/office/",
+   "to": "https://www.solar-frontier.com/jpn/corporate/company/",
+   "company": "confirmed",
+   "official": "https://www.solar-frontier.com/jpn/",
+   "note": "事業所だけの独立ページは無く、会社概要の中の欄。 / トップ →「企業情報」→「会社概要」。会社概要に「事業所」(本社・宮崎事業所・営業拠点 東日本/西日本)の欄。"
+  },
+  {
+   "name": "ソーラーフロンティア",
+   "category": "外部その他",
+   "page": "太陽光パネル",
+   "slot": "商品",
+   "old": "https://www.solar-frontier.com/jpn/residential/lineup/",
+   "to": "https://www.solar-frontier.com/jpn/products/",
+   "company": "confirmed",
+   "official": "https://www.solar-frontier.com/jpn/",
+   "note": "製品一覧のトップ(法人向け・個人向けを切り替える)。 / トップ →「製品情報」。題「製品情報 | 太陽光発電ならソーラーフロンティア」。"
+  },
+  {
+   "name": "KVK",
+   "category": "機械設備",
+   "page": "水栓",
+   "slot": "カタログ",
+   "old": "https://www.kvk.co.jp/catalog/",
+   "to": "https://www.kvk.co.jp/support/useful/catalog/index.html",
+   "company": "confirmed",
+   "official": "https://www.kvk.co.jp/",
+   "note": "冊子の請求は /support/contact/catalog/index.html(カタログ冊子のご請求)に別にある。 / トップ →「商品サポートサイト」→「電子カタログ」。題「電子カタログ｜お役立ち情報｜商品サポートサイト｜水まわり創造企業 KVK」。"
+  },
+  {
+   "name": "セメダイン",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "商品",
+   "old": "https://www.cemedine.co.jp/product/category/floor-adhesive/",
+   "to": "https://www.cemedine.co.jp/architecture/plafloor/index.html",
+   "company": "confirmed",
+   "official": "https://www.cemedine.co.jp/",
+   "note": "床用接着剤は用途別に 3 ページに分かれている(ほかに /architecture/underfloor/ 床下地接着工事、/architecture/woodfloorneda/ フローリング床仕上げ工事)。全製品は /architecture/products/index.html。 / トップ →「建築用」→ 用途別の「ビニル床タイル等の床張り工事」。題「ビニル床タイル等の床張り工事 | 建築用 | セメダイン株式会社」。"
+  },
+  {
+   "name": "イトーキ",
+   "category": "内装その他",
+   "page": "隔壁",
+   "slot": "商品",
+   "old": "https://www.itoki.jp/products/partition/",
+   "to": "https://catalog.itoki.jp/productcategory/SearchSeriesByProductCategory.action?productCategoryCode=13",
+   "company": "confirmed",
+   "official": "https://www.itoki.jp/",
+   "note": "別ホスト catalog.itoki.jp(イトーキの製品カタログ)。クエリ付き URL。 / 「製品・カタログ」(/product/)→「製品一覧(プロダクトカタログ)」→「ローパーティション・間仕切」。題「ローパーティション・間仕切 | ITOKI Product Catalog」。"
+  },
+  {
+   "name": "興建産業",
+   "category": "外構",
+   "page": "雨水桝",
+   "slot": "商品",
+   "old": "https://www.kokensangyo.co.jp/product/masu/",
+   "to": "https://www.kokensangyo.co.jp/info-product/masu/",
+   "company": "confirmed",
+   "official": "https://www.kokensangyo.co.jp/",
+   "note": "トップ →「製品案内」→「ます類」。題「ます類 | 製品案内 | 興建産業株式会社」。雨水・汚水の集水ますの説明。"
+  },
+  {
+   "name": "ジャパンモドリック",
+   "category": "金物",
+   "page": "ハンドル、引棒",
+   "slot": "商品",
+   "old": "https://www.modric.co.jp/main/product/p-00.html",
+   "to": "https://www.kosh.jp/main/product/p_dh00.html",
+   "company": "confirmed",
+   "official": "https://www.modric.co.jp/",
+   "note": "製品紹介は同社のブランドサイト kosh.jp に移っている(別ホスト)。modric.co.jp には WEB 専用カタログ(/dc2026/index.html)もある。 / modric.co.jp トップの「製品紹介」→ kosh.jp(KOSH : Japan modric ltd.)→「ドアハンドル、プルハンドル」。題「【ドアハンドル】 | 製品情報 | KOSH コッシュ」。"
+  },
+  {
+   "name": "日新工業",
+   "category": "防水",
+   "page": "防水その他",
+   "slot": "商品",
+   "old": "https://www.nisshinkogyo.co.jp/products/",
+   "to": "https://www.nisshinkogyo.co.jp/product/",
+   "company": "confirmed",
+   "official": "https://www.nisshinkogyo.co.jp/",
+   "note": "製品一覧のトップ(建築防水・住宅建材・土木防水・屋上活用材)。products → product に変わっただけ。 / トップ →「製品情報」。題「製品情報｜日新工業株式会社」。"
+  },
+  {
+   "name": "プレイリーホームズ",
+   "category": "内装壁材",
+   "page": "内装壁石レンガ",
+   "slot": "商品",
+   "old": "https://www.prairie.co.jp/archives/product_cat/cat17",
+   "to": "https://www.prairie.co.jp/product-interior-wall/natural-stone/",
+   "company": "confirmed",
+   "official": "https://www.prairie.co.jp/",
+   "note": "元の cat17 の中身は確かめられない。内装壁の石にあたる現行品は天然石仕上材(ストーンスタイル)。内装壁材の一覧は /product-interior-wall/。 / トップ →「製品案内」→「内装壁材」→ 天然石仕上材の「詳しく見る」。題「天然石仕上材 | 無垢フローリング・自然素材建材 | プレイリーホームズ株式会社」。"
+  },
+  {
+   "name": "スガツネ工業",
+   "category": "金物",
+   "page": "棚フック、家具金物、金物その他",
+   "slot": "商品",
+   "old": "https://www.sugatsune.co.jp/products/",
+   "to": "https://search.sugatsune.co.jp/product/arch/c/c20/",
+   "company": "confirmed",
+   "official": "https://www.sugatsune.co.jp/",
+   "note": "製品情報は別ホスト search.sugatsune.co.jp(同社の製品サイト)。製品一覧のトップ。 / トップ →「家具金物・建築金物」。題「【スガツネ工業】家具金物・建築金物トップページ」。"
+  },
+  {
+   "name": "東芝ライテック",
+   "category": "電気設備",
+   "page": "スイッチコンセント、発電機",
+   "slot": "営業所",
+   "old": "https://www.tlt.co.jp/tlt/company/base/",
+   "to": "https://www.tlt.co.jp/tlt/corporate/company/offices.htm",
+   "company": "confirmed",
+   "official": "https://www.tlt.co.jp/tlt/",
+   "note": "トップ →「企業情報」→「会社概要」→「事務所一覧はこちら」。題「事務所一覧 | 東芝ライテック(株)」。"
+  },
+  {
+   "name": "丸鹿セラミックス",
+   "category": "屋根、内部床、内装壁材",
+   "page": "スレート、瓦、内装タイル、内装壁タイル、内装壁石レンガ",
+   "slot": "営業所",
+   "old": "http://www.marushika.com/about/index.html#branch",
+   "to": "https://www.marushika.com/about/",
+   "company": "confirmed",
+   "official": "https://www.marushika.com/",
+   "note": "サイトが https に統一され、ページ構成が全面的に変わっている(旧 /about/index.html・/material/ は 404)。 / 公式トップのメニュー「会社案内」からたどった。題は「会社案内 | 丸鹿セラミックス株式会社」で、「本社・支店・営業所・ショールーム」の節に本社・東京・名古屋・大阪・九州の所在地が載っている。"
+  },
+  {
+   "name": "丸鹿セラミックス",
+   "category": "内装壁材",
+   "page": "内装壁石レンガ",
+   "slot": "商品",
+   "old": "http://www.marushika.com/material/besame.html",
+   "to": "https://www.marushika.com/others/product/besamebrick_stone/",
+   "company": "confirmed",
+   "official": "https://www.marushika.com/",
+   "note": "公式トップ「輸入タイル / 石材 / その他建材の商品一覧を見る」→ 商品紹介の「03 べサメブリック & ストーン」からたどった。題は「ブリック&ストーン | 商品紹介 | 輸入タイル・石材・その他輸入建材 | 丸鹿セラミックス株式会社」。"
+  },
+  {
+   "name": "丸鹿セラミックス",
+   "category": "屋根",
+   "page": "スレート",
+   "slot": "商品",
+   "old": "http://www.marushika.com/material/detail.html?item_rno=65&main_no=1&sub_no=8&list2=1&list1=1",
+   "to": "https://www.marushika.com/roof/product/",
+   "company": "confirmed",
+   "official": "https://www.marushika.com/",
+   "note": "旧 URL の個別商品(item_rno=65)がどれに当たるかは特定できず、スレートだけの分類ページも無いため、屋根材の商品一覧にした。 / 公式トップ「屋根材の商品一覧を見る」からたどった。題は「商品紹介 | 屋根材 | 丸鹿セラミックス株式会社」で、輸入天然石瓦(ナチュラルスレート)を含む屋根材の一覧。"
+  },
+  {
+   "name": "丸鹿セラミックス",
+   "category": "屋根",
+   "page": "瓦",
+   "slot": "商品",
+   "old": "http://www.marushika.com/material/roof.html",
+   "to": "https://www.marushika.com/roof/product/",
+   "company": "confirmed",
+   "official": "https://www.marushika.com/",
+   "note": "公式トップ「屋根材の商品一覧を見る」からたどった。題は「商品紹介 | 屋根材 | 丸鹿セラミックス株式会社」で、輸入 S 型瓦・平板瓦・国産瓦などの一覧。"
+  },
+  {
+   "name": "丸鹿セラミックス",
+   "category": "屋根",
+   "page": "瓦",
+   "slot": "商品",
+   "old": "http://www.marushika.com/material/roof.html?sub_no=34&list2=0&list1=1",
+   "to": "https://www.marushika.com/roof/product/",
+   "company": "confirmed",
+   "official": "https://www.marushika.com/",
+   "note": "旧 URL の絞り込み(sub_no=34)に当たる分類ページは新サイトに無く、屋根材の商品一覧にした。 / 公式トップ「屋根材の商品一覧を見る」からたどった。題は「商品紹介 | 屋根材 | 丸鹿セラミックス株式会社」。"
+  },
+  {
+   "name": "丸鹿セラミックス",
+   "category": "外部床、内部床、内装壁材",
+   "page": "external-tile、内装タイル、内装壁タイル",
+   "slot": "商品",
+   "old": "http://www.marushika.com/material/tile.html",
+   "to": "https://www.marushika.com/others/product/tile/",
+   "company": "confirmed",
+   "official": "https://www.marushika.com/",
+   "note": "公式トップ「輸入タイル / 石材 / その他建材の商品一覧を見る」→ 商品紹介の「01 輸入タイル」からたどった。題は「輸入タイル | 商品紹介 | 輸入タイル・石材・その他輸入建材 | 丸鹿セラミックス株式会社」。"
+  },
+  {
+   "name": "ベスト",
+   "category": "金物",
+   "page": "金物その他",
+   "slot": "カタログ",
+   "old": "https://www.bestlock.co.jp/catalog/",
+   "to": "https://www3.best-x.co.jp/webcatalog.html",
+   "company": "confirmed",
+   "official": "https://www3.best-x.co.jp/",
+   "note": "旧 URL の bestlock.co.jp は京都の鍵店「有限会社ベストロック」で、建築金物メーカーの株式会社ベストとは別の会社(/catalog/ 等のページは元から無い)。makers.json の「ハンドル」に載っている同名のベスト(www3.best-x.co.jp)と同じ会社とみなした。掲載の意図がベストロックだった場合は hide が妥当。 / 株式会社ベストの公式トップのメニュー「ウェブカタログ」からたどった。題は「ウェブカタログ│建築金物の総合メーカー株式会社ベスト」。"
+  },
+  {
+   "name": "ベスト",
+   "category": "金物",
+   "page": "金物その他",
+   "slot": "問合せ",
+   "old": "https://www.bestlock.co.jp/contact/",
+   "to": "https://www3.best-x.co.jp/form.html",
+   "company": "confirmed",
+   "official": "https://www3.best-x.co.jp/",
+   "note": "旧 URL の bestlock.co.jp は別会社(有限会社ベストロック、京都の鍵店)。株式会社ベストの公式サイトへ付け替え。 / 株式会社ベストの公式トップのメニュー「お問い合わせ」からたどった。題は「お問い合わせ│建築金物の総合メーカー株式会社ベスト」。"
+  },
+  {
+   "name": "ベスト",
+   "category": "金物",
+   "page": "金物その他",
+   "slot": "営業所",
+   "old": "https://www.bestlock.co.jp/company/",
+   "to": "https://www3.best-x.co.jp/company/index.html",
+   "company": "confirmed",
+   "official": "https://www3.best-x.co.jp/",
+   "note": "旧 URL の bestlock.co.jp は別会社(有限会社ベストロック、京都の鍵店)。営業所だけの一覧ページは無く、会社概要のページ。 / 株式会社ベストの公式トップのメニュー「会社概要」からたどった。題は「株式会社ベスト会社概要」。"
+  },
+  {
+   "name": "ベスト",
+   "category": "金物",
+   "page": "金物その他",
+   "slot": "商品",
+   "old": "https://www.bestlock.co.jp/products/",
+   "to": "https://www3.best-x.co.jp/products.html",
+   "company": "confirmed",
+   "official": "https://www3.best-x.co.jp/",
+   "note": "旧 URL の bestlock.co.jp は別会社(有限会社ベストロック、京都の鍵店)。製品一覧のトップ。 / 株式会社ベストの公式トップのメニュー「プロダクト」からたどった。題は「プロダクト│建築金物の総合メーカー株式会社ベスト」。"
+  },
+  {
+   "name": "フクビ化学工業",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "商品",
+   "old": "https://www.fukuvi.co.jp/product/category/floor-trim/",
+   "to": "https://www.fukuvi.co.jp/product/12/09",
+   "company": "confirmed",
+   "official": "https://www.fukuvi.co.jp/",
+   "note": "公式トップ「製品サイトへ」→ 製品情報の分類一覧にある「巾木」からたどった。題は「巾木 | フクビ化学工業株式会社」。"
+  },
+  {
+   "name": "フクビ化学工業",
+   "category": "内部床",
+   "page": "内装床機能性",
+   "slot": "商品",
+   "old": "https://www.fukuvi.co.jp/product/category/sound-insulation/",
+   "to": "https://www.fukuvi.co.jp/product/5/02",
+   "company": "confirmed",
+   "official": "https://www.fukuvi.co.jp/",
+   "note": "公式トップ「製品サイトへ」→ 製品情報の分類一覧にある「床・天井遮音システム」からたどった。題は「床・天井遮音システム | フクビ化学工業株式会社」。"
+  },
+  {
+   "name": "フクビ化学工業",
+   "category": "外壁",
+   "page": "decorative",
+   "slot": "商品",
+   "old": "https://www.fukuvi.co.jp/products/exterior_parts/",
+   "to": "https://www.fukuvi.co.jp/product/14/03",
+   "company": "confirmed",
+   "official": "https://www.fukuvi.co.jp/",
+   "note": "公式トップ「製品サイトへ」→ 製品情報の分類一覧にある「ウレタン系外装材」からたどった。題は「ウレタン系外装材 | フクビ化学工業株式会社」で、発泡ウレタン製の外装装飾部材(モールディング・装飾枠など)が並ぶ。"
+  },
+  {
+   "name": "フクビ化学工業",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "商品",
+   "old": "https://www.fukuvi.co.jp/products/wall_materials/",
+   "to": "https://www.fukuvi.co.jp/product/14",
+   "company": "confirmed",
+   "official": "https://www.fukuvi.co.jp/",
+   "note": "金属パネル(metal-panel)そのものの製品ページは見当たらない。外装の分類トップ(FRP 系・ウレタン系・窯業系外装材など)にした。扱う製品が分類と合っていない。 / 公式トップ「製品サイトへ」→ 製品情報の「外装・エクステリア」からたどった。題は「外装・エクステリア | フクビ化学工業株式会社」。"
+  },
+  {
+   "name": "カンペハピオ",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "営業所",
+   "old": "https://www.kanpe.co.jp/company/outline.php",
+   "to": "https://www.kanpe.co.jp/company/",
+   "company": "confirmed",
+   "official": "https://www.kanpe.co.jp/",
+   "note": "公式トップのメニュー「会社情報」→「事業所一覧／会社概要」からたどった。題は「会社情報 | カンペハピオ」で、札幌・関東などの営業所が載っている。"
+  },
+  {
+   "name": "カンペハピオ",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "商品",
+   "old": "https://www.kanpe.co.jp/products/search_product.php?c=12",
+   "to": "https://www.kanpe.co.jp/products/",
+   "company": "confirmed",
+   "official": "https://www.kanpe.co.jp/",
+   "note": "製品一覧のトップ。家庭用塗料(外壁用・鉄部用など)の会社で、金属パネル(metal-panel)は扱っていない。分類と合っていない。 / 公式トップの用途アイコン(/products/?icon=…)からたどった商品検索のページ。題は「商品情報 | カンペハピオ」。"
+  },
+  {
+   "name": "大建工業",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "商品",
+   "old": "https://www.daiken.jp/buildingmaterials/interior/baseboard/",
+   "to": "https://www.daiken.jp/buildingmaterials/skirting/",
+   "company": "defunct",
+   "official": "https://www.daiken.jp/",
+   "note": "社名変更: 公式サイトの表記は「DAIKEN株式会社」(旧 大建工業)。サイトは同じ daiken.jp で続いている。 / 公式トップ「建材製品情報 総合TOP」→ 製品分類の「造作部材」からたどった。題は「造作部材 - DAIKEN」で、巾木・回り縁などの造作部材の一覧。"
+  },
+  {
+   "name": "大建工業",
+   "category": "内部床",
+   "page": "内装床機能性",
+   "slot": "商品",
+   "old": "https://www.daiken.jp/buildingmaterials/underlay/",
+   "to": "https://www.daiken.jp/buildingmaterials/underlayment/lineup/floorunderlayment.html",
+   "company": "defunct",
+   "official": "https://www.daiken.jp/",
+   "note": "社名変更: 公式サイトの表記は「DAIKEN株式会社」(旧 大建工業)。 / 「建材製品情報 総合TOP」→「耐震ボード・下地材・通気部材」→「床下地材 一覧を見る」からたどった。題は「床下地材 - DAIKEN」。"
+  },
+  {
+   "name": "アドヴァン",
+   "category": "内部床",
+   "page": "内装床石レンガ",
+   "slot": "問合せ",
+   "old": "https://www.advan.co.jp/contact/",
+   "to": "https://www.advan.co.jp/eshop/contact/",
+   "company": "confirmed",
+   "official": "https://www.advan.co.jp/",
+   "note": "公式トップ「よくある質問」→「お問い合わせフォームはこちら」からたどった。題は「お問い合わせ｜アドヴァングループ」。"
+  },
+  {
+   "name": "アドヴァン",
+   "category": "内部床",
+   "page": "内装床石レンガ",
+   "slot": "商品",
+   "old": "https://www.advan.co.jp/product/",
+   "to": "https://www.advan.co.jp/eshop/category/K00002/",
+   "company": "confirmed",
+   "official": "https://www.advan.co.jp/",
+   "note": "製品一覧のトップは https://www.advan.co.jp/pro/ (題「商品一覧｜総合建材のアドヴァングループ」)。 / 公式トップの商品カテゴリー「石材・天然石」からたどった。題は「石材・天然石の通販｜アドヴァングループ」。"
+  },
+  {
+   "name": "日之出水道機器",
+   "category": "外構",
+   "page": "桝蓋",
+   "slot": "商品",
+   "old": "https://www.hinodesuido.co.jp/products/",
+   "to": "https://hinodesuido.co.jp/solution/city/productinformation/productinformation.html",
+   "company": "confirmed",
+   "official": "https://hinodesuido.co.jp/",
+   "note": "製品一覧のトップ。下水道の鉄ふただけの一覧は同じ階層の sewer/sewer.html。 / 公式トップ「ソリューション」→「プロダクト情報」からたどった。題は「日之出水道機器株式会社 ｜プロダクト情報」で、上水道・下水道(グラウンドマンホール等の鉄ふた)・道路などの製品が並ぶ。"
+  },
+  {
+   "name": "東リ",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "カタログ",
+   "old": "https://www.toli.co.jp/digital_catalog/adhesive_index.html",
+   "to": "https://www.toli.co.jp/digital_catalog/?tab=baseboard",
+   "company": "confirmed",
+   "official": "https://www.toli.co.jp/",
+   "note": "接着剤だけのカタログ索引は無くなり、デジタルブックの「巾木・その他」のタブにまとめられている。 / 公式トップのメニュー「デジタルブック」の「巾木・その他」からたどった。題は「デジタルブック | 住まいとインテリア_東リ オンライン」。"
+  },
+  {
+   "name": "東リ",
+   "category": "内部床",
+   "page": "内装床その他",
+   "slot": "商品",
+   "old": "https://www.toli.co.jp/product/adhesive/",
+   "to": "https://www.toli.co.jp/product/search/adhesive_result",
+   "company": "confirmed",
+   "official": "https://www.toli.co.jp/",
+   "note": "開くと /product/search/?element=接着剤・ワックス・他 へ転送される。 / 公式トップのメニュー「商品を探す」の「接着剤・その他」からたどった。接着剤・ワックス・他で絞り込んだ商品検索の結果ページが開く(題は「東リ 住まいとインテリア ｜ 床材、カーペット、カーテン、壁装材、ラグマット」)。"
+  },
+  {
+   "name": "シーカ・ジャパン",
+   "category": "防水",
+   "page": "アスファルト防水、防水その他",
+   "slot": "営業所",
+   "old": "https://jpn.sika.com/ja/about-us/sika-japan/offices.html",
+   "to": "https://jpn.sika.com/ja/about-us/sika-japan/locations-in-japan.html",
+   "company": "confirmed",
+   "official": "https://jpn.sika.com/",
+   "note": "公式トップのメニュー「所在地」からたどった。題は「所在地」(シーカ・ジャパン)。"
+  },
+  {
+   "name": "シーカ・ジャパン",
+   "category": "防水",
+   "page": "アスファルト防水、防水その他",
+   "slot": "商品",
+   "old": "https://jpn.sika.com/ja/construction/roofing.html",
+   "to": "https://jpn.sika.com/ja/construction/roofing-method.html",
+   "company": "confirmed",
+   "official": "https://jpn.sika.com/",
+   "note": "ウレタン・塩ビシート・FRP などの建築防水の一覧。アスファルト防水の項目は一覧に見当たらない。 / 公式トップのメニュー「塩ビシート防水工法」のページのパンくず「建築防水 工法一覧」からたどった。題は「建築防水工法一覧｜シーカ・ジャパン」。"
+  },
+  {
+   "name": "ナスタ",
+   "category": "エクステリア",
+   "page": "宅配ボックス",
+   "slot": "商品",
+   "old": "https://www.nasta.co.jp/products/apartment/",
+   "to": "https://www.nasta.co.jp/product/delivery-box/",
+   "company": "confirmed",
+   "official": "https://www.nasta.co.jp/",
+   "note": "製品の階層が /products/ から /product/ に変わっている。 / 公式トップのメニュー「製品情報」→「宅配ボックス」からたどった。題は「宅配ボックス | 製品情報 | 株式会社ナスタ」。"
+  },
+  {
+   "name": "ナスタ",
+   "category": "エクステリア",
+   "page": "郵便受け",
+   "slot": "商品",
+   "old": "https://www.nasta.co.jp/products/mailbox/",
+   "to": "https://www.nasta.co.jp/product/post/",
+   "company": "confirmed",
+   "official": "https://www.nasta.co.jp/",
+   "note": "公式トップのメニュー「製品情報」→「ポスト」からたどった。題は「ポスト | 製品情報 | 株式会社ナスタ」。"
+  },
+  {
+   "name": "ジュケン",
+   "category": "金物",
+   "page": "ハンドル",
+   "slot": "カタログ",
+   "old": "https://my.ebook5.net/apro1965/general/",
+   "to": "https://apro1965.jp/catalog/",
+   "company": "confirmed",
+   "official": "https://apro1965.jp/",
+   "note": "ebook5 の電子カタログ(apro1965)は公開が終わっている。公式サイトにあるのはカタログ請求のページで、電子カタログへのリンクは見当たらない。 / Apro(株式会社ジュケンのブランドサイト。/about/ に「株式会社ジュケン 本社・工場 名古屋市西区」とある)のトップ「カタログ請求」からたどった。題は「カタログ請求 | Apro」。"
+  },
+  {
+   "name": "ダイドレ",
+   "category": "外構",
+   "page": "桝蓋",
+   "slot": "商品",
+   "old": "https://www.daidore.co.jp/products/",
+   "to": "https://www.daidore.co.jp/product/category.php?cat1_id=2",
+   "company": "confirmed",
+   "official": "https://www.daidore.co.jp/",
+   "note": "製品一覧のトップは https://www.daidore.co.jp/product/ 。 / 公式トップの製品情報「鋳鉄製ふた類」からたどった。題は「鋳鉄製ふた類 | 製品情報 | ダイドレ株式会社」。"
+  },
+  {
+   "name": "JFE建材",
+   "category": "外壁",
+   "page": "metal-panel",
+   "slot": "商品",
+   "old": "https://www.jfe-kenzai.co.jp/products/galvalume/galvalume_external_wall/",
+   "to": "https://jfe-kenzai.co.jp/product/category/",
+   "company": "confirmed",
+   "official": "https://jfe-kenzai.co.jp/",
+   "note": "製品一覧のトップ。分類はデッキ・道路・防音・フェンス・ホーロー・土木などで、ガルバリウム鋼板の外壁材(metal-panel)の製品ページは見当たらない。「外装板」は防音壁などの構造物向けで建物の外壁材ではない。扱う製品が分類と合っていない。www なしの jfe-kenzai.co.jp へ転送される。 / 公式トップのメニュー「商品情報」(カテゴリから探す)からたどった。題は「商品カテゴリから探す – JFE建材株式会社」。"
+  },
+  {
+   "name": "ノダ",
+   "category": "内部床",
+   "page": "巾木床見切",
+   "slot": "商品",
+   "old": "https://www.noda-co.jp/products/baseboard/",
+   "to": "https://www.noda-co.jp/products/inner_wall_material/",
+   "company": "confirmed",
+   "official": "https://www.noda-co.jp/",
+   "note": "巾木だけの製品ページは公式サイトに見当たらず、造作材を含む分類のページにした(ページ本文に巾木の記載は無い)。 / 公式トップのメニュー「製品情報」→「内壁材・造作材・カウンター」からたどった。題は「内壁材・造作材・カウンター | 製品情報 | 株式会社ノダ」。"
+  },
+  {
+   "name": "太平産業",
+   "category": "屋根",
+   "page": "屋根その他",
+   "slot": "営業所",
+   "old": "https://www.taiheisangyo.jp/company/",
+   "to": "https://www.taiheisangyo.jp/info/",
+   "company": "confirmed",
+   "official": "https://www.taiheisangyo.jp/",
+   "note": "営業所だけの一覧は無く、会社案内(本社所在地・アクセス)のページ。 / 公式トップのメニュー「会社案内」からたどった。題は「会社案内｜太平産業株式会社」で、本社所在地(大阪府門真市)・設備概要・アクセスが載っている。金属屋根材「カレッセ」の会社。"
+  },
+  {
+   "name": "トーシンコーポレーション",
+   "category": "電気設備",
+   "page": "外構照明",
+   "slot": "商品",
+   "old": "https://www.toshin-grc.co.jp/business/exterior/lineup/light/",
+   "to": "https://www.toshin-grc.co.jp/category_exterior/light/",
+   "company": "confirmed",
+   "official": "https://www.toshin-grc.co.jp/",
+   "note": "公式トップ「エクステリア事業」→「LED照明」からたどった。題は「LED照明 | エクステリア | トーシンコーポレーション」。"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "ecp",
+   "slot": "products",
+   "old": "https://www.asahitostem.co.jp/products/",
+   "to": "https://at.lixil.co.jp/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "ecp",
+   "slot": "catalog",
+   "old": "https://www.asahitostem.co.jp/catalog/",
+   "to": "https://www.lixil.co.jp/catalog/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "ecp",
+   "slot": "contact",
+   "old": "https://www.asahitostem.co.jp/contact/",
+   "to": "https://at.lixil.co.jp/contact/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "ecp",
+   "slot": "office",
+   "old": "https://www.asahitostem.co.jp/company/base/",
+   "to": "",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "other-finish",
+   "slot": "products",
+   "old": "https://www.asahitostem.co.jp/products/",
+   "to": "https://at.lixil.co.jp/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "other-finish",
+   "slot": "catalog",
+   "old": "https://www.asahitostem.co.jp/catalog/",
+   "to": "https://www.lixil.co.jp/catalog/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "other-finish",
+   "slot": "contact",
+   "old": "https://www.asahitostem.co.jp/contact/",
+   "to": "https://at.lixil.co.jp/contact/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "other-finish",
+   "slot": "office",
+   "old": "https://www.asahitostem.co.jp/company/base/",
+   "to": "",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "窯業サイディング",
+   "slot": "products",
+   "old": "https://www.asahitostem.co.jp/products/",
+   "to": "https://at.lixil.co.jp/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "窯業サイディング",
+   "slot": "catalog",
+   "old": "https://www.asahitostem.co.jp/catalog/",
+   "to": "https://www.lixil.co.jp/catalog/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "窯業サイディング",
+   "slot": "contact",
+   "old": "https://www.asahitostem.co.jp/contact/",
+   "to": "https://at.lixil.co.jp/contact/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "窯業サイディング",
+   "slot": "office",
+   "old": "https://www.asahitostem.co.jp/company/base/",
+   "to": "",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "siding",
+   "slot": "products",
+   "old": "https://www.asahitostem.co.jp/products/",
+   "to": "https://at.lixil.co.jp/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "siding",
+   "slot": "catalog",
+   "old": "https://www.asahitostem.co.jp/catalog/",
+   "to": "https://www.lixil.co.jp/catalog/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "siding",
+   "slot": "contact",
+   "old": "https://www.asahitostem.co.jp/contact/",
+   "to": "https://at.lixil.co.jp/contact/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "siding",
+   "slot": "office",
+   "old": "https://www.asahitostem.co.jp/company/base/",
+   "to": "",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "siding",
+   "slot": "products",
+   "old": "https://www.asahitostem.co.jp/products/",
+   "to": "https://at.lixil.co.jp/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "siding",
+   "slot": "catalog",
+   "old": "https://www.asahitostem.co.jp/catalog/",
+   "to": "https://www.lixil.co.jp/catalog/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "siding",
+   "slot": "contact",
+   "old": "https://www.asahitostem.co.jp/contact/",
+   "to": "https://at.lixil.co.jp/contact/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "siding",
+   "slot": "office",
+   "old": "https://www.asahitostem.co.jp/company/base/",
+   "to": "",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "exterior-wall-other",
+   "slot": "products",
+   "old": "https://www.asahitostem.co.jp/products/",
+   "to": "https://at.lixil.co.jp/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "exterior-wall-other",
+   "slot": "catalog",
+   "old": "https://www.asahitostem.co.jp/catalog/",
+   "to": "https://www.lixil.co.jp/catalog/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "exterior-wall-other",
+   "slot": "contact",
+   "old": "https://www.asahitostem.co.jp/contact/",
+   "to": "https://at.lixil.co.jp/contact/",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  },
+  {
+   "name": "旭トステム外装",
+   "category": "外壁",
+   "page": "exterior-wall-other",
+   "slot": "office",
+   "old": "https://www.asahitostem.co.jp/company/base/",
+   "to": "",
+   "company": "defunct",
+   "official": "https://at.lixil.co.jp/",
+   "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
+  }
+ ]
+}

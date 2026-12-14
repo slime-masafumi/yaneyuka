@@ -78,6 +78,8 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
 
   // 画像が取れない広告は枠ごと出さない(空白を残さない・数えない)
   if (failed) return null;
+  // 数えるのは、左クリック・キーボードの Enter(どちらも click)と中クリック(新しいタブで開く)。
+  // 右クリック(メニューを出しただけ)は数えない。2026-12-15 までは onAuxClick をそのまま渡していて、右クリックでも 1 回になっていた
   const onClick = () => {
     if (ad.sample) return;
     impression.current?.click();
@@ -106,7 +108,7 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
     <aside ref={ref} className={`yy-ad yy-ad--${layout}`} aria-label={`${ad.sample ? '掲載例' : '広告'}:${ad.company} ${ad.productName}`} data-ad={ad.id} data-slot={slot}>
       <SponsorLabel company={ad.company} sample={ad.sample} />
       {external ? (
-        <a className="yy-ad__link" href={ad.href} target="_blank" rel="sponsored noopener noreferrer" onClick={onClick} onAuxClick={onClick}>
+        <a className="yy-ad__link" href={ad.href} target="_blank" rel="sponsored noopener noreferrer" onClick={onClick} onAuxClick={(e) => e.button === 1 && onClick()}>
           {body}
         </a>
       ) : (

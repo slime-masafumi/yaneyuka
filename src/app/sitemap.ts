@@ -77,6 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const about: SitemapEntry[] = [
     { path: '/advertise', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/advertise/media-kit', changeFrequency: 'monthly', priority: 0.5 },
+    { path: '/advertise/summary', changeFrequency: 'monthly', priority: 0.4 },
     { path: '/advertise/correction', changeFrequency: 'yearly', priority: 0.4 },
     { path: '/about', changeFrequency: 'yearly', priority: 0.5 },
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },

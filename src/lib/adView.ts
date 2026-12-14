@@ -44,7 +44,8 @@ export function createViewTimer(onViewable: () => void, timers: Timers = { set: 
  *
  *   ad_viewable      … 視認表示。1 表示につき 1 回
  *   ad_click         … 延べクリック。押すたびに 1 回
- *   ad_viewed_click  … クリックされた視認表示。視認表示になり、かつ 1 回以上押された表示。1 表示につき 1 回
+ *   ad_viewed_click  … クリックされた視認表示。視認表示になったあとで 1 回以上押された表示。1 表示につき 1 回
+ *                      (視認表示になる前に押されただけの表示は入れない。あとから視認表示になっても入れない)
  *   ad_early_click   … 視認表示の条件を満たす前に押された表示。1 表示につき 1 回
  *
  * クリック率は ad_viewed_click ÷ ad_viewable。分子は必ず分母の内数なので、100% を超えない。
@@ -54,32 +55,31 @@ export type AdViewEvent = 'ad_viewable' | 'ad_click' | 'ad_viewed_click' | 'ad_e
 
 export function createImpression(emit: (event: AdViewEvent) => void) {
   let viewed = false;
-  let clicked = false;
   let credited = false;
   let early = false;
-  const credit = () => {
-    if (viewed && clicked && !credited) {
-      credited = true;
-      emit('ad_viewed_click');
-    }
-  };
   return {
     /** 視認表示の条件を満たした */
     viewable() {
       if (viewed) return;
       viewed = true;
       emit('ad_viewable');
-      credit(); // 先に押されていた表示が、あとから視認表示になった
+      // 先に押されていた表示が、あとから視認表示になっても「クリックされた視認表示」にはしない
+      // (レポートの「視認前クリックは率に入れない」と同じ。2026-12-15 まではここで数えていた)
     },
     /** 押された */
     click() {
       emit('ad_click');
-      clicked = true;
-      if (!viewed && !early) {
-        early = true;
-        emit('ad_early_click');
+      if (!viewed) {
+        if (!early) {
+          early = true;
+          emit('ad_early_click');
+        }
+        return;
       }
-      credit();
+      if (!credited) {
+        credited = true;
+        emit('ad_viewed_click');
+      }
     },
   };
 }

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { auth } from '@/lib/firebaseClient';
 import { track } from '@/lib/track';
+import { noteRouteChange } from '@/lib/adAttribution';
 import { OPEN_SCREEN_EVENT } from '@/lib/openScreen';
 
 /**
@@ -86,6 +87,11 @@ export default function VisitCounter() {
       body: JSON.stringify({ first, path: pathname, from }),
       keepalive: true,
     }).catch(() => {});
+  }, [pathname]);
+
+  // サイトの中を移った回数(製品ページの経路の判定に使う。src/lib/adAttribution.ts)
+  useEffect(() => {
+    noteRouteChange(pathname || '');
   }, [pathname]);
 
   // 画面の表示(src/lib/trackSpec.ts の screenIdOf)。トップから開いた設計ツール(/?m=design-tools&s=condensation)と

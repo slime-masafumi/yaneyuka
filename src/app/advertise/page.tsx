@@ -10,7 +10,7 @@ import type { Metadata } from 'next';
 import { AdvertiseForm } from '@/components/content/ContactForms';
 import { AD_SLOTS } from '@/lib/ads';
 import { FLOW, PLANS } from '@/data/advertisePlans';
-import { AdvertiseExamples, AdvertiseViewTracker } from './AdvertiseClient';
+import { AdvertiseExamples, AdvertiseViewTracker, HashScroll } from './AdvertiseClient';
 import './advertise.css';
 
 const DESCRIPTION =
@@ -38,10 +38,10 @@ const PLACES: { code: string; title: string; where: string; shows: string; purpo
 const METRICS: { name: string; note: string; state: '計測' | '未計測' }[] = [
   { name: '広告の表示回数', note: '広告の画像まで読み込まれた回数', state: '計測' },
   { name: '視認表示の回数', note: '広告の面積の 50% 以上が、前面のタブで 1 秒以上見えた回数(当サイトの基準)', state: '計測' },
-  { name: 'クリックされた視認表示・クリック率', note: '視認表示のうち 1 回以上押された表示の数。クリック率 = クリックされた視認表示 ÷ 視認表示(100% を超えません)', state: '計測' },
-  { name: '延べクリック数・視認前のクリック', note: '押された回数と、視認表示の条件を満たす前に押された表示の数。クリック率とは別に報告します', state: '計測' },
-  { name: '製品紹介ページの閲覧数', note: '来た経路(広告から / 検索エンジンから / サイト内検索から / そのほか)で分けます。広告の成果として報告するのは「広告から」の数だけです', state: '計測' },
-  { name: 'カタログ・CAD・サンプル窓口・技術相談窓口への遷移数', note: '資料の種類ごと・来た経路ごとに分けて数えます', state: '計測' },
+  { name: 'クリックされた視認表示・クリック率', note: '視認表示になったあとで 1 回以上押された表示の数。クリック率 = クリックされた視認表示 ÷ 視認表示(100% を超えません)', state: '計測' },
+  { name: '延べクリック数・視認前のクリック', note: '押された回数(左クリック・中クリック・キーボードの Enter。右クリックは数えません)と、視認表示の条件を満たす前に押された表示の数。視認前に押されただけの表示は、クリック率に入れません', state: '計測' },
+  { name: '製品紹介ページの閲覧数', note: '来た経路(広告から / 広告に触れたあとの再訪 / 検索エンジンから / サイト内検索から / そのほか)で分けます。広告の成果として報告するのは、広告を押してそのまま来た閲覧(広告のクリック 1 回につき 1 回)だけです', state: '計測' },
+  { name: 'カタログ・CAD・サンプル窓口・技術相談窓口への遷移数', note: '資料の種類ごと・来た経路ごとに分けて数えます。広告の成果に入れるのは、広告を押してから 30 分以内に開かれたものだけです', state: '計測' },
   { name: '資料箱への保存数・比較に選ばれた回数', note: '検討の参考値です', state: '計測' },
   { name: 'メーカー側での問い合わせ成立・見積依頼・製品の採用・売上', note: '当サイトからは確認できません。クリック数から推定もしません', state: '未計測' },
 ];
@@ -60,6 +60,18 @@ const FAQ: { q: string; a: React.ReactNode; text: string }[] = [
   { q: '掲載効果はどのように確認できますか。', text: '表示回数、視認表示の回数、クリックされた視認表示の数とクリック率、延べクリック数、広告から来た製品ページの閲覧と資料ごとの遷移数を、月ごとにご報告します。数え方と除外しているアクセスも併せてお伝えします。', a: <>表示回数、視認表示の回数、クリックされた視認表示の数とクリック率、延べクリック数、広告から来た製品ページの閲覧と資料ごとの遷移数を、月ごとにご報告します。数え方と除外しているアクセスも併せてお伝えします(<a href="#measure">広告効果の確認</a>)。</> },
   { q: '製品採用や問い合わせ件数は保証されますか。', text: '保証しません。表示回数やクリック数の保証もしていません。', a: <>保証しません。表示回数やクリック数の保証もしていません。</> },
 ];
+
+/** ページの途中に置く、相談フォームへの導線 */
+function MidCta({ text }: { text: string }) {
+  return (
+    <p className="yy-adv-midcta">
+      <span>{text}</span>
+      <a className="yy-adv-btn yy-adv-btn--main" href="#contact">
+        掲載について相談する
+      </a>
+    </p>
+  );
+}
 
 function Sec({ no, en, title, id, children }: { no: string; en: string; title: string; id?: string; children: React.ReactNode }) {
   return (
@@ -84,16 +96,30 @@ export default function AdvertisePage() {
   return (
     <div className="yy-adv">
       <AdvertiseViewTracker />
+      <HashScroll id="contact" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+
+      {/* ── ページ内の目次(スマートフォン・タブレット。長いページなので、読みたい節へ直接行けるように) ── */}
+      <div className="yy-adv-toc" role="navigation" aria-label="このページの目次">
+        <a href="#places">掲載位置</a>
+        <a href="#examples">掲載例</a>
+        <a href="#plans">料金</a>
+        <a href="#measure">効果測定</a>
+        <a href="#contact" className="is-main">
+          相談へ
+        </a>
+      </div>
 
       {/* ── 冒頭 ── */}
       <div className="yy-adv-hero">
         <div className="yy-adv-hero__text">
           <p className="yy-adv-kicker">FOR MAKERS — 広告掲載のご案内</p>
+          {/* 文節ごとに折り返す(狭い幅で「に。」だけが次の行に落ちないように) */}
           <h1>
-            図面を描く人が、
+            <span>図面を描く人が、</span>
             <br />
-            御社の製品にたどり着けるように。
+            <span>御社の製品に</span>
+            <span>たどり着けるように。</span>
           </h1>
           <p className="yy-adv-hero__lede">
             yaneyuka は、建材検索・建築設計ツール・設計情報を提供する建築実務のためのポータルサイトです。建材や設備を検討する場面から、御社の製品情報、カタログ、CAD データ、技術相談窓口へ案内します。
@@ -108,6 +134,10 @@ export default function AdvertisePage() {
             <Link className="yy-adv-btn" href="/advertise/media-kit/">
               媒体資料を見る
             </Link>
+          </p>
+          <p className="yy-adv-hero__docs">
+            <Link href="/advertise/summary/">1 枚の媒体概要(社内検討用)</Link>
+            <Link href="/advertise/report-sample/">月次レポートの見本</Link>
           </p>
           <p className="yy-adv-hero__sub">
             掲載中の情報の誤りは <Link href="/advertise/correction/">掲載情報の訂正・追加</Link> へ(無料)。
@@ -197,6 +227,7 @@ export default function AdvertisePage() {
         <p className="yy-adv-links">
           <Link href="/products/sample-alc-panel/">製品紹介ページの見本を開く</Link>
         </p>
+        <MidCta text="掲載したい場所や分類が決まっていなくても、ご相談いただけます。" />
       </Sec>
 
       {/* ── 掲載メニュー ── */}
@@ -247,10 +278,17 @@ export default function AdvertisePage() {
             </li>
           ))}
         </ul>
+        <p className="yy-adv-links">
+          <Link href="/advertise/report-sample/">月次レポートの見本を開く(数値は架空)</Link>
+        </p>
         <p className="yy-adv-note">
           集計は日ごとの合計だけを保存し、個人を識別しません。氏名・メール・物件名・検索に入力された語は集計に送りません。運営者自身の閲覧、確認用の環境、検索エンジンなどの機械的なアクセス、クッキーの案内で「拒否」を選んだ方の閲覧は数えません。
         </p>
       </Sec>
+
+      <div className="yy-adv-wrapcta">
+        <MidCta text="数え方や報告の内容について、掲載前にご説明します。" />
+      </div>
 
       {/* ── FAQ ── */}
       <Sec no="06" en="FAQ" title="よくあるご質問" id="faq">

@@ -29,6 +29,7 @@ import { ADS } from '../src/data/ads.ts';
 import { PRODUCTS } from '../src/data/products.ts';
 import { AD_SLOTS } from '../src/lib/ads.ts';
 import { parseCounterKey } from '../src/lib/trackSpec.ts';
+import { MEASUREMENT_START } from '../src/data/measurement.ts';
 
 const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -46,8 +47,19 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to) || from
   process.exit(1);
 }
 
-/** 集計を始めた日。これより前は数えていない(レポートでは 0 ではなく「未計測」と書く) */
-const MEASURE_START = '2026-12-14';
+/**
+ * 集計を始めた日。これより前は数えていない(0 ではなく「未計測」と書き、合計にも入れない)。
+ *   --measure-start YYYY-MM-DD で渡す。無ければ src/data/measurement.ts の MEASUREMENT_START。
+ *   どちらも空 = 本番でまだ数え始めていない → 全部「未計測」。
+ *   エミュレーターで確かめるときは、--measure-start が無ければ期間の初日から数えたものとして扱う。
+ */
+const MEASURE_START = arg('measure-start') || MEASUREMENT_START || (process.env.FIRESTORE_EMULATOR_HOST ? from : '');
+if (MEASURE_START && !/^\d{4}-\d{2}-\d{2}$/.test(MEASURE_START)) {
+  console.error('--measure-start は YYYY-MM-DD で指定してください');
+  process.exit(1);
+}
+/** 期間のうち、数えている範囲(開始日以降)。無ければ null */
+const measuredFrom = !MEASURE_START || MEASURE_START > to ? null : MEASURE_START > from ? MEASURE_START : from;
 
 const raw = process.env.FIREBASE_SERVICE_ACCOUNT || process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
 if (process.env.FIRESTORE_EMULATOR_HOST) initializeApp({ projectId: process.env.GCLOUD_PROJECT || 'testsite-7f2a6' });
@@ -62,7 +74,8 @@ const ads = ADS.filter((a) => (!advertiser || a.advertiserId === advertiser) && 
 const adIds = new Set(ads.map((a) => a.id));
 const productIds = new Set(ads.map((a) => a.productId).filter(Boolean));
 
-const snap = await db.collection('site_events_daily').where('day', '>=', from).where('day', '<=', to).get();
+// 数え始める前の日の記録(確認作業などで残ったもの)は読まない
+const snap = measuredFrom ? await db.collection('site_events_daily').where('day', '>=', measuredFrom).where('day', '<=', to).get() : { docs: [] };
 const days = snap.docs.map((d) => d.data()).sort((a, b) => a.day.localeCompare(b.day));
 
 // 広告 × 枠 ごと
@@ -75,15 +88,15 @@ const row = (ad, slot) => {
 // 製品 × 経路 ごと(製品紹介ページの閲覧と、資料ごとの遷移)。
 // 経路: ad = 対象の広告を押して来た / search = 検索エンジン / site-search = サイト内検索 / rest = そのほか
 // (サイト内のほかのページ・参照元なし・ほかのサイト・対象外の広告・経路の記録が無い古い集計)
-const VIAS = ['ad', 'search', 'site-search', 'rest'];
-const VIA_LABEL = { ad: 'この広告から', search: '検索エンジンから', 'site-search': 'サイト内検索から', rest: 'そのほか' };
+const VIAS = ['ad', 'post-ad', 'search', 'site-search', 'rest'];
+const VIA_LABEL = { ad: 'この広告から', 'post-ad': '広告に触れたあとの再訪・30 分を過ぎた操作', search: '検索エンジンから', 'site-search': 'サイト内検索から', rest: 'そのほか' };
 const prod = new Map();
 const prow = (id, via) => {
   const k = `${id}|${via}`;
   return prod.get(k) ?? prod.set(k, { view: 0, catalog: 0, cad: 0, sample: 0, contact: 0, products: 0, detail: 0, site: 0 }).get(k);
 };
 /** 集計のキーから経路を決める。「この広告から」と数えるのは、対象の広告の ID が付いているものだけ */
-const viaOf = (p) => (p.via === 'ad' ? (p.ad && adIds.has(p.ad) ? 'ad' : 'rest') : p.via === 'search' || p.via === 'site-search' ? p.via : 'rest');
+const viaOf = (p) => (p.via === 'ad' || p.via === 'post-ad' ? (p.ad && adIds.has(p.ad) ? p.via : 'rest') : p.via === 'search' || p.via === 'site-search' ? p.via : 'rest');
 
 for (const d of days) {
   for (const [key, n] of Object.entries(d.by || {})) {
@@ -113,7 +126,9 @@ const adOf = (id) => ads.find((a) => a.id === id);
 const rate = (viewedClick, viewable) => (viewable > 0 && viewedClick <= viewable ? `${((viewedClick / viewable) * 100).toFixed(1)}%` : '—');
 const lines = [...rows.values()].sort((a, b) => a.ad.localeCompare(b.ad) || a.slot.localeCompare(b.slot));
 const total = lines.reduce((t, r) => ({ impression: t.impression + r.impression, viewable: t.viewable + r.viewable, viewedClick: t.viewedClick + r.viewedClick, click: t.click + r.click, earlyClick: t.earlyClick + r.earlyClick }), { impression: 0, viewable: 0, viewedClick: 0, click: 0, earlyClick: 0 });
-const beforeStart = from < MEASURE_START;
+const beforeStart = !measuredFrom || from < measuredFrom;
+/** 数えていない期間の数字は「未計測」。数えている期間の 0 は 0 */
+const num = (n) => (measuredFrom ? String(n) : '未計測');
 
 const title = `掲載レポート ${from} 〜 ${to}`;
 const who = [advertiser && `広告主 ${advertiser}`, campaign && `キャンペーン ${campaign}`].filter(Boolean).join(' / ') || '全広告主(社内用)';
@@ -123,21 +138,25 @@ const NOTES = [
   'クリックされた視認表示 = 視認表示のうち、1 回以上押された表示の数(同じ表示を何度押しても 1)。',
   'クリック率 = クリックされた視認表示 ÷ 視認表示。100% を超えません。視認表示が 0 のときは出しません。件数が少ないあいだは、率より件数を見てください。',
   '延べクリック = 押された回数。視認前クリック = 視認表示の条件を満たす前に押された表示の数(率の計算には入れません)。',
-  '製品紹介ページの数字は、来た経路で分けています。広告の成果として読めるのは「この広告から」の行だけです(広告を押してから 30 分以内に、その製品のページで起きたもの)。検索エンジンやサイト内検索から来た閲覧は、広告の成果ではありません。',
+  '製品紹介ページの数字は、来た経路で分けています。広告の成果として読めるのは「この広告から」の行だけです。閲覧は、広告を押してそのまま来たもの(広告のクリック 1 回につき 1 回)。資料への遷移は、そのページで広告を押してから 30 分以内に開いたものです。',
+  '広告に触れたあとで、再読み込み・戻る・別のタブ・URL の直接入力で開き直した閲覧と、30 分を過ぎてから開いた資料は「広告に触れたあとの再訪・30 分を過ぎた操作」に分けています(広告の成果には入れません)。広告に触れたあとでも、検索エンジンやサイト内検索から来た閲覧は、その経路の行に入れています。',
+  '視認表示になる前に押されただけの表示は、あとから視認表示になっても「クリックされた視認表示」には入れません(視認前クリックにだけ数えます)。右クリックは数えません(左クリック・中クリック・キーボードの Enter を数えます)。',
   '除外しているアクセス: 運営者自身の閲覧、確認用の環境、機械的なアクセス、画像の読み込みに失敗した表示、背面のタブ、クッキーの案内で「拒否」を選んだ方、各アプリの法的文書・サポートのページ。',
   'メーカー側での問い合わせ成立・見積依頼・製品の採用・売上は「未計測」です(当サイトからは確認できません。クリック数から推定しません)。',
-  `集計は ${MEASURE_START} に始めました。それより前の日は 0 ではなく未計測です。`,
+  MEASURE_START ? `集計は ${MEASURE_START} に始めました。それより前の日は 0 ではなく未計測で、合計にも入れていません。` : '本番での集計はまだ始めていません。数字はすべて未計測です(0 回という意味ではありません)。',
 ];
 
 const md = [];
 md.push(`# ${title}`, '', `${who} / 集計日 ${jst(0)}(日本時間)/ データのある日 ${days.length} 日`, '');
-if (beforeStart) md.push(`> 期間の一部(${from} 〜 ${MEASURE_START} の前日)は集計を始める前のため未計測です。`, '');
+if (!measuredFrom) md.push(`> この期間は未計測です。${MEASURE_START ? `集計は ${MEASURE_START} に始めました(期間より後)。` : '本番での集計をまだ始めていません(src/data/measurement.ts の MEASUREMENT_START が空)。'}下の表の「未計測」は、0 回という意味ではありません。`, '');
+else if (beforeStart) md.push(`> 期間のうち、集計を始めた ${MEASURE_START} より前の日(${from} から)は未計測です。下の数字は ${measuredFrom} 〜 ${to} のものです。`, '');
 if (!ads.length) md.push('対象の広告がありません(src/data/ads.ts に、この条件に合う広告が無い)。', '');
 else {
   md.push('## 掲載内容', '', '| 広告 | 提供 | 製品 | 掲載期間 | 枠 |', '| --- | --- | --- | --- | --- |');
   for (const a of ads) md.push(`| ${a.id} | ${a.company} | ${a.productName} | ${a.startAt.slice(0, 10)} 〜 ${a.endAt.slice(0, 10)} | ${a.slots.map((s) => AD_SLOTS[s]?.label ?? s).join('、')} |`);
   md.push('', '## 広告の表示とクリック', '');
-  if (!lines.length) md.push('この期間の表示・クリックの記録はありません(0 件)。', '');
+  if (!measuredFrom) md.push('未計測(集計を始める前の期間です)。', '');
+  else if (!lines.length) md.push('この期間の表示・クリックの記録はありません(0 件)。', '');
   else {
     md.push('| 広告 | 掲載場所 | 表示 | 視認表示 | クリックされた視認表示 | クリック率 | 延べクリック | 視認前クリック |', '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |');
     for (const r of lines) md.push(`| ${r.ad} | ${AD_SLOTS[r.slot]?.label ?? r.slot} | ${r.impression} | ${r.viewable} | ${r.viewedClick} | ${rate(r.viewedClick, r.viewable)} | ${r.click} | ${r.earlyClick} |`);
@@ -151,7 +170,7 @@ else {
       const name = PRODUCTS.find((p) => p.id === id)?.name ?? id;
       for (const via of VIAS) {
         const r = prow(id, via);
-        md.push(`| ${name} | ${VIA_LABEL[via]}${via === 'ad' ? '(広告の成果)' : '(参考)'} | ${r.view} | ${r.products} | ${r.catalog} | ${r.cad} | ${r.sample} | ${r.contact} | ${r.detail + r.site} |`);
+        md.push(`| ${name} | ${VIA_LABEL[via]}${via === 'ad' ? '(広告の成果)' : '(参考)'} | ${num(r.view)} | ${num(r.products)} | ${num(r.catalog)} | ${num(r.cad)} | ${num(r.sample)} | ${num(r.contact)} | ${num(r.detail + r.site)} |`);
       }
     }
     md.push('');

@@ -59,10 +59,10 @@ export const RESOURCES = ['products', 'catalog', 'cad', 'sample', 'contact', 'of
 export const TERM_KINDS = ['maker', 'category', 'tool', 'article', 'resource', 'mixed', 'other', 'none'] as const;
 /**
  * 製品紹介ページへ来た経路。広告の成果と、広告と関係のない閲覧を分けるために持つ。
- *   ad = 当サイトの広告を押して来た / search = 検索エンジンから / site-search = サイト内検索から /
+ *   ad = 当サイトの広告を押してそのまま来た / post-ad = 広告に触れたあとの別の閲覧・期限後の操作(広告の成果に入れない)/ search = 検索エンジンから / site-search = サイト内検索から /
  *   internal = サイト内のほかのページから / direct = 参照元なし / other = ほかのサイトから
  */
-export const VIA_KINDS = ['ad', 'search', 'site-search', 'internal', 'direct', 'other'] as const;
+export const VIA_KINDS = ['ad', 'post-ad', 'search', 'site-search', 'internal', 'direct', 'other'] as const;
 export type Via = (typeof VIA_KINDS)[number];
 /** 遷移元の画面の種類 */
 export const FROM_KINDS = ['home', 'materials', 'material', 'calc', 'lookup', 'product', 'advertise', 'search', 'news', 'other'] as const;

@@ -1,0 +1,65 @@
+{
+  "_": "メーカーを小分類に載せてよいかを確かめた記録(リンクの検査とは別)。kept = 公式ページの記載で、その小分類の製品本体を製造・販売していると確かめた / removed = 根拠が見つからず一覧から外した。画面・集計・検索はこのファイルを読まない(調査の記録)。",
+  "checked": "2026-12-15",
+  "entries": [
+    {
+      "name": "旭化成建材",
+      "category": "外壁",
+      "page": "alc",
+      "result": "kept",
+      "evidence": "https://www.asahikasei-kenzai.com/akk/alc/about/factory.html",
+      "note": "ヘーベル(HEBEL)。製造工程(原料・成型・オートクレーブ養生・検査・出荷)の説明がある"
+    },
+    {
+      "name": "クリオン",
+      "category": "外壁",
+      "page": "alc",
+      "result": "kept",
+      "evidence": "https://www.clion.co.jp/alc/",
+      "note": "ALC クリオン。パネル製造段階でアンカーを埋設する自社製品の説明がある"
+    },
+    {
+      "name": "ケイミューシポレックス",
+      "category": "外壁",
+      "page": "alc",
+      "result": "kept",
+      "evidence": "https://www.kmew-siporex.jp/company/outline.html",
+      "note": "ALC「シポレックス」を製造・販売する会社と会社概要に記載。2024 年に住友金属鉱山シポレックスからケイミュー傘下へ(沿革)"
+    },
+    {
+      "name": "旭トステム外装",
+      "category": "外壁",
+      "page": "alc",
+      "result": "removed",
+      "evidence": "https://at.lixil.co.jp/",
+      "note": "旧サイト asahitostem.co.jp は at.lixil.co.jp(LIXIL 外壁商品情報)へ転送。載っている商品は Dan サイディング(金属)と WALL-J(樹脂)だけで、ALC パネルの記載が無い。旧 /products/ は転送先で「ページが見つかりません」"
+    },
+    {
+      "name": "YKK AP",
+      "category": "外壁",
+      "page": "alc",
+      "result": "removed",
+      "evidence": "https://www.ykkap.co.jp/business/exterior/",
+      "note": "登録されていたページは「エクステリア/外装 商品」の案内で、ALC・軽量気泡コンクリートの記載が無い。ALC 用サッシなどの周辺商品も、このページからは確認できなかった。ALC パネル本体の根拠なし"
+    },
+    {
+      "name": "ケイテックス",
+      "category": "外壁",
+      "page": "metal-panel",
+      "result": "removed",
+      "evidence": "",
+      "note": "同名の別会社(k-tecs.co.jp など)と区別できる公式サイトを確認できていない。2026-12-14 にリンク 4 本を空にし、2026-12-15 に一覧・集計から外した。公式サイトと金属パネルの取扱いを確かめられたら戻す"
+    },
+    {
+      "name": "ALC 協会の会員一覧",
+      "category": "外壁",
+      "page": "alc",
+      "result": "not-checked",
+      "evidence": "https://alc-a.or.jp/profile.html",
+      "note": "証明書のホスト名不一致で取得できず。加盟の有無は判断に使っていない"
+    }
+  ],
+  "notChecked": [
+    "旭トステム外装・YKK AP は、外壁の ecp(押出成形セメント板)・窯業サイディング・その他仕上げ などにも載っている。今回の確認は ALC だけで、これらの小分類は未確認(旭トステム外装の転送先には金属サイディングと樹脂サイディングしか無い)"
+  ]
+}

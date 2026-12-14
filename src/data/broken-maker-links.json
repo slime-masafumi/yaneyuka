@@ -1,1977 +1,268 @@
 {
-  "generatedAt": "2026-12-14",
-  "checked": 2058,
+  "generatedAt": "2026-12-15",
+  "checked": 1912,
   "summary": {
-    "ok": 1727,
-    "broken": 169,
-    "unreachable": 130,
-    "error": 32,
+    "ok": 1840,
+    "broken": 2,
+    "unreachable": 40,
+    "error": 30,
     "redirectedToTop": 30
   },
   "broken": [
     {
-      "url": "http://www.marushika.com/about/index.html#branch",
-      "status": 404,
-      "fallback": "http://www.marushika.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "http://www.marushika.com/material/besame.html",
-      "status": 404,
-      "fallback": "http://www.marushika.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "http://www.marushika.com/material/detail.html?item_rno=65&main_no=1&sub_no=8&list2=1&list1=1",
-      "status": 404,
-      "fallback": "http://www.marushika.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "http://www.marushika.com/material/roof.html",
-      "status": 404,
-      "fallback": "http://www.marushika.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "http://www.marushika.com/material/roof.html?sub_no=34&list2=0&list1=1",
-      "status": 404,
-      "fallback": "http://www.marushika.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "http://www.marushika.com/material/tile.html",
-      "status": 404,
-      "fallback": "http://www.marushika.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "http://www.orimeta.co.jp/company.html",
-      "status": 404,
-      "fallback": "http://www.orimeta.co.jp",
-      "fails": 1,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "http://www.orimeta.co.jp/contact.html",
-      "status": 404,
-      "fallback": "http://www.orimeta.co.jp",
-      "fails": 1,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "http://www.orimeta.co.jp/product.html",
-      "status": 404,
-      "fallback": "http://www.orimeta.co.jp",
-      "fails": 1,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://alumi.st-grp.co.jp/showroom/",
-      "status": 404,
-      "fallback": "https://alumi.st-grp.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://alumi.st-grp.co.jp/support/showroom/",
-      "status": 404,
-      "fallback": "https://alumi.st-grp.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://form.k3r.jp/brighton/contact",
-      "status": 404,
-      "fallback": "https://form.k3r.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://form.k3r.jp/brighton/huntington-wall-catalog",
-      "status": 404,
-      "fallback": "https://form.k3r.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://ikehiko.net/company/aboutus/",
-      "status": 404,
-      "fallback": "https://ikehiko.net",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://ikehiko.net/product_category/products/",
-      "status": 404,
-      "fallback": "https://ikehiko.net",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://jp.sharp/sunvista/lineup/",
-      "status": 404,
-      "fallback": "https://jp.sharp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://jpn.sika.com/ja/about-us/sika-japan/offices.html",
-      "status": 404,
-      "fallback": "https://jpn.sika.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://jpn.sika.com/ja/construction/roofing.html",
-      "status": 404,
-      "fallback": "https://jpn.sika.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://my.ebook5.net/apro1965/general/",
-      "status": 404,
-      "fallback": "https://my.ebook5.net",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://nagomi-artsteel.com/art-panel/cazl-artpanel/",
-      "status": 404,
-      "fallback": "https://nagomi-artsteel.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://nagomi-artsteel.com/contact-nagomi/",
-      "status": 404,
-      "fallback": "https://nagomi-artsteel.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://nagomi-artsteel.com/frontline-roppongi/",
-      "status": 404,
-      "fallback": "https://nagomi-artsteel.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://panasonic.jp/door/nameplate/",
-      "status": 404,
-      "fallback": "https://panasonic.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://panasonic.jp/door/postbox/",
-      "status": 404,
-      "fallback": "https://panasonic.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://panasonic.jp/door/takuhai/",
-      "status": 404,
-      "fallback": "https://panasonic.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://panasonic.jp/showroom/",
-      "status": 404,
-      "fallback": "https://panasonic.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://panasonic.jp/sumai/",
-      "status": 404,
-      "fallback": "https://panasonic.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://panasonic.jp/sumai/floor_heating/",
-      "status": 404,
-      "fallback": "https://panasonic.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://panasonic.jp/sumai/kitchen/",
-      "status": 404,
-      "fallback": "https://panasonic.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://panasonic.jp/sumai/showroom/",
-      "status": 404,
-      "fallback": "https://panasonic.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://panasonic.jp/sumai/toilet/",
-      "status": 404,
-      "fallback": "https://panasonic.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://rinnai.jp/company/office/",
-      "status": 404,
-      "fallback": "https://rinnai.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://rinnai.jp/products/floor_heating/",
-      "status": 404,
-      "fallback": "https://rinnai.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://sne.co.jp/contact/",
-      "status": 404,
-      "fallback": "https://sne.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://sne.co.jp/products/sst37.html",
-      "status": 404,
-      "fallback": "https://sne.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.advan.co.jp/contact/",
-      "status": 404,
-      "fallback": "https://www.advan.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.advan.co.jp/product/",
-      "status": 404,
-      "fallback": "https://www.advan.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.aica.co.jp/products/chemical/adhesive/floor/",
-      "status": 404,
-      "fallback": "https://www.aica.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.aica.co.jp/products/veneer/toilet/",
-      "status": 404,
-      "fallback": "https://www.aica.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.almic.co.jp/products/decorative/",
-      "status": 404,
-      "fallback": "https://www.almic.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.almic.co.jp/products/exterior/",
-      "status": 404,
-      "fallback": "https://www.almic.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.alpolic.com/japan/download/",
-      "status": 404,
-      "fallback": "https://www.alpolic.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.alpolic.com/japan/use/interior.html",
-      "status": 404,
-      "fallback": "https://www.alpolic.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.aronkasei.co.jp/kanzai/products/",
-      "status": 404,
-      "fallback": "https://www.aronkasei.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.bestlock.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.bestlock.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.bestlock.co.jp/company/",
-      "status": 404,
-      "fallback": "https://www.bestlock.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.bestlock.co.jp/contact/",
-      "status": 404,
-      "fallback": "https://www.bestlock.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.bestlock.co.jp/products/",
-      "status": 404,
-      "fallback": "https://www.bestlock.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.brigh-ton.co.jp/company",
-      "status": 404,
-      "fallback": "https://www.brigh-ton.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.brigh-ton.co.jp/huntington-wall",
-      "status": 404,
-      "fallback": "https://www.brigh-ton.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.cemedine.co.jp/product/category/floor-adhesive/",
-      "status": 404,
-      "fallback": "https://www.cemedine.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ceracore.net/ssl/contact/",
-      "status": 404,
-      "fallback": "https://www.ceracore.net",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.daidore.co.jp/products/",
-      "status": 404,
-      "fallback": "https://www.daidore.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.daiken.jp/buildingmaterials/interior/baseboard/",
-      "status": 404,
-      "fallback": "https://www.daiken.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.daiken.jp/buildingmaterials/underlay/",
-      "status": 404,
-      "fallback": "https://www.daiken.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.daiken.jp/products/kenzai/exterior/parts/",
-      "status": 404,
-      "fallback": "https://www.daiken.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.daiken.ne.jp/company/office/",
-      "status": 404,
-      "fallback": "https://www.daiken.ne.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.daiken.ne.jp/product/door/",
-      "status": 404,
-      "fallback": "https://www.daiken.ne.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.daikin.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.daikin.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.daikin.co.jp/products/",
-      "status": 404,
-      "fallback": "https://www.daikin.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.danto.co.jp/company/base/",
-      "status": 404,
-      "fallback": "https://www.danto.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.eidai.com/product/flooring/baseboard/",
-      "status": 404,
-      "fallback": "https://www.eidai.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fujisash.co.jp/hp/company/office/",
-      "status": 404,
-      "fallback": "https://www.fujisash.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fujisash.co.jp/hp/products/",
-      "status": 404,
-      "fallback": "https://www.fujisash.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fujita.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.fujita.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fujita.co.jp/products/pigeon-house/",
-      "status": 404,
-      "fallback": "https://www.fujita.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fukuvi.co.jp/product/category/floor-trim/",
-      "status": 404,
-      "fallback": "https://www.fukuvi.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fukuvi.co.jp/product/category/sound-insulation/",
-      "status": 404,
-      "fallback": "https://www.fukuvi.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fukuvi.co.jp/products/exterior_parts/",
-      "status": 404,
-      "fallback": "https://www.fukuvi.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fukuvi.co.jp/products/wall_materials/",
-      "status": 404,
-      "fallback": "https://www.fukuvi.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.hinodesuido.co.jp/contact/",
-      "status": 404,
-      "fallback": "https://www.hinodesuido.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.hinodesuido.co.jp/products/",
-      "status": 404,
-      "fallback": "https://www.hinodesuido.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.itoki.jp/products/partition/",
-      "status": 404,
-      "fallback": "https://www.itoki.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.jfe-kenzai.co.jp/products/galvalume/galvalume_external_wall/",
-      "status": 404,
-      "fallback": "https://www.jfe-kenzai.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.jo-zu-works.com/ssl/contact/",
-      "status": 404,
-      "fallback": "https://www.jo-zu-works.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.joto.com/product/floor-insulation/",
-      "status": 404,
-      "fallback": "https://www.joto.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.joto.com/product/floor-trim/",
-      "status": 404,
-      "fallback": "https://www.joto.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kamishima.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.kamishima.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kamishima.co.jp/company/office/",
-      "status": 404,
-      "fallback": "https://www.kamishima.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kamishima.co.jp/products/decorative/",
-      "status": 404,
-      "fallback": "https://www.kamishima.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kanpe.co.jp/company/outline.php",
-      "status": 404,
-      "fallback": "https://www.kanpe.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kanpe.co.jp/downloads/",
-      "status": 404,
-      "fallback": "https://www.kanpe.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kanpe.co.jp/products/search_product.php?c=12",
-      "status": 404,
-      "fallback": "https://www.kanpe.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kawashimaselkon.co.jp/curtain/",
-      "status": 404,
-      "fallback": "https://www.kawashimaselkon.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kmew.co.jp/products/handrail/",
-      "status": 404,
-      "fallback": "https://www.kmew.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kokensangyo.co.jp/product/masu/",
-      "status": 404,
-      "fallback": "https://www.kokensangyo.co.jp",
-      "fails": 1,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.komatsumatere.co.jp/greenbiz/category/ground/",
-      "status": 404,
-      "fallback": "https://www.komatsumatere.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kvk.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.kvk.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kyocera.co.jp/solar/contact/",
-      "status": 404,
-      "fallback": "https://www.kyocera.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kyocera.co.jp/solar/lineup/",
-      "status": 404,
-      "fallback": "https://www.kyocera.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.lixil.co.jp/lineup/carport/",
-      "status": 404,
-      "fallback": "https://www.lixil.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.lixil.co.jp/lineup/construction/exterior_wall/accessories/",
-      "status": 404,
-      "fallback": "https://www.lixil.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.lixil.co.jp/lineup/construction/exterior_wall/metal_siding/dannetsu_metal/",
-      "status": 404,
-      "fallback": "https://www.lixil.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.lixil.co.jp/lineup/garden/deck/",
-      "status": 404,
-      "fallback": "https://www.lixil.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.lixil.co.jp/lineup/postbox/",
-      "status": 404,
-      "fallback": "https://www.lixil.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.maezawa-k.co.jp/products/",
-      "status": 404,
-      "fallback": "https://www.maezawa-k.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.mazroc.co.jp/products/interior/baseboard/",
-      "status": 404,
-      "fallback": "https://www.mazroc.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.mitsubishielectric.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.mitsubishielectric.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.mitsubishielectric.co.jp/service/taiyo/catalog/",
-      "status": 404,
-      "fallback": "https://www.mitsubishielectric.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.mitsubishielectric.co.jp/service/taiyo/contact/",
-      "status": 404,
-      "fallback": "https://www.mitsubishielectric.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.mitsubishielectric.co.jp/service/taiyo/lineup/",
-      "status": 404,
-      "fallback": "https://www.mitsubishielectric.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.modric.co.jp/main/product/p-00.html",
-      "status": 404,
-      "fallback": "https://www.modric.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nagoya-mosaic.co.jp/contact/",
-      "status": 404,
-      "fallback": "https://www.nagoya-mosaic.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nagoya-mosaic.co.jp/product/",
-      "status": 404,
-      "fallback": "https://www.nagoya-mosaic.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nagoya-mosaic.com/products/series/s1074",
-      "status": 404,
-      "fallback": "https://www.nagoya-mosaic.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.naka-kogyo.co.jp/product/",
-      "status": 404,
-      "fallback": "https://www.naka-kogyo.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.naniwa-kinzoku.co.jp/cp.html",
-      "status": 404,
-      "fallback": "https://www.naniwa-kinzoku.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.naniwa-kinzoku.co.jp/pro1.html",
-      "status": 404,
-      "fallback": "https://www.naniwa-kinzoku.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.naniwa-kinzoku.co.jp/pro2.html",
-      "status": 404,
-      "fallback": "https://www.naniwa-kinzoku.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nasta.co.jp/products/apartment/",
-      "status": 404,
-      "fallback": "https://www.nasta.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nasta.co.jp/products/mailbox/",
-      "status": 404,
-      "fallback": "https://www.nasta.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nichi-bei.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.nichi-bei.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nichi-bei.co.jp/products/",
-      "status": 404,
-      "fallback": "https://www.nichi-bei.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nichiha.co.jp/component/parts/hafu-makuita/",
-      "status": 404,
-      "fallback": "https://www.nichiha.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nichiha.co.jp/wall/metal/lineup/",
-      "status": 404,
-      "fallback": "https://www.nichiha.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nikko-company.co.jp/products/",
-      "status": 404,
-      "fallback": "https://www.nikko-company.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nisshinkogyo.co.jp/products/",
-      "status": 404,
-      "fallback": "https://www.nisshinkogyo.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.noda-co.jp/products/baseboard/",
-      "status": 404,
-      "fallback": "https://www.noda-co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nomurakougei.co.jp/works/",
-      "status": 404,
-      "fallback": "https://www.nomurakougei.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.okamura.co.jp/product/partition/",
-      "status": 404,
-      "fallback": "https://www.okamura.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.okamura.co.jp/product/toilet/",
-      "status": 404,
-      "fallback": "https://www.okamura.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.owenscorning.jp/company/profile.html",
+      "url": "https://www.owenscorning.jp/contact/index.html",
       "status": 404,
       "fallback": "https://www.owenscorning.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.prairie.co.jp/archives/product_cat/cat17",
-      "status": 404,
-      "fallback": "https://www.prairie.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sanwa-ss.co.jp/professional/cad/login/members?url=https://www.sanwa-ss.co.jp/professional/cad/weight_shutter/fire_shutter/",
-      "status": 404,
-      "fallback": "https://www.sanwa-ss.co.jp",
       "fails": 1,
-      "since": "2026-12-14"
+      "since": "2026-12-15"
     },
     {
-      "url": "https://www.seiwasangyo.co.jp/products/",
+      "url": "https://www.owenscorning.jp/product/roofing/index.html",
       "status": 404,
-      "fallback": "https://www.seiwasangyo.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sekisui.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.sekisui.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sekisui.co.jp/company/office/",
-      "status": 404,
-      "fallback": "https://www.sekisui.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sekisui.co.jp/company/offices/",
-      "status": 404,
-      "fallback": "https://www.sekisui.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sekisui.co.jp/products/exterior/gutters/",
-      "status": 404,
-      "fallback": "https://www.sekisui.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sekisui.co.jp/products/exterior/gutters/catalog/",
-      "status": 404,
-      "fallback": "https://www.sekisui.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sekisui.co.jp/products/housing/sound-insulation/",
-      "status": 404,
-      "fallback": "https://www.sekisui.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sign-japan.com/html/product.html",
-      "status": 404,
-      "fallback": "https://www.sign-japan.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sincol.co.jp/products/carpet.html",
-      "status": 404,
-      "fallback": "https://www.sincol.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sincol.co.jp/products/curtain.html",
-      "status": 404,
-      "fallback": "https://www.sincol.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sincol.co.jp/products/fabric.html",
-      "status": 404,
-      "fallback": "https://www.sincol.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sincol.co.jp/products/wallcvr.html",
-      "status": 404,
-      "fallback": "https://www.sincol.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sk-kaken.co.jp/company/base/",
-      "status": 404,
-      "fallback": "https://www.sk-kaken.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.solar-frontier.com/jpn/company/office/",
-      "status": 404,
-      "fallback": "https://www.solar-frontier.com",
+      "fallback": "https://www.owenscorning.jp",
       "fails": 1,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.solar-frontier.com/jpn/residential/lineup/",
-      "status": 404,
-      "fallback": "https://www.solar-frontier.com",
-      "fails": 1,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sugatsune.co.jp/products/",
-      "status": 404,
-      "fallback": "https://www.sugatsune.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.taiheisangyo.jp/company/",
-      "status": 404,
-      "fallback": "https://www.taiheisangyo.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.takenaka-ss.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.takenaka-ss.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.takenaka-ss.co.jp/company/office/",
-      "status": 404,
-      "fallback": "https://www.takenaka-ss.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.takenaka-ss.co.jp/product/amadoi/",
-      "status": 404,
-      "fallback": "https://www.takenaka-ss.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.takiron-ci.co.jp/product/suidou/amadoi/",
-      "status": 404,
-      "fallback": "https://www.takiron-ci.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.tanakametal.co.jp/products/handrail/",
-      "status": 404,
-      "fallback": "https://www.tanakametal.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.tlt.co.jp/tlt/company/base/",
-      "status": 404,
-      "fallback": "https://www.tlt.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.toli.co.jp/digital_catalog/adhesive_index.html",
-      "status": 404,
-      "fallback": "https://www.toli.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.toli.co.jp/product/adhesive/",
-      "status": 404,
-      "fallback": "https://www.toli.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.toshin-grc.co.jp/business/exterior/lineup/light/",
-      "status": 404,
-      "fallback": "https://www.toshin-grc.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.toto.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.toto.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.toto.co.jp/contact/",
-      "status": 404,
-      "fallback": "https://www.toto.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.toto.co.jp/products/",
-      "status": 404,
-      "fallback": "https://www.toto.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.toto.co.jp/showroom/",
-      "status": 404,
-      "fallback": "https://www.toto.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.woodone.co.jp/contact/",
-      "status": 404,
-      "fallback": "https://www.woodone.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.woodone.co.jp/product/item/housing_cat/baseboard/",
-      "status": 404,
-      "fallback": "https://www.woodone.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.woodtec.co.jp/products/public/baseboard/",
-      "status": 404,
-      "fallback": "https://www.woodtec.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.yodoko.co.jp/company/network/",
-      "status": 404,
-      "fallback": "https://www.yodoko.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.yodoko.co.jp/info/catalog/",
-      "status": 404,
-      "fallback": "https://www.yodoko.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.yodoko.co.jp/products/exterior_wall/",
-      "status": 404,
-      "fallback": "https://www.yodoko.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www2.panasonic.biz/jp/contact/",
-      "status": 404,
-      "fallback": "https://www2.panasonic.biz",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www2.panasonic.biz/jp/solar/catalog/",
-      "status": 404,
-      "fallback": "https://www2.panasonic.biz",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www2.panasonic.biz/jp/solar/contact/",
-      "status": 404,
-      "fallback": "https://www2.panasonic.biz",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www2.panasonic.biz/jp/solar/lineup/",
-      "status": 404,
-      "fallback": "https://www2.panasonic.biz",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www2.panasonic.biz/jp/solar/showroom/",
-      "status": 404,
-      "fallback": "https://www2.panasonic.biz",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www2.panasonic.biz/sumai/exterior/gutters/",
-      "status": 404,
-      "fallback": "https://www2.panasonic.biz",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www2.panasonic.biz/sumai/exterior/gutters/catalog.html",
-      "status": 404,
-      "fallback": "https://www2.panasonic.biz",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www2.panasonic.biz/sumai/exterior/gutters/contact.html",
-      "status": 404,
-      "fallback": "https://www2.panasonic.biz",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www2.panasonic.biz/sumai/exterior/gutters/showroom.html",
-      "status": 404,
-      "fallback": "https://www2.panasonic.biz",
-      "fails": 3,
-      "since": "2026-12-14"
+      "since": "2026-12-15"
     }
   ],
   "unreachable": [
     {
       "url": "https://ecomate.am/?page_id=14",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://ecomate.am/?page_id=16",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://ecomate.am/?page_id=8",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://ecomate.am/home/?page_id=531",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://nipponnomado.jp/contact/",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://nipponnomado.jp/wp/showroom.html",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://nipponnomado.jp/wp/woodsash-item01.html",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
-      "url": "https://st.sankyo-tateyama.co.jp/inquiry/business/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
+      "url": "https://www.gs-takahashi.co.jp/airwash.html",
+      "reason": "timeout",
+      "fails": 1,
+      "since": "2026-12-15"
     },
     {
-      "url": "https://st.sankyo-tateyama.co.jp/service/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
+      "url": "https://www.gs-takahashi.co.jp/contact.html",
+      "reason": "timeout",
+      "fails": 1,
+      "since": "2026-12-15"
     },
     {
-      "url": "https://www.amadoi.or.jp/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
+      "url": "https://www.gs-takahashi.co.jp/original.html",
+      "reason": "timeout",
+      "fails": 1,
+      "since": "2026-12-15"
     },
     {
-      "url": "https://www.amadoi.or.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.amadoi.or.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.amadoi.or.jp/members/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.assist777.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.assist777.co.jp/product/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ateliertekhnika.com/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ateliertekhnika.com/company/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ateliertekhnika.com/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ateliertekhnika.com/products/pigeon-house/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ats-v.co.jp/catalog/view.html",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ats-v.co.jp/contact/index.html",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ats-v.co.jp/product/category/103.html",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ats-v.co.jp/sales/index.html",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.cyclochem.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.cyclochem.co.jp/company/office/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.cyclochem.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.cyclochem.co.jp/product/amadoi/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fukuchou.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fukuchou.jp/company/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fukuchou.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fukuchou.jp/products/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.hautec.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.hautec.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.hautec.co.jp/products/interior/baseboard/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.hautec.co.jp/showroom/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ig-kogyou.co.jp/company/locations/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ig-kogyou.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ig-kogyou.co.jp/info_material/document/cat_list/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.ig-kogyou.co.jp/products/galvarium/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.japan-kenzai.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.japan-kenzai.co.jp/company/office/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.japan-kenzai.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.japan-kenzai.co.jp/product/floor/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kawaguchi-giken.co.jp/company/office/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kawaguchi-giken.co.jp/products/handrail/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kenchiku-shizai.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kenchiku-shizai.co.jp/company/office/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kenchiku-shizai.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kenchiku-shizai.co.jp/pigeon/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kyowa-kb.co.jp/branch/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kyowa-kb.co.jp/form/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kyowa-kb.co.jp/products/seppan/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.kyowa-kb.co.jp/search/?query_word=&query_cat%5B%5D=seppan#search_result",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.maruichi-kokan.co.jp/amadoi/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.maruichi-kokan.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.maruichi-kokan.co.jp/company/office/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.maruichi-kokan.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
+      "url": "https://www.gs-takahashi.co.jp/outline.html",
+      "reason": "timeout",
+      "fails": 1,
+      "since": "2026-12-15"
     },
     {
       "url": "https://www.marutoku.co.jp/catalog/",
       "reason": "ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.marutoku.co.jp/company/",
       "reason": "ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.marutoku.co.jp/contact/",
       "reason": "ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.marutoku.co.jp/pigeon-house/",
       "reason": "ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nihon-protect.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nihon-protect.co.jp/company/office/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nihon-protect.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nihon-protect.co.jp/service/floor-coating/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.nisc-s.co.jp/catalog/",
       "reason": "ERR_SSL_PACKET_LENGTH_TOO_LONG",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.nisc-s.co.jp/company/base/",
       "reason": "ERR_SSL_PACKET_LENGTH_TOO_LONG",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.nisc-s.co.jp/contact/",
       "reason": "ERR_SSL_PACKET_LENGTH_TOO_LONG",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.nisc-s.co.jp/products/",
       "reason": "ERR_SSL_PACKET_LENGTH_TOO_LONG",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.okajimawood.co.jp/contact/",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.okajimawood.co.jp/corporate_info/",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.okajimawood.co.jp/products/kdpanel/",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.okajimawood.co.jp/products/ribpanel-louver/",
       "reason": "timeout",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.okuoka.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.okuoka.co.jp/company/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.okuoka.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.okuoka.co.jp/product/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.pacific-precon.co.jp/company/office/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.pacific-precon.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.pacific-precon.co.jp/products/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.paroi.jp/html/paroi/catalog.html",
       "reason": "CERT_HAS_EXPIRED",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.plusone-gutter.co.jp/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.plusone-gutter.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.plusone-gutter.co.jp/company/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.plusone-gutter.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.rfriken.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sanko-k.co.jp/company/office/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sanko-k.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sanko-k.co.jp/products/aluminum/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.sanko-k.co.jp/support/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.shin-nikkei.co.jp/company/office/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.shin-nikkei.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.shin-nikkei.co.jp/products/amadoi/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.shin-nikkei.co.jp/products/handrail/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.shin-nikkei.co.jp/support/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.sunsyo.co.jp/contact/",
-      "reason": "ECONNRESET",
-      "fails": 3,
+      "reason": "timeout",
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.sunsyo.co.jp/product/sun-edge/",
-      "reason": "ECONNRESET",
-      "fails": 3,
+      "reason": "timeout",
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.sunsyo.co.jp/profile/",
-      "reason": "ECONNRESET",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.system-art.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.system-art.co.jp/company/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.system-art.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.system-art.co.jp/products/trim/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.takemura-k.co.jp/company/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.takemura-k.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.takemura-k.co.jp/products/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.takemura-kinzoku.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.takemura-kinzoku.co.jp/company/access/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.takemura-kinzoku.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.takemura-kinzoku.co.jp/products/wall/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
+      "reason": "timeout",
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.tamari.co.jp/catalog/",
       "reason": "ERR_TLS_CERT_ALTNAME_INVALID",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.tamari.co.jp/company/",
       "reason": "ERR_TLS_CERT_ALTNAME_INVALID",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.tamari.co.jp/contact/",
       "reason": "ERR_TLS_CERT_ALTNAME_INVALID",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.tamari.co.jp/products/floor-trim/",
       "reason": "ERR_TLS_CERT_ALTNAME_INVALID",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.tendo-mokko.co.jp/",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.tendo-mokko.co.jp/catalog/",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.tendo-mokko.co.jp/contact/inquiry/",
       "reason": "timeout",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.tendo-mokko.co.jp/office/",
       "reason": "timeout",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.toshiba-energy.com/company/office.htm",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.toshiba-energy.com/renewable-energy/solar-pv/catalog.htm",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.toshiba-energy.com/renewable-energy/solar-pv/contact.htm",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.toshiba-energy.com/renewable-energy/solar-pv/lineup.htm",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.urethane-kogyo.co.jp/catalog/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.urethane-kogyo.co.jp/company/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.urethane-kogyo.co.jp/contact/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.urethane-kogyo.co.jp/products/floor-coating/",
-      "reason": "ENOTFOUND",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.y-y-k.co.jp/about/branch/",
       "reason": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.y-y-k.co.jp/products_use/",
       "reason": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.y-y-k.co.jp/support/db_catalog/",
       "reason": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.y-y-k.co.jp/support/inquiry_step1/",
       "reason": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www2.teijin-frontier.com/company/office/",
       "reason": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     }
   ],
@@ -1979,193 +270,181 @@
     {
       "url": "https://appsp.st-grp.co.jp/",
       "status": 503,
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://cleanup.jp/support/contact/",
       "status": 500,
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://threetack.com/outline",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://threetack.com/product/inspection-door",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.3mcompany.jp/3M/ja_JP/architectural-design-jp/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.3mcompany.jp/3M/ja_JP/architectural-design-jp/support/contact-us/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.3mcompany.jp/3M/ja_JP/company-jp/about-3m/resources/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.excelshanon.co.jp/catalog/",
       "status": 503,
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.excelshanon.co.jp/company/outline.html",
       "status": 503,
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.excelshanon.co.jp/contact/",
       "status": 503,
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.excelshanon.co.jp/product/",
       "status": 503,
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.hafele.co.jp/ja/company/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.hafele.co.jp/ja/contact/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.hafele.co.jp/ja/products/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.isover.co.jp/aboutus/offices",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.isover.co.jp/documentation",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.isover.co.jp/inquiry",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.isover.co.jp/products/ecophon",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.miratap.co.jp/shop/app/customer/inquiry/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.miratap.co.jp/shop/app/pages/catalog/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.miratap.co.jp/shop/c/C007_11/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.miratap.co.jp/shop/c/C007_14/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.miratap.co.jp/shop/c/C007/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.miratap.co.jp/shop/showroom/",
       "status": 403,
-      "fails": 1,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.owenscorning.jp/contact/index.html",
-      "status": 502,
-      "fails": 1,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.owenscorning.jp/product/roofing/index.html",
-      "status": 502,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.seiki.gr.jp/form/trade/form.php",
       "status": 503,
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.seiki.gr.jp/pro/download/",
       "status": 503,
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.seiki.gr.jp/products/screen/rakumado/",
       "status": 503,
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.seiki.gr.jp/showroom.html",
       "status": 503,
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-14"
     },
     {
       "url": "https://www.sk-kaken.co.jp/products/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     },
     {
       "url": "https://www2.panasonic.biz/jp/company/",
       "status": 403,
-      "fails": 1,
+      "fails": 2,
       "since": "2026-12-14"
     }
   ],
@@ -2293,27 +572,10 @@
   ],
   "changes": {
     "newlyBroken": [
-      "http://www.orimeta.co.jp/company.html",
-      "http://www.orimeta.co.jp/contact.html",
-      "http://www.orimeta.co.jp/product.html",
-      "https://www.kansai.co.jp/company/base/",
-      "https://www.kansai.co.jp/contact/",
-      "https://www.koizumi-lt.co.jp/catalog/",
-      "https://www.koizumi-lt.co.jp/contact/",
-      "https://www.kokensangyo.co.jp/product/masu/",
-      "https://www.sanwa-ss.co.jp/professional/cad/login/members?url=https://www.sanwa-ss.co.jp/professional/cad/weight_shutter/fire_shutter/",
-      "https://www.solar-frontier.com/jpn/company/office/",
-      "https://www.solar-frontier.com/jpn/residential/catalog/",
-      "https://www.solar-frontier.com/jpn/residential/contact/",
-      "https://www.solar-frontier.com/jpn/residential/lineup/",
-      "https://www.sowa-chem.co.jp/contact/index.html"
+      "https://www.owenscorning.jp/contact/index.html",
+      "https://www.owenscorning.jp/product/roofing/index.html"
     ],
-    "recovered": [
-      "https://www.morison.co.jp/business/company/office/",
-      "https://www.morison.co.jp/business/products/",
-      "https://www.sekistone.com/products/cad/"
-    ],
-    "removed": 0
-  },
-  "prunedAt": "2026-12-15"
+    "recovered": [],
+    "removed": 169
+  }
 }

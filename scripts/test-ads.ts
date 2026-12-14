@@ -2,7 +2,7 @@
 //   node --import ./scripts/lib/register-ts.mjs scripts/test-ads.ts
 import { effectiveStatus, isLive, lintAds, matches, pickAds, type Ad } from '../src/lib/ads.ts';
 import { createImpression, createViewTimer, VIEWABLE_MS, type AdViewEvent } from '../src/lib/adView.ts';
-import { AD_REF_TTL_MS, NAV_VIA_TTL_MS, resolveVia } from '../src/lib/adAttribution.ts';
+import { AD_REF_TTL_MS, NAV_VIA_TTL_MS, actionVia, resolveVia } from '../src/lib/adAttribution.ts';
 import { cleanParams, counterKey, isTrackEvent, isUntrackedPath, parseCounterKey, screenIdOf } from '../src/lib/trackSpec.ts';
 import { ADS } from '../src/data/ads.ts';
 import { SAMPLE_ADS } from '../src/data/adSamples.ts';
@@ -114,7 +114,7 @@ function clock() {
   check('戻ってきて連続 1 秒で数える', n, 1);
 }
 
-/* クリックの数え方:クリック率が 100% を超えない(2026-12-14 の追加レビュー。以前は視認表示 1 回・クリック延べで割っていた) */
+/* クリックの数え方:クリック率が 100% を超えない。視認前に押されただけの表示は率に入れない */
 {
   const run = (steps: ('view' | 'click')[]) => {
     const n: Record<AdViewEvent, number> = { ad_viewable: 0, ad_click: 0, ad_viewed_click: 0, ad_early_click: 0 };
@@ -122,40 +122,68 @@ function clock() {
     for (const st of steps) (st === 'view' ? imp.viewable : imp.click)();
     return n;
   };
-  check('視認表示のあと 3 回押す → 視認表示 1・クリックされた視認表示 1・延べ 3', run(['view', 'click', 'click', 'click']), { ad_viewable: 1, ad_click: 3, ad_viewed_click: 1, ad_early_click: 0 });
-  check('視認表示だけ(押されない)', run(['view']), { ad_viewable: 1, ad_click: 0, ad_viewed_click: 0, ad_early_click: 0 });
+  check('視認 → クリック 3 回: 視認 1・クリックされた視認 1・延べ 3', run(['view', 'click', 'click', 'click']), { ad_viewable: 1, ad_click: 3, ad_viewed_click: 1, ad_early_click: 0 });
+  check('視認だけ(押されない)', run(['view']), { ad_viewable: 1, ad_click: 0, ad_viewed_click: 0, ad_early_click: 0 });
   check('視認前に 2 回押して移動 → 率の分子にも分母にも入らない', run(['click', 'click']), { ad_viewable: 0, ad_click: 2, ad_viewed_click: 0, ad_early_click: 1 });
-  check('視認前に押し、あとで視認表示になった → 視認前 1、クリックされた視認表示 1', run(['click', 'view', 'click']), { ad_viewable: 1, ad_click: 2, ad_viewed_click: 1, ad_early_click: 1 });
+  // 2026-12-15 の再監査: 以前は「視認前に押し、あとで視認になっただけ」でも、クリックされた視認表示に数えていた
+  check('視認前クリック → 視認 → 操作なし: 視認 1・クリックされた視認 0・視認前 1', run(['click', 'view']), { ad_viewable: 1, ad_click: 1, ad_viewed_click: 0, ad_early_click: 1 });
+  check('視認前クリック → 視認 → 再クリック: 視認 1・クリックされた視認 1・視認前 1・延べ 2', run(['click', 'view', 'click']), { ad_viewable: 1, ad_click: 2, ad_viewed_click: 1, ad_early_click: 1 });
   check('視認表示の通知が重なっても 1 回', run(['view', 'view', 'click', 'view']), { ad_viewable: 1, ad_click: 1, ad_viewed_click: 1, ad_early_click: 0 });
-  // どんな順番でも、クリックされた視認表示 ≦ 視認表示(= クリック率は 100% 以下)
-  let over = 0;
-  for (let seed = 0; seed < 400; seed++) {
+  // どんな順番でも、クリックされた視認表示 ≦ 視認表示。クリックされた視認表示があるなら、視認のあとに必ずクリックがある
+  let wrong = 0;
+  for (let seed = 0; seed < 600; seed++) {
     let x = seed * 2654435761 + 1;
     const steps = Array.from({ length: (seed % 9) + 1 }, () => ((x = (x * 1103515245 + 12345) >>> 0) % 3 === 0 ? 'view' : 'click')) as ('view' | 'click')[];
     const n = run(steps);
-    if (n.ad_viewed_click > n.ad_viewable || n.ad_viewable > 1 || n.ad_viewed_click > 1 || n.ad_early_click > 1) over++;
+    const firstView = steps.indexOf('view');
+    const clickAfterView = firstView >= 0 && steps.slice(firstView + 1).includes('click');
+    const clickBeforeView = (firstView < 0 ? steps : steps.slice(0, firstView)).includes('click');
+    if (n.ad_viewed_click !== (clickAfterView ? 1 : 0) || n.ad_early_click !== (clickBeforeView ? 1 : 0) || n.ad_viewed_click > n.ad_viewable || n.ad_click !== steps.filter((x2) => x2 === 'click').length) wrong++;
   }
-  check('400 通りの順番で、クリックされた視認表示が視認表示を超えない', over, 0);
+  check('600 通りの順番で、数え方の定義どおり', wrong, 0);
 }
 
-/* 製品ページへ来た経路:広告の成果と、広告と関係のない閲覧を分ける */
+/* 製品ページへ来た経路:広告の成果と、広告と関係のない閲覧・広告に触れたあとの再訪を分ける */
 {
   const T = 1_800_000_000_000;
+  const MIN = 60_000;
   const base = { product: 'p-1', path: '/products/p-1/', adRef: null, navRef: null, referrer: '', host: 'yaneyuka.com', now: T };
-  const ad = { ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - 60_000 };
-  check('広告を押して来た', resolveVia({ ...base, adRef: ad, referrer: 'https://yaneyuka.com/exterior-wall/alc/' }), { via: 'ad', ad: 'ad-1', campaign: 'cp-1' });
+  const ad = { ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - 12_000, used: false };
+  const used = { ...ad, used: true };
+  const own = 'https://yaneyuka.com/exterior-wall/alc/';
+  check('広告を押して、そのまま来た', resolveVia({ ...base, adRef: ad, referrer: own }), { via: 'ad', ad: 'ad-1', campaign: 'cp-1', adAt: T - 12_000 });
+  check('別のタブで開いた(中クリック)。参照元が無くても、押した直後の最初の閲覧は広告から', resolveVia({ ...base, adRef: ad }).via, 'ad');
   check('検索エンジンから(広告は押していない)', resolveVia({ ...base, referrer: 'https://www.google.co.jp/' }), { via: 'search' });
-  check('Yahoo から', resolveVia({ ...base, referrer: 'https://search.yahoo.co.jp/search?p=x' }).via, 'search');
-  check('サイト内検索の結果から', resolveVia({ ...base, navRef: { path: '/products/p-1/', t: T - 3000 }, referrer: 'https://yaneyuka.com/' }), { via: 'site-search' });
-  check('サイト内のほかのページから', resolveVia({ ...base, referrer: 'https://yaneyuka.com/exterior-wall/alc/' }), { via: 'internal' });
-  check('参照元なし(ブックマーク・URL を直接)', resolveVia(base), { via: 'direct' });
+  check('サイト内検索の結果から', resolveVia({ ...base, navRef: { path: '/products/p-1/', t: T - 3000 }, referrer: own }), { via: 'site-search' });
+  check('サイト内のほかのページから', resolveVia({ ...base, referrer: own }), { via: 'internal' });
+  check('参照元なし', resolveVia(base), { via: 'direct' });
   check('ほかのサイトから', resolveVia({ ...base, referrer: 'https://example.com/blog/' }), { via: 'other' });
-  check('別の製品の広告を押したあとで、この製品を検索から開いた → 広告経由にしない', resolveVia({ ...base, adRef: { ...ad, product: 'p-2' }, referrer: 'https://www.google.com/' }), { via: 'search' });
-  check('広告を押してから 30 分を過ぎた → 広告経由にしない', resolveVia({ ...base, adRef: { ...ad, t: T - AD_REF_TTL_MS - 1 }, referrer: 'https://yaneyuka.com/' }), { via: 'internal' });
+  // 2026-12-15 の再監査: 広告に触れたあとの別の入口は、新しい入口を優先する(以前は 30 分以内なら全部「広告から」)
+  check('広告のあと、サイト内検索で同じ製品を探し直した → サイト内検索', resolveVia({ ...base, adRef: used, navRef: { path: '/products/p-1/', t: T - 2000 }, referrer: own }), { via: 'site-search' });
+  check('広告のあと 30 分以内に、Google から同じ製品に来た → 検索エンジン', resolveVia({ ...base, adRef: used, referrer: 'https://www.google.com/' }), { via: 'search' });
+  check('広告のあと、再読み込み → 広告に触れたあとの再訪(成果に入れない)', resolveVia({ ...base, adRef: used, referrer: own, navType: 'reload' }).via, 'post-ad');
+  check('広告のあと、戻る / 進むで開き直した → 再訪', resolveVia({ ...base, adRef: used, referrer: own, navType: 'back_forward' }).via, 'post-ad');
+  check('広告のあと、URL を直接入れて開いた → 再訪', resolveVia({ ...base, adRef: used }).via, 'post-ad');
+  check('広告のあと、サイト内のリンクでもう一度開いた → 再訪', resolveVia({ ...base, adRef: used, referrer: own }), { via: 'post-ad', ad: 'ad-1', campaign: 'cp-1', adAt: T - 12_000 });
+  check('広告のクリック 1 回につき、広告からの閲覧は 1 回(2 回目は再訪)', [resolveVia({ ...base, adRef: ad, referrer: own }).via, resolveVia({ ...base, adRef: used, referrer: own }).via], ['ad', 'post-ad']);
+  check('押した直後でも、再読み込みで開いた閲覧は広告からにしない', resolveVia({ ...base, adRef: ad, referrer: own, navType: 'reload' }).via, 'post-ad');
+  check('別の製品の広告を押したあとで、この製品を検索から開いた', resolveVia({ ...base, adRef: { ...ad, product: 'p-2' }, referrer: 'https://www.google.com/' }), { via: 'search' });
+  check('別の製品の広告の印は、この製品の閲覧に使わない', resolveVia({ ...base, adRef: { ...ad, product: 'p-2' }, referrer: own }), { via: 'internal' });
+  check('広告を押してから 30 分を過ぎて開いた → 広告と関係のない閲覧', resolveVia({ ...base, adRef: { ...ad, t: T - AD_REF_TTL_MS - 1 }, referrer: own }), { via: 'internal' });
   check('時刻が先の印(端末の時計のずれ・細工)は使わない', resolveVia({ ...base, adRef: { ...ad, t: T + 1000 } }), { via: 'direct' });
-  check('サイト内検索の印は、開いた行き先のページでだけ使う', resolveVia({ ...base, navRef: { path: '/exterior-wall/alc/', t: T - 3000 }, referrer: 'https://yaneyuka.com/exterior-wall/alc/' }), { via: 'internal' });
-  check('サイト内検索の印は 5 分まで', resolveVia({ ...base, navRef: { path: '/products/p-1/', t: T - NAV_VIA_TTL_MS - 1 }, referrer: 'https://yaneyuka.com/' }), { via: 'internal' });
-  check('経路は決まった値だけが集計に通る', [cleanParams({ via: 'ad' }), cleanParams({ via: 'taro@example.jp' })], [{ via: 'ad' }, {}]);
+  check('サイト内検索の印は、開いた行き先のページでだけ使う', resolveVia({ ...base, navRef: { path: '/exterior-wall/alc/', t: T - 3000 }, referrer: own }), { via: 'internal' });
+  check('サイト内検索の印は 5 分まで', resolveVia({ ...base, navRef: { path: '/products/p-1/', t: T - NAV_VIA_TTL_MS - 1 }, referrer: own }), { via: 'internal' });
+
+  // 資料を開いた時点の経路(ページを開いたときの経路を使い続けない)
+  const clickAt = T;
+  const view = resolveVia({ ...base, adRef: { ...ad, t: clickAt }, referrer: own, now: clickAt + 12_000 }); // 広告を押して 12 秒後に製品ページ
+  const at = (sec: number) => actionVia(view, clickAt + sec * 1000).via;
+  check('再監査の再現: 広告から 12 秒後に製品ページ、1900 秒後にカタログ → 広告の成果にしない', [view.via, at(1900)], ['ad', 'post-ad']);
+  check('資料の期限: 29 分 59 秒 = 広告 / ちょうど 30 分 = 広告 / 30 分 1 秒 = 対象外', [at(29 * 60 + 59), at(30 * 60), at(30 * 60 + 1)], ['ad', 'ad', 'post-ad']);
+  check('期限後の操作にも、どの広告に触れたかは残す(別の行で報告するため)', actionVia(view, clickAt + 40 * MIN), { via: 'post-ad', ad: 'ad-1', campaign: 'cp-1', adAt: clickAt });
+  check('検索から来たページでの資料は、いつ開いても検索', actionVia({ via: 'search' }, T + 90 * MIN), { via: 'search' });
+  check('再訪のページでの資料は再訪', actionVia({ via: 'post-ad', ad: 'ad-1', campaign: 'cp-1', adAt: T }, T + 1000).via, 'post-ad');
+  check('経路は決まった値だけが集計に通る', [cleanParams({ via: 'ad' }), cleanParams({ via: 'post-ad' }), cleanParams({ via: 'taro@example.jp' })], [{ via: 'ad' }, { via: 'post-ad' }, {}]);
   check('集計のキーに経路と企画が入る', counterKey('product_view', { product: 'p-1', via: 'ad', ad: 'ad-1', campaign: 'cp-1' }), 'product_view|ad=ad-1|campaign=cp-1|product=p-1|via=ad');
 }
 

@@ -125,7 +125,7 @@ const MakerRows: React.FC<MakerRowsProps> = ({ category, page, group = '', empty
           メーカー
         </span>
         {slots.map((slot) => (
-          <span key={slot.key} className="yy-mk__cell" role="columnheader">
+          <span key={slot.key} className="yy-mk__cell" role="columnheader" data-col={slot.key}>
             {slot.short}
           </span>
         ))}

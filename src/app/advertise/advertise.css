@@ -168,3 +168,30 @@
   .yy-adv-faq details p { padding-right: 0; }
   .yy-adv-hero__photo figcaption { flex-direction: column; gap: 2px; }
 }
+
+/* 見出しは文節ごとに折り返す */
+.yy-adv-hero h1 span { display: inline-block; }
+.yy-adv-hero__docs { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 10px; font-size: 13.5px; }
+.yy-adv-hero__docs a { text-decoration: underline; text-underline-offset: 3px; }
+/* ページ内の目次(860px 以下) */
+.yy-adv-toc { display: none; }
+/* ページ途中の相談導線 */
+.yy-adv-midcta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 28px 0 0; padding: 16px 0; border-top: 1px solid var(--adv-rule); border-bottom: 1px solid var(--adv-line); }
+.yy-adv-midcta span { font-family: var(--yy-serif); font-size: 16px; }
+.yy-adv-wrapcta .yy-adv-midcta { margin-top: 8px; }
+@media (max-width: 860px) {
+  .yy-adv-toc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 0 18px; border-top: 1px solid var(--adv-line); border-bottom: 1px solid var(--adv-rule); }
+  .yy-adv-toc a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 2px; border-left: 1px solid var(--adv-line); font-size: 12.5px; text-align: center; color: var(--adv-ink) !important; text-decoration: none; white-space: nowrap; }
+  .yy-adv-toc a:first-child { border-left: 0; }
+  .yy-adv-toc a.is-main { background: #17362e; color: #fff !important; border-left-color: #17362e; }
+  .yy-adv-h3 { scroll-margin-top: 12px; }
+}
+@media (max-width: 640px) {
+  .yy-adv-midcta { flex-direction: column; align-items: stretch; }
+}
+/* 見本(架空の数値)であることを、紙面のどこを切り取っても分かるようにする */
+.yy-mkit__sample { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border: 1px solid #8a2c1c; color: #8a2c1c; font-size: 12px; letter-spacing: 0.08em; }
+.yy-mkit__table td.num, .yy-mkit__table th.num { text-align: right; padding-right: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.yy-mkit__table tr.is-main td, .yy-mkit__table tr.is-main th { background: #eef3f0; }
+.yy-mkit__table--tight th, .yy-mkit__table--tight td { padding: 5px 8px 5px 0; }
+.yy-mkit__table--tight tbody th { width: 24%; }

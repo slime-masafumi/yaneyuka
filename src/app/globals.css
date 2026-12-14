@@ -2220,9 +2220,11 @@ nav {
 .yy-matbody { grid-area: body; min-width: 0; }
 .yy-matpage__side { grid-area: side; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .yy-matpage__news { grid-area: news; min-width: 0; }
-/* 1280px 未満: メーカーの表を最優先。協賛枠・お知らせ・案件とツールは表の下へ(2026-12。以前は協賛の見本画像が表より先に出て、
+/* 1366px 未満: メーカーの表を最優先。協賛枠・お知らせ・案件とツールは表の下へ(2026-12。以前は協賛の見本画像が表より先に出て、
    スマホと 768px では最初の画面にメーカーが 1 社も見えなかった) */
-@media (max-width: 1279px) {
+/* 1366px 未満は 1 列(2026-12-15)。1280px では 3 列にすると中央が 560px ほどしか無く、資料が 6 列ある表(金属屋根・アルミサッシなど)で
+   行末の「訂正」が表の外へはみ出していた */
+@media (max-width: 1365px) {
   .yy-matpage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "body" "spon" "news" "side"; }
   .yy-matpage__spon { position: static; }
   .yy-matpage__side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
