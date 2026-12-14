@@ -59,7 +59,8 @@ function flush() {
     sink.push(...events);
     return;
   }
-  if (location.hostname !== 'yaneyuka.com') return;
+  // 本番のドメイン以外(localhost・プレビュー)からは送らない。エミュレーターでの確認(npm run dev:emu)のときだけ、エミュレーターの DB へ送る
+  if (location.hostname !== 'yaneyuka.com' && process.env.NEXT_PUBLIC_USE_EMULATORS !== '1') return;
   const body = JSON.stringify({ events });
   try {
     if (navigator.sendBeacon?.('/api/track/', new Blob([body], { type: 'application/json' }))) return;

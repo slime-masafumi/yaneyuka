@@ -103,3 +103,12 @@
 .yy-cond__notes { margin: 0; font-size: 10.5px; line-height: 1.7; color: var(--yy-t3); }
 .yy-cond__tbl th + th, .yy-cond__tbl td + td { padding-left: 8px; white-space: nowrap; }
 .yy-cond__tbl td:first-child { padding-right: 4px; }
+
+/* 狭い画面(〜479px): 室内・屋外の条件の行(温度 + 湿度 + 判定の点)が 1 行に収まらず、
+   ページ全体が横にはみ出していた(360px 幅で文書幅 385px。2026-12)。値の側を 2 段に折り返す。
+   計算の中身は変えていない(並べ方だけ)。 */
+@media (max-width: 479px) {
+  .yy-cond .yy-kv { height: auto; min-height: 26px; align-items: flex-start; padding: 2px 0; }
+  .yy-cond .yy-kv__v { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; white-space: normal; }
+  .yy-cond .yy-kv .yy-leader { display: none; }
+}

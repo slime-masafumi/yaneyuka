@@ -98,6 +98,10 @@ function buildCrumbs(
   if (/^\/lookup\/zone\/[^/]+$/.test(path)) {
     return [home, { label: '建築の調べもの', href: '/lookup/' }, { label: '用途地域', href: '/lookup/zone/' }, { label: '解説' }];
   }
+  // 製品紹介 /products/{slug}/。/products/ という一覧のページは無いので、建材の索引へ戻す(URL の slug を名前として出さない)
+  if (/^\/products\/[^/]+$/.test(path)) {
+    return [home, { label: '建材', href: '/materials/' }, { label: '製品紹介' }];
+  }
   if (/^\/lookup\/post\/[^/]+$/.test(path)) {
     return [home, { label: '建築の調べもの', href: '/lookup/' }, { label: '設計情報', href: '/lookup/' }, { label: '記事' }];
   }

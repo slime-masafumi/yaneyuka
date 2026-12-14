@@ -17,6 +17,7 @@ const only = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7).
 const UA = 'Mozilla/5.0 (compatible; yaneyuka-linkcheck/2.0; +https://yaneyuka.com/about/)';
 const HEADERS = { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8', 'Accept-Language': 'ja,en;q=0.5' };
 const GAP = 800;
+const deep = process.argv.includes('--deep');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** 資料の種類ごとの、リンクの文字・URL・ページの題に出る語 */
@@ -109,7 +110,16 @@ async function worker() {
       results.push(rec);
       continue;
     }
-    const links = anchors(top.body, top.url);
+    let links = anchors(top.body, top.url);
+    // トップに無ければ、サイトマップのページ(トップから張られているもの)のリンクも見る
+    if (deep) {
+      const map = links.find((l) => /サイトマップ|sitemap/i.test(l.text));
+      if (map) {
+        await sleep(GAP);
+        const page = await get(map.href);
+        if (page.status === 200) links = [...links, ...anchors(page.body, page.url)];
+      }
+    }
     let budget = 11;
     for (const [slot, urls] of j.slots) {
       const spec = SLOT[slot];

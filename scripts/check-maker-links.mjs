@@ -1,6 +1,7 @@
 // 建材メーカーの外部リンクを全件チェックし、結果を JSON に書き出す。
 //   ローカル: npm run check:links          (全件)
 //             npm run check:links -- --only=ykkap.co.jp,clion.co.jp   (ホストを絞って確かめる。結果は書かない)
+//             npm run check:links -- --prune   (通信なし。直してデータから消えたリンクを結果から外す)
 //   自動   : .github/workflows/check-maker-links.yml が週1回実行
 //
 // 出力: src/data/broken-maker-links.json
@@ -121,7 +122,23 @@ async function check(url, timeoutMs = TIMEOUT_MS) {
   }
 }
 
+/** --prune: 通信せずに、makers.json から無くなったリンク(直したもの)を結果から外して件数を合わせる */
+function prune() {
+  const urls = new Set(collectUrls());
+  const report = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
+  const before = report.broken.length;
+  for (const k of ['broken', 'unreachable', 'error', 'redirectedToTop']) report[k] = (report[k] || []).filter((e) => urls.has(e.url));
+  report.checked = urls.size;
+  report.summary = { broken: report.broken.length, unreachable: report.unreachable.length, error: report.error.length, redirectedToTop: report.redirectedToTop.length };
+  // 直して入れ替えたリンクは、入れるときに開けることを確かめてある(scripts/apply-maker-link-fixes.mjs)
+  report.summary = { ok: urls.size - report.broken.length - report.unreachable.length - report.error.length, ...report.summary };
+  report.prunedAt = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+  fs.writeFileSync(OUT_FILE, JSON.stringify(report, null, 2) + '\n');
+  console.log(`404 / 410: ${before} → ${report.broken.length}(データから消えた ${before - report.broken.length} 件を外しました)`);
+}
+
 async function run() {
+  if (process.argv.includes('--prune')) return prune();
   let urls = collectUrls();
   if (only.length) urls = urls.filter((u) => only.some((h) => hostOf(u).endsWith(h)));
   console.log(`対象URL: ${urls.length} 件`);
