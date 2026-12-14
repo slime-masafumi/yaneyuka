@@ -75,7 +75,7 @@ const Competitions: React.FC<CompetitionsProps> = ({ onNavigateToRegistration })
           <>
             <Stat n={open.length} label="件 募集中" />
             <Stat n={TABS.length - 1} label="分類" />
-            <a href="/register" className="yy-stat" style={{ textDecoration: 'none' }}>
+            <a href="/advertise/" className="yy-stat" style={{ textDecoration: 'none' }}>
               掲載希望はコチラ ↗
             </a>
           </>

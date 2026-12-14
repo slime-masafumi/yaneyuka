@@ -1,0 +1,20 @@
+/* 1024px 未満の上部:ロゴ / 検索 / メニュー */
+.yy-mhead { position: relative; z-index: 2147483646; background: var(--yy-rail); color: #fff; }
+.yy-mhead__bar { display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 6px 0 14px; padding-top: env(safe-area-inset-top, 0); box-sizing: content-box; }
+.yy-mhead__logo { margin-right: auto; display: inline-flex; align-items: center; min-height: 44px; font-family: var(--yy-serif); font-size: 21px; letter-spacing: 0.02em; color: #fff !important; text-decoration: none; }
+.yy-mhead__btn { display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; background: none; color: #fff; font-size: 13px; cursor: pointer; }
+.yy-mhead__btn svg { width: 18px; height: 18px; color: var(--yy-acc); }
+.yy-mhead__btn[aria-expanded='true'] { background: rgba(255, 255, 255, 0.12); }
+.yy-mhead a:focus-visible, .yy-mhead button:focus-visible { outline: 2px solid var(--yy-acc); outline-offset: -2px; }
+.yy-mhead__search { padding: 8px 10px 12px; background: var(--yy-rail); }
+.yy-mhead__search[hidden], .yy-mhead__menu[hidden] { display: none; }
+.yy-mhead__search .yy-ss__examples span, .yy-mhead__search .yy-ss__examples button { color: var(--yy-deep-t); }
+.yy-mhead__menu { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 48px - 40px); overflow-y: auto; overscroll-behavior: contain; padding: 6px 14px 18px; background: var(--yy-rail); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35); }
+.yy-mhead__menu ul { margin: 0; padding: 0; list-style: none; }
+.yy-mhead__main li a { display: flex; align-items: baseline; gap: 12px; min-height: 50px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16); color: #fff; text-decoration: none; }
+.yy-mhead__main b { font-family: var(--yy-serif); font-size: 17px; font-weight: 500; }
+.yy-mhead__main span { margin-left: auto; font-size: 12px; color: var(--yy-deep-t); }
+.yy-mhead__sub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; padding-top: 8px !important; }
+.yy-mhead__sub a { display: flex; align-items: center; min-height: 44px; font-size: 13.5px; color: #e9f1ee; text-decoration: none; }
+.yy-mhead__foot { margin-top: 8px !important; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.yy-mhead__foot a, .yy-mhead__foot button { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--yy-deep-t); text-decoration: none; text-align: left; cursor: pointer; }

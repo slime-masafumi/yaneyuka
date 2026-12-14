@@ -516,6 +516,32 @@ await check('新しい人: 入った部屋を読める', 'allow', () => getDoc(d
 await check('新しい人: 招待は消せない（作った人だけ）', 'deny', () => deleteDoc(doc(db, 'chatInvites', TOK)));
 await as('inv-a@example.com');
 await check('A: 自分の招待を取り消す', 'allow', () => deleteDoc(doc(db, 'chatInvites', TOK)));
+console.log('--- お問い合わせの受付記録・利用状況の合計（2026-12） ---');
+{
+  // サーバー(Admin SDK)が書いた記録を置く。エミュレーターの owner トークンはルールを通さない
+  const seed = (path, fields) => fetch(`http://127.0.0.1:8080/v1/projects/testsite-7f2a6/databases/(default)/documents/${path}`, { method: 'PATCH', headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) });
+  await seed('contactInbox/inbox-1', { receiptId: { stringValue: 'YY-20261214-TEST01' }, kind: { stringValue: 'advertise' }, status: { stringValue: 'notification_failed' }, fields: { mapValue: { fields: { email: { stringValue: 'someone@example.com' }, message: { stringValue: '相談の本文' } } } } });
+  await seed('site_events_daily/2026-12-14', { ev: { mapValue: { fields: { ad_click: { integerValue: '3' } } } } });
+  await signOut(auth);
+  await check('未ログイン: 受付記録を読めない', 'deny', () => getDoc(doc(db, 'contactInbox', 'inbox-1')));
+  await check('未ログイン: 受付記録を一覧できない', 'deny', () => getDocs(collection(db, 'contactInbox')));
+  await check('未ログイン: 受付記録を直接作れない(API を通す)', 'deny', () => setDoc(doc(db, 'contactInbox', 'forged'), { kind: 'advertise', status: 'received' }));
+  await check('未ログイン: 利用状況の合計を読めない', 'deny', () => getDoc(doc(db, 'site_events_daily', '2026-12-14')));
+  await check('未ログイン: 利用状況の合計を書けない', 'deny', () => setDoc(doc(db, 'site_events_daily', '2026-12-14'), { ev: { ad_click: 9999 } }));
+  await as('mallory@example.com');
+  await check('一般の会員: 受付記録を読めない', 'deny', () => getDoc(doc(db, 'contactInbox', 'inbox-1')));
+  await check('一般の会員: 受付記録を書き換えられない', 'deny', () => updateDoc(doc(db, 'contactInbox', 'inbox-1'), { status: 'closed' }));
+  await check('一般の会員: 受付記録を消せない', 'deny', () => deleteDoc(doc(db, 'contactInbox', 'inbox-1')));
+  await check('一般の会員: 利用状況の合計(他社の成果)を読めない', 'deny', () => getDocs(collection(db, 'site_events_daily')));
+  await as('slime-a@outlook.com');
+  await check('管理者: 受付記録を読める', 'allow', () => getDoc(doc(db, 'contactInbox', 'inbox-1')));
+  await check('管理者: 対応の状態を変えられる', 'allow', () => updateDoc(doc(db, 'contactInbox', 'inbox-1'), { status: 'closed', updatedAt: new Date().toISOString(), adminNote: '対応済み' }));
+  await check('管理者: 受付の内容は書き換えられない', 'deny', () => updateDoc(doc(db, 'contactInbox', 'inbox-1'), { 'fields.email': 'changed@example.com' }));
+  await check('管理者: 決まっていない状態にはできない', 'deny', () => updateDoc(doc(db, 'contactInbox', 'inbox-1'), { status: 'deleted' }));
+  await check('管理者: 受付記録は消せない(期限で自動削除)', 'deny', () => deleteDoc(doc(db, 'contactInbox', 'inbox-1')));
+  await check('管理者: 利用状況の合計を読める', 'allow', () => getDoc(doc(db, 'site_events_daily', '2026-12-14')));
+  await check('管理者: 利用状況の合計は画面から書けない', 'deny', () => setDoc(doc(db, 'site_events_daily', '2026-12-14'), { ev: {} }));
+}
 const failed = results.filter((r) => !r.pass).length;
 console.log(`\n${results.length - failed}/${results.length} 件成功`);
 process.exit(failed === 0 && intact ? 0 : 1);

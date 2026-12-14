@@ -1,0 +1,53 @@
+/* 媒体資料。画面では A4 の紙を縦に並べ、印刷では 1 枚 1 ページ。 */
+.yy-mkit { max-width: 860px; }
+.yy-mkit__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 18px; }
+.yy-mkit__bar p { margin: 0; }
+.yy-mkit__sheet { display: flex; flex-direction: column; width: 100%; aspect-ratio: 210 / 297; margin: 0 0 22px; padding: 6.5% 7%; background: #fcfcfa; border: 1px solid #d9ded9; box-shadow: 0 1px 0 #d9ded9; overflow: hidden; font-size: 13.5px; line-height: 1.8; }
+.yy-mkit__sheet > .yy-mkit__head { display: flex; align-items: baseline; gap: 14px; padding-bottom: 10px; margin-bottom: 18px; border-bottom: 1px solid #161a18; }
+.yy-mkit__sheet > .yy-mkit__head span { font-family: var(--yy-serif); font-size: 24px; color: #216a58; line-height: 1; }
+.yy-mkit__sheet > .yy-mkit__head h2 { margin: 0; font-family: var(--yy-serif); font-size: 22px; font-weight: 500; }
+.yy-mkit__sheet > .yy-mkit__head em { margin-left: auto; font-style: normal; font-family: var(--font-mono), ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.1em; color: #46504b; }
+.yy-mkit__body { flex: 1 1 auto; min-height: 0; }
+.yy-mkit__body h3 { margin: 16px 0 4px; font-size: 14.5px; font-weight: 700; }
+.yy-mkit__body p { margin: 0 0 10px; }
+.yy-mkit__body ul { margin: 0 0 10px; padding-left: 1.2em; list-style: disc; }
+.yy-mkit__sheet > footer { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid #d9ded9; font-family: var(--font-mono), ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.06em; color: #46504b; }
+.yy-mkit__table { width: 100%; border-collapse: collapse; margin: 0 0 10px; font-size: 13px; line-height: 1.7; }
+.yy-mkit__table th, .yy-mkit__table td { padding: 7px 10px 7px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #d9ded9; }
+.yy-mkit__table thead th { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.08em; color: #46504b; border-bottom-color: #161a18; }
+.yy-mkit__table tbody th { width: 30%; font-weight: 700; }
+.yy-mkit__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.yy-mkit__scene, .yy-mkit__flow { margin: 0 0 12px; padding: 0; list-style: none; border-top: 1px solid #161a18; }
+.yy-mkit__scene li, .yy-mkit__flow li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 0 12px; padding: 8px 0; border-bottom: 1px solid #d9ded9; }
+.yy-mkit__flow li { grid-template-columns: 5.5em 11em minmax(0, 1fr); }
+.yy-mkit__flow span { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; color: #46504b; padding-top: 2px; }
+/* 表紙 */
+.yy-mkit__cover h1 { margin: 6% 0 12px; font-family: var(--yy-serif); font-size: clamp(34px, 6vw, 56px); font-weight: 400; line-height: 1.25; letter-spacing: 0.02em; }
+.yy-mkit__coverlede { margin: 0 0 6%; color: #46504b; font-size: 15px; }
+.yy-mkit__cover img { display: block; width: 100%; flex: 1 1 auto; min-height: 0; object-fit: cover; }
+.yy-mkit__cover dl { margin: 5% 0 0; border-top: 1px solid #161a18; }
+.yy-mkit__cover dl > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); padding: 6px 0; border-bottom: 1px solid #d9ded9; font-size: 13px; }
+.yy-mkit__cover dd { margin: 0; overflow-wrap: anywhere; }
+.yy-mkit__cover dt { color: #46504b; }
+/* スマホでは紙の比率をやめて、読める大きさで縦に流す */
+@media (max-width: 700px) {
+  .yy-mkit__sheet { aspect-ratio: auto; padding: 22px 16px; font-size: 14px; }
+  .yy-mkit__sheet > .yy-mkit__head em { display: none; }
+  .yy-mkit__cols { grid-template-columns: minmax(0, 1fr); }
+  .yy-mkit__flow li { grid-template-columns: 5.5em minmax(0, 1fr); }
+  .yy-mkit__flow li b { grid-column: 2; }
+  .yy-mkit__flow li span { grid-row: span 2; }
+  .yy-mkit__table tbody th { width: 34%; }
+  .yy-mkit__cover img { aspect-ratio: 4 / 3; flex: none; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { background: #fff !important; overflow: visible !important; height: auto !important; }
+  /* サイトの枠(左メニュー・上のバー・下のバー・クッキーの案内)は刷らない */
+  #main-layout-container > div:first-child, nav, .yy-topbar, .yy-shell__aside, .yy-mkit__bar, .lg\:hidden, [class*='fixed'] { display: none !important; }
+  .yy-shell__right, .yy-shell__cols, .yy-shell__main, #yy-main-scroll, .yy-adv { padding: 0 !important; margin: 0 !important; max-width: none !important; width: 100% !important; overflow: visible !important; height: auto !important; }
+  .yy-mkit__sheet { width: 210mm; height: 297mm; aspect-ratio: auto; margin: 0; padding: 18mm 16mm 14mm; border: 0; box-shadow: none; break-after: page; page-break-after: always; font-size: 10.5pt; }
+  .yy-mkit__sheet:last-child { break-after: auto; page-break-after: auto; }
+  .yy-mkit__table { font-size: 9.5pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

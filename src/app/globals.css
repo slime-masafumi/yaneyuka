@@ -213,77 +213,7 @@ nav.yy-topnav {
 .yy-crumbs a:hover { color: #ffffff; }
 .yy-crumbs li[aria-current='page'] span { color: #ffffff; font-weight: 700; }
 
-.yy-search {
-  position: relative;
-  flex: 0 0 auto;
-  margin-left: auto;
-  width: 300px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 8px 0 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-}
-.yy-search:focus-within { box-shadow: inset 0 0 0 1px var(--yy-acc); background: rgba(255, 255, 255, 0.12); }
-.yy-search__icon { flex: 0 0 auto; width: 13px; height: 13px; color: var(--yy-acc); }
-.yy-search input {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 100%;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: #ffffff;
-  font-size: 12px;
-}
-.yy-search input::placeholder { color: var(--yy-deep-t2); }
-.yy-search input::-webkit-search-cancel-button { display: none; }
-.yy-search__key {
-  flex: 0 0 auto;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  color: var(--yy-deep-t2);
-}
-.yy-search__panel {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  width: 420px;
-  max-height: 70vh;
-  overflow-y: auto;
-  background: #ffffff;
-  border: 1px solid var(--yy-line);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  padding: 4px 0 6px;
-  text-align: left;
-}
-.yy-search__group {
-  padding: 8px 12px 3px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--yy-t3);
-  border-top: 1px solid var(--yy-line);
-}
-.yy-search__group:first-child { border-top: 0; }
-.yy-search__row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  width: 100%;
-  padding: 4px 12px;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-}
-.yy-search__row[aria-selected='true'] { background: var(--yy-acc-bg); }
-.yy-search__label { flex: 0 1 auto; min-width: 0; font-size: 12.5px; color: var(--yy-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.yy-search__sub { flex: 1 1 auto; min-width: 0; font-size: 11px; color: var(--yy-t3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
-.yy-search__empty { margin: 0; padding: 12px; font-size: 12px; color: var(--yy-t3); }
+/* 検索窓は src/components/siteSearch.css(2026-12) */
 
 .yy-topnav__right {
   flex: 0 0 auto;
@@ -292,7 +222,7 @@ nav.yy-topnav {
   padding-right: 10px;
 }
 .yy-topnav__right > button {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--yy-deep-t2);
   padding: 0 6px;
   background: none;
@@ -301,6 +231,10 @@ nav.yy-topnav {
   white-space: nowrap;
 }
 .yy-topnav__right > button:hover { color: #ffffff; }
+/* メーカー向けの案内(広告掲載のご案内)。細い枠で他の 2 つと見分ける */
+.yy-topnav__adv { margin-left: 6px; padding: 3px 10px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px; font-size: 12px; line-height: 1.4; color: #ffffff !important; text-decoration: none; white-space: nowrap; }
+.yy-topnav__adv:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.1); }
+@media (max-width: 1023px) { .yy-topnav__right > button, .yy-topnav__adv { display: none; } }
 
 .nav-item {
   position: relative;
@@ -2175,10 +2109,10 @@ nav {
 }
 @media (max-width: 1279px) {
   .yy-home__cols { grid-template-columns: minmax(0, 1fr) 280px; }
-  .yy-home__side { grid-column: 1 / -1; display: grid !important; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .yy-home__side { grid-column: 1 / -1; display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 767px) {
-  .yy-home__cols, .yy-home__side { grid-template-columns: 1fr !important; }
+  .yy-home__cols, .yy-home__side { grid-template-columns: minmax(0, 1fr) !important; }
 }
 .yy-home__main, .yy-home__mid, .yy-home__side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 
@@ -2200,7 +2134,8 @@ nav {
 .yy-sec__right a:hover { color: var(--yy-ink); }
 
 .yy-home__grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
-@media (max-width: 767px) { .yy-home__grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .yy-home__grid2 { grid-template-columns: minmax(0, 1fr); } }
+.yy-home__grid2 > * { min-width: 0; }
 .yy-home__row {
   display: flex;
   align-items: center;
@@ -2263,23 +2198,7 @@ nav {
 
 /* ─────────── 建材のメーカー一覧（src/components/MakerRows.tsx。モック Q9） ───────────
    番号・社名（明朝）・扱い・リンク 6 列・保存。リンクがあれば ↗、無ければ —。区切りは 1px の線 */
-.yy-mk { margin: 6px 0 14px; }
-.yy-mk__row {
-  display: grid;
-  grid-template-columns: 44px 32px minmax(0, 1.5fr) minmax(0, 1.1fr) repeat(6, 52px) 40px;
-  align-items: center;
-  min-height: 30px;
-  padding: 3px 0;
-  border-bottom: 1px solid var(--yy-line);
-  font-size: 12px;
-}
-.yy-mk__row--head { min-height: 26px; font-size: 11px; color: var(--yy-t3); }
-.yy-mk__row > .flex { display: contents; }
-.yy-mk__no { display: flex; align-items: center; gap: 5px; font-family: var(--yy-serif); font-size: 13px; color: var(--yy-t3); font-variant-numeric: lining-nums tabular-nums; }
-.yy-mk__row--head .yy-mk__no { font-family: inherit; font-size: 10.5px; }
-.yy-mk__pick { width: 13px; height: 13px; margin: 0; accent-color: var(--yy-acc); cursor: pointer; }
-/* 写真の無い表(2026-11-14) */
-.yy-mk.is-nopic .yy-mk__row { grid-template-columns: 44px minmax(0, 1.5fr) minmax(0, 1.1fr) repeat(6, 52px) 40px; }
+/* 表の本体は src/components/materials/makerRows.css へ移した(2026-12) */
 /* 選んだメーカーを Maker conect に渡す帯(MakerPick) */
 .yy-mkpick { position: sticky; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 12px; margin: 12px 0 0; padding: 8px 10px 8px 14px; background: var(--yy-deep); color: var(--yy-deep-t); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); font-size: 12px; }
 .yy-mkpick__n { flex: 0 0 auto; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.06em; }
@@ -2287,30 +2206,11 @@ nav {
 .yy-mkpick__names { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; }
 .yy-mkpick__clear { flex: 0 0 auto; padding: 0; border: 0; background: none; font: inherit; font-size: 11px; color: var(--yy-deep-t2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .yy-mkpick__go { flex: 0 0 auto; background: var(--yy-acc) !important; border-color: var(--yy-acc) !important; color: #fff !important; }
-.yy-mk__name { font-family: var(--yy-serif); font-size: 13px; font-weight: 500; color: var(--yy-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
-.yy-mk__pages { font-size: 11px; color: var(--yy-t3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
-.yy-mk__cell { display: flex; align-items: center; }
-.yy-mk__cell a { color: var(--yy-acc-ink); text-decoration: none; font-size: 13px; }
-.yy-mk__cell a:hover { color: var(--yy-ink); }
-.yy-mk__cell .is-none { color: #d4d4cf; }
-.yy-mk__cell .is-moved { font-size: 9.5px; color: var(--yy-t3); margin-left: 2px; }
-@media (max-width: 1023px) {
-  .yy-mk__row { grid-template-columns: 38px 30px minmax(0, 1fr) repeat(6, 40px) 32px; }
-  .yy-mk.is-nopic .yy-mk__row { grid-template-columns: 38px minmax(0, 1fr) repeat(6, 40px) 32px; }
-  .yy-mk__pages, .yy-mk__row--head .yy-mk__pages { display: none; }
-}
-/* スマホ: 列の合計が画面幅を超えて横にはみ出していた(2026-11-15)。番号・写真・リンクの列を詰める */
-@media (max-width: 767px) {
-  .yy-mk__row { grid-template-columns: 30px 26px minmax(0, 1fr) repeat(6, 28px) 26px; }
-  .yy-mk.is-nopic .yy-mk__row { grid-template-columns: 30px minmax(0, 1fr) repeat(6, 28px) 26px; }
-  .yy-mk__row--head { font-size: 9.5px; }
-}
-
 /* 建材ページ（MainLayout の .yy-matpage。モック「高級感 3」Q9）：
    左 210px 掲載枠 / 中 メーカーの表（mak_*.tsx）/ 右 270px 案件・ツール・調べもの / 下 メーカーのお知らせ */
 .yy-matpage {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) 270px;
+  grid-template-columns: 196px minmax(0, 1fr) 260px;
   grid-template-areas: "spon body side" "news news side";
   column-gap: 24px;
   row-gap: 18px;
@@ -2320,12 +2220,15 @@ nav {
 .yy-matbody { grid-area: body; min-width: 0; }
 .yy-matpage__side { grid-area: side; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .yy-matpage__news { grid-area: news; min-width: 0; }
+/* 1280px 未満: メーカーの表を最優先。協賛枠・お知らせ・案件とツールは表の下へ(2026-12。以前は協賛の見本画像が表より先に出て、
+   スマホと 768px では最初の画面にメーカーが 1 社も見えなかった) */
 @media (max-width: 1279px) {
-  .yy-matpage { grid-template-columns: 180px minmax(0, 1fr); grid-template-areas: "spon body" "news news" "side side"; }
+  .yy-matpage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "body" "spon" "news" "side"; }
+  .yy-matpage__spon { position: static; }
+  .yy-matpage__side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
 }
-@media (max-width: 1023px) {
-  .yy-matpage { display: block; }
-  .yy-matpage__spon { position: static; margin-bottom: 12px; }
+@media (max-width: 767px) {
+  .yy-matpage__side { grid-template-columns: minmax(0, 1fr); }
 }
 /* 中の掲載募集カード（mak_*.tsx の旧カード）は、左の掲載枠に置き換えたので出さない */
 .yy-matbody .flex.flex-wrap.gap-2:has(> .card) { display: none !important; }
@@ -2374,12 +2277,8 @@ nav {
 .yy-matside__it { min-width: 0; max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .yy-matside__idx a:hover .yy-matside__it { color: var(--yy-acc-ink); }
 .yy-fmt { flex: 0 0 auto; font-size: 10.5px; line-height: 16px; padding: 0 4px; border: 1px solid var(--yy-line); border-radius: 3px; color: var(--yy-t3); }
-.yy-matnews li { display: flex; align-items: center; height: 26px; font-size: 12px; }
-.yy-matnews__name { flex: 0 0 auto; width: 120px; font-family: var(--font-mono), monospace; font-size: 10.5px; color: var(--yy-t3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.yy-matnews a { min-width: 0; max-width: 620px; color: var(--yy-ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.yy-matnews a:hover { color: var(--yy-acc-ink); }
-.yy-matnews__date { flex: 0 0 auto; font-family: var(--font-mono), monospace; font-size: 10.5px; color: var(--yy-t3); }
-.yy-matnews__ext { flex: 0 0 auto; margin-left: 8px; color: #b9b9b4; }
+.yy-matnews__head { margin-bottom: 0; }
+.yy-matnews__head span { margin-left: auto; font-family: inherit; font-size: 11.5px; color: #525c57; }
 
 /* 掲載枠：枠や角丸をやめ、等幅の小さなラベル + 画像 2 枚だけに */
 .yy-matbody .card {
@@ -2636,11 +2535,6 @@ nav {
 .yy-pic--mini { width: 56px; height: 38px; }
 /* 建材メーカーの表の行(商品ページの写真)。写真が無い社は枠も出さない */
 .yy-pic--mk { width: 48px; height: 32px; }
-.yy-mk__pic { display: block; width: auto; }
-/* 会社のシンボル(2026-11-15。商品写真から差し替え)。色はそのまま、小さな正方形に収める */
-.yy-mk__logo { display: flex; align-items: center; height: 24px; }
-.yy-mk__logo img { display: block; width: 22px; height: 22px; object-fit: contain; border-radius: 3px; }
-.yy-mk__row--head > span:nth-child(2) { width: auto; }
 a:hover + .yy-pic img, .yy-pic:hover img { opacity: 0.85; }
 /* NEWS の行: 番号 / 写真(左) / 配信元 · 日時 · 掲載サイト → 題 → 要約 / 保存 */
 .yy-news__row { grid-template-columns: 28px 96px minmax(0, 1fr) auto !important; align-items: start !important; }
@@ -2680,12 +2574,13 @@ a:hover + .yy-pic img, .yy-pic:hover img { opacity: 0.85; }
 .yy-mats section + section { margin-top: 22px; }
 .yy-mats__index { columns: 4 200px; column-gap: 28px; }
 .yy-mats__group { break-inside: avoid; margin: 0 0 14px; }
-.yy-mats__cat { display: block; padding: 2px 0 4px; border-bottom: 1px solid var(--yy-line); font-family: var(--yy-serif); font-size: 14px; color: var(--yy-ink); text-decoration: none; }
+.yy-mats__cat { display: block; padding: 4px 0 6px; border-bottom: 1px solid var(--yy-ink); font-family: var(--yy-serif); font-size: 16px; color: var(--yy-ink); text-decoration: none; }
 .yy-mats__cat:hover { color: var(--yy-acc-ink); }
 .yy-mats__group ul { margin: 4px 0 0; padding: 0; list-style: none; }
-.yy-mats__group li a { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; font-size: 12px; color: var(--yy-t2); text-decoration: none; }
+.yy-mats__group li a { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-height: 30px; padding: 5px 0; font-size: 13.5px; color: #3d4441; text-decoration: none; }
+@media (max-width: 767px) { .yy-mats__group li a { min-height: 44px; padding: 11px 0; border-bottom: 1px solid var(--yy-line); font-size: 14.5px; } .yy-mats__index { columns: 1; } }
 .yy-mats__group li a:hover { color: var(--yy-ink); }
-.yy-mats__n { font-family: var(--font-mono), monospace; font-size: 10.5px; color: var(--yy-t3); font-variant-numeric: tabular-nums; }
+.yy-mats__n { font-family: var(--font-mono), monospace; font-size: 12px; color: #525c57; font-variant-numeric: tabular-nums; }
 
 /* ホームの建材欄(2026-11-15 作り替え):分類の入口 1 行 + 新製品 / メーカーのお知らせ */
 .yy-home__matstrip { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 8px 0 10px; border-bottom: 1px solid var(--yy-line); }
@@ -2736,3 +2631,12 @@ a:hover + .yy-pic img, .yy-pic:hover img { opacity: 0.85; }
 .yy-projpick input:focus { outline: 0; border-color: var(--yy-acc); box-shadow: 0 0 0 2px var(--yy-acc-bg); }
 .yy-projpick__add { flex: 0 0 auto; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 700; color: var(--yy-acc-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
 .yy-projpick__ok { flex: 0 0 auto; font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.06em; color: var(--yy-acc-ink); }
+
+/* 新製品:一覧に出す範囲(製品の発表 / 企業ニュース・施工事例も)。2026-12 */
+.yy-np-scope { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 10px 0 4px; font-size: 12.5px; color: #525c57; }
+.yy-np-scope button { min-height: 32px; padding: 0 12px; border: 1px solid #b9bdb9; border-radius: 999px; background: #fff; font: inherit; color: var(--yy-ink); cursor: pointer; }
+.yy-np-scope button[aria-pressed='true'] { background: var(--yy-deep); border-color: var(--yy-deep); color: #fff; }
+.yy-np-scope button small { margin-left: 6px; font-family: var(--font-mono), monospace; font-size: 11px; opacity: 0.8; }
+.yy-np-scope button:focus-visible { outline: 2px solid var(--yy-acc-ink); outline-offset: 2px; }
+.yy-np-scope > span { flex: 1 1 260px; min-width: 0; line-height: 1.6; }
+.yy-bc__kind { color: #8a5a00; }

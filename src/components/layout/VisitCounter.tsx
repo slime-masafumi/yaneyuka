@@ -4,6 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { auth } from '@/lib/firebaseClient';
+import { track } from '@/lib/track';
+import { OPEN_SCREEN_EVENT } from '@/lib/openScreen';
 
 /**
  * 訪問者数のカウンター。
@@ -84,6 +86,32 @@ export default function VisitCounter() {
       body: JSON.stringify({ first, path: pathname, from }),
       keepalive: true,
     }).catch(() => {});
+  }, [pathname]);
+
+  // 画面の表示(src/lib/trackSpec.ts の screenIdOf)。トップから開いた設計ツール(/?m=design-tools&s=condensation)と
+  // 検索から来た単体ページ(/calc/condensation/)を、同じ「tool:condensation」として数える。
+  // 上の /api/visit はパスだけを見るので、トップからクエリで切り替えた画面は「/」に合算されていた。
+  useEffect(() => {
+    let last = '';
+    const send = () => {
+      const key = `${location.pathname}${location.search}`;
+      if (key === last) return;
+      last = key;
+      track('screen_view', {}, { once: true });
+    };
+    send();
+    // 左メニュー・ホームからツールを開くと URL は history.pushState で変わる(pathname は / のまま)。少し待ってから読む
+    const later = () => setTimeout(send, 400);
+    window.addEventListener('popstate', later);
+    window.addEventListener(OPEN_SCREEN_EVENT, later);
+    window.addEventListener('userpage-menu-click', later);
+    document.addEventListener('click', later, true);
+    return () => {
+      window.removeEventListener('popstate', later);
+      window.removeEventListener(OPEN_SCREEN_EVENT, later);
+      window.removeEventListener('userpage-menu-click', later);
+      document.removeEventListener('click', later, true);
+    };
   }, [pathname]);
 
   useEffect(

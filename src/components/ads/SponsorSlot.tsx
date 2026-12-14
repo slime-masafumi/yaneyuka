@@ -1,0 +1,169 @@
+'use client';
+/**
+ * 自社の広告枠。枠と文脈(分類・小分類・設計ツール・記事)に合う公開中の広告を出す。
+ *   あれば … SponsoredProduct(「広告｜提供 企業名」を付ける。有料の外部リンクは rel="sponsored")
+ *   無ければ … 控えめな掲載の案内(AdvertiseCTA)。枠の大きさで出し方を変える
+ *
+ * 広告のデータは src/data/ads.ts、判定は src/lib/ads.ts。
+ * 外部の広告ネットワーク(A8 など)は別(MainLayout の右列)。
+ */
+import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { ADS } from '@/data/ads';
+import { pickAds, type Ad, type AdSlotId } from '@/lib/ads';
+import { createViewTimer } from '@/lib/adView';
+import { track } from '@/lib/track';
+import { subcategoryLabel, subSlug, CATEGORY_SUBCATEGORIES } from '@/lib/materialCategories';
+import { SCREEN_LABEL } from '@/lib/siteScreens';
+import { advertiseHref } from '@/lib/advertiseLink';
+import './ads.css';
+
+const trackParams = (ad: Ad, slot: AdSlotId) => ({ ad: ad.id, slot, creative: ad.creativeId, campaign: ad.campaignId, advertiser: ad.advertiserId, ...(ad.productId ? { product: ad.productId } : {}) });
+
+/** 「広告｜提供 企業名」。有料の掲載には必ず付ける */
+export function SponsorLabel({ company, sample }: { company: string; sample?: boolean }) {
+  return (
+    <p className="yy-ad__label">
+      <span className="yy-ad__pr">{sample ? '掲載例' : '広告'}</span>
+      <span className="yy-ad__by">提供 {company}</span>
+      {sample && <span className="yy-ad__sample">架空の製品です</span>}
+    </p>
+  );
+}
+
+/**
+ * 協賛製品の 1 件。layout: card = 縦(左列・関連製品)/ row = 横 1 行(記事・ツールの関連資料・スマホ)
+ * 掲載見本(sample)は集計しない。
+ */
+export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: AdSlotId; layout?: 'card' | 'row' }) {
+  const ref = useRef<HTMLElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const external = /^https?:\/\//.test(ad.href);
+
+  useEffect(() => {
+    if (ad.sample || !loaded || failed || !ref.current) return;
+    const p = trackParams(ad, slot);
+    track('ad_impression', p, { once: true });
+    if (typeof IntersectionObserver === 'undefined') return;
+    let ratio = 0;
+    const timer = createViewTimer(() => track('ad_viewable', p, { once: true }));
+    const update = () => timer.update(ratio, document.visibilityState === 'visible');
+    const io = new IntersectionObserver(
+      (entries) => {
+        ratio = entries[entries.length - 1]?.intersectionRatio ?? 0;
+        update();
+      },
+      { threshold: [0, 0.5, 1] },
+    );
+    io.observe(ref.current);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', update);
+      timer.stop();
+    };
+  }, [ad, slot, loaded, failed]);
+
+  // 画像が取れない広告は枠ごと出さない(空白を残さない・数えない)
+  if (failed) return null;
+  const onClick = () => {
+    if (!ad.sample) track('ad_click', { ...trackParams(ad, slot), resource: ad.linkKind === 'site' ? 'site' : ad.linkKind });
+  };
+  const body = (
+    <>
+      <span className="yy-ad__img" style={{ aspectRatio: layout === 'card' ? '4 / 3' : '1 / 1' }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- 広告主から預かった画像をそのまま出す。寸法を先に取って位置ずれを防ぐ */}
+        <img src={ad.image} alt={ad.imageAlt} width={ad.imageWidth} height={ad.imageHeight} loading="lazy" decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} ref={(el) => { if (el?.complete && el.naturalWidth > 0) setLoaded(true); }} />
+      </span>
+      <span className="yy-ad__text">
+        <span className="yy-ad__name">{ad.productName}</span>
+        <span className="yy-ad__title">{ad.title}</span>
+        <span className="yy-ad__desc">{ad.description}</span>
+        <span className="yy-ad__go">
+          {ad.linkKind === 'detail' ? '製品の詳細を見る' : ad.linkKind === 'catalog' ? 'カタログを見る' : ad.linkKind === 'cad' ? 'CAD を見る' : 'メーカーのサイトで見る'}
+          <span aria-hidden="true">{external ? ' ↗' : ' ›'}</span>
+          {external && <span className="sr-only">(外部サイト)</span>}
+        </span>
+      </span>
+    </>
+  );
+  return (
+    <aside ref={ref} className={`yy-ad yy-ad--${layout}`} aria-label={`${ad.sample ? '掲載例' : '広告'}:${ad.company} ${ad.productName}`} data-ad={ad.id} data-slot={slot}>
+      <SponsorLabel company={ad.company} sample={ad.sample} />
+      {external ? (
+        <a className="yy-ad__link" href={ad.href} target="_blank" rel="sponsored noopener noreferrer" onClick={onClick} onAuxClick={onClick}>
+          {body}
+        </a>
+      ) : (
+        <Link className="yy-ad__link" href={ad.href} onClick={onClick}>
+          {body}
+        </Link>
+      )}
+    </aside>
+  );
+}
+
+/** 契約中の広告が無い枠に出す、控えめな掲載の案内 */
+export function AdvertiseCTA({ slot, category, subcategory, variant = 'line' }: { slot: AdSlotId; category?: string; subcategory?: string; variant?: 'line' | 'box' }) {
+  const href = advertiseHref({ category, subcategory, placement: slot });
+  const where = subcategory ? subcategoryLabel(subcategory) : category ? SCREEN_LABEL[category] || '' : '';
+  if (variant === 'box') {
+    return (
+      <aside className="yy-adcta yy-adcta--box" aria-label="メーカーの方へ">
+        <p className="yy-adcta__kicker">FOR MAKERS</p>
+        <p className="yy-adcta__title">{where ? `${where} の製品を、設計者に。` : '製品を、設計者に。'}</p>
+        <p className="yy-adcta__text">この位置に製品の写真・仕様・公式資料へのリンクを掲載できます。</p>
+        <Link href={href} className="yy-adcta__link">
+          掲載のご案内 <span aria-hidden="true">›</span>
+        </Link>
+        <Link href="/advertise/#examples" className="yy-adcta__sub">
+          掲載イメージを見る
+        </Link>
+      </aside>
+    );
+  }
+  return (
+    <p className="yy-adcta yy-adcta--line">
+      <span className="yy-adcta__kicker">メーカーの方へ</span>
+      <Link href={href}>{where ? `${where} に製品を掲載する` : '製品を掲載する'} — 掲載のご案内 ›</Link>
+    </p>
+  );
+}
+
+type Props = {
+  slot: AdSlotId;
+  category?: string;
+  /** 小分類の ID(makers.json・MainLayout が持つ値) */
+  subcategory?: string;
+  tool?: string;
+  post?: string;
+  layout?: 'card' | 'row';
+  /** 広告が無いときの案内。none = 何も出さない */
+  empty?: 'line' | 'box' | 'none';
+};
+
+export default function SponsorSlot({ slot, category, subcategory, tool, post, layout, empty }: Props) {
+  // 期間の判定は「いま」を使う。サーバーで組んだ HTML とブラウザで時刻がずれると食い違うので、マウント後に決める
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), []);
+  const sub = category && subcategory && CATEGORY_SUBCATEGORIES[category]?.includes(subcategory) ? subcategory : undefined;
+  // 関連製品(表の下)には、同じページの協賛枠(表の横)にも出る広告を重ねて出さない(1 ページに同じ広告を 2 つ並べない)
+  const pool = slot === 'related' ? ADS.filter((a) => !a.slots.includes('sidebar')) : ADS;
+  const ads = now ? pickAds(pool, { slot, category, subcategory: sub, tool, post }, now, 1) : [];
+  const sidebar = slot === 'sidebar';
+  if (ads.length) {
+    return (
+      <div className={`yy-adslot yy-adslot--${slot}`}>
+        <SponsoredProduct ad={ads[0]} slot={slot} layout={layout ?? (sidebar ? 'card' : 'row')} />
+      </div>
+    );
+  }
+  const mode = empty ?? (sidebar ? 'box' : 'line');
+  if (mode === 'none') return null;
+  return (
+    <div className={`yy-adslot yy-adslot--${slot} is-empty`} data-subslug={category && sub ? subSlug(category, sub) : undefined}>
+      <AdvertiseCTA slot={slot} category={category} subcategory={sub} variant={mode} />
+    </div>
+  );
+}

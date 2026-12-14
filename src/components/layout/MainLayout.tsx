@@ -64,6 +64,9 @@ import { MakerPickProvider } from '../MakerPick';
 import { MakerNews, MaterialSide, MaterialSponsor } from '../content/MaterialSide';
 import { INDEX_MENUS } from '@/lib/railMenu';
 import { OPEN_SCREEN_EVENT } from '@/lib/openScreen';
+import { advertiseHref } from '@/lib/advertiseLink';
+import { AdvertiseContextProvider } from '../AdvertiseLink';
+import SponsorSlot from '../ads/SponsorSlot';
 import { prefetchApi } from '@/lib/apiCache';
 const DesignInfo = dynamic(() => import('../content/Userpage/DesignInfo'), { loading: () => <ToolLoading /> });
 const MaterialInfo = dynamic(() => import('../content/Userpage/MaterialInfo'), { loading: () => <ToolLoading /> });
@@ -108,6 +111,9 @@ const ToolLoading = () => (
     読み込み中...
   </div>
 );
+
+/** 右の外部広告欄(アフィリエイト)を出さないページ。広告の案内・製品紹介・方針のページに、関係のない広告を並べない */
+const NO_ASIDE_PATHS = ['/advertise', '/products', '/about', '/privacy'];
 
 /** URL パスと、中央カラムに出す画面の対応（定義は画面台帳 src/lib/siteScreens.ts） */
 const PATH_TO_CONTENT = PATH_TO_SCREEN;
@@ -548,6 +554,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, initialContent = 'top
   const [exteriorInfrastructureSubcategory, setExteriorInfrastructureSubcategory] = useState<string>(() => initialMaterialSub('exterior-infrastructure'));
   const [exteriorSubcategory, setExteriorSubcategory] = useState<string>(() => initialMaterialSub('exterior'));
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('');
+  const selectedSubcategoryRef = useRef('');
+  selectedSubcategoryRef.current = selectedSubcategory;
   // ★修正: ハイドレーションエラー対策
   // 初期値は必ず false にして、useEffect でクライアントのみ設定を読み込む
   const getStorageKey = () => isLoggedIn && currentUser ? `darkMode_${currentUser.uid}` : 'darkMode_guest';
@@ -583,6 +591,14 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, initialContent = 'top
       setActiveContent('topix');
       activeContentRef.current = 'topix';
       router.push(menuItem === 'material-info' ? '/lookup/?tab=material' : '/lookup/');
+      return;
+    }
+    // 掲載の相談は正式な URL(/advertise/)へ。いま見ている建材の分類・小分類を引き継ぐ。
+    // 古い呼び出し(onNavigateToRegistration・yaneyuka-navigate の 'registration'・広告枠の画像)もここを通る
+    if (menuItem === 'registration') {
+      const cat = activeContentRef.current;
+      const isMaterial = Boolean(CATEGORY_SUBCATEGORIES[cat]);
+      router.push(advertiseHref(isMaterial ? { category: cat, subcategory: selectedSubcategoryRef.current || undefined } : SCREEN_TO_PATH[cat] ? { category: cat } : {}));
       return;
     }
     console.log('Menu clicked:', menuItem);
@@ -994,13 +1010,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, initialContent = 'top
     const handleSubcategoryClickEvent = (event: Event) => {
       const target = event.target as HTMLElement;
 
-      // 見出し横「掲載希望はコチラ」クリック時は登録フォームへ遷移
-      const anchorEl = target.closest('a');
-      if (anchorEl && anchorEl.textContent && anchorEl.textContent.includes('掲載希望はコチラ')) {
-        event.preventDefault();
-        handleMenuClickRef.current('registration');
-        return;
-      }
+      // 「掲載のご案内」は通常のリンク(/advertise/。src/components/AdvertiseLink.tsx)。
+      // 2026-12 まではここでリンクの文字を見てクリックを横取りし、URL を変えずにフォームへ切り替えていた
 
       if (target.classList.contains('subcategory')) {
         event.preventDefault(); // デフォルトのリンク動作を防ぐ
@@ -1481,11 +1492,11 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, initialContent = 'top
                 )}
                 {CATEGORY_SUBCATEGORIES[activeContent] ? (
                   // 建材ページ（モック「高級感 3」Q9）：左に掲載枠、中にメーカーの表、右に案件・ツール・調べもの、下にメーカーのお知らせ
+                  <AdvertiseContextProvider category={activeContent} subcategory={materialSubcategory || CATEGORY_SUBCATEGORIES[activeContent][0]}>
                   <div className="yy-matpage">
                     <MaterialSponsor
                       category={activeContent}
                       subcategory={materialSubcategory || CATEGORY_SUBCATEGORIES[activeContent][0]}
-                      onRegister={() => handleMenuClick('registration')}
                     />
                     <div className="yy-matbody">
                       {/* 見出しの絞り込み(CAD あり など)。小分類が変わったら作り直して解除 */}
@@ -1493,6 +1504,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, initialContent = 'top
                         {/* 表の行で選んだメーカーを、下の帯から Maker conect にまとめて渡す */}
                         <MakerPickProvider>{renderContent()}</MakerPickProvider>
                       </MakerFilterProvider>
+                      {/* B 小分類ページの関連製品(契約中の広告があるときだけ。無いときは左の案内だけ) */}
+                      <SponsorSlot slot="related" category={activeContent} subcategory={materialSubcategory || CATEGORY_SUBCATEGORIES[activeContent][0]} empty="none" />
                       {/* 分類・小分類ページの構造化データ（JSON-LD）。本文は null なので見た目には出ない */}
                       {children}
                     </div>
@@ -1501,6 +1514,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, initialContent = 'top
                       <MakerNews category={activeContent} />
                     </div>
                   </div>
+                  </AdvertiseContextProvider>
                 ) : (
                   renderContent()
                 )}
@@ -1531,7 +1545,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, initialContent = 'top
           {/* 右サイドバー：広告欄（Userpageメニュー以外で表示） */}
           {/* iPadサイズ(md:768px)以上で表示、最小200px〜最大300pxで縮小対応 */}
           {/* ホーム・建材・調べものはモック「高級感 3」どおり中央を使い切るので、広告欄を出さない（建材の掲載枠は左列へ移した） */}
-          {!isUserpageMenu() && !(pathname === '/' && activeContent === 'topix') && !CATEGORY_SUBCATEGORIES[activeContent] && !pathname.startsWith('/lookup') && !pathname.startsWith('/karte') && !pathname.startsWith('/bukken') && !pathname.startsWith('/office') && !(pathname.startsWith('/calc') && !pathname.startsWith('/calc/force-flow')) && (() => {
+          {!isUserpageMenu() && !(pathname === '/' && activeContent === 'topix') && !CATEGORY_SUBCATEGORIES[activeContent] && !NO_ASIDE_PATHS.some((p) => pathname.startsWith(p)) && !pathname.startsWith('/lookup') && !pathname.startsWith('/karte') && !pathname.startsWith('/bukken') && !pathname.startsWith('/office') && !(pathname.startsWith('/calc') && !pathname.startsWith('/calc/force-flow')) && (() => {
             // プライバシーポリシーページ判定（広告を非表示にして関連プライポリ一覧を出す）
             // - 個別アプリページ: URLパス /xxx-app-privacy-policy/ で開いている
             // - yaneyuka.com 本体のプライポリ: フッターバー「プライバシーポリシー」から SPA遷移 → URLは / のまま、activeContent='privacy-policy'

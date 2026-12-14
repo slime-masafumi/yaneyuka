@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import makers from '@/data/makers.json';
+import { isOpenable, subStats } from './makerStats';
 import { SCREEN_LABEL } from './siteScreens';
 import { CATEGORY_ROUTES, CATEGORY_SUBCATEGORIES, materialSubPath, subFromSlug, subSlug, subcategoryLabel } from './materialCategories';
 
@@ -11,33 +11,11 @@ import { CATEGORY_ROUTES, CATEGORY_SUBCATEGORIES, materialSubPath, subFromSlug, 
  * 各分類のフォルダの [sub]/page.tsx が materialSubPage('roof') を呼ぶだけにしてある。
  */
 
-type Maker = { name: string; pages: string[]; catalog: string; cad: string; sample: string };
-const DATA = makers as unknown as Record<string, Maker[]>;
 const SITE = 'https://yaneyuka.com';
 
-/** 画面の分類 → makers.json のキー */
-const MAKERS_KEY: Record<string, string> = {
-  roof: '屋根', 'exterior-wall': '外壁', opening: '開口部', 'external-floor': '外部床', 'exterior-other': '外部その他',
-  'internal-floor': '内部床', 'internal-wall': '内装壁材', 'internal-ceiling': '内装天井材', 'internal-other': '内装その他',
-  waterproof: '防水', hardware: '金物', furniture: 'ファニチャー', 'electrical-systems': '電気設備',
-  'mechanical-systems': '機械設備', 'exterior-infrastructure': '外構', exterior: 'エクステリア',
-};
-
-/** その小分類に載っているメーカー(同じ社は 1 回)。makers.json の pages は id か表示名のどちらかで入っている */
+/** その小分類に載っているメーカー(同じ社は 1 回・仮の行は除く)。数え方は src/lib/makerStats.ts */
 export function makersOfSub(category: string, sub: string) {
-  const label = subcategoryLabel(sub);
-  const seen = new Map<string, { name: string; catalog: boolean; cad: boolean; sample: boolean }>();
-  for (const m of DATA[MAKERS_KEY[category]] || []) {
-    if (!m.pages.includes(sub) && !m.pages.includes(label)) continue;
-    const prev = seen.get(m.name);
-    seen.set(m.name, {
-      name: m.name,
-      catalog: Boolean(prev?.catalog || m.catalog),
-      cad: Boolean(prev?.cad || m.cad),
-      sample: Boolean(prev?.sample || m.sample),
-    });
-  }
-  return [...seen.values()];
+  return subStats(category, sub).makers.map((m) => ({ name: m.name, catalog: isOpenable(m.links.catalog), cad: isOpenable(m.links.cad), sample: isOpenable(m.links.sample) }));
 }
 
 type Params = Promise<{ sub: string }>;
@@ -52,14 +30,18 @@ export function materialSubPage(category: string) {
     const sub = subFromSlug(category, slug);
     if (!sub) return {};
     const label = subcategoryLabel(sub);
+    // 社数・資料の数は src/lib/makerStats.ts(画面の見出し・建材トップの索引・構造化データと同じ関数)
     const list = makersOfSub(category, sub);
     const n = list.length;
     const cad = list.filter((m) => m.cad).length;
+    const catalog = list.filter((m) => m.catalog).length;
+    // 題で訴えるのは、実際に開ける資料だけ(CAD を開ける社が無い小分類の題に CAD と書かない)
+    const docs = [catalog ? 'カタログ' : '', cad ? 'CAD' : '', '製品情報'].filter(Boolean).join('・');
     const url = `${SITE}${materialSubPath(category, sub)}`;
     // 「装飾材」「機能性」のように分類をまたいで同じ名前があるので、分類名も入れる
-    const title = n ? `${label}(${catLabel})のメーカー一覧・比較 ${n} 社` : `${label}(${catLabel})のメーカー`;
+    const title = n ? `${label}のメーカー一覧・比較(${catLabel}・${n} 社)｜${docs}` : `${label}(${catLabel})のメーカー`;
     const description = n
-      ? `${catLabel}「${label}」のメーカー ${n} 社を、カタログと CAD(${cad} 社)の有無で比べられます。${list.slice(0, 5).map((m) => m.name).join('、')}${n > 5 ? ' ほか' : ''}。商品ページ・営業所・問い合わせ先へ直接つながります。`
+      ? `${catLabel}「${label}」のメーカー ${n} 社の比較表。${catalog ? `カタログを開ける ${catalog} 社` : ''}${catalog && cad ? '、' : ''}${cad ? `CAD を開ける ${cad} 社` : ''}${catalog || cad ? '。' : ''}${list.slice(0, 5).map((m) => m.name).join('、')}${n > 5 ? ' ほか' : ''}。各社の商品ページ・営業所・問い合わせ窓口へ直接進めます。`
       : `${catLabel}「${label}」のメーカー情報。掲載メーカーを募集しています。`;
     return {
       // 分類の layout が題を文字列で決めているため、サイト共通の「 | yaneyuka」が付かない。ここで付ける

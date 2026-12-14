@@ -1,0 +1,56 @@
+/* サイト内検索の窓(src/components/SiteSearch.tsx)。2026-12
+   bar = 上部の濃い緑の帯 / hero = 本文の中(ホーム・建材トップ・スマホの検索)。 */
+.yy-ss { position: relative; min-width: 0; }
+.yy-ss__field { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.yy-ss__icon { flex: 0 0 auto; }
+.yy-ss input { flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; }
+.yy-ss input::-webkit-search-cancel-button { display: none; }
+.yy-ss__clear { flex: 0 0 auto; width: 28px; height: 28px; border: 0; background: none; font-size: 18px; line-height: 1; cursor: pointer; color: inherit; opacity: 0.7; }
+.yy-ss__clear:hover { opacity: 1; }
+.yy-ss__key { flex: 0 0 auto; font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; }
+
+/* 帯の中 */
+.yy-ss--bar { flex: 0 0 auto; margin-left: auto; width: 320px; }
+.yy-ss--bar .yy-ss__field { height: 26px; padding: 0 8px 0 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.yy-ss--bar .yy-ss__field:focus-within { box-shadow: inset 0 0 0 2px var(--yy-acc); background: rgba(255, 255, 255, 0.14); }
+.yy-ss--bar .yy-ss__icon { width: 13px; height: 13px; color: var(--yy-acc); }
+.yy-ss--bar input { height: 100%; color: #fff; font-size: 12.5px; }
+.yy-ss--bar input::placeholder { color: var(--yy-deep-t); }
+.yy-ss--bar .yy-ss__clear, .yy-ss--bar .yy-ss__key { color: var(--yy-deep-t); }
+.yy-ss--bar .yy-ss__panel { right: 0; width: min(520px, 92vw); }
+
+/* 本文の中 */
+.yy-ss--hero .yy-ss__field { height: 50px; padding: 0 10px 0 14px; background: #fff; border: 1px solid #161a18; border-radius: 2px; }
+.yy-ss--hero .yy-ss__field:focus-within { outline: 2px solid var(--yy-acc-ink); outline-offset: 2px; }
+.yy-ss--hero .yy-ss__icon { width: 18px; height: 18px; color: var(--yy-acc-ink); }
+.yy-ss--hero input { height: 100%; color: var(--yy-ink); font-size: 16px; }
+.yy-ss--hero input::placeholder { color: #6b736f; }
+.yy-ss--hero .yy-ss__panel { left: 0; right: 0; }
+.yy-ss__examples { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin: 8px 0 0; font-size: 13px; }
+.yy-ss__examples span { margin-right: 6px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; color: #525c57; }
+.yy-ss__examples button { min-height: 32px; padding: 2px 8px; border: 0; background: none; font: inherit; color: var(--yy-acc-ink); text-decoration: underline; text-decoration-color: #b9bdb9; text-underline-offset: 3px; cursor: pointer; }
+.yy-ss__examples button:hover { color: var(--yy-ink); }
+
+/* 結果 */
+.yy-ss__panel { position: absolute; top: calc(100% + 6px); z-index: 60; max-height: min(70vh, 560px); overflow-y: auto; overscroll-behavior: contain; background: #fff; border: 1px solid #161a18; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16); padding: 2px 0 6px; text-align: left; color: var(--yy-ink); }
+.yy-ss__panel[hidden] { display: none; }
+.yy-ss__group { padding: 9px 14px 4px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; color: #525c57; border-top: 1px solid var(--yy-line); }
+.yy-ss__group:first-child { border-top: 0; }
+.yy-ss__row { display: flex; flex-direction: column; gap: 3px; padding: 7px 14px; min-height: 40px; justify-content: center; cursor: pointer; }
+.yy-ss__row[aria-selected='true'] { background: var(--yy-acc-bg); box-shadow: inset 3px 0 0 var(--yy-acc-ink); }
+.yy-ss__main { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.yy-ss__label { flex: 0 1 auto; min-width: 0; font-size: 14px; line-height: 1.45; color: var(--yy-ink); overflow-wrap: anywhere; }
+.yy-ss__ext { margin-left: 4px; font-size: 11px; color: var(--yy-acc-ink); }
+.yy-ss__sub { flex: 1 1 auto; min-width: 0; font-size: 12px; color: #525c57; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yy-ss__more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.yy-ss__chip { padding: 0 6px; border: 1px solid var(--yy-line); font-family: var(--font-mono), ui-monospace, monospace; font-size: 10.5px; line-height: 18px; color: #3d4441; }
+.yy-ss__link { min-height: 26px; padding: 0 8px; border: 0; border-left: 1px solid var(--yy-line); background: none; font: inherit; font-size: 12.5px; color: var(--yy-acc-ink); cursor: pointer; }
+.yy-ss__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.yy-ss__none p { margin: 0; padding: 12px 14px 8px; font-size: 13.5px; color: var(--yy-ink); }
+.yy-ss__help { display: flex; flex-wrap: wrap; gap: 4px 18px; border-top: 1px solid var(--yy-line); }
+.yy-ss__help a { padding: 6px 0; color: var(--yy-acc-ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 639px) {
+  .yy-ss__main { flex-direction: column; gap: 0; }
+  .yy-ss__sub { text-align: left; white-space: normal; }
+  .yy-ss__row { min-height: 48px; }
+}

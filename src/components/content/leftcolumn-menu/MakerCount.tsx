@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import makers from '@/data/makers.json';
+import { rowsOfPage, statsOf } from '@/lib/makerStats';
+import { track } from '@/lib/track';
 import { useMakerFilter, type MakerFilterKey } from '@/components/MakerFilter';
 
 /**
@@ -12,15 +13,9 @@ import { useMakerFilter, type MakerFilterKey } from '@/components/MakerFilter';
  * group を省いた(小分類の見出しの)ときは、比べるための集計も出す:
  *   カタログ ◯ · CAD ◯ · サンプル ◯ … 押すとその有無で表を絞る(もう一度押すと解除)
  */
-type Row = { name: string; pages: string[]; group?: string; catalog?: string; cad?: string; sample?: string };
-const DATA = makers as unknown as Record<string, Row[]>;
-
-function rowsOf(category: string, page: string, group?: string) {
-  return (DATA[category] || []).filter((m) => m.pages.includes(page) && (group === undefined || (m.group || '') === group));
-}
-
+/** 数え方は src/lib/makerStats.ts(同じ社は 1 社・仮の行は数えない・切れたリンクは資料ありに数えない) */
 export function makerCount(category: string, page: string, group?: string): number {
-  return new Set(rowsOf(category, page, group).map((m) => m.name)).size;
+  return statsOf(rowsOfPage(category, page, group)).count;
 }
 
 const KEYS: { key: MakerFilterKey; label: string }[] = [
@@ -31,11 +26,11 @@ const KEYS: { key: MakerFilterKey; label: string }[] = [
 
 export default function MakerCount({ category, page, group }: { category: string; page: string; group?: string }) {
   const { filter, setFilter } = useMakerFilter();
-  const rows = rowsOf(category, page, group);
-  const n = new Set(rows.map((m) => m.name)).size;
+  const stats = statsOf(rowsOfPage(category, page, group));
+  const n = stats.count;
   if (!n) return null;
   if (group !== undefined) return <span className="yy-mk2-count">{n} 社</span>;
-  const has = (k: MakerFilterKey) => new Set(rows.filter((m) => m[k]).map((m) => m.name)).size;
+  const has = (k: MakerFilterKey) => stats[k];
   return (
     <>
       <span className="yy-mk2-count">{n} 社</span>
@@ -50,8 +45,11 @@ export default function MakerCount({ category, page, group }: { category: string
               className="yy-mkf__btn"
               aria-pressed={filter === key}
               disabled={!c}
-              onClick={() => setFilter(filter === key ? null : key)}
-              title={c ? `${label}がある ${c} 社だけ表示` : `${label}を載せている社はありません`}
+              onClick={() => {
+                if (filter !== key) track('material_filter', { resource: key });
+                setFilter(filter === key ? null : key);
+              }}
+              title={c ? `${label}を開ける ${c} 社だけ表示` : `${label}を開ける社はありません`}
             >
               {label} <b>{c}</b>
             </button>

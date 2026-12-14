@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { PRODUCT_KIND_LABEL, isProductNews, productKind, type ProductKind } from '@/lib/productKind';
 import { getJson } from '@/lib/apiCache';
 import FeedPic from '@/components/ui/FeedPic';
 import BrickWall from '@/components/ui/BrickWall';
@@ -20,6 +21,8 @@ interface ProductCard {
   link?: string;        // 外部記事へのリンク（API経由のアイテムのみ）
   source?: string;
   pubDate?: string;
+  /** 製品の発表か、企業ニュース・施工事例か(src/lib/productKind.ts) */
+  kind?: ProductKind;
 }
 
 interface NewProductsProps {
@@ -120,6 +123,9 @@ type ApiItem = {
   image?: string;
 };
 
+/** 一覧に出す範囲。product = 製品の発表だけ(既定)/ all = 企業ニュース・施工事例も */
+type Scope = 'product' | 'all';
+
 function formatPubDate(iso?: string): string {
   if (!iso) return '';
   const d = new Date(iso);
@@ -138,6 +144,8 @@ function shortDate(iso?: string): string {
 
 const NewProducts: React.FC<NewProductsProps> = ({ onNavigateToRegistration }) => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
+  // 既定は製品の発表だけ。工場の話・参入・受賞などの企業ニュースと施工事例は「すべて」で出す(src/lib/productKind.ts)
+  const [scope, setScope] = useState<Scope>('product');
   // 開いた製品は既読(灰色)にする。その端末だけに残る
   const { isRead, readProps } = useReadLinks();
   const [apiItems, setApiItems] = useState<ProductCard[] | null>(null);
@@ -161,6 +169,7 @@ const NewProducts: React.FC<NewProductsProps> = ({ onNavigateToRegistration }) =
           link: it.link,
           source: it.source,
           pubDate: it.pubDate,
+          kind: productKind(it.title, it.description),
         }));
         if (!cancelled) {
           setApiItems(mapped.length > 0 ? mapped : null);
@@ -184,12 +193,14 @@ const NewProducts: React.FC<NewProductsProps> = ({ onNavigateToRegistration }) =
       exterior: [], interior: [], structure: [], opening: [], equipment: [], technology: []
     };
     apiItems.forEach(item => {
+      if (scope === 'product' && item.kind && !isProductNews(item.kind)) return;
       if (grouped[item.category]) grouped[item.category].push(item);
     });
     // 以前は空の分類を見本(サンプル)で埋めていたが、本物と見分けにくいのでやめた。
     // 見本を出すのは API から 1 件も取れなかったときだけ(上の分岐)
     return grouped;
-  }, [apiItems]);
+  }, [apiItems, scope]);
+  const hiddenCount = useMemo(() => (apiItems || []).filter((p) => p.kind && !isProductNews(p.kind)).length, [apiItems]);
 
   // サンプル(リンクの無い見本)を除いた、取得できた件数
   const realCount = (k: string) => (newProductCategories[k] || []).filter(p => !!p.link).length;
@@ -251,6 +262,7 @@ const NewProducts: React.FC<NewProductsProps> = ({ onNavigateToRegistration }) =
               <span className="yy-bc__no">{String(index + 1).padStart(2, '0')}</span>
               <span>{product.source || '—'}</span>
               <span>{shortDate(product.pubDate)}</span>
+              {product.kind && <span className={isProductNews(product.kind) ? undefined : 'yy-bc__kind'}>{PRODUCT_KIND_LABEL[product.kind]}</span>}
               {activeCategory === 'all' && <span>{CATEGORY_LABEL[product.category]}</span>}
             </span>
           );
@@ -312,6 +324,12 @@ const NewProducts: React.FC<NewProductsProps> = ({ onNavigateToRegistration }) =
             {!isLoading && <small>{realCount(k)}</small>}
           </button>
         ))}
+      </div>
+      {/* 出す範囲。配信元の名前(PR TIMES など)は記事の出どころで、当サイトの広告ではない */}
+      <div className="yy-np-scope" role="group" aria-label="一覧に出す範囲">
+        <button type="button" aria-pressed={scope === 'product'} onClick={() => setScope('product')}>製品の発表</button>
+        <button type="button" aria-pressed={scope === 'all'} onClick={() => setScope('all')}>企業ニュース・施工事例も含める{!isLoading && hiddenCount > 0 && <small>+{hiddenCount}</small>}</button>
+        <span>各社の配信と業界紙から自動で集めて分類しています。配信元の名前は記事の出どころで、広告ではありません。</span>
       </div>
       <div className="yy-np-page">
         <div className="yy-np-main">

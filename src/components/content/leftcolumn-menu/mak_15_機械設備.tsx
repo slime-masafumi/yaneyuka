@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import MakerLink from '@/components/MakerLink';
 import MakerRows from '@/components/MakerRows';
+import AdvertiseLink from '@/components/AdvertiseLink';
 import MakerCount from './MakerCount';
 import './materials.css';
 import BasicKnowledge, { KnowledgeToggle, type KnowledgeEntry } from '@/components/BasicKnowledge';
@@ -25,7 +26,7 @@ const MechanicalSystemsContent: React.FC<MechanicalSystemsContentProps> = ({ sub
   const renderHeader = (title: string) => (
     <div className="yy-mk2-head">
       <h2 className="yy-mk2-title">{title}</h2>
-      <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+      <AdvertiseLink />
     </div>
   );
 
@@ -58,7 +59,7 @@ const MechanicalSystemsContent: React.FC<MechanicalSystemsContentProps> = ({ sub
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -83,7 +84,7 @@ const MechanicalSystemsContent: React.FC<MechanicalSystemsContentProps> = ({ sub
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -108,7 +109,7 @@ const MechanicalSystemsContent: React.FC<MechanicalSystemsContentProps> = ({ sub
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -133,7 +134,7 @@ const MechanicalSystemsContent: React.FC<MechanicalSystemsContentProps> = ({ sub
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -158,7 +159,7 @@ const MechanicalSystemsContent: React.FC<MechanicalSystemsContentProps> = ({ sub
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -182,7 +183,7 @@ const MechanicalSystemsContent: React.FC<MechanicalSystemsContentProps> = ({ sub
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -198,7 +199,7 @@ const MechanicalSystemsContent: React.FC<MechanicalSystemsContentProps> = ({ sub
     <div>
       {renderHeader(title)}
       <div className="mt-4">
-        <p className="yy-mk2-empty">この分類のメーカーは、いまは載せていません。建材の検索や Chatbot で探せます。掲載のご希望は上の「掲載希望はコチラ」から。</p>
+        <p className="yy-mk2-empty">この分類のメーカーは、いまは載せていません。建材の検索や Chatbot で探せます。メーカーの方は <AdvertiseLink placement="empty" className="yy-mk2-emptylink">掲載のご案内</AdvertiseLink> をご覧ください。</p>
       </div>
     </div>
   );

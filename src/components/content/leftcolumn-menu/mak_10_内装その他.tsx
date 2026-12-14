@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import MakerLink from '@/components/MakerLink';
 import MakerRows from '@/components/MakerRows';
+import AdvertiseLink from '@/components/AdvertiseLink';
 import MakerCount from './MakerCount';
 import './materials.css';
 import BasicKnowledge, { KnowledgeToggle, type KnowledgeEntry } from '@/components/BasicKnowledge';
@@ -37,7 +38,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -62,7 +63,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -87,7 +88,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -112,7 +113,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -137,7 +138,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -162,7 +163,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -187,7 +188,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -212,7 +213,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -237,7 +238,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -263,7 +264,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -289,7 +290,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -315,7 +316,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -341,7 +342,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
         >
           基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
         </button>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
       
       {/* 基本知識トグル */}
@@ -358,7 +359,7 @@ const InternalOtherContent: React.FC<InternalOtherContentProps> = ({ subcategory
     <div>
       <div className="yy-mk2-head">
         <h2 className="yy-mk2-title">{title}</h2>
-        <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+        <AdvertiseLink />
       </div>
 
       <div className="mt-4 text-[13px] flex items-start gap-2">

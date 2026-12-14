@@ -1,0 +1,70 @@
+name: Update Maker Notes
+
+# メーカーのお知らせ(ホーム・建材ページ)。各社の配信から、記事ごとの題・URL・公開日を取り直す。
+# スクリプト: scripts/update-maker-notes.mjs → src/data/maker-notes.json
+# 止まっている配信の数は実行結果の要約に出る。
+
+on:
+  schedule:
+    # 日本時間 毎日 午前 5 時 10 分 (UTC 20:10)
+    - cron: '10 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-maker-notes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Update maker notes
+        run: node scripts/update-maker-notes.mjs
+
+      - name: Commit if the list changed
+        run: |
+          # 取得日だけが変わったときはコミットしない(毎日 1 行だけ変わるコミットを積まない)
+          if git diff --quiet -I '"generatedAt"' -- src/data/maker-notes.json; then
+            echo "お知らせに変化なし。コミットしません。"
+            git checkout -- src/data/maker-notes.json
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/maker-notes.json
+          git commit -m "Update maker notes"
+          git push
+
+      - name: Summarise
+        run: |
+          node -e "
+            const r = require('./src/data/maker-notes.json');
+            const rows = r.stopped.slice(0, 30).map((s) => \`- \${s.name} (\${s.reason}) \${s.feed}\`);
+            console.log([\`## メーカーのお知らせ (\${r.generatedAt})\`, '', \`配信 \${r.feeds} 本 / 読めた \${r.read} 本 / 載せる記事 \${r.items.length} 本\`, '', '### 読めなかった配信', ...rows].join('\n'));
+            if (r.read < r.feeds * 0.6) console.log('::warning::読めた配信が 6 割を切りました。取得が止まっている可能性があります');
+          " >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep workflow alive
+        uses: actions/github-script@v7
+        with:
+          script: |
+            // 60日間コミットが無いとスケジュールが自動停止するため、毎回有効化し直す
+            await github.rest.actions.enableWorkflow({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'update-maker-notes.yml'
+            })

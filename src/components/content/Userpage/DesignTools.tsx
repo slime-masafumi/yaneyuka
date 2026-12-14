@@ -1,5 +1,7 @@
 'use client';
 
+import NextSteps from '@/components/NextSteps';
+import { relatedForTool } from '@/lib/relatedLinks';
 import React, { useEffect, useState } from 'react';
 import { consumeDesignToolsTarget, onDesignToolsTarget, type DesignToolsTarget } from '@/lib/designToolsNav';
 import { DESIGN_TOOL_MENU, type DesignToolEntry } from '@/lib/designToolsMenu';
@@ -235,6 +237,8 @@ const DesignTools: React.FC = () => {
         )}
       </div>
       )}
+      {/* 計算結果とは別の節:関係する早見表・建材のメーカー比較へ(単体ページ /calc/{id}/ と同じ) */}
+      <NextSteps links={relatedForTool(activeSubTab)} tool={activeSubTab} />
     </div>
   );
 };

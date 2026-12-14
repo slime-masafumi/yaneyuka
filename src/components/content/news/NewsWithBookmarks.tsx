@@ -1,5 +1,8 @@
 "use client"
 
+import MakerNotesList from '@/components/home/MakerNotesList'
+import type { MakerNotesFile } from '@/lib/makerNotes'
+import '@/components/home/home.css'
 import React, { useEffect, useMemo, useState } from 'react'
 import { NEWS_SOURCES } from '@/lib/newsSources'
 import PageHead, { Stat } from '../../ui/PageHead'
@@ -168,39 +171,23 @@ export default function NewsWithBookmarks() {
 /** /api/news の配信元(src/lib/newsSources.ts)。検索 = Google ニュースの検索経由 */
 const NEWS_SOURCE_ROWS: Array<[string, string]> = NEWS_SOURCES.map((x) => [x.source.replace(/[（(]検索[)）]$/, ''), x.kind])
 
-type Feed = { origin: string; name: string; categories: string[]; sample: string[]; newest: string }
-
-/** II メーカーのお知らせ(全分類)。src/data/maker-feeds.json は 65KB あるので開いたときに読む */
+/** II メーカーのお知らせ(全分類)。記事ごとの題・URL・公開日(src/data/maker-notes.json。scripts/update-maker-notes.mjs が毎日作る)。開いたときに読む */
 function AllMakerNews({ onTotal }: { onTotal: (n: number) => void }) {
-  const [rows, setRows] = useState<Feed[] | null>(null)
+  const [file, setFile] = useState<(MakerNotesFile & { feeds?: number }) | null>(null)
   useEffect(() => {
     let alive = true
-    import('@/data/maker-feeds.json').then((m) => {
+    import('@/data/maker-notes.json').then((m) => {
       if (!alive) return
-      const all = (m.default as { feeds: Feed[] }).feeds || []
-      onTotal(all.length)
-      const ok = all.filter((f) => f.sample?.[0] && f.sample[0].length > 14 && !/休業|休暇|株式会社$/.test(f.sample[0]))
-      ok.sort((a, b) => (b.newest || '').localeCompare(a.newest || ''))
-      setRows(ok.slice(0, 8))
+      const f = m.default as MakerNotesFile & { feeds?: number }
+      onTotal(f.feeds ?? 0)
+      setFile(f)
     })
     return () => { alive = false }
   }, [onTotal])
-  if (!rows || !rows.length) return null
+  if (!file) return null
   return (
     <section className="yy-matnews yy-matnews--all">
-      <div className="yy-sec"><span className="yy-sec__no">II</span><span className="yy-sec__title">メーカーのお知らせ</span><span className="yy-sec__right">各社サイトから</span></div>
-      <ul>
-        {rows.map((f) => (
-          <li key={f.origin}>
-            <span className="yy-matnews__cat">{f.categories[0]}</span>
-            <span className="yy-matnews__name">{f.name}</span>
-            <a href={f.origin} target="_blank" rel="noopener noreferrer" title={f.sample[0]}>{f.sample[0]}</a>
-            <span className="yy-leader" />
-            <span className="yy-matnews__date">{f.newest?.slice(5).replace('-', '/')}</span>
-            <span className="yy-matnews__ext" aria-hidden="true">↗</span>
-          </li>
-        ))}
-      </ul>
+      <MakerNotesList file={file} limit={8} title="メーカーのお知らせ" headClass="yy-sec yy-matnews__head" />
     </section>
   )
 }

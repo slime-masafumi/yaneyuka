@@ -43,8 +43,12 @@
     "test:shadow-diagram": "node --import ./scripts/lib/register-ts.mjs scripts/test-shadow-diagram.ts",
     "check:regulations": "node scripts/check-regulation-sources.mjs",
     "test:regulations": "node scripts/test-regulation-rules.mjs",
+    "test:contact": "node scripts/test-contact.ts",
+    "test:maker-stats": "node --import ./scripts/lib/register-ts.mjs scripts/test-maker-stats.ts",
+    "test:ads": "node --import ./scripts/lib/register-ts.mjs scripts/test-ads.ts",
+    "test:search": "node --import ./scripts/lib/register-ts.mjs scripts/test-site-search.ts",
     "test:chat-storage-rules": "firebase emulators:exec --only firestore,auth,storage \"node scripts/chat-storage-rules-test.mjs\"",
-    "dev:emu": "cross-env NEXT_PUBLIC_USE_EMULATORS=1 next dev -p 3200",
+    "dev:emu": "cross-env NEXT_PUBLIC_USE_EMULATORS=1 FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 CONTACT_DRY_RUN=1 next dev -p 3200",
     "emulators": "firebase emulators:start --only auth,firestore,storage"
   },
   "dependencies": {

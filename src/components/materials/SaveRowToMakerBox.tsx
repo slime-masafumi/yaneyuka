@@ -12,6 +12,8 @@ import { useAuth } from '@/lib/AuthContext';
 import makers from '@/data/makers.json';
 import { boxId, mergeMaker, type MakerData } from '@/lib/makerBox';
 import { useMakerBox, saveMakerBoxItem, removeMakerBoxItem } from '@/lib/useMakerBox';
+import { track } from '@/lib/track';
+import { categoryOfKey, makerIdOf } from '@/lib/makerStats';
 
 const DATA = makers as unknown as MakerData;
 
@@ -24,7 +26,7 @@ export default function SaveRowToMakerBox({ name, category, page, group = '' }: 
 
   const toggle = async () => {
     if (!currentUser) {
-      alert('メーカー資料箱を使うには会員登録（無料）が必要です。');
+      alert('メーカー資料箱は、気になるメーカーの商品ページ・カタログ・CAD を 1 か所に控えて、どの端末からでも開ける機能です。使うには会員登録（無料）が必要です。カタログや CAD は、登録しなくてもこのまま開けます。');
       return;
     }
     setBusy(true);
@@ -35,6 +37,8 @@ export default function SaveRowToMakerBox({ name, category, page, group = '' }: 
         const m = mergeMaker(DATA, name, { category, page, group });
         if (!m) return;
         await saveMakerBoxItem(currentUser.uid, { id, ...m, extra: [], note: '', createdAt: Date.now() });
+        // 保存が成功したときだけ数える(メーカーの ID と分類だけ。誰が保存したかは送らない)
+        track('maker_save', { maker: makerIdOf(name), category: categoryOfKey(category) });
       }
     } catch (e) {
       console.error('資料箱の保存に失敗', e);

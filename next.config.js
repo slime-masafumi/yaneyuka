@@ -53,7 +53,11 @@ const nextConfig = {
     ];
   },
   async redirects() {
-    return [];
+    return [
+      // 建材ページの「掲載希望」は長いあいだ /register(404)を指していた。外に残っているリンクのために案内ページへ送る。
+      // 会員登録は URL を持たない画面(左メニューから開く)なので、ここと重ならない。
+      { source: '/register', destination: '/advertise/', permanent: false },
+    ];
   },
 };
 

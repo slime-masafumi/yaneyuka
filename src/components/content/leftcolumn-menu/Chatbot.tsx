@@ -9,6 +9,7 @@
  * 見つけたメーカーはその場で資料箱に入れたり、Maker conect で問い合わせたりできる。
  * 会話はタブを閉じるまで残す（ページを開いて戻っても消えない）。
  */
+import { isPlaceholderMaker } from '@/lib/makerName';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { searchTools, makersForPage, makersNamedIn, asksForMakers, excerpt, type KnowledgePage, type MakerRowLite, type ToolEntry } from '@/lib/siteSearch';
 import { answer as answerFrom, buildIndex, type Index, type Point, type Source } from '@/lib/chatbot/answer';
@@ -92,7 +93,12 @@ const Chatbot: React.FC = () => {
       setKnowledge(kp);
       setIndex(buildIndex(kp, posts.designPosts, g.GUIDES));
     });
-    import('@/data/makers.json').then((m) => alive && setMakers((m.default ?? m) as unknown as MakerData));
+    import('@/data/makers.json').then((m) => {
+      if (!alive) return;
+      const raw = (m.default ?? m) as unknown as MakerData;
+      // 仮の行(掲載準備中)は答えに出さない
+      setMakers(Object.fromEntries(Object.entries(raw).map(([k, rows]) => [k, rows.filter((r) => !isPlaceholderMaker(r.name))])) as MakerData);
+    });
     return () => {
       alive = false;
     };

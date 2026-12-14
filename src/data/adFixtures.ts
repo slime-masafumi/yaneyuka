@@ -1,0 +1,64 @@
+/**
+ * エミュレーターでの確認にだけ使う、テスト用の広告と製品(架空)。
+ * npm run dev:emu(NEXT_PUBLIC_USE_EMULATORS=1)のときだけ読み込まれる。本番のビルドにはこの環境変数を入れないので、公開されない。
+ * 広告の表示 → 視認表示 → クリック → 製品紹介ページ → カタログへの遷移 → レポート、を通しで確かめるためのもの。
+ */
+import type { Ad } from '@/lib/ads';
+import type { Product } from './products';
+
+export const EMULATOR_ONLY = process.env.NEXT_PUBLIC_USE_EMULATORS === '1';
+
+export const FIXTURE_ADS: Ad[] = [
+  {
+    id: 'emu-test-alc',
+    advertiserId: 'emu-test-advertiser',
+    campaignId: 'emu-test-campaign',
+    productId: 'emu-test-product',
+    creativeId: 'emu-test-creative-a',
+    slots: ['sidebar', 'related', 'tool'],
+    company: '確認用メーカー(架空)',
+    productName: '確認用パネル',
+    title: 'エミュレーターでの動作確認用の広告です',
+    description: '本番には出ません。表示・視認・クリックの集計を確かめるためのものです。',
+    image: '/image/mat/exterior-wall.jpg',
+    imageAlt: '外壁材の写真(確認用)',
+    imageWidth: 1200,
+    imageHeight: 800,
+    href: '/products/emu-test-product/',
+    linkKind: 'detail',
+    categories: ['exterior-wall'],
+    subcategories: ['alc'],
+    tools: ['condensation'],
+    posts: [],
+    startAt: '2026-01-01T00:00:00+09:00',
+    endAt: '2099-01-01T00:00:00+09:00',
+    status: 'active',
+    priority: 0,
+    devices: ['pc', 'sp'],
+    verifiedAt: '2026-12-14',
+  },
+];
+
+export const FIXTURE_PRODUCTS: Product[] = [
+  {
+    slug: 'emu-test-product',
+    id: 'emu-test-product',
+    maker: '確認用メーカー(架空)',
+    name: '確認用パネル',
+    category: 'exterior-wall',
+    subcategory: 'alc',
+    summary: 'エミュレーターでの動作確認用の製品です。本番には出ません。',
+    images: [{ src: '/image/mat/exterior-wall.jpg', alt: '外壁材の写真(確認用)', width: 1200, height: 800, credit: 'yaneyuka の素材写真' }],
+    specs: [{ label: '厚さ', value: '100 mm' }],
+    docs: [
+      { kind: 'catalog', label: '確認用カタログ', url: 'https://example.com/catalog' },
+      { kind: 'cad', label: '確認用 CAD', url: 'https://example.com/cad' },
+      { kind: 'contact', label: '確認用の窓口', url: 'https://example.com/contact' },
+    ],
+    tools: ['condensation'],
+    sections: ['section-6'],
+    source: '確認用(架空)',
+    verifiedAt: '2026-12-14',
+    sponsored: true,
+  },
+];

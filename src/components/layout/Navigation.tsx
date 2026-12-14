@@ -5,6 +5,8 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useForumUnread, markForumSeen } from '@/lib/useForumUnread';
 import NotificationBell from './NotificationBell';
 import TopBar from './TopBar';
+import MobileHeader from './MobileHeader';
+import Link from 'next/link';
 import AfterMount from '../AfterMount';
 import { INFO_SCREEN_TO_PATH, TOP_NAV_SCREENS } from '@/lib/siteScreens';
 import type { UserpageTarget } from '@/lib/userpageUrl';
@@ -83,11 +85,14 @@ const Navigation: React.FC<NavigationProps> = ({ onMenuClick, activeItem }) => {
     <div className="yy-topnav__right">
       <NotificationBell />
       <button type="button" onClick={() => handleMenuClick('feedback')}>お問い合わせ</button>
-      <button type="button" onClick={() => handleMenuClick('registration')}>掲載希望</button>
+      <Link href="/advertise/" className="yy-topnav__adv">メーカーの方へ</Link>
     </div>
   );
 
   return (
+    <>
+    {/* lg 未満：ロゴ / 検索 / メニュー */}
+    <MobileHeader onMenuClick={onMenuClick} />
     <nav className="yy-topnav" style={{ backgroundColor: 'var(--yy-deep)', position: 'relative', zIndex: 2147483647, overflow: 'visible' }}>
       {/* lg 以上：戻る / パンくず / 検索 */}
       <div className="yy-topbar hidden lg:flex">
@@ -125,6 +130,7 @@ const Navigation: React.FC<NavigationProps> = ({ onMenuClick, activeItem }) => {
       {/* 右端：通知・お問い合わせ・掲載希望（どの幅でも 1 つだけ描く） */}
       {rightLinks}
     </nav>
+    </>
   );
 };
 

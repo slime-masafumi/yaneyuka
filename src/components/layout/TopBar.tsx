@@ -1,17 +1,17 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { toolPage } from '@/lib/designToolPages';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { FiChevronLeft, FiSearch } from 'react-icons/fi';
+import { FiChevronLeft } from 'react-icons/fi';
 import { ROUTED_SCREENS, screenPath } from '@/lib/siteScreens';
 import { subcategoryLabel } from '@/lib/materialCategories';
-import { GENERAL_TOOL_MENU, onGeneralTool, requestGeneralTool, type GeneralToolId } from '@/lib/generalToolsMenu';
+import { GENERAL_TOOL_MENU, onGeneralTool } from '@/lib/generalToolsMenu';
 import { DESIGN_TOOL_MENU } from '@/lib/designToolsMenu';
-import { onDesignToolsTarget, requestDesignToolsTarget } from '@/lib/designToolsNav';
+import { onDesignToolsTarget } from '@/lib/designToolsNav';
 import { parseUserpageQuery, type UserpageTarget } from '@/lib/userpageUrl';
-import type { SearchEntry } from '@/lib/siteIndex';
+import SiteSearch from '@/components/SiteSearch';
 import { INDEX_MENUS } from '@/lib/railMenu';
 
 /**
@@ -48,7 +48,7 @@ const TOOL_SCREENS: Record<string, [string, string]> = {
 const OTHER_SCREENS: Record<string, string> = {
   'privacy-policy': 'プライバシーポリシー',
   feedback: 'お問い合わせ',
-  registration: '掲載希望',
+  registration: '広告掲載のご相談',
   register: '無料会員登録',
   login: 'ログイン',
   welcome: 'ようこそ',
@@ -70,6 +70,12 @@ const PATH_LABEL: Record<string, string> = {
   'glass-thickness': '必要ガラス厚の計算',
   karte: '物件カルテ',
   materials: '建材',
+  advertise: '広告掲載のご案内',
+  correction: '掲載情報の訂正・追加',
+  'media-kit': '媒体資料',
+  products: '製品紹介',
+  about: '運営者情報',
+  privacy: 'プライバシーポリシー',
   material: '材料情報',
   zone: '用途地域',
   bukken: '物件',
@@ -165,18 +171,6 @@ export default function TopBar({
     else router.push('/');
   };
 
-  const open = (e: SearchEntry) => {
-    if (e.href) {
-      router.push(e.href);
-      return;
-    }
-    const t = e.target;
-    if (!t) return;
-    if (t.tool) requestGeneralTool({ toolId: t.tool as GeneralToolId });
-    if (t.category) requestDesignToolsTarget({ categoryId: t.category, subTabId: t.sub });
-    onMenuClick?.(t.menu, t);
-  };
-
   return (
     <div className="yy-topbar__inner">
       {!atHome && (
@@ -201,137 +195,7 @@ export default function TopBar({
           );
         })}
       </ol>
-      <SiteSearch onOpen={open} />
-    </div>
-  );
-}
-
-const GROUP_ORDER: SearchEntry['group'][] = ['情報', '建材', '一般ツール', '設計ツール', '調べもの'];
-
-function SiteSearch({ onOpen }: { onOpen: (e: SearchEntry) => void }) {
-  const [q, setQ] = useState('');
-  const [focused, setFocused] = useState(false);
-  const [results, setResults] = useState<SearchEntry[]>([]);
-  const [cursor, setCursor] = useState(0);
-  const engine = useRef<typeof import('@/lib/siteIndex') | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-
-  // 索引(調べもの 2,016 項目を含む)は、検索窓に触れたときに初めて読む
-  const load = async () => {
-    if (!engine.current) engine.current = await import('@/lib/siteIndex');
-    return engine.current;
-  };
-
-  useEffect(() => {
-    let alive = true;
-    if (!q.trim()) {
-      setResults([]);
-      return;
-    }
-    load().then((m) => {
-      if (!alive) return;
-      const hits = m.searchSite(q, 14);
-      // 見出しごとにまとめて出す(順位は見出しの中で保つ)
-      hits.sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
-      setResults(hits);
-      setCursor(0);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [q]);
-
-  // 「/」で検索窓へ。入力中の欄があるときは奪わない
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-      const el = document.activeElement as HTMLElement | null;
-      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
-      e.preventDefault();
-      inputRef.current?.focus();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
-
-  useEffect(() => {
-    if (!focused) return;
-    const onDown = (e: MouseEvent) => {
-      if (boxRef.current && !boxRef.current.contains(e.target as Node)) setFocused(false);
-    };
-    document.addEventListener('mousedown', onDown);
-    return () => document.removeEventListener('mousedown', onDown);
-  }, [focused]);
-
-  const choose = (e: SearchEntry) => {
-    setQ('');
-    setFocused(false);
-    inputRef.current?.blur();
-    onOpen(e);
-  };
-
-  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      setCursor((c) => Math.min(c + 1, results.length - 1));
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      setCursor((c) => Math.max(c - 1, 0));
-    } else if (e.key === 'Enter' && results[cursor]) {
-      e.preventDefault();
-      choose(results[cursor]);
-    } else if (e.key === 'Escape') {
-      setFocused(false);
-      inputRef.current?.blur();
-    }
-  };
-
-  const showPanel = focused && q.trim() !== '';
-
-  return (
-    <div className="yy-search" ref={boxRef}>
-      <FiSearch className="yy-search__icon" aria-hidden="true" />
-      <input
-        ref={inputRef}
-        type="search"
-        value={q}
-        placeholder="建材・ツール・法規を検索"
-        aria-label="サイト内を検索"
-        autoComplete="off"
-        onChange={(e) => setQ(e.target.value)}
-        onFocus={() => {
-          setFocused(true);
-          void load();
-        }}
-        onKeyDown={onKeyDown}
-      />
-      <kbd className="yy-search__key">/</kbd>
-      {showPanel && (
-        <div className="yy-search__panel" role="listbox">
-          {results.length === 0 ? (
-            <p className="yy-search__empty">「{q}」に当たるものはありません</p>
-          ) : (
-            results.map((r, i) => (
-              <React.Fragment key={`${r.group}-${r.label}-${r.sub}-${i}`}>
-                {(i === 0 || results[i - 1].group !== r.group) && <div className="yy-search__group">{r.group}</div>}
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={i === cursor}
-                  className="yy-search__row"
-                  onMouseEnter={() => setCursor(i)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => choose(r)}
-                >
-                  <span className="yy-search__label">{r.label}</span>
-                  <span className="yy-search__sub">{r.sub}</span>
-                </button>
-              </React.Fragment>
-            ))
-          )}
-        </div>
-      )}
+      <SiteSearch variant="bar" hotkey placeholder="メーカー名・建材・計算ツールを検索" />
     </div>
   );
 }

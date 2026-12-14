@@ -7,6 +7,7 @@ import { designPosts } from '@/data/design-posts'
 import { ZONE_GUIDES } from '@/lib/zoneGuide'
 import { ROUTED_SCREENS, screenPath, type ChangeFreq } from '@/lib/siteScreens'
 import { CATEGORY_SUBCATEGORIES, materialSubPath } from '@/lib/materialCategories'
+import { PRODUCTS } from '@/data/products'
 
 interface SitemapEntry {
   path: string;
@@ -71,6 +72,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/karte', changeFrequency: 'monthly', priority: 0.4 },
   ];
 
+  // 広告掲載のご案内・運営者情報・サイト本体のプライバシーポリシー・製品紹介(2026-12)。
+  // 製品紹介は掲載中の製品だけ(掲載見本は検索に出さない)
+  const about: SitemapEntry[] = [
+    { path: '/advertise', changeFrequency: 'monthly', priority: 0.7 },
+    { path: '/advertise/media-kit', changeFrequency: 'monthly', priority: 0.5 },
+    { path: '/advertise/correction', changeFrequency: 'yearly', priority: 0.4 },
+    { path: '/about', changeFrequency: 'yearly', priority: 0.5 },
+    { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
+    ...PRODUCTS.filter((p) => !p.sample).map((p) => ({ path: `/products/${p.slug}`, changeFrequency: 'monthly' as ChangeFreq, priority: 0.6 })),
+  ];
+
   // iOS アプリの法的文書 + 全アプリ共通サポート。
   // App Store のメタデータから参照されるので、インデックスされている必要がある。
   // 一覧は src/lib/legalPages.ts が唯一の定義。新規アプリ追加時はそちらに 1 行足せば、
@@ -84,7 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /userpage は robots.txt で Disallow しているため sitemap にも載せない。
 
   const frequentPaths = new Set<string>([...freshScreenPaths, '/']);
-  const allEntries = [...top, ...screens, ...materialSubs, ...lookup, ...legal];
+  const allEntries = [...top, ...screens, ...materialSubs, ...lookup, ...about, ...legal];
 
   return allEntries.map((entry) => ({
     url: `${base}${withSlash(entry.path)}`,

@@ -54,7 +54,7 @@ const Projects: React.FC<ProjectsProps> = ({ onNavigateToRegistration, initialCa
         right={
           <>
             <Stat n={TABS.length} label="分類" />
-            <a href="/register" className="yy-stat" style={{ textDecoration: 'none' }}>
+            <a href="/advertise/" className="yy-stat" style={{ textDecoration: 'none' }}>
               掲載希望はコチラ ↗
             </a>
           </>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 
 /**
  * 建材ページのメーカー表の絞り込み(CAD あり / カタログあり / サンプルあり)。
@@ -17,6 +17,12 @@ const MakerFilterContext = createContext<Ctx>({ filter: null, setFilter: () => {
 
 export function MakerFilterProvider({ children }: { children: React.ReactNode }) {
   const [filter, setFilter] = useState<MakerFilterKey | null>(null);
+  // サイト内検索の「◯◯ の CAD を開けるメーカー」は ?filter=cad を付けて開く。マウント後に読む
+  // (サーバーでは絞り込みなしで組む。useSearchParams はサーバーで呼ぶと本文がブラウザ描画に落ちる)
+  useEffect(() => {
+    const f = new URLSearchParams(window.location.search).get('filter');
+    if (f === 'catalog' || f === 'cad' || f === 'sample') setFilter(f);
+  }, []);
   return <MakerFilterContext.Provider value={{ filter, setFilter }}>{children}</MakerFilterContext.Provider>;
 }
 

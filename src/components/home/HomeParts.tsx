@@ -1,5 +1,6 @@
 'use client';
 
+import { PRODUCT_KIND_LABEL, isProductNews, productKind, type ProductKind } from '@/lib/productKind';
 import React, { useEffect, useState } from 'react';
 import { getJson } from '@/lib/apiCache';
 import FeedPic from '@/components/ui/FeedPic';
@@ -56,21 +57,21 @@ export function HomeCase() {
     });
   }, []);
 
-  if (view === undefined) return <div className="yy-home__case" aria-hidden="true" />;
-  if (view === null) {
+  // 案件が無い人・初めての人には、空の案件を大きく見せない(2026-12)。物件カルテへの 1 行だけ。
+  // 読み込み前も同じ高さの 1 行にして、あとから高さが変わらないようにする
+  if (view === undefined || view === null) {
     return (
-      <div className="yy-home__case">
-        <span className="yy-label">continue — 案件</span>
-        <span className="yy-home__casename is-empty">案件はまだありません</span>
-        <span className="yy-home__casesub">物件カルテで案件を作ると、ここに進み具合と次にやることが出ます</span>
-        <a className="yy-home__go" href="/karte/">物件カルテを開く <span aria-hidden="true">›</span></a>
-      </div>
+      <a className="yy-home__casemini" href="/karte/" aria-hidden={view === undefined || undefined} tabIndex={view === undefined ? -1 : undefined}>
+        <span className="yy-label">案件</span>
+        <span>物件カルテで、案件ごとの確認項目と進み具合を管理できます</span>
+        <span aria-hidden="true">›</span>
+      </a>
     );
   }
   const pct = view.total ? Math.round((view.done / view.total) * 100) : 0;
   return (
     <div className="yy-home__case">
-      <span className="yy-label">continue — 案件</span>
+      <span className="yy-label">前回の案件を続ける</span>
       <span className="yy-home__casename">{view.name}</span>
       {view.sub && <span className="yy-home__casesub">{view.sub}</span>}
       <span className="yy-home__prog">
@@ -167,28 +168,30 @@ export function HomeEvents({ limit = 4 }: { limit?: number }) {
   );
 }
 
-type Product = { id?: string; title: string; link: string; pubDate: string; source: string; image?: string };
+type Product = { id?: string; title: string; link: string; pubDate: string; source: string; image?: string; description?: string };
 
 /** 新製品(/api/new-products)の最新を数件。ホームの建材欄に出す(2026-11-15) */
 export function HomeNewProducts({ limit = 5 }: { limit?: number }) {
-  const [items, setItems] = useState<Product[] | null>(null);
+  const [items, setItems] = useState<(Product & { kind: ProductKind })[] | null>(null);
   useEffect(() => {
     let alive = true;
     getJson<{ items?: Product[] }>('/api/new-products/')
-      .then((j) => alive && setItems((j.items || []).slice(0, limit)))
+      // 製品の発表と判定できたものだけ(工場・参入・受賞などの企業ニュースと施工事例はホームに出さない)
+      .then((j) => alive && setItems((j.items || []).map((p) => ({ ...p, kind: productKind(p.title, p.description) })).filter((p) => isProductNews(p.kind)).slice(0, limit)))
       .catch(() => alive && setItems([]));
     return () => {
       alive = false;
     };
   }, [limit]);
   if (!items) return <p className="yy-home__empty">読み込み中…</p>;
-  if (!items.length) return <p className="yy-home__empty">いまは取得できません</p>;
+  if (!items.length) return <p className="yy-home__empty">いま新しい製品の発表はありません</p>;
   return (
     <ul className="yy-home__news">
       {items.map((n) => (
         <li key={n.link} className="has-pic">
           <span className="yy-home__newsbody">
             <span className="yy-home__meta">
+              <span>{PRODUCT_KIND_LABEL[n.kind]}</span>
               <span>{n.source}</span>
               <span>{md(new Date(n.pubDate))}</span>
             </span>

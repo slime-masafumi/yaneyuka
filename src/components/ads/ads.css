@@ -1,0 +1,42 @@
+/* 自社の広告枠(協賛)と、広告が無いときの掲載の案内。2026-12
+   広告は罫線で囲み、頭に「広告｜提供 企業名」。通常のメーカー一覧と見分けがつくようにする。 */
+.yy-ad { border: 1px solid #b9bdb9; background: #fff; min-width: 0; }
+.yy-ad__label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 6px 10px; border-bottom: 1px solid var(--yy-line); font-size: 12px; line-height: 1.4; color: #3d4441; }
+.yy-ad__pr { padding: 1px 7px; border: 1px solid #3d4441; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; color: #161a18; }
+.yy-ad__by { overflow-wrap: anywhere; }
+.yy-ad__sample { color: #a23a2a; }
+.yy-ad__link { display: flex; flex-direction: column; color: var(--yy-ink); text-decoration: none; }
+.yy-ad--row .yy-ad__link { flex-direction: row; align-items: stretch; }
+.yy-ad__img { display: block; width: 100%; overflow: hidden; background: var(--yy-surf); }
+.yy-ad--row .yy-ad__img { flex: 0 0 96px; width: 96px; }
+.yy-ad__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.yy-ad__text { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; min-width: 0; }
+.yy-ad__name { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11.5px; letter-spacing: 0.04em; color: #525c57; overflow-wrap: anywhere; }
+.yy-ad__title { font-family: var(--yy-serif); font-size: 15px; line-height: 1.5; color: var(--yy-ink); }
+.yy-ad__desc { font-size: 12.5px; line-height: 1.65; color: #3d4441; }
+.yy-ad__go { margin-top: 4px; font-size: 13px; color: var(--yy-acc-ink); text-decoration: underline; text-underline-offset: 3px; }
+.yy-ad__link:hover .yy-ad__title { color: var(--yy-acc-ink); }
+.yy-ad__link:focus-visible { outline: 2px solid var(--yy-acc-ink); outline-offset: 2px; }
+
+/* 掲載の案内(広告が無い枠) */
+.yy-adcta { margin: 0; min-width: 0; }
+.yy-adcta__kicker { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; color: #525c57; margin: 0; }
+.yy-adcta--line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--yy-line); font-size: 13px; }
+.yy-adcta--line a { color: var(--yy-acc-ink); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
+.yy-adcta--box { display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 12px; background: var(--yy-deep); color: #e9f1ee; }
+.yy-adcta--box .yy-adcta__kicker { color: var(--yy-deep-t2); }
+.yy-adcta__title { margin: 2px 0 0; font-family: var(--yy-serif); font-size: 16px; line-height: 1.5; color: #fff; overflow-wrap: anywhere; }
+.yy-adcta__text { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--yy-deep-t); }
+.yy-adcta__link { margin-top: 6px; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.25); color: #fff; font-size: 13.5px; text-decoration: none; }
+.yy-adcta__link:hover, .yy-adcta__sub:hover { text-decoration: underline; text-underline-offset: 3px; }
+.yy-adcta__sub { color: var(--yy-deep-t); font-size: 12.5px; text-decoration: none; }
+.yy-adcta a:focus-visible { outline: 2px solid var(--yy-acc); outline-offset: 2px; }
+/* 建材ページの左列(1024px 未満では表の下に 1 行で出す。表より先に大きな案内を置かない) */
+@media (max-width: 1023px) {
+  .yy-adslot--sidebar.is-empty .yy-adcta--box { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 10px 12px; }
+  .yy-adslot--sidebar.is-empty .yy-adcta__text, .yy-adslot--sidebar.is-empty .yy-adcta__kicker { display: none; }
+  .yy-adslot--sidebar.is-empty .yy-adcta__title { font-size: 14px; margin: 0; }
+  .yy-adslot--sidebar.is-empty .yy-adcta__link { margin: 0; padding: 4px 0; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+  .yy-adslot--sidebar .yy-ad--card .yy-ad__link { flex-direction: row; }
+  .yy-adslot--sidebar .yy-ad--card .yy-ad__img { flex: 0 0 96px; width: 96px; aspect-ratio: 1 / 1 !important; }
+}

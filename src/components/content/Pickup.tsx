@@ -246,7 +246,7 @@ const Pickup: React.FC = () => {
             <div className="yy-gray">
               <span className="yy-gray__title">プロジェクトを載せる</span>
               <span className="yy-gray__text">設計事務所・施工会社の竣工プロジェクトを、写真付きで掲載できます。</span>
-              <a href="/register" className="yy-btn">掲載希望はコチラ</a>
+              <a href="/advertise/" className="yy-btn">掲載希望はコチラ</a>
             </div>
           </section>
         </aside>

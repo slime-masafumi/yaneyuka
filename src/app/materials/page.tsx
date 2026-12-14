@@ -5,10 +5,12 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { screensInGroup, screenPath } from '@/lib/siteScreens';
 import { CATEGORY_SUBCATEGORIES, materialSubPath, subcategoryLabel } from '@/lib/materialCategories';
-import { MATERIAL_LINKS } from '@/lib/materialLinks';
 import { matPhoto } from '@/lib/materialPhotos';
 import PageHead, { Stat } from '@/components/ui/PageHead';
-import makers from '@/data/makers.json';
+import AfterMount from '@/components/AfterMount';
+import SiteSearch from '@/components/SiteSearch';
+import '@/components/home/home.css';
+import { categoryMakerCount, subStats, totalMakerCount } from '@/lib/makerStats';
 
 export const metadata: Metadata = {
   title: '建材メーカー一覧(16 分類)',
@@ -17,13 +19,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/materials/' },
 };
 
-type Maker = { name: string; pages: string[] };
-const DATA = makers as unknown as Record<string, Maker[]>;
-
-/** 分類のメーカー数(同じ社は 1 と数える) */
-const makerCount = (category: string) => new Set((DATA[MATERIAL_LINKS[category]?.maker ?? ''] ?? []).map((m) => m.name)).size;
-/** 小分類に載っているメーカー数 */
-const subCount = (category: string, sub: string) => (DATA[MATERIAL_LINKS[category]?.maker ?? ''] ?? []).filter((m) => m.pages.includes(sub)).length;
+/** 社数は src/lib/makerStats.ts(同じ社は 1 社・仮の行は数えない)。見出し・題・構造化データと同じ関数 */
+const makerCount = categoryMakerCount;
+const subCount = (category: string, sub: string) => subStats(category, sub).count;
 
 function SecHead({ no, title, right }: { no: string; title: string; right?: React.ReactNode }) {
   return (
@@ -37,7 +35,7 @@ function SecHead({ no, title, right }: { no: string; title: string; right?: Reac
 
 export default function MaterialsPage() {
   const mats = screensInGroup('material');
-  const allMakers = new Set(Object.values(DATA).flat().map((m) => m.name)).size;
+  const allMakers = totalMakerCount();
   const subTotal = mats.reduce((n, m) => n + (CATEGORY_SUBCATEGORIES[m.id]?.length ?? 0), 0);
   return (
     <div className="yy-kt yy-mats">
@@ -53,6 +51,45 @@ export default function MaterialsPage() {
           </>
         }
       />
+
+      {/* 検索と、目的からの入口(2026-12)。実際につながる先があるものだけを並べる */}
+      <section className="yy-mats__find" aria-label="建材を探す">
+        <AfterMount fallback={<div className="yy-hp__searchph" aria-hidden="true" />}>
+          <SiteSearch variant="hero" placeholder="メーカー名・建材名・製品名で探す" examples={['ALC', '金属屋根 CAD', 'フローリング カタログ', '旭化成建材', 'シート防水']} />
+        </AfterMount>
+        <ul className="yy-mats__purpose">
+          <li>
+            <a href="#index">
+              <b>材料を比べたい</b>
+              <span>小分類ごとのメーカー比較表へ</span>
+            </a>
+          </li>
+          <li>
+            <a href="#index">
+              <b>CAD・カタログを探したい</b>
+              <span>比較表で「CAD」「カタログ」を押すと、開ける社だけに絞れます</span>
+            </a>
+          </li>
+          <li>
+            <Link href="/calc/">
+              <b>設計計算をしたい</b>
+              <span>結露・ガラス厚・換気量・雨水 など</span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/lookup/material/">
+              <b>材料の規格を調べたい</b>
+              <span>断熱材・ガラス・鋼材・配管の早見表</span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/advertise/">
+              <b>メーカーの方へ</b>
+              <span>製品の掲載・掲載情報の訂正(無料)</span>
+            </Link>
+          </li>
+        </ul>
+      </section>
 
       <section>
         <SecHead no="I" title="分類" right={`${mats.length} 分類`} />
@@ -80,7 +117,7 @@ export default function MaterialsPage() {
         </div>
       </section>
 
-      <section>
+      <section id="index" style={{ scrollMarginTop: 12 }}>
         <SecHead no="II" title="小分類から探す" right={`${subTotal} 小分類 · 数字は載っているメーカー数`} />
         <div className="yy-mats__index">
           {mats.map((m) => (
@@ -95,7 +132,12 @@ export default function MaterialsPage() {
                     <li key={sub}>
                       <Link href={materialSubPath(m.id, sub)}>
                         {subcategoryLabel(sub)}
-                        {n > 0 && <span className="yy-mats__n">{n}</span>}
+                        {n > 0 && (
+                          <span className="yy-mats__n">
+                            {n}
+                            <span className="sr-only"> 社</span>
+                          </span>
+                        )}
                       </Link>
                     </li>
                   );

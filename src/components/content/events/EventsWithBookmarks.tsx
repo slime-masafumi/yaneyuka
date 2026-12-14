@@ -294,7 +294,7 @@ export default function EventsWithBookmarks() {
             <Stat n={upcoming.length} label="件 これから" />
             <Stat n={past.length} label="件 終了" />
             <Stat n={venues.length} label="会場" />
-            <a href="/register" className="yy-stat" style={{ textDecoration: 'none' }}>掲載希望 ↗</a>
+            <a href="/advertise/" className="yy-stat" style={{ textDecoration: 'none' }}>掲載希望 ↗</a>
           </>
         }
       />

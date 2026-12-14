@@ -7,6 +7,7 @@
  * 「依頼文をコピーして、そのメーカーの窓口（お問い合わせ・サンプル・カタログのページ）を開く」で送る。
  * 送ったものは担当者連絡先のやり取り履歴に残り、サンプルは返却まで追える。
  */
+import { isPlaceholderMaker } from '@/lib/makerName'
 import React, { useEffect, useMemo, useState } from 'react'
 import { collection, onSnapshot } from 'firebase/firestore'
 import { db } from '@/lib/firebaseClient'
@@ -56,7 +57,11 @@ export default function MakerConect() {
   const doneKey = (name: string) => `${name}|${purpose}`
 
   useEffect(() => {
-    import('@/data/makers.json').then((m) => setData((m.default ?? m) as unknown as MakerData))
+    // 仮の行(掲載準備中)は宛先の候補に出さない・選ばせない(src/lib/makerName.ts)
+    import('@/data/makers.json').then((m) => {
+      const raw = (m.default ?? m) as unknown as MakerData
+      setData(Object.fromEntries(Object.entries(raw).map(([k, rows]) => [k, rows.filter((r) => !isPlaceholderMaker(r.name))])) as MakerData)
+    })
   }, [])
 
   // 保存済みの依頼者情報（以前の形式の shippingAddress も読む）

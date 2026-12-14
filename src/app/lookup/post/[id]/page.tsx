@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { designPosts } from '@/data/design-posts';
 import { formatDesignContent } from '@/components/content/Userpage/designArticle';
 import PageHead from '@/components/ui/PageHead';
+import NextSteps from '@/components/NextSteps';
+import { relatedForPost } from '@/lib/relatedLinks';
 import { SecHead } from '@/components/ui/Sheet';
 import '@/components/content/Userpage/info-pages.css';
 
@@ -123,6 +125,8 @@ export default async function DesignPostPage({ params }: { params: Promise<{ id:
           )}
 
           <div className="yy-di-content">{article.nodes}</div>
+
+          <NextSteps links={relatedForPost(p.id)} post={p.id} note="製品の仕様・適用範囲は、各メーカーの最新の資料で確かめてください。" />
 
           <nav className="yy-di-pager" aria-label="同じ分類の前後の記事">
             {prev ? (

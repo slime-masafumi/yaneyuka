@@ -41,7 +41,8 @@ const CookieConsent: React.FC = () => {
     <div className="fixed bottom-2 left-2 right-2 md:left-auto md:w-[360px] bg-white border rounded shadow p-2 text-[12px] z-[9999]">
       <div className="font-semibold mb-1 text-[12px]">クッキーとローカル保存について</div>
       <p className="text-gray-700 mb-2 leading-5">
-        体験向上のため、設定や閲覧状態をブラウザに保存します。解析は同意後のみ有効化します。
+        設定や閲覧状態をブラウザに保存します。Google のアクセス解析は同意後のみ有効にします。ページの閲覧回数は、個人を識別しない合計として同意に関わらず集計します(拒否した場合、広告や資料リンクの利用の集計は行いません)。{' '}
+        <a href="/privacy/" className="underline">プライバシーポリシー</a>
       </p>
       <div className="flex gap-2 justify-end">
         <button

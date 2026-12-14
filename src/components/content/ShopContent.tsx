@@ -1307,7 +1307,7 @@ const ShopContent: React.FC = () => {
             <Stat n={totalItems} label="品" />
             <Stat n={PRODUCT_CATEGORIES.length} label="分類" />
             <Stat n={brandCount} label="ブランド" />
-            <a href="/register" className="yy-stat" style={{ textDecoration: 'none' }}>掲載希望 ↗</a>
+            <a href="/advertise/" className="yy-stat" style={{ textDecoration: 'none' }}>掲載希望 ↗</a>
           </>
         }
       />
@@ -1552,7 +1552,7 @@ const ShopContent: React.FC = () => {
             <div className="yy-gray yy-sh-gray">
               <span className="yy-gray__title">掲載希望</span>
               <span className="yy-gray__text">商品・ブランドの掲載をご希望の方は、登録ページからご連絡ください。</span>
-              <a href="/register" className="yy-linkbtn yy-sh-reg">掲載希望はコチラ ↗</a>
+              <a href="/advertise/" className="yy-linkbtn yy-sh-reg">掲載希望はコチラ ↗</a>
             </div>
           </section>
         </aside>

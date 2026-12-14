@@ -1,17 +1,32 @@
-// yaneyuka トップページ中央カラム(モック「高級感 3」Q4:ポータルとして密に)。2026-11-13 に作り直した。
-// 本文はサーバーで組み立てて配信 HTML に載せる(検索エンジン向け)。案件・NEWS・イベントだけブラウザで読む。
+// yaneyuka トップページ中央カラム。2026-12 に組み直した。
+//
+// 2026-11 までの並び: いちばん上に案件の帯(案件が無い人には「案件はまだありません」)、その下に 3 列。
+// 初めて来た人に、何ができるサイトかが伝わりにくかった。
+// いま: いちばん上に検索と 4 つの入口。案件がある人にだけ「前回の案件を続ける」を出す。
+//       その下は 建材 / 設計ツール → 新製品 / 調べもの → お知らせ・ニュース / イベント・コンペ の順。
+// 密度は保つ(大きな写真や巨大な見出しのページにはしない)。
+//
+// 本文はサーバーで組み立てて配信 HTML に載せる(検索エンジン向け)。案件・NEWS・新製品・イベントだけブラウザで読む。
 import { FORCE_FLOW_PUBLIC } from '@/lib/forceFlowGate';
 import Link from 'next/link';
 import { screensInGroup, screenPath } from '@/lib/siteScreens';
 import { designPosts } from '@/data/design-posts';
 import { DESIGN_TOOL_MENU } from '@/lib/designToolsMenu';
+import { toolHref } from '@/lib/designToolPages';
 import { TOOL_ART } from '@/components/home/toolArt';
 import { HomeCase, HomeComps, HomeEvents, HomeNews, HomeNewProducts, ScreenLink, type HomeComp } from '@/components/home/HomeParts';
-import makers from '@/data/makers.json';
-import makerFeeds from '@/data/maker-feeds.json';
+import MakerNotesList from '@/components/home/MakerNotesList';
+import AfterMount from '@/components/AfterMount';
+import SiteSearch from '@/components/SiteSearch';
+import { CATEGORY_SUBCATEGORIES } from '@/lib/materialCategories';
+import { categoryMakerCount, totalMakerCount } from '@/lib/makerStats';
+import { matPhoto } from '@/lib/materialPhotos';
+import makerNotes from '@/data/maker-notes.json';
 import competitions from '@/data/competitions.json';
+import type { MakerNotesFile } from '@/lib/makerNotes';
+import '@/components/home/home.css';
 
-/** よく使う設計ツール 8 本(分野の略称・図・短い説明はモックどおり) */
+/** よく使う設計ツール 8 本(分野の略称・図・短い説明) */
 const FAVORITES: Array<{ cat: string; sub: string; tag: string; art: string; desc: string }> = [
   { cat: 'detail-design', sub: 'glass-thickness', tag: '意匠', art: 'glass', desc: '風圧力に対する板厚' },
   { cat: 'detail-design', sub: 'condensation', tag: '意匠', art: 'cond', desc: '温度分布と露点' },
@@ -22,195 +37,223 @@ const FAVORITES: Array<{ cat: string; sub: string; tag: string; art: string; des
     : { cat: 'structural-design', sub: 'load-calc', tag: '構造', art: 'force', desc: '固定・積載・積雪' },
   { cat: 'structural-design', sub: 'section', tag: '構造', art: 'sect', desc: '断面二次モーメント等' },
   { cat: 'mechanical', sub: 'vent-24h', tag: '設備', art: 'vent', desc: 'シックハウス対策の換気量' },
-  { cat: 'mechanical', sub: 'duct-sizing', tag: '設備', art: 'duct', desc: '風量・許容圧損から' },
   { cat: 'mechanical', sub: 'vent-occupancy', tag: '設備', art: 'people', desc: '在室人数から' },
+  { cat: 'electrical', sub: 'elec-capacity', tag: '電気', art: 'duct', desc: '受電・契約電力の目安' },
 ];
 
-const LAWS: Array<[string, string]> = [
-  ['建築基準法', '法 · 令 · 規則'],
-  ['消防法', '法 · 令 · 規則'],
-  ['都市計画法', '法 · 令 · 規則'],
-  ['告示', '検索 · 通達'],
+/** 早見表(材料情報)のうち、材料を選ぶときによく引くもの */
+const QUICK_TABLES: Array<[string, string]> = [
+  ['section-11', '主要断熱材の熱伝導率'],
+  ['section-1', 'ガラスの種別'],
+  ['section-6', '外壁材・屋根材'],
+  ['section-44', '防水の種類と工法'],
+  ['section-42', '石膏ボードの種類と規格'],
 ];
+
+const LAWS: Array<[string, string, string]> = [
+  ['建築基準法', '法 · 令 · 規則', '/regulations/'],
+  ['消防法', '法 · 令 · 規則', '/regulations/'],
+  ['都市計画法', '法 · 令 · 規則', '/regulations/'],
+  ['用途地域 13 種類', '建蔽率 · 容積率 · 高さ', '/lookup/zone/'],
+];
+
+const EXAMPLES = ['ALC', '金属屋根', '断熱材', 'ガラス厚', '換気量', '防水材'];
 
 const toolTitle = (cat: string, sub: string) =>
   DESIGN_TOOL_MENU.find((c) => c.id === cat)?.subTabs.find((t) => t.id === sub)?.label ?? sub;
 const designToolCount = DESIGN_TOOL_MENU.reduce((n, c) => n + c.subTabs.length, 0);
 
-function SecHead({ no, title, right }: { no: string; title: string; right?: React.ReactNode }) {
+function SecHead({ no, title, right, id }: { no: string; title: string; right?: React.ReactNode; id?: string }) {
   return (
-    <div className="yy-sec">
+    <h2 className="yy-sec yy-hp__h2" id={id}>
       <span className="yy-sec__no">{no}</span>
       <span className="yy-sec__title">{title}</span>
       {right && <span className="yy-sec__right">{right}</span>}
-    </div>
+    </h2>
   );
 }
 
 export default function Home() {
   const mats = screensInGroup('material');
-  // 建築の調べもの(/lookup/)= 設計情報 / 材料情報。設計情報は記事の分類と件数、材料情報は分野
-  const infoCats = Object.entries(
-    designPosts.reduce<Record<string, number>>((m, p) => ((m[p.category] = (m[p.category] || 0) + 1), m), {})
-  ).sort((a, b) => b[1] - a[1]);
-  const MATERIAL_FIELDS = ['意匠', '構造', '機械', '電気'];
-  const makerTotal = new Set(Object.values(makers as unknown as Record<string, { name: string }[]>).flat().map((m) => m.name)).size;
-  // メーカーのお知らせ:各社サイトの更新(新しい順 5 件。社名と同じだけの題は除く)
-  const makerNews = (makerFeeds as { feeds: { origin: string; name: string; sample: string[]; newest: string }[] }).feeds
-    .filter((f) => f.newest && f.sample?.length && (f.sample[1] || f.sample[0]) !== f.name)
-    .sort((x, y) => y.newest.localeCompare(x.newest))
-    .slice(0, 5);
+  const makerTotal = totalMakerCount();
+  const subTotal = mats.reduce((n, m) => n + (CATEGORY_SUBCATEGORIES[m.id]?.length ?? 0), 0);
   const latestPosts = [...designPosts].sort((x, y) => y.date.localeCompare(x.date) || y.id.localeCompare(x.id)).slice(0, 5);
-  const month = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 7);
+  const notes = makerNotes as MakerNotesFile;
 
   return (
-    <div className="yy-home">
-      <h1 className="sr-only">yaneyuka — 建築・建設業界の業務支援ポータル</h1>
-      <HomeCase />
+    <div className="yy-hp">
+      <h1 className="sr-only">yaneyuka — 建材メーカーの検索と建築設計のツール</h1>
 
-      <div className="yy-home__cols">
-        {/* 左:建材と設計ツール */}
-        <div className="yy-home__main">
-          {/* 建材(2026-11-15 作り替え)。16 分類の一覧は建材トップ(/materials/)にあるので、ここは分類の入口 1 行と
-              新製品・メーカーのお知らせ(動きのあるもの)にする */}
-          <section>
-            <SecHead no="I" title="建材" right={<Link href="/materials/">{mats.length} 分類 · {makerTotal} 社 ›</Link>} />
-            <nav className="yy-home__matstrip" aria-label="建材の分類">
-              {mats.map((m) => (
-                <Link key={m.id} href={`${screenPath(m.id)}/`}>
-                  {m.label}
-                </Link>
-              ))}
-            </nav>
-            <div className="yy-home__grid2 yy-home__matnews">
-              <div>
-                <h3 className="yy-home__h3">
-                  新製品 <Link href="/new-products/">すべて ›</Link>
-                </h3>
-                <HomeNewProducts limit={5} />
-              </div>
-              <div>
-                <h3 className="yy-home__h3">メーカーのお知らせ</h3>
-                <ul className="yy-home__notes">
-                  {makerNews.map((f) => (
-                    <li key={f.origin}>
-                      <span className="yy-home__meta">
-                        <span>{f.name}</span>
-                        <span>{f.newest.slice(5).replace('-', '/')}</span>
-                      </span>
-                      <a href={f.origin} target="_blank" rel="noopener noreferrer" title={f.sample[1] || f.sample[0]}>
-                        {f.sample[1] || f.sample[0]}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <section>
-            <SecHead no="II" title="設計ツール" right={`${designToolCount} 本 · よく使うもの`} />
-            <div className="yy-home__grid2">
-              {FAVORITES.map((t) => (
-                <ScreenLink
-                  key={t.sub}
-                  className="yy-home__row"
-                  target={{ menu: 'design-tools', category: t.cat, sub: t.sub }}
-                >
-                  <svg className="yy-thumb" viewBox="0 0 270 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: TOOL_ART[t.art] ?? '' }} />
-                  <span className="yy-home__tag">{t.tag}</span>
-                  <span className="yy-home__name">{toolTitle(t.cat, t.sub)}</span>
-                  <span className="yy-home__desc">{t.desc}</span>
-                </ScreenLink>
-              ))}
-            </div>
-            <ScreenLink className="yy-home__more" target={{ menu: 'design-index' }}>
-              {designToolCount} 本すべて <span aria-hidden="true">›</span>
-            </ScreenLink>
-          </section>
-        </div>
-
-        {/* 中:NEWS とイベント */}
-        <div className="yy-home__mid">
-          <section>
-            <SecHead no="III" title="NEWS" right={<Link href="/news/">{month}</Link>} />
-            <HomeNews />
-          </section>
-          <section>
-            <SecHead no="IV" title="イベント" right={<Link href="/event/">すべて</Link>} />
-            <HomeEvents />
-          </section>
-          <section>
-            <SecHead no="V" title="コンペ · 締切が近いもの" right={<Link href="/competitions/">すべて</Link>} />
-            <HomeComps items={(competitions as { items: HomeComp[] }).items} />
-          </section>
-        </div>
-
-        {/* 右:調べものと法規 */}
-        <div className="yy-home__side">
-          <section>
-            <SecHead no="VI" title="建築の調べもの" right={`${designPosts.length} 記事 · ${MATERIAL_FIELDS.length} 分野`} />
-            <h3 className="yy-home__h3">新着の記事</h3>
-            <ol className="yy-home__toc yy-home__latest">
-              {latestPosts.map((p) => (
-                <li key={p.id}>
-                  <Link href={`/lookup/post/${encodeURIComponent(p.id)}/`} title={p.title}>
-                    <span className="yy-home__toct">{p.title}</span>
-                    <span className="yy-home__n">{p.category}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <h3 className="yy-home__h3">分野</h3>
-            <ol className="yy-home__toc">
-              {infoCats.map(([cat, n], i) => (
-                <li key={cat}>
-                  <Link href="/lookup/">
-                    <span className="yy-home__tocno">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="yy-home__toct">設計情報 · {cat}</span>
-                    <span className="yy-leader" />
-                    <span className="yy-home__n">{n}</span>
-                  </Link>
-                </li>
-              ))}
-              {MATERIAL_FIELDS.map((f, i) => (
-                <li key={f}>
-                  <Link href="/lookup/material/">
-                    <span className="yy-home__tocno is-tool">{String(infoCats.length + i + 1).padStart(2, '0')}</span>
-                    <span className="yy-home__toct">材料情報 · {f}の早見表</span>
-                    <span className="yy-leader" />
-                    <span className="yy-home__n">表</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <Link className="yy-home__more" href="/lookup/">
-              調べものへ <span aria-hidden="true">›</span>
+      {/* ── 最上部: 検索と入口 ── */}
+      <section className="yy-hp__top" aria-label="サイト内検索">
+        <div className="yy-hp__find">
+          <p className="yy-hp__lead">
+            <span className="yy-hp__brand">yaneyuka</span>
+            建材を探す。設計を進める。
+          </p>
+          <AfterMount fallback={<div className="yy-hp__searchph" aria-hidden="true" />}>
+            <SiteSearch variant="hero" placeholder="メーカー名・建材名・製品名・計算ツールを検索" examples={EXAMPLES} />
+          </AfterMount>
+          <nav className="yy-hp__gates" aria-label="主な入口">
+            <Link href="/materials/">
+              <b>建材を探す</b>
+              <span>
+                {mats.length} 分類 · {makerTotal} 社
+              </span>
             </Link>
-          </section>
-          <section>
-            <SecHead no="VII" title="法規" />
-            <ol className="yy-home__toc">
-              {LAWS.map(([a, b]) => (
-                <li key={a}>
-                  <Link href="/regulations/">
-                    <span className="yy-home__toct">{a}</span>
-                    <span className="yy-leader" />
-                    <span className="yy-home__n">{b}</span>
+            <Link href="/calc/">
+              <b>設計ツール</b>
+              <span>計算・検討 {designToolCount} 本</span>
+            </Link>
+            <Link href="/lookup/">
+              <b>建築の調べもの</b>
+              <span>{designPosts.length} 記事・早見表</span>
+            </Link>
+            <Link href="/landscape-cad/">
+              <b>CAD・添景</b>
+              <span>素材</span>
+            </Link>
+          </nav>
+        </div>
+        <aside className="yy-hp__aside">
+          <HomeCase />
+          <Link className="yy-hp__maker" href="/advertise/">
+            <span className="yy-label">FOR MAKERS</span>
+            <b>メーカーの方へ</b>
+            <span>製品の掲載・掲載情報の訂正</span>
+            <span aria-hidden="true">›</span>
+          </Link>
+        </aside>
+      </section>
+
+      <div className="yy-hp__grid">
+        {/* ── I 建材 ── */}
+        <section className="yy-hp__mat">
+          <SecHead no="I" title="建材を探す" right={<Link href="/materials/">{mats.length} 分類 · {subTotal} 小分類 · {makerTotal} 社 ›</Link>} />
+          <ol className="yy-hp__mats">
+            {mats.map((m, i) => {
+              const photo = matPhoto(m.id);
+              return (
+                <li key={m.id}>
+                  <Link href={`${screenPath(m.id)}/`}>
+                    {photo ? (
+                      <span className="yy-hp__photo">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={photo} alt="" width={120} height={80} loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
+                      </span>
+                    ) : (
+                      <span className="yy-hp__photo" aria-hidden="true" />
+                    )}
+                    <span className="yy-hp__no">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="yy-hp__name">{m.label}</span>
+                    <span className="yy-hp__n">
+                      {CATEGORY_SUBCATEGORIES[m.id]?.length ?? 0} 分類 · {categoryMakerCount(m.id)} 社
+                    </span>
                   </Link>
                 </li>
-              ))}
-              <li>
-                <Link href="/lookup/zone/">
-                  <span className="yy-home__toct">用途地域 13 種類</span>
-                  <span className="yy-leader" />
-                  <span className="yy-home__n">建蔽率 · 容積率 · 高さ</span>
+              );
+            })}
+          </ol>
+        </section>
+
+        {/* ── II 設計ツール ── */}
+        <section className="yy-hp__tools">
+          <SecHead no="II" title="よく使う設計ツール" right={<Link href="/calc/">{designToolCount} 本すべて ›</Link>} />
+          <ul className="yy-hp__toollist">
+            {FAVORITES.map((t) => {
+              const href = toolHref(t.sub);
+              const inner = (
+                <>
+                  <svg className="yy-hp__art" viewBox="0 0 270 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: TOOL_ART[t.art] ?? '' }} />
+                  <span className="yy-hp__tag">{t.tag}</span>
+                  <span className="yy-hp__name">{toolTitle(t.cat, t.sub)}</span>
+                  <span className="yy-hp__desc">{t.desc}</span>
+                </>
+              );
+              return (
+                <li key={t.sub}>
+                  {href ? (
+                    <Link href={href}>{inner}</Link>
+                  ) : (
+                    <ScreenLink target={{ menu: 'design-tools', category: t.cat, sub: t.sub }}>{inner}</ScreenLink>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {/* ── III 新製品・メーカーのお知らせ ── */}
+        <section className="yy-hp__new">
+          <SecHead no="III" title="新製品" right={<Link href="/new-products/">すべて ›</Link>} />
+          <HomeNewProducts limit={5} />
+          <MakerNotesList file={notes} limit={5} title="メーカーのお知らせ" />
+        </section>
+
+        {/* ── IV 建築の調べもの ── */}
+        <section className="yy-hp__info">
+          <SecHead no="IV" title="建築の調べもの" right={<Link href="/lookup/">{designPosts.length} 記事 ›</Link>} />
+          <h3 className="yy-hp__h3">新着の記事</h3>
+          <ol className="yy-hp__list">
+            {latestPosts.map((p) => (
+              <li key={p.id}>
+                <Link href={`/lookup/post/${encodeURIComponent(p.id)}/`}>
+                  <span className="yy-hp__t">{p.title.replace(/^【[^】]*】\s*/, '')}</span>
+                  <span className="yy-hp__n">{p.category}</span>
                 </Link>
               </li>
-            </ol>
-          </section>
-        </div>
+            ))}
+          </ol>
+          <h3 className="yy-hp__h3">
+            材料の早見表 <Link href="/lookup/material/">すべて ›</Link>
+          </h3>
+          <ol className="yy-hp__list">
+            {QUICK_TABLES.map(([id, title]) => (
+              <li key={id}>
+                <Link href={`/lookup/material/#${id}`}>
+                  <span className="yy-hp__t">{title}</span>
+                  <span className="yy-hp__n">表</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <h3 className="yy-hp__h3">法規</h3>
+          <ol className="yy-hp__list">
+            {LAWS.map(([a, b, href]) => (
+              <li key={a}>
+                <Link href={href}>
+                  <span className="yy-hp__t">{a}</span>
+                  <span className="yy-hp__n">{b}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ── V 建築ニュース ── */}
+        <section className="yy-hp__news">
+          <SecHead no="V" title="建築ニュース" right={<Link href="/news/">すべて ›</Link>} />
+          <HomeNews />
+        </section>
+
+        {/* ── VI イベント・コンペ ── */}
+        <section className="yy-hp__ev">
+          <SecHead no="VI" title="イベント" right={<Link href="/event/">すべて ›</Link>} />
+          <HomeEvents />
+          <h3 className="yy-hp__h3">
+            コンペ · 締切が近いもの <Link href="/competitions/">すべて ›</Link>
+          </h3>
+          <HomeComps items={(competitions as { items: HomeComp[] }).items} />
+        </section>
       </div>
+
+      <footer className="yy-hp__foot">
+        <Link href="/about/">運営者情報・編集方針</Link>
+        <Link href="/advertise/">広告掲載のご案内</Link>
+        <Link href="/advertise/correction/">掲載情報の訂正・追加</Link>
+        <Link href="/privacy/">プライバシーポリシー</Link>
+        <span>運営 合同会社slime</span>
+      </footer>
     </div>
   );
 }

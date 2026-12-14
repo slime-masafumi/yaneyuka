@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import PageHead from '@/components/ui/PageHead';
 import DesignToolStandalone from '@/components/calc/DesignToolStandalone';
 import { SHEET_IDS, TOOL_PAGES, toolPage } from '@/lib/designToolPages';
+import NextSteps from '@/components/NextSteps';
+import { relatedForTool } from '@/lib/relatedLinks';
 import '@/components/karte/karte-premium.css';
 
 /**
@@ -64,6 +66,9 @@ export default async function DesignToolPage({ params }: { params: Promise<{ too
       </p>
 
       <DesignToolStandalone id={t.id} title={t.title} basis={t.basis} />
+
+      {/* 計算結果とは別の節。関係する早見表・建材のメーカー比較へ(広告があれば、広告と分かる形でこの節の最後に) */}
+      <NextSteps links={relatedForTool(t.id)} tool={t.id} />
 
       {same.length > 0 && (
         <section className="yy-kt-wide">

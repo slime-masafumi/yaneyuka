@@ -1,3 +1,5 @@
+import NextSteps from '@/components/NextSteps';
+import { relatedForTool } from '@/lib/relatedLinks';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import GlassThicknessTool from '@/components/calc/GlassThicknessTool';
@@ -152,6 +154,8 @@ export default function GlassThicknessPage() {
       </p>
 
       <GlassThicknessTool middle={<StaticSections />} />
+
+      <NextSteps links={relatedForTool('glass-thickness')} tool="glass-thickness" />
 
       <section className="yy-kt-wide">
         <H2 no="VIII">あわせて使う</H2>

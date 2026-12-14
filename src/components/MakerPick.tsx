@@ -2,10 +2,15 @@
 
 import React, { createContext, useContext, useMemo, useState } from 'react';
 import { openMakerConect } from '@/lib/makerConectPreset';
+import dynamic from 'next/dynamic';
+
+// 比較表は「比べる」を押したときに読む
+const MakerCompare = dynamic(() => import('./MakerCompare'));
 
 /**
  * 建材ページの表で「問い合わせるメーカー」を選ぶ仕組み。2026-11-14
  * 表の各行のチェックで選び、画面の下に出る帯から Maker conect にまとめて渡す(相見積・比較)。
+ * Maker conect は依頼文を作って各社の公式の窓口を開く機能。yaneyuka から各社へ送信はしないので、「一括送信」「送信完了」と読める文言にしない。
  * Maker conect の宛先は 5 社までなので、ここも 5 社まで。
  */
 export const PICK_MAX = 5;
@@ -49,18 +54,24 @@ export const useMakerPick = () => useContext(MakerPickContext);
 
 function MakerPickBar() {
   const ctx = useContext(MakerPickContext);
+  const [open, setOpen] = useState(false);
   if (!ctx || !ctx.picked.length) return null;
   const { picked, part, clear } = ctx;
   return (
-    <div className="yy-mkpick" role="region" aria-label="選んだメーカー">
+    <>
+    {open && <MakerCompare names={picked} part={part} onClose={() => setOpen(false)} />}
+    <div className="yy-mkpick" role="region" aria-label="選んだメーカー" title="依頼文を作り、各社の公式の窓口を開きます。yaneyuka から各社へ送信はしません">
       <span className="yy-mkpick__n">
         <b>{picked.length}</b> / {PICK_MAX} 社
       </span>
       <span className="yy-mkpick__names" title={picked.join('、')}>
         {picked.join('、')}
       </span>
-      <button type="button" className="yy-mkpick__clear" onClick={clear}>
+      <button type="button" className="yy-mkpick__clear" onClick={() => { setOpen(false); clear(); }}>
         選び直す
+      </button>
+      <button type="button" className="yy-pill yy-mkpick__cmp" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        {open ? '比較を閉じる' : '比べる'}
       </button>
       <button
         type="button"
@@ -70,8 +81,9 @@ function MakerPickBar() {
           clear();
         }}
       >
-        まとめて問い合わせ(Maker conect)→
+        依頼文をまとめて作る(Maker conect)→
       </button>
     </div>
+    </>
   );
 }

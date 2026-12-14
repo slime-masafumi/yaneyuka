@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import MakerLink from '@/components/MakerLink';
 import MakerRows from '@/components/MakerRows';
+import AdvertiseLink from '@/components/AdvertiseLink';
 import MakerCount from './MakerCount';
 import './materials.css';
 import BasicKnowledge, { KnowledgeToggle, type KnowledgeEntry } from '@/components/BasicKnowledge';
@@ -39,7 +40,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -66,7 +67,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -93,7 +94,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -137,7 +138,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -163,7 +164,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -189,7 +190,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -215,7 +216,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -241,7 +242,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -266,7 +267,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -283,7 +284,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
             <div className="yy-mk2-head">
               <h2 className="yy-mk2-title">サイディング</h2>
               <MakerCount category="外壁" page="siding" />
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             {/* カテゴリー: 金属サイディング */}
             <div className="mb-6">
@@ -338,7 +339,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -363,7 +364,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -388,7 +389,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -414,7 +415,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}
@@ -440,7 +441,7 @@ const ExteriorWallContent: React.FC<ExteriorWallContentProps> = ({ subcategory }
               >
                 基本知識<span className={`yy-bk-chev${showBasicKnowledge ? ' is-open' : ''}`} aria-hidden="true" />
               </button>
-              <a href="/register" className="yy-mk2-reg">掲載希望はコチラ</a>
+              <AdvertiseLink />
             </div>
             
             {/* 基本知識トグル */}

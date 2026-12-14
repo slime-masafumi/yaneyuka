@@ -1,25 +1,36 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { useMakerFilter } from '@/components/MakerFilter';
 import MakerLink from '@/components/MakerLink';
-import makers from '@/data/makers.json';
+import AdvertiseLink from '@/components/AdvertiseLink';
 import makerIcons from '@/data/maker-icons.json';
 import { makerHost } from '@/lib/makerHost';
 import { PICK_MAX, useMakerPick } from '@/components/MakerPick';
 import SaveRowToMakerBox from '@/components/materials/SaveRowToMakerBox';
 import MakerLinkLogger from '@/components/MakerLinkLogger';
-import { subcategoryLabel } from '@/lib/materialCategories';
+import { CATEGORY_SUBCATEGORIES, subcategoryLabel, subSlug } from '@/lib/materialCategories';
+import { categoryOfKey, isOpenable, makerIdOf, rowsOfPage, type MakerRow, type MakerSlot } from '@/lib/makerStats';
+import { linkState } from '@/lib/makerLinkState';
+import { correctionHref } from '@/lib/advertiseLink';
+import { track } from '@/lib/track';
+import type { TrackEvent } from '@/lib/trackSpec';
 import '@/components/materials/makerRows.css';
 
 /**
- * 建材メーカーの一覧行。
+ * 建材メーカーの比較表。
  *
- * 以前は 1 社ぶん 10 行の JSX を mak_*.tsx に直接書いていたため、追加も一括修正も
- * できなかった。データは src/data/makers.json に集約し、ここが唯一の描画箇所。
- * メーカーを増やすときは JSON に 1 行足すだけでよい。
+ * データは src/data/makers.json、数え方と「実在メーカーの行」は src/lib/makerStats.ts、
+ * リンクの状態(要更新・確認中)は src/lib/makerLinkState.ts。ここが唯一の描画箇所。
  *
- * データと元ファイルの一致は npm run makers:verify で検証している。
+ * 2026-12 に組み直した:
+ *   - リンクは「↗」だけでなく資料の種類を文字で出す(商品・カタログ・CAD・相談・営業所)。
+ *     読み上げは「社名 + 資料の種類 + 外部サイト」
+ *   - その表のどの社にも無い資料は列ごと出さない
+ *   - スマホは 1 社ずつ:社名 → 資料のボタン(指で押せる高さ)→ 選ぶ・資料箱・訂正
+ *   - 行ごとに「訂正・追加」(メーカー名・分類・小分類を引き継いで /advertise/correction/ へ。無料)
+ *   - 仮の行(掲載準備中)は出さない・選べない
  *
  * ⚠️ pages は意図的に歯抜けにしてある。
  * メーカーが扱っている分類でも、あえて載せない分類を残しておくことで
@@ -29,134 +40,176 @@ import '@/components/materials/makerRows.css';
  *
  * ログイン中に「お問い合わせ」「カタログ」「サンプル」を押すと、担当者連絡先の
  * やり取りの履歴に自動で残る（MakerLinkLogger。data-maker-slot で押したリンクを見分ける）。
- *
- * 行末の「資料箱」は押した行(分類 + 小分類 + 群)のリンクを控える(SaveRowToMakerBox)。
- * 週次の検査で 404 だったリンクは「要更新」と出し、押すと会社トップを開く(MakerLink)。
  */
 
-type Maker = {
-  name: string;
-  pages: string[];
-  group: string;
-  products: string;
-  catalog: string;
-  office: string;
-  contact: string;
-  sample: string;
-  cad: string;
-};
-
-const DATA = makers as unknown as Record<string, Maker[]>;
-// 会社のシンボル(各社サイトのアイコン。scripts/collect-maker-icons.ts が集める。相手のサーバーから直接出す)。2026-11-15
-// 以前は商品ページの写真(maker-images.json)を出していた。取れない社は何も出さない
+// 会社のシンボル(各社サイトのアイコン。scripts/collect-maker-icons.ts が集める。相手のサーバーから直接出す)
 const ICONS = makerIcons as Record<string, string>;
-const iconOf = (m: Maker) => ICONS[makerHost(m)] || '';
+const iconOf = (m: MakerRow) => ICONS[makerHost(m)] || '';
 
-// 表示順とラベルは全ファイル共通
-const SLOTS: { key: keyof Maker; label: string; short: string }[] = [
-  { key: 'products', label: '商品ページ', short: '商品' },
-  { key: 'catalog', label: 'カタログ', short: 'カタログ' },
-  { key: 'office', label: '営業所', short: '営業所' },
-  { key: 'contact', label: 'お問い合わせ', short: '問合せ' },
-  { key: 'sample', label: 'サンプル', short: 'サンプル' },
-  { key: 'cad', label: 'CADDOWNLOAD', short: 'CAD' },
+/** 列の並び。label = 読み上げ・スマホのボタン / short = 表の列見出し / go = セルの文字 */
+const SLOTS: { key: MakerSlot; label: string; short: string; go: string; event: TrackEvent }[] = [
+  { key: 'products', label: '商品情報', short: '商品', go: '詳細', event: 'maker_product_click' },
+  { key: 'catalog', label: 'カタログ', short: 'カタログ', go: '閲覧', event: 'maker_catalog_click' },
+  { key: 'cad', label: 'CAD', short: 'CAD', go: 'CAD', event: 'maker_cad_click' },
+  { key: 'sample', label: 'サンプル', short: 'サンプル', go: '請求', event: 'maker_sample_click' },
+  { key: 'contact', label: '問い合わせ', short: '問合せ', go: '窓口', event: 'maker_contact_click' },
+  { key: 'office', label: '営業所', short: '営業所', go: '一覧', event: 'maker_office_click' },
 ];
 const usable = (u?: string) => Boolean(u && u !== '#' && u.trim() !== '');
+/** 集計に送る小分類は URL の slug(英字)。日本語の ID は ID の形ではないので送れない */
+const subId2slug = (category: string, sub: string) => subSlug(category, sub);
 
 type MakerRowsProps = {
   /** makers.json のキー（例: 屋根） */
   category: string;
-  /** URL の ?subcategory= に対応する表示ページ（例: 金属屋根） */
+  /** 小分類。makers.json の pages に入っている値（ID か表示名） */
   page: string;
   /** ページ内の見出し（例: 立平葺）。省略時は見出しに属さない行 */
   group?: string;
-  /** 社名欄の幅。ファイルにより 180px と 200px がある */
+  /** 旧レイアウト用。表になってからは使わない（呼び出し側の互換のため残す） */
   nameWidth?: '180px' | '200px';
-  /** 先頭行に余白を付けるか（元の JSX に mt-4 があった箇所向け） */
   topMargin?: boolean;
   /** 1 社も無いとき、何も出さずに「いまは載せていません」の 1 行を出す */
   empty?: boolean;
 };
 
-const MakerRows: React.FC<MakerRowsProps> = ({
-  category,
-  page,
-  group = '',
-  nameWidth = '180px',
-  topMargin = false,
-  empty = false,
-}) => {
+const MakerRows: React.FC<MakerRowsProps> = ({ category, page, group = '', empty = false }) => {
   const { filter } = useMakerFilter();
   const pick = useMakerPick();
-  // 見出しの「CAD ◯」などで絞り込み中なら、その資料がある社だけ
-  const rows = (DATA[category] || []).filter(
-    (m) => m.pages.includes(page) && (m.group || '') === group && (!filter || Boolean(m[filter]))
-  );
+  const tableRef = React.useRef<HTMLDivElement>(null);
+  // サイト内検索でメーカーを選ぶと #m-xxxxxxx を付けて開く。その社の行まで送って印を付ける
+  React.useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!/^m-[a-z0-9]{7}$/.test(id)) return;
+    const row = tableRef.current?.querySelector<HTMLElement>(`[data-maker="${id}"]`);
+    // 同じ社が複数の表にあるときは、ページで最初の行だけ
+    if (!row || document.querySelector(`[data-maker="${id}"]`) !== row) return;
+    row.classList.add('is-target');
+    row.scrollIntoView({ block: 'center' });
+  }, [page, group]);
+  // 見出しの「CAD ◯」などで絞り込み中なら、その資料を開ける社だけ(切れているリンクは資料ありに数えない)
+  const rows = rowsOfPage(category, page, group).filter((m) => !filter || isOpenable(linkState(m[filter])));
 
   if (!rows.length)
     return empty && !filter ? (
-      <p className="yy-mk2-empty">この分類のメーカーは、いまは載せていません。建材の検索や Chatbot で探せます。掲載のご希望は上の「掲載希望はコチラ」から。</p>
+      <p className="yy-mk2-empty">
+        この分類のメーカーは、いまは載せていません。建材の検索や Chatbot で探せます。メーカーの方は{' '}
+        <AdvertiseLink placement="empty" className="yy-mk2-emptylink">
+          掲載のご案内
+        </AdvertiseLink>{' '}
+        をご覧ください。
+      </p>
     ) : null;
-  // シンボルが 1 つも無い表はその列ごと出さない(空の列が続くのを避ける)
-  const hasPic = rows.some((m) => iconOf(m));
-  // サンプルのリンクはほとんどの社に無い(2026-11-16 時点で 2 行)。この表のどの行にも無ければ列ごと出さない
-  const hasSample = rows.some((m) => usable(m.sample));
-  const slots = hasSample ? SLOTS : SLOTS.filter((s) => s.key !== 'sample');
-  const part = subcategoryLabel(page);
 
-  // モック「高級感 3」Q9 の表：番号・社名（明朝）・扱い・リンク 6 列・保存。
-  // nameWidth / topMargin は旧レイアウト用で、表になってからは使わない（呼び出し側の互換のため残す）
-  void nameWidth;
-  void topMargin;
+  const hasPic = rows.some((m) => iconOf(m));
+  // その表のどの行にも無い資料は列ごと出さない(空の列で表を狭くしない)
+  const slots = SLOTS.filter((s) => rows.some((m) => usable(m[s.key])));
+  const part = subcategoryLabel(page);
+  const categoryId = categoryOfKey(category);
+  const subId = (CATEGORY_SUBCATEGORIES[categoryId] || []).find((id) => id === page || subcategoryLabel(id) === page);
+  const others = rows.some((m) => m.pages.some((p) => p !== page));
+
   return (
-    <div className={`yy-mk${hasPic ? '' : ' is-nopic'}${hasSample ? '' : ' is-nosample'}`} role="table" aria-label={`${page} のメーカー`}>
+    <div
+      className={`yy-mk${hasPic ? '' : ' is-nopic'}${others ? '' : ' is-nopages'}`}
+      role="table"
+      ref={tableRef}
+      aria-label={`${part}${group ? `(${group})` : ''}のメーカー比較`}
+      style={{ ['--yy-mk-cols' as string]: slots.length }}
+    >
       <div className="yy-mk__row yy-mk__row--head" role="row">
-        <span className="yy-mk__no">{pick ? <span title={`選んだ社にまとめて問い合わせ(${PICK_MAX} 社まで)`}>選ぶ</span> : null}</span>
-        {hasPic && <span />}
-        <span>メーカー</span>
-        <span className="yy-mk__pages">ほかの扱い</span>
+        <span className="yy-mk__no" role="columnheader">
+          {pick ? <span title={`選んだ社を比べる・依頼文をまとめて作る(${PICK_MAX} 社まで)`}>選ぶ</span> : <span className="sr-only">番号</span>}
+        </span>
+        <span className="yy-mk__maker" role="columnheader">
+          メーカー
+        </span>
         {slots.map((slot) => (
-          <span key={slot.key}>{slot.short}</span>
-        ))}
-        <span />
-      </div>
-      {rows.map((m, i) => (
-        <div key={`${m.name}-${i}`} className="yy-mk__row" role="row">
-          <span className="yy-mk__no">
-            {pick && (
-              <input
-                type="checkbox"
-                className="yy-mk__pick"
-                checked={pick.picked.includes(m.name)}
-                disabled={!pick.picked.includes(m.name) && pick.picked.length >= PICK_MAX}
-                onChange={() => pick.toggle(m.name, part)}
-                aria-label={`${m.name} を問い合わせ先に選ぶ`}
-              />
-            )}
-            {String(i + 1).padStart(2, '0')}
+          <span key={slot.key} className="yy-mk__cell" role="columnheader">
+            {slot.short}
           </span>
-          {!hasPic ? null : iconOf(m) ? (
-            <span className="yy-mk__pic yy-mk__logo" aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element -- 相手のサーバーの画像をそのまま出す */}
-              <img src={iconOf(m)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
-            </span>
-          ) : (
-            <span className="yy-mk__pic" aria-hidden="true" />
-          )}
-          <span className="yy-mk__name" title={m.name}>{m.name}</span>
-          {/* この表の分類は見出しで分かるので、ほかに扱っている分類だけ */}
-          <span className="yy-mk__pages">{m.pages.filter((p) => p !== page).map(subcategoryLabel).join(' · ')}</span>
-          {/* MakerLinkLogger の span は CSS で display: contents にして、中の 7 つを表の列に並べる */}
-          <MakerLinkLogger name={m.name} page={page}>
-            {slots.map((slot) => (
-              <span key={slot.key} className="yy-mk__cell" data-maker-slot={slot.key}>
-                <MakerLink url={m[slot.key] as string} label={slot.label} variant="cell" />
+        ))}
+        <span className="yy-mk__acts" role="columnheader">
+          <span className="sr-only">資料箱・訂正</span>
+        </span>
+      </div>
+      {rows.map((m, i) => {
+        const id = makerIdOf(m.name);
+        const picked = pick?.picked.includes(m.name) ?? false;
+        const full = Boolean(pick && !picked && pick.picked.length >= PICK_MAX);
+        return (
+          <div key={`${m.name}-${i}`} className={`yy-mk__row${picked ? ' is-picked' : ''}`} role="row" data-maker={id}>
+            <span className="yy-mk__no" role="cell">
+              {pick && (
+                <label className="yy-mk__pickl">
+                  <input
+                    type="checkbox"
+                    className="yy-mk__pick"
+                    checked={picked}
+                    disabled={full}
+                    onChange={() => {
+                      if (!picked) track('maker_compare', { maker: id, category: categoryId, ...(subId ? { sub: subId2slug(categoryId, subId) } : {}) });
+                      pick.toggle(m.name, part);
+                    }}
+                    aria-label={`${m.name} を比較・問い合わせ先に選ぶ${full ? `(${PICK_MAX} 社まで)` : ''}`}
+                  />
+                  <span className="yy-mk__pickt">比較に選ぶ</span>
+                </label>
+              )}
+              <span className="yy-mk__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
               </span>
-            ))}
-            <SaveRowToMakerBox name={m.name} category={category} page={page} group={group} />
-          </MakerLinkLogger>
-        </div>
-      ))}
+            </span>
+            <span className="yy-mk__maker" role="rowheader">
+              {hasPic && (
+                <span className="yy-mk__logo" aria-hidden="true">
+                  {iconOf(m) ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- 相手のサーバーの画像をそのまま出す
+                    <img src={iconOf(m)} alt="" width={22} height={22} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
+                  ) : null}
+                </span>
+              )}
+              <span className="yy-mk__nametext">
+                <span className="yy-mk__name">{m.name}</span>
+                {/* この表の分類は見出しで分かるので、ほかに扱っている分類だけ */}
+                {m.pages.some((p) => p !== page) && (
+                  <span className="yy-mk__pages">
+                    <span className="sr-only">ほかの掲載分類:</span>
+                    {m.pages.filter((p) => p !== page).map(subcategoryLabel).join(' · ')}
+                  </span>
+                )}
+              </span>
+            </span>
+            {/* MakerLinkLogger の span は CSS で display: contents にして、中のセルを表の列に並べる */}
+            <MakerLinkLogger name={m.name} page={page}>
+              {slots.map((slot) => (
+                <span
+                  key={slot.key}
+                  className="yy-mk__cell"
+                  role="cell"
+                  data-maker-slot={slot.key}
+                  onClick={(e) => {
+                    if ((e.target as HTMLElement).closest('a')) track(slot.event, { maker: id, category: categoryId, ...(subId ? { sub: subId2slug(categoryId, subId) } : {}), resource: slot.key });
+                  }}
+                >
+                  <MakerLink url={m[slot.key]} label={slot.label} go={slot.go} maker={m.name} variant="cell" />
+                </span>
+              ))}
+            </MakerLinkLogger>
+            <span className="yy-mk__acts" role="cell">
+              <SaveRowToMakerBox name={m.name} category={category} page={page} group={group} />
+              <Link
+                className="yy-mk__fix"
+                href={correctionHref({ maker: m.name, category: categoryId, subcategory: subId })}
+                aria-label={`${m.name} の掲載情報の訂正・追加`}
+                title="リンク切れ・掲載内容の訂正・資料の追加(無料)"
+              >
+                訂正
+              </Link>
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
 };
