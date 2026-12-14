@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-14",
   "events": [
     {
       "id": "nikkei-architecture-materials-2026",
@@ -141,7 +141,7 @@
       "venue": "アクセスサッポロ",
       "region": "other",
       "link": "https://www.jma.or.jp/toshiken/hkd/",
-      "isLinkActive": true
+      "isLinkActive": false
     },
     {
       "id": "kensetsu-gijutsu-kinki-2026",
