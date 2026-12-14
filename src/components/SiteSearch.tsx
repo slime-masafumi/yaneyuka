@@ -19,6 +19,7 @@ import { openScreen } from '@/lib/openScreen';
 import { requestGeneralTool, type GeneralToolId } from '@/lib/generalToolsMenu';
 import { requestDesignToolsTarget } from '@/lib/designToolsNav';
 import { track } from '@/lib/track';
+import { rememberSiteSearch } from '@/lib/adAttribution';
 import './siteSearch.css';
 
 const GROUPS = ['メーカー', '建材・製品', 'カタログ・CAD', '設計ツール', '建築の調べもの', 'その他'] as const;
@@ -114,6 +115,8 @@ export default function SiteSearch({ variant = 'bar', placeholder = 'メーカ�
     setFocused(false);
     inputRef.current?.blur();
     if (href) {
+      // サイト内検索から開いたことを、行き先のページでだけ使える印として残す(製品ページの経路の集計用)
+      if (!e.external) rememberSiteSearch(href);
       if (e.external && href === e.href) window.open(href, '_blank', 'noopener,noreferrer');
       else router.push(href);
       return;

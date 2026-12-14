@@ -60,6 +60,19 @@ function inboxStore(): InboxStore | null {
         }
       }
     },
+    async claimNotify(id, nowIso, staleMs) {
+      const ref = db.collection(COLLECTION).doc(id)
+      // 読んでから書くまでを 1 つの処理にする。同時に 2 つ届いても、通知中にできるのは片方だけ
+      return db.runTransaction(async (tx) => {
+        const snap = await tx.get(ref)
+        if (!snap.exists) return false
+        const d = snap.data() as { status?: string; updatedAt?: string; notifyAttempts?: number }
+        const stale = d.status === 'notification_pending' && Date.parse(nowIso) - Date.parse(d.updatedAt || '') > staleMs
+        if (d.status !== 'received' && d.status !== 'notification_failed' && !stale) return false
+        tx.update(ref, { status: 'notification_pending', updatedAt: nowIso, notifyAttempts: (d.notifyAttempts || 0) + 1 })
+        return true
+      })
+    },
     async update(id, patch) {
       await db.collection(COLLECTION).doc(id).set(patch, { merge: true })
     },

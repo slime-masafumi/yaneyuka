@@ -13,8 +13,11 @@
 // 数え方(レポートにも同じ文を載せる):
 //   表示       … 広告の画像まで読み込まれた回数。同じページ表示・同じ枠・同じ原稿で 1 回
 //   視認表示   … 広告の面積の 50% 以上が、前面のタブで連続 1 秒以上見えた回数(当サイトの基準)
-//   クリック   … 広告が押された回数
-//   クリック率 … クリック ÷ 視認表示。視認表示が 0 のときは出さない
+//   クリックされた視認表示 … 視認表示のうち、1 回以上押された表示の数(1 表示につき 1 回)
+//   クリック率 … クリックされた視認表示 ÷ 視認表示。分子は分母の内数なので 100% を超えない。視認表示が 0 のときは出さない
+//   延べクリック … 広告が押された回数(同じ表示で何度押しても、押した回数)
+//   視認前クリック … 視認表示の条件を満たす前に押された表示の数
+//   製品紹介ページ … 来た経路で分ける(この広告から / 検索エンジン / サイト内検索 / そのほか)。広告の成果は「この広告から」の行だけ
 //   未計測     … メーカー側での問い合わせ成立・見積依頼・採用・売上。クリックから推定しない
 // 除外: 運営者自身の閲覧 / localhost・プレビュー / 機械的なアクセス / 画像の読み込みに失敗した表示 /
 //       背面のタブ / クッキーの案内で「拒否」を選んだ方 / 各アプリの法的文書・サポートのページ
@@ -66,37 +69,50 @@ const days = snap.docs.map((d) => d.data()).sort((a, b) => a.day.localeCompare(b
 const rows = new Map();
 const row = (ad, slot) => {
   const k = `${ad}|${slot}`;
-  if (!rows.has(k)) rows.set(k, { ad, slot, impression: 0, viewable: 0, click: 0, clickBy: {} });
+  if (!rows.has(k)) rows.set(k, { ad, slot, impression: 0, viewable: 0, viewedClick: 0, click: 0, earlyClick: 0, clickBy: {} });
   return rows.get(k);
 };
-// 製品ごと(製品紹介ページの閲覧と、資料ごとの遷移)
+// 製品 × 経路 ごと(製品紹介ページの閲覧と、資料ごとの遷移)。
+// 経路: ad = 対象の広告を押して来た / search = 検索エンジン / site-search = サイト内検索 / rest = そのほか
+// (サイト内のほかのページ・参照元なし・ほかのサイト・対象外の広告・経路の記録が無い古い集計)
+const VIAS = ['ad', 'search', 'site-search', 'rest'];
+const VIA_LABEL = { ad: 'この広告から', search: '検索エンジンから', 'site-search': 'サイト内検索から', rest: 'そのほか' };
 const prod = new Map();
-const prow = (id) => prod.get(id) ?? prod.set(id, { view: 0, catalog: 0, cad: 0, sample: 0, contact: 0, products: 0, detail: 0, site: 0 }).get(id);
+const prow = (id, via) => {
+  const k = `${id}|${via}`;
+  return prod.get(k) ?? prod.set(k, { view: 0, catalog: 0, cad: 0, sample: 0, contact: 0, products: 0, detail: 0, site: 0 }).get(k);
+};
+/** 集計のキーから経路を決める。「この広告から」と数えるのは、対象の広告の ID が付いているものだけ */
+const viaOf = (p) => (p.via === 'ad' ? (p.ad && adIds.has(p.ad) ? 'ad' : 'rest') : p.via === 'search' || p.via === 'site-search' ? p.via : 'rest');
 
 for (const d of days) {
   for (const [key, n] of Object.entries(d.by || {})) {
     const { event, params: p } = parseCounterKey(key);
     const count = Number(n) || 0;
-    if (p.ad && adIds.has(p.ad)) {
+    if (p.product && productIds.has(p.product) && (event === 'product_view' || event.startsWith('maker_'))) {
+      // 製品紹介ページでの出来事(広告の ID が付いていても、広告枠の表示・クリックではない)
+      const r = prow(p.product, viaOf(p));
+      if (event === 'product_view') r.view += count;
+      else if (p.resource && p.resource in r) r[p.resource] += count;
+    } else if (p.ad && adIds.has(p.ad)) {
       const r = row(p.ad, p.slot || '-');
       if (event === 'ad_impression') r.impression += count;
       if (event === 'ad_viewable') r.viewable += count;
+      if (event === 'ad_viewed_click') r.viewedClick += count;
+      if (event === 'ad_early_click') r.earlyClick += count;
       if (event === 'ad_click') {
         r.click += count;
         r.clickBy[p.resource || 'detail'] = (r.clickBy[p.resource || 'detail'] || 0) + count;
       }
-    } else if (p.product && productIds.has(p.product)) {
-      const r = prow(p.product);
-      if (event === 'product_view') r.view += count;
-      else if (p.resource && p.resource in r) r[p.resource] += count;
     }
   }
 }
 
 const adOf = (id) => ads.find((a) => a.id === id);
-const rate = (click, viewable) => (viewable > 0 ? `${((click / viewable) * 100).toFixed(1)}%` : '—');
+// クリック率 = クリックされた視認表示 ÷ 視認表示。分子は分母の内数。集計の取りこぼしで逆転していたら率を出さない
+const rate = (viewedClick, viewable) => (viewable > 0 && viewedClick <= viewable ? `${((viewedClick / viewable) * 100).toFixed(1)}%` : '—');
 const lines = [...rows.values()].sort((a, b) => a.ad.localeCompare(b.ad) || a.slot.localeCompare(b.slot));
-const total = lines.reduce((t, r) => ({ impression: t.impression + r.impression, viewable: t.viewable + r.viewable, click: t.click + r.click }), { impression: 0, viewable: 0, click: 0 });
+const total = lines.reduce((t, r) => ({ impression: t.impression + r.impression, viewable: t.viewable + r.viewable, viewedClick: t.viewedClick + r.viewedClick, click: t.click + r.click, earlyClick: t.earlyClick + r.earlyClick }), { impression: 0, viewable: 0, viewedClick: 0, click: 0, earlyClick: 0 });
 const beforeStart = from < MEASURE_START;
 
 const title = `掲載レポート ${from} 〜 ${to}`;
@@ -104,7 +120,10 @@ const who = [advertiser && `広告主 ${advertiser}`, campaign && `キャンペ�
 const NOTES = [
   '表示 = 広告の画像まで読み込まれた回数(同じページ表示・同じ枠・同じ原稿で 1 回)。',
   '視認表示 = 広告の面積の 50% 以上が、前面のタブで連続 1 秒以上見えた回数(yaneyuka の基準)。',
-  'クリック率 = クリック ÷ 視認表示。視認表示が 0 のときは出しません。件数が少ないあいだは、率より件数を見てください。',
+  'クリックされた視認表示 = 視認表示のうち、1 回以上押された表示の数(同じ表示を何度押しても 1)。',
+  'クリック率 = クリックされた視認表示 ÷ 視認表示。100% を超えません。視認表示が 0 のときは出しません。件数が少ないあいだは、率より件数を見てください。',
+  '延べクリック = 押された回数。視認前クリック = 視認表示の条件を満たす前に押された表示の数(率の計算には入れません)。',
+  '製品紹介ページの数字は、来た経路で分けています。広告の成果として読めるのは「この広告から」の行だけです(広告を押してから 30 分以内に、その製品のページで起きたもの)。検索エンジンやサイト内検索から来た閲覧は、広告の成果ではありません。',
   '除外しているアクセス: 運営者自身の閲覧、確認用の環境、機械的なアクセス、画像の読み込みに失敗した表示、背面のタブ、クッキーの案内で「拒否」を選んだ方、各アプリの法的文書・サポートのページ。',
   'メーカー側での問い合わせ成立・見積依頼・製品の採用・売上は「未計測」です(当サイトからは確認できません。クリック数から推定しません)。',
   `集計は ${MEASURE_START} に始めました。それより前の日は 0 ではなく未計測です。`,
@@ -120,18 +139,20 @@ else {
   md.push('', '## 広告の表示とクリック', '');
   if (!lines.length) md.push('この期間の表示・クリックの記録はありません(0 件)。', '');
   else {
-    md.push('| 広告 | 掲載場所 | 表示 | 視認表示 | クリック | クリック率 |', '| --- | --- | ---: | ---: | ---: | ---: |');
-    for (const r of lines) md.push(`| ${r.ad} | ${AD_SLOTS[r.slot]?.label ?? r.slot} | ${r.impression} | ${r.viewable} | ${r.click} | ${rate(r.click, r.viewable)} |`);
-    md.push(`| 合計 | | ${total.impression} | ${total.viewable} | ${total.click} | ${rate(total.click, total.viewable)} |`, '');
+    md.push('| 広告 | 掲載場所 | 表示 | 視認表示 | クリックされた視認表示 | クリック率 | 延べクリック | 視認前クリック |', '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |');
+    for (const r of lines) md.push(`| ${r.ad} | ${AD_SLOTS[r.slot]?.label ?? r.slot} | ${r.impression} | ${r.viewable} | ${r.viewedClick} | ${rate(r.viewedClick, r.viewable)} | ${r.click} | ${r.earlyClick} |`);
+    md.push(`| 合計 | | ${total.impression} | ${total.viewable} | ${total.viewedClick} | ${rate(total.viewedClick, total.viewable)} | ${total.click} | ${total.earlyClick} |`, '');
   }
   md.push('## 製品紹介ページと資料への遷移', '');
   if (!productIds.size) md.push('製品紹介ページの無い掲載です。', '');
   else {
-    md.push('| 製品 | ページの閲覧 | 商品情報 | カタログ | CAD | サンプル窓口 | 技術相談窓口 | そのほかの資料 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+    md.push('| 製品 | 来た経路 | ページの閲覧 | 商品情報 | カタログ | CAD | サンプル窓口 | 技術相談窓口 | そのほかの資料 |', '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
     for (const id of productIds) {
-      const r = prod.get(id) ?? prow(id);
       const name = PRODUCTS.find((p) => p.id === id)?.name ?? id;
-      md.push(`| ${name} | ${r.view} | ${r.products} | ${r.catalog} | ${r.cad} | ${r.sample} | ${r.contact} | ${r.detail + r.site} |`);
+      for (const via of VIAS) {
+        const r = prow(id, via);
+        md.push(`| ${name} | ${VIA_LABEL[via]}${via === 'ad' ? '(広告の成果)' : '(参考)'} | ${r.view} | ${r.products} | ${r.catalog} | ${r.cad} | ${r.sample} | ${r.contact} | ${r.detail + r.site} |`);
+      }
     }
     md.push('');
   }
@@ -143,9 +164,11 @@ console.log(md.join('\n'));
 const stem = `ad-report_${advertiser || 'all'}${campaign ? `_${campaign}` : ''}_${from}_${to}`;
 if (flag('csv') || flag('html')) fs.mkdirSync(outDir, { recursive: true });
 if (flag('csv')) {
-  const csv = [['広告ID', '提供', '製品', '掲載場所', '表示', '視認表示', 'クリック', 'クリック率'].join(',')];
+  const csv = [['広告ID', '提供', '製品', '掲載場所', '表示', '視認表示', 'クリックされた視認表示', 'クリック率', '延べクリック', '視認前クリック'].join(',')];
   const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
-  for (const r of lines) csv.push([r.ad, adOf(r.ad)?.company ?? '', adOf(r.ad)?.productName ?? '', AD_SLOTS[r.slot]?.label ?? r.slot, r.impression, r.viewable, r.click, rate(r.click, r.viewable)].map(q).join(','));
+  for (const r of lines) csv.push([r.ad, adOf(r.ad)?.company ?? '', adOf(r.ad)?.productName ?? '', AD_SLOTS[r.slot]?.label ?? r.slot, r.impression, r.viewable, r.viewedClick, rate(r.viewedClick, r.viewable), r.click, r.earlyClick].map(q).join(','));
+  csv.push('', ['製品', '来た経路', 'ページの閲覧', '商品情報', 'カタログ', 'CAD', 'サンプル窓口', '技術相談窓口', 'そのほかの資料'].join(','));
+  for (const id of productIds) for (const via of VIAS) { const r = prow(id, via); csv.push([PRODUCTS.find((p) => p.id === id)?.name ?? id, VIA_LABEL[via], r.view, r.products, r.catalog, r.cad, r.sample, r.contact, r.detail + r.site].map(q).join(',')); }
   // Excel で文字化けしないよう BOM を付ける
   fs.writeFileSync(path.join(outDir, `${stem}.csv`), `\uFEFF${csv.join('\r\n')}\r\n`);
   console.error(`CSV: ${path.join(outDir, `${stem}.csv`)}`);

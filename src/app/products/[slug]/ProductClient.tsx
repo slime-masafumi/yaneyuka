@@ -2,11 +2,26 @@
 import React, { useEffect } from 'react';
 import { track } from '@/lib/track';
 import type { ProductDoc } from '@/data/products';
+import { attributionOf, type Attribution } from '@/lib/adAttribution';
+
+/** いま開いている製品ページへ来た経路(ページを開いたときに 1 回決め、そのページでの資料への遷移にも同じ経路を付ける) */
+const attribution = new Map<string, Attribution>();
+function viaOf(product: string): Attribution {
+  let a = attribution.get(product);
+  if (!a) {
+    a = attributionOf(product);
+    attribution.set(product, a);
+  }
+  return a;
+}
 
 /** 製品紹介ページを開いたことを 1 回数える(掲載見本は数えない) */
 export function ProductViewTracker({ product, sample }: { product: string; sample: boolean }) {
   useEffect(() => {
-    if (!sample) track('product_view', { product }, { once: true });
+    if (sample) return;
+    // ページを開くたびに経路を決め直す(広告から来た閲覧と、検索などから来た閲覧を分ける。src/lib/adAttribution.ts)
+    attribution.delete(product);
+    track('product_view', { product, ...viaOf(product) }, { once: true });
   }, [product, sample]);
   return null;
 }
@@ -24,7 +39,7 @@ export function ProductDocLink({ product, kind, url, sample, sponsored, children
       </span>
     );
   }
-  const onClick = () => track(EVENT[kind as keyof typeof EVENT] ?? 'maker_product_click', { product, resource: RESOURCE[kind] });
+  const onClick = () => track(EVENT[kind as keyof typeof EVENT] ?? 'maker_product_click', { product, resource: RESOURCE[kind], ...viaOf(product) });
   return (
     <a className="yy-prod__doc" href={url} target="_blank" rel={`${sponsored ? 'sponsored ' : ''}noopener noreferrer`} onClick={onClick} onAuxClick={onClick}>
       {children}

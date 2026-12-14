@@ -33,7 +33,7 @@ const PRODUCT_IDS = new Set(PRODUCTS.map((p) => p.id));
 
 /** 細かい内訳を残す出来事。それ以外は出来事ごとの合計だけ */
 const DETAILED = new Set<TrackEvent>([
-  'ad_impression', 'ad_viewable', 'ad_click', 'product_view',
+  'ad_impression', 'ad_viewable', 'ad_click', 'ad_viewed_click', 'ad_early_click', 'product_view',
   'maker_product_click', 'maker_catalog_click', 'maker_cad_click', 'maker_sample_click', 'maker_contact_click', 'maker_office_click',
   'maker_save', 'maker_compare', 'material_view', 'material_filter', 'screen_view', 'site_search', 'search_no_result', 'search_result_click',
 ]);
@@ -46,6 +46,7 @@ function trusted(event: TrackEvent, p: TrackParams): TrackParams | null {
     out.ad = p.ad;
     if (p.slot) out.slot = p.slot;
     if (p.creative) out.creative = p.creative;
+    if (p.campaign) out.campaign = p.campaign;
   }
   if (p.product) {
     if (!PRODUCT_IDS.has(p.product)) return null;
@@ -62,6 +63,8 @@ function trusted(event: TrackEvent, p: TrackParams): TrackParams | null {
   // 画面 ID は、広告・製品・メーカーに結び付かない出来事(画面の表示・検索)のときだけ内訳に入れる
   if (p.screen && (event === 'screen_view' || event === 'material_view')) out.screen = p.screen;
   if (p.from) out.from = p.from;
+  // 製品ページへ来た経路(広告 / 検索 / サイト内検索 / ほか)。広告経由と名乗れるのは、登録のある広告 ID が付いているときだけ
+  if (p.via) out.via = p.via === 'ad' && !out.ad ? 'other' : p.via;
   return out;
 }
 

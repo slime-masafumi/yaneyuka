@@ -11,7 +11,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ADS } from '@/data/ads';
 import { pickAds, type Ad, type AdSlotId } from '@/lib/ads';
-import { createViewTimer } from '@/lib/adView';
+import { createImpression, createViewTimer } from '@/lib/adView';
+import { rememberAdClick } from '@/lib/adAttribution';
 import { track } from '@/lib/track';
 import { subcategoryLabel, subSlug, CATEGORY_SUBCATEGORIES } from '@/lib/materialCategories';
 import { SCREEN_LABEL } from '@/lib/siteScreens';
@@ -40,6 +41,16 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const external = /^https?:\/\//.test(ad.href);
+  // この表示(同じページ表示・同じ枠・同じ原稿)の中の、視認とクリックの数え方(src/lib/adView.ts)。
+  // 延べクリックと「クリックされた視認表示」を分けて送る(クリック率が 100% を超えないように)
+  const impression = useRef<ReturnType<typeof createImpression> | null>(null);
+  const impressionOf = useRef('');
+  const key = `${ad.id}|${slot}|${ad.creativeId}`;
+  if (impressionOf.current !== key) {
+    impressionOf.current = key;
+    const p = { ...trackParams(ad, slot), resource: ad.linkKind === 'site' ? ('site' as const) : ad.linkKind };
+    impression.current = createImpression((event) => track(event, event === 'ad_viewable' ? trackParams(ad, slot) : p, { once: event !== 'ad_click' }));
+  }
 
   useEffect(() => {
     if (ad.sample || !loaded || failed || !ref.current) return;
@@ -47,7 +58,7 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
     track('ad_impression', p, { once: true });
     if (typeof IntersectionObserver === 'undefined') return;
     let ratio = 0;
-    const timer = createViewTimer(() => track('ad_viewable', p, { once: true }));
+    const timer = createViewTimer(() => impression.current?.viewable());
     const update = () => timer.update(ratio, document.visibilityState === 'visible');
     const io = new IntersectionObserver(
       (entries) => {
@@ -68,7 +79,10 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
   // 画像が取れない広告は枠ごと出さない(空白を残さない・数えない)
   if (failed) return null;
   const onClick = () => {
-    if (!ad.sample) track('ad_click', { ...trackParams(ad, slot), resource: ad.linkKind === 'site' ? 'site' : ad.linkKind });
+    if (ad.sample) return;
+    impression.current?.click();
+    // 行き先がサイト内の製品紹介ページなら、広告から来たことを 30 分だけ覚えておく(製品ページの閲覧・資料への遷移を広告経由として数えるため)
+    if (!external) rememberAdClick(ad);
   };
   const body = (
     <>

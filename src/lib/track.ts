@@ -11,6 +11,10 @@
  * - 同じ出来事の重複: once を付けると、同じページ表示の間は 1 回だけ数える
  *
  * クッキーの案内で「拒否」を選んだ人のぶんは送らない。
+ *   - 拒否を選んだ瞬間に、まだ送っていない出来事(送信待ち)を捨てる
+ *   - 送る直前にも、もう一度確かめる(別のタブで拒否された場合など)
+ *   - 選ぶ前(案内が出ているあいだ)は数える。拒否を選んだ時点で、その後は数えない(プライバシーポリシー 6 と同じ説明)
+ * 2026-12-14 まで: 拒否する前にためた広告の表示が、拒否したあとの送信に残っていた。
  */
 import { cleanParams, isTrackEvent, isUntrackedPath, screenIdOf, type TrackEvent, type TrackParams } from './trackSpec';
 
@@ -47,10 +51,36 @@ function enabled(): boolean {
   return true;
 }
 
+/** 送信待ちを捨てる(拒否を選んだとき・数えない端末になったとき) */
+export function dropQueue() {
+  queue.length = 0;
+  if (timer) {
+    clearTimeout(timer);
+    timer = null;
+  }
+}
+
+// クッキーの案内で選んだ瞬間(CookieConsent が 'yy-consent' を出す)。拒否なら送信待ちを捨てる。
+// ほかのタブで選んだ場合は storage イベントで届く
+if (typeof window !== 'undefined') {
+  const onChoice = () => {
+    if (!enabled()) dropQueue();
+  };
+  window.addEventListener('yy-consent', onChoice);
+  window.addEventListener('storage', (e) => {
+    if (e.key === null || e.key === 'consent:v1' || e.key === SKIP_KEY) onChoice();
+  });
+}
+
 function flush() {
   if (timer) {
     clearTimeout(timer);
     timer = null;
+  }
+  // 送る直前にもう一度確かめる。ためたあとで拒否された・管理者の端末になった・数えないページへ移った場合は送らない
+  if (!enabled()) {
+    dropQueue();
+    return;
   }
   if (!queue.length) return;
   const events = queue.splice(0, queue.length);

@@ -1048,10 +1048,10 @@
         "アスファルト防水"
       ],
       "group": "",
-      "products": "https://www.nittoku.co.jp/products/",
+      "products": "https://www2.nttoryo.co.jp/products/index.php/search?cell003=%E9%98%B2%E6%B0%B4%E6%9D%90&label=1",
       "catalog": "",
-      "office": "https://www.nittoku.co.jp/company/base/",
-      "contact": "https://www.nittoku.co.jp/contact/",
+      "office": "https://www2.nttoryo.co.jp/company.html",
+      "contact": "https://www2.nttoryo.co.jp/contact.html",
       "sample": "",
       "cad": ""
     },
@@ -1347,10 +1347,10 @@
         "防水その他"
       ],
       "group": "",
-      "products": "https://www.nittoku.co.jp/products/",
+      "products": "https://www2.nttoryo.co.jp/products/index.php/search?cell003=%E9%98%B2%E6%B0%B4%E6%9D%90&label=1",
       "catalog": "",
-      "office": "https://www.nittoku.co.jp/company/base/",
-      "contact": "https://www.nittoku.co.jp/contact/",
+      "office": "https://www2.nttoryo.co.jp/company.html",
+      "contact": "https://www2.nttoryo.co.jp/contact.html",
       "sample": "",
       "cad": ""
     },
@@ -5446,10 +5446,10 @@
         "metal-panel"
       ],
       "group": "ガルバリウム鋼板",
-      "products": "https://www.gsi.co.jp/products/galvalume.html",
-      "catalog": "https://www.gsi.co.jp/service/catalog.html",
-      "office": "https://www.gsi.co.jp/company/branch.html",
-      "contact": "https://www.gsi.co.jp/inquiry/",
+      "products": "https://www.tsukiboshi-shoji.co.jp/steel/",
+      "catalog": "https://www.tsukiboshi-shoji.co.jp/document/",
+      "office": "https://www.tsukiboshi-shoji.co.jp/company/office/",
+      "contact": "https://www.tsukiboshi-shoji.co.jp/contact/",
       "sample": "",
       "cad": ""
     },
@@ -5511,10 +5511,10 @@
         "metal-panel"
       ],
       "group": "アルミ",
-      "products": "https://www.k-tex.co.jp/products/aluminum/",
-      "catalog": "https://www.k-tex.co.jp/download/",
-      "office": "https://www.k-tex.co.jp/company/access/",
-      "contact": "https://www.k-tex.co.jp/contact/",
+      "products": "",
+      "catalog": "",
+      "office": "",
+      "contact": "",
       "sample": "",
       "cad": ""
     },
@@ -7835,19 +7835,6 @@
       "catalog": "https://www.cyclochem.co.jp/catalog/",
       "office": "https://www.cyclochem.co.jp/company/office/",
       "contact": "https://www.cyclochem.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "ファンケル",
-      "pages": [
-        "雨どい"
-      ],
-      "group": "",
-      "products": "https://www.fancl.co.jp/exterior/amadoi/",
-      "catalog": "https://www.fancl.co.jp/catalog/",
-      "office": "https://www.fancl.co.jp/company/office/",
-      "contact": "https://www.fancl.co.jp/contact/",
       "sample": "",
       "cad": ""
     },

@@ -38,3 +38,48 @@ export function createViewTimer(onViewable: () => void, timers: Timers = { set: 
     },
   };
 }
+
+/**
+ * 1 回の広告表示(同じページ表示・同じ枠・同じ原稿)の中の、視認とクリックの数え方。
+ *
+ *   ad_viewable      … 視認表示。1 表示につき 1 回
+ *   ad_click         … 延べクリック。押すたびに 1 回
+ *   ad_viewed_click  … クリックされた視認表示。視認表示になり、かつ 1 回以上押された表示。1 表示につき 1 回
+ *   ad_early_click   … 視認表示の条件を満たす前に押された表示。1 表示につき 1 回
+ *
+ * クリック率は ad_viewed_click ÷ ad_viewable。分子は必ず分母の内数なので、100% を超えない。
+ * 2026-12-14 まで: 視認表示は 1 回・クリックは延べで割っていたため、同じ広告を 3 回押すと 300% になった。
+ */
+export type AdViewEvent = 'ad_viewable' | 'ad_click' | 'ad_viewed_click' | 'ad_early_click';
+
+export function createImpression(emit: (event: AdViewEvent) => void) {
+  let viewed = false;
+  let clicked = false;
+  let credited = false;
+  let early = false;
+  const credit = () => {
+    if (viewed && clicked && !credited) {
+      credited = true;
+      emit('ad_viewed_click');
+    }
+  };
+  return {
+    /** 視認表示の条件を満たした */
+    viewable() {
+      if (viewed) return;
+      viewed = true;
+      emit('ad_viewable');
+      credit(); // 先に押されていた表示が、あとから視認表示になった
+    },
+    /** 押された */
+    click() {
+      emit('ad_click');
+      clicked = true;
+      if (!viewed && !early) {
+        early = true;
+        emit('ad_early_click');
+      }
+      credit();
+    },
+  };
+}

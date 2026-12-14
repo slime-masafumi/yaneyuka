@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-11-13",
   "scanned": 411,
-  "found": 157,
+  "found": 156,
   "feeds": [
     {
       "origin": "http://nichidai.net",
@@ -1567,21 +1567,6 @@
         "Y401 経師紙 ロールカラー"
       ],
       "newest": "2024-09-13"
-    },
-    {
-      "origin": "https://www.nittoku.co.jp",
-      "name": "日本特殊塗料",
-      "categories": [
-        "防水"
-      ],
-      "feed": "https://www.nittoku.co.jp/news/feed/",
-      "via": "path",
-      "items": 10,
-      "sample": [
-        "ニュース &#8211; FA・コイル巻線機のトップメーカー NITTOKU 株式会社",
-        "2027年３月期　第２四半期（中間期）決算に関して"
-      ],
-      "newest": "2026-11-13"
     },
     {
       "origin": "https://www.noyasu.co.jp",

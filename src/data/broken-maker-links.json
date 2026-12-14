@@ -1,9 +1,9 @@
 {
   "generatedAt": "2026-12-14",
-  "checked": 2072,
+  "checked": 2058,
   "summary": {
-    "ok": 1729,
-    "broken": 181,
+    "ok": 1727,
+    "broken": 169,
     "unreachable": 130,
     "error": 32,
     "redirectedToTop": 30
@@ -444,34 +444,6 @@
       "since": "2026-12-14"
     },
     {
-      "url": "https://www.fancl.co.jp/catalog/",
-      "status": 404,
-      "fallback": "https://www.fancl.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fancl.co.jp/company/office/",
-      "status": 404,
-      "fallback": "https://www.fancl.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fancl.co.jp/contact/",
-      "status": 404,
-      "fallback": "https://www.fancl.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.fancl.co.jp/exterior/amadoi/",
-      "status": 404,
-      "fallback": "https://www.fancl.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
       "url": "https://www.fujisash.co.jp/hp/company/office/",
       "status": 404,
       "fallback": "https://www.fujisash.co.jp",
@@ -528,27 +500,6 @@
       "since": "2026-12-14"
     },
     {
-      "url": "https://www.gsi.co.jp/inquiry/",
-      "status": 404,
-      "fallback": "https://www.gsi.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.gsi.co.jp/products/galvalume.html",
-      "status": 404,
-      "fallback": "https://www.gsi.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.gsi.co.jp/service/catalog.html",
-      "status": 404,
-      "fallback": "https://www.gsi.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
       "url": "https://www.hinodesuido.co.jp/contact/",
       "status": 404,
       "fallback": "https://www.hinodesuido.co.jp",
@@ -594,27 +545,6 @@
       "url": "https://www.joto.com/product/floor-trim/",
       "status": 404,
       "fallback": "https://www.joto.com",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.k-tex.co.jp/company/access/",
-      "status": 404,
-      "fallback": "https://www.k-tex.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.k-tex.co.jp/download/",
-      "status": 404,
-      "fallback": "https://www.k-tex.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.k-tex.co.jp/products/aluminum/",
-      "status": 404,
-      "fallback": "https://www.k-tex.co.jp",
       "fails": 3,
       "since": "2026-12-14"
     },
@@ -895,20 +825,6 @@
       "url": "https://www.nisshinkogyo.co.jp/products/",
       "status": 404,
       "fallback": "https://www.nisshinkogyo.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nittoku.co.jp/company/base/",
-      "status": 404,
-      "fallback": "https://www.nittoku.co.jp",
-      "fails": 3,
-      "since": "2026-12-14"
-    },
-    {
-      "url": "https://www.nittoku.co.jp/products/",
-      "status": 404,
-      "fallback": "https://www.nittoku.co.jp",
       "fails": 3,
       "since": "2026-12-14"
     },
@@ -2399,5 +2315,5 @@
     ],
     "removed": 0
   },
-  "prunedAt": "2026-12-14"
+  "prunedAt": "2026-12-15"
 }

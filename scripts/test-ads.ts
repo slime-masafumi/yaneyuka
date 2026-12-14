@@ -1,7 +1,8 @@
 // 広告の掲載期間・出し分け・視認表示・集計の仕様のテスト。
 //   node --import ./scripts/lib/register-ts.mjs scripts/test-ads.ts
 import { effectiveStatus, isLive, lintAds, matches, pickAds, type Ad } from '../src/lib/ads.ts';
-import { createViewTimer, VIEWABLE_MS } from '../src/lib/adView.ts';
+import { createImpression, createViewTimer, VIEWABLE_MS, type AdViewEvent } from '../src/lib/adView.ts';
+import { AD_REF_TTL_MS, NAV_VIA_TTL_MS, resolveVia } from '../src/lib/adAttribution.ts';
 import { cleanParams, counterKey, isTrackEvent, isUntrackedPath, parseCounterKey, screenIdOf } from '../src/lib/trackSpec.ts';
 import { ADS } from '../src/data/ads.ts';
 import { SAMPLE_ADS } from '../src/data/adSamples.ts';
@@ -113,6 +114,51 @@ function clock() {
   check('戻ってきて連続 1 秒で数える', n, 1);
 }
 
+/* クリックの数え方:クリック率が 100% を超えない(2026-12-14 の追加レビュー。以前は視認表示 1 回・クリック延べで割っていた) */
+{
+  const run = (steps: ('view' | 'click')[]) => {
+    const n: Record<AdViewEvent, number> = { ad_viewable: 0, ad_click: 0, ad_viewed_click: 0, ad_early_click: 0 };
+    const imp = createImpression((e) => n[e]++);
+    for (const st of steps) (st === 'view' ? imp.viewable : imp.click)();
+    return n;
+  };
+  check('視認表示のあと 3 回押す → 視認表示 1・クリックされた視認表示 1・延べ 3', run(['view', 'click', 'click', 'click']), { ad_viewable: 1, ad_click: 3, ad_viewed_click: 1, ad_early_click: 0 });
+  check('視認表示だけ(押されない)', run(['view']), { ad_viewable: 1, ad_click: 0, ad_viewed_click: 0, ad_early_click: 0 });
+  check('視認前に 2 回押して移動 → 率の分子にも分母にも入らない', run(['click', 'click']), { ad_viewable: 0, ad_click: 2, ad_viewed_click: 0, ad_early_click: 1 });
+  check('視認前に押し、あとで視認表示になった → 視認前 1、クリックされた視認表示 1', run(['click', 'view', 'click']), { ad_viewable: 1, ad_click: 2, ad_viewed_click: 1, ad_early_click: 1 });
+  check('視認表示の通知が重なっても 1 回', run(['view', 'view', 'click', 'view']), { ad_viewable: 1, ad_click: 1, ad_viewed_click: 1, ad_early_click: 0 });
+  // どんな順番でも、クリックされた視認表示 ≦ 視認表示(= クリック率は 100% 以下)
+  let over = 0;
+  for (let seed = 0; seed < 400; seed++) {
+    let x = seed * 2654435761 + 1;
+    const steps = Array.from({ length: (seed % 9) + 1 }, () => ((x = (x * 1103515245 + 12345) >>> 0) % 3 === 0 ? 'view' : 'click')) as ('view' | 'click')[];
+    const n = run(steps);
+    if (n.ad_viewed_click > n.ad_viewable || n.ad_viewable > 1 || n.ad_viewed_click > 1 || n.ad_early_click > 1) over++;
+  }
+  check('400 通りの順番で、クリックされた視認表示が視認表示を超えない', over, 0);
+}
+
+/* 製品ページへ来た経路:広告の成果と、広告と関係のない閲覧を分ける */
+{
+  const T = 1_800_000_000_000;
+  const base = { product: 'p-1', path: '/products/p-1/', adRef: null, navRef: null, referrer: '', host: 'yaneyuka.com', now: T };
+  const ad = { ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - 60_000 };
+  check('広告を押して来た', resolveVia({ ...base, adRef: ad, referrer: 'https://yaneyuka.com/exterior-wall/alc/' }), { via: 'ad', ad: 'ad-1', campaign: 'cp-1' });
+  check('検索エンジンから(広告は押していない)', resolveVia({ ...base, referrer: 'https://www.google.co.jp/' }), { via: 'search' });
+  check('Yahoo から', resolveVia({ ...base, referrer: 'https://search.yahoo.co.jp/search?p=x' }).via, 'search');
+  check('サイト内検索の結果から', resolveVia({ ...base, navRef: { path: '/products/p-1/', t: T - 3000 }, referrer: 'https://yaneyuka.com/' }), { via: 'site-search' });
+  check('サイト内のほかのページから', resolveVia({ ...base, referrer: 'https://yaneyuka.com/exterior-wall/alc/' }), { via: 'internal' });
+  check('参照元なし(ブックマーク・URL を直接)', resolveVia(base), { via: 'direct' });
+  check('ほかのサイトから', resolveVia({ ...base, referrer: 'https://example.com/blog/' }), { via: 'other' });
+  check('別の製品の広告を押したあとで、この製品を検索から開いた → 広告経由にしない', resolveVia({ ...base, adRef: { ...ad, product: 'p-2' }, referrer: 'https://www.google.com/' }), { via: 'search' });
+  check('広告を押してから 30 分を過ぎた → 広告経由にしない', resolveVia({ ...base, adRef: { ...ad, t: T - AD_REF_TTL_MS - 1 }, referrer: 'https://yaneyuka.com/' }), { via: 'internal' });
+  check('時刻が先の印(端末の時計のずれ・細工)は使わない', resolveVia({ ...base, adRef: { ...ad, t: T + 1000 } }), { via: 'direct' });
+  check('サイト内検索の印は、開いた行き先のページでだけ使う', resolveVia({ ...base, navRef: { path: '/exterior-wall/alc/', t: T - 3000 }, referrer: 'https://yaneyuka.com/exterior-wall/alc/' }), { via: 'internal' });
+  check('サイト内検索の印は 5 分まで', resolveVia({ ...base, navRef: { path: '/products/p-1/', t: T - NAV_VIA_TTL_MS - 1 }, referrer: 'https://yaneyuka.com/' }), { via: 'internal' });
+  check('経路は決まった値だけが集計に通る', [cleanParams({ via: 'ad' }), cleanParams({ via: 'taro@example.jp' })], [{ via: 'ad' }, {}]);
+  check('集計のキーに経路と企画が入る', counterKey('product_view', { product: 'p-1', via: 'ad', ad: 'ad-1', campaign: 'cp-1' }), 'product_view|ad=ad-1|campaign=cp-1|product=p-1|via=ad');
+}
+
 /* 集計に入れてよい値(個人情報・自由入力は通らない) */
 check('ID の形だけを通す', cleanParams({ ad: 'ad-1', slot: 'sidebar', maker: 'm-1a2b3c4', category: 'exterior-wall', sub: 'alc', resource: 'catalog' }), { category: 'exterior-wall', sub: 'alc', maker: 'm-1a2b3c4', ad: 'ad-1', slot: 'sidebar', resource: 'catalog' });
 check('氏名・メール・電話・物件名・本文・検索語は落ちる', cleanParams({ name: '山田 太郎', email: 'a@b.jp', phone: '03-1234-5678', project: 'A 邸新築工事', message: '相談', q: '旭化成建材', maker: '旭化成建材', sub: '金属屋根', screen: '/?name=山田', term: '旭化成建材' }), {});
@@ -139,7 +185,8 @@ check('関係の薄いツールには出さない', relatedForTool('fire-equipme
   const sink: { e: string; p: Record<string, string> }[] = [];
   const g = globalThis as Record<string, unknown>;
   const loc = { pathname: '/exterior-wall/alc/', search: '', hostname: 'localhost' };
-  g.window = { __yyTrack: sink, addEventListener() {} };
+  const listeners: Record<string, (() => void)[]> = {};
+  g.window = { __yyTrack: sink, addEventListener(type: string, fn: () => void) { (listeners[type] ||= []).push(fn); } };
   g.location = loc;
   g.localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) };
   g.document = { addEventListener() {}, visibilityState: 'visible' };
@@ -175,6 +222,24 @@ check('関係の薄いツールには出さない', relatedForTool('fire-equipme
   track('ad_click', p);
   flushNow();
   check('各アプリの法的文書のページでは数えない', sink.length, before);
+  // 拒否する前にためた出来事は、拒否した瞬間に捨てる(2026-12-14 の追加レビュー。以前は拒否後の送信に残っていた)
+  loc.pathname = '/exterior-wall/alc/';
+  const at = sink.length;
+  track('ad_impression', { ad: 'ad-9', slot: 'sidebar', creative: 'cr-9' });
+  track('ad_viewable', { ad: 'ad-9', slot: 'sidebar', creative: 'cr-9' });
+  store.set('consent:v1', JSON.stringify({ status: 'deny' })); // 「拒否する」を押した
+  listeners['yy-consent']?.forEach((fn) => fn());
+  store.delete('consent:v1'); // (確認のため)あとで同意に戻しても、捨てたものは戻らない
+  flushNow();
+  check('拒否の前にためた広告の表示は、拒否後に送られない', sink.slice(at).filter((x) => x.p.ad === 'ad-9').length, 0);
+  // 拒否の合図(イベント)が届かなくても、送る直前の確認で止まる
+  const at2 = sink.length;
+  track('ad_impression', { ad: 'ad-8', slot: 'sidebar', creative: 'cr-8' });
+  store.set('consent:v1', JSON.stringify({ status: 'deny' })); // 別のタブで拒否された
+  for (const fn of listeners.pagehide ?? []) fn(); // ページを離れるときの送信
+  store.delete('consent:v1');
+  flushNow();
+  check('送る直前にも拒否を確かめる(別のタブでの拒否)', sink.slice(at2).filter((x) => x.p.ad === 'ad-8').length, 0);
   loc.pathname = '/advertise/';
   track('advertise_view', { email: 'a@b.jp', name: '山田' } as never);
   flushNow();

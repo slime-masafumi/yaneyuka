@@ -35,6 +35,10 @@ export const TRACK_EVENTS = [
   'ad_impression',
   'ad_viewable',
   'ad_click',
+  // クリックされた視認表示(視認表示の条件を満たし、かつ 1 回以上押された表示。1 つの表示につき 1 回)
+  'ad_viewed_click',
+  // 視認表示の条件を満たす前に押された表示(1 つの表示につき 1 回)
+  'ad_early_click',
   'advertise_view',
   'advertise_example_view',
   'advertise_form_start',
@@ -45,7 +49,7 @@ export const TRACK_EVENTS = [
 export type TrackEvent = (typeof TRACK_EVENTS)[number];
 
 /** 出来事に付けられる ID。ここに無いキーは捨てる */
-export const TRACK_KEYS = ['screen', 'category', 'sub', 'maker', 'product', 'ad', 'slot', 'campaign', 'creative', 'advertiser', 'resource', 'from', 'term'] as const;
+export const TRACK_KEYS = ['screen', 'category', 'sub', 'maker', 'product', 'ad', 'slot', 'campaign', 'creative', 'advertiser', 'resource', 'from', 'term', 'via'] as const;
 export type TrackKey = (typeof TRACK_KEYS)[number];
 export type TrackParams = Partial<Record<TrackKey, string>>;
 
@@ -53,6 +57,13 @@ export type TrackParams = Partial<Record<TrackKey, string>>;
 export const RESOURCES = ['products', 'catalog', 'cad', 'sample', 'contact', 'office', 'detail', 'site'] as const;
 /** 検索語の種類(語そのものは送らない) */
 export const TERM_KINDS = ['maker', 'category', 'tool', 'article', 'resource', 'mixed', 'other', 'none'] as const;
+/**
+ * 製品紹介ページへ来た経路。広告の成果と、広告と関係のない閲覧を分けるために持つ。
+ *   ad = 当サイトの広告を押して来た / search = 検索エンジンから / site-search = サイト内検索から /
+ *   internal = サイト内のほかのページから / direct = 参照元なし / other = ほかのサイトから
+ */
+export const VIA_KINDS = ['ad', 'search', 'site-search', 'internal', 'direct', 'other'] as const;
+export type Via = (typeof VIA_KINDS)[number];
 /** 遷移元の画面の種類 */
 export const FROM_KINDS = ['home', 'materials', 'material', 'calc', 'lookup', 'product', 'advertise', 'search', 'news', 'other'] as const;
 
@@ -60,7 +71,7 @@ const ID = /^[a-z0-9][a-z0-9._:-]{0,63}$/;
 /** 画面 ID はサイト内のパスの形(/calc/condensation/)も受ける */
 const SCREEN = /^[a-z0-9/][a-z0-9/._:-]{0,79}$/;
 
-const ENUMS: Partial<Record<TrackKey, readonly string[]>> = { resource: RESOURCES, term: TERM_KINDS, from: FROM_KINDS };
+const ENUMS: Partial<Record<TrackKey, readonly string[]>> = { resource: RESOURCES, term: TERM_KINDS, from: FROM_KINDS, via: VIA_KINDS };
 
 /** ID の形をしていない値・知らないキーを捨てる */
 export function cleanParams(input: unknown): TrackParams {
@@ -109,7 +120,7 @@ export function isUntrackedPath(pathname: string): boolean {
 
 /** 1 日ぶんの合計に入れるキー。出来事 + ID を決まった順に並べる */
 export function counterKey(event: TrackEvent, p: TrackParams): string {
-  const order: TrackKey[] = ['ad', 'slot', 'creative', 'campaign', 'advertiser', 'product', 'maker', 'resource', 'category', 'sub', 'screen', 'from', 'term'];
+  const order: TrackKey[] = ['ad', 'slot', 'creative', 'campaign', 'advertiser', 'product', 'maker', 'resource', 'category', 'sub', 'screen', 'from', 'term', 'via'];
   const parts = order.filter((k) => p[k]).map((k) => `${k}=${p[k]}`);
   return [event, ...parts].join('|');
 }
