@@ -1,0 +1,82 @@
+// 全小分類の「確認の進み具合」の管理表を作る。
+//   node --import ./scripts/lib/register-ts.mjs scripts/build-maker-coverage.ts
+//   -> src/data/maker-coverage.json(画面・集計は読まない。調査の進み具合の記録)
+//
+// 行ごとに、次の 2 つを別々に数える(片方だけ済んでいるものを「確認済み」にしない)。
+//   分類の確認 … その会社が、その小分類の建材の本体を扱うことを公式ページで確かめた(src/data/maker-classification-review.json)
+//   商品 URL の確認 … 商品欄のリンク先を人が開いて、その欄の内容だと確かめた(src/data/maker-link-review.json の verified)
+// status: all = 載っている全行の分類を確認した / partial = 一部だけ / none = 未確認 / empty = 掲載が無い
+// ⚠️ 一部しか見ていない小分類を all にしない。確認の記録が無い行は「未確認」と数える。
+import fs from 'node:fs';
+import { MAKERS_KEY, rowsOfKey, rowInPage, companyKey } from '../src/lib/makerStats.ts';
+import { CATEGORY_SUBCATEGORIES, subcategoryLabel } from '../src/lib/materialCategories.ts';
+import { SCREEN_LABEL } from '../src/lib/siteScreens.ts';
+
+type Entry = { name: string; category: string; page: string; group?: string; result: string; evidence?: string };
+const review = JSON.parse(fs.readFileSync('src/data/maker-classification-review.json', 'utf8')) as { checked: string; entries: Entry[] };
+const links = JSON.parse(fs.readFileSync('src/data/maker-link-review.json', 'utf8')) as { verified: Record<string, string> };
+const broken = JSON.parse(fs.readFileSync('src/data/broken-maker-links.json', 'utf8')) as Record<string, { url: string }[]>;
+const warned = new Set(['broken', 'unreachable', 'error', 'redirectedToTop'].flatMap((k) => (broken[k] || []).map((e) => e.url)));
+// 営業で先に当たる分類から並べる
+const ORDER = ['roof', 'exterior-wall', 'waterproof', 'opening', 'internal-wall', 'internal-floor', 'internal-ceiling', 'external-floor', 'exterior-other', 'internal-other', 'hardware', 'mechanical-systems', 'electrical-systems', 'furniture', 'exterior-infrastructure', 'exterior'];
+const cats = Object.keys(MAKERS_KEY).sort((a, b) => (ORDER.indexOf(a) + 100) % 100 - (ORDER.indexOf(b) + 100) % 100);
+
+const rows = [];
+for (const cat of cats) {
+  const key = MAKERS_KEY[cat];
+  for (const sub of CATEGORY_SUBCATEGORIES[cat] ?? []) {
+    const list = rowsOfKey(key).filter((m) => rowInPage(m, sub));
+    const label = subcategoryLabel(sub);
+    // その小分類の、いちばん新しい確認の記録(同じ行に何度か記録があるときは最後のもの)
+    const found = (m: { name: string; group: string }) =>
+      [...review.entries].reverse().find((e) => e.category === key && e.name.split('、').includes(m.name) && e.page.split('、').some((p) => p === sub || p === label) && (e.group === undefined || e.group === '' || e.group === m.group));
+    const state = list.map((m) => found(m));
+    const checked = state.filter((e) => e && (e.result === 'kept' || e.result === 'kept-with-note')).length;
+    const unsure = state.filter((e) => e && e.result === 'unsure').length;
+    const removedHere = review.entries.filter((e) => e.category === key && e.page.split('、').some((p) => p === sub || p === label) && e.result === 'removed').length;
+    const evidence = [...new Set(state.map((e) => e?.evidence).filter(Boolean))].slice(0, 6) as string[];
+    rows.push({
+      category: key,
+      categoryLabel: SCREEN_LABEL[cat] || key,
+      sub,
+      label,
+      makers: new Set(list.map((m) => companyKey(m.name))).size,
+      rows: list.length,
+      productUrlVerified: list.filter((m) => m.products && links.verified[m.products]).length,
+      productUrlMissing: list.filter((m) => !m.products).length,
+      linkWarnings: list.filter((m) => ['products', 'catalog', 'office', 'contact', 'sample', 'cad'].some((s) => warned.has((m as unknown as Record<string, string>)[s]))).length,
+      classificationChecked: checked,
+      unsure,
+      unchecked: list.length - checked - unsure,
+      removed: removedHere,
+      status: list.length === 0 ? 'empty' : checked + unsure === list.length ? (unsure ? 'all-with-unsure' : 'all') : checked + unsure > 0 ? 'partial' : 'none',
+      checkedAt: checked + unsure + removedHere > 0 ? review.checked : '',
+      evidence,
+    });
+  }
+}
+const sum = (f: (r: (typeof rows)[number]) => number) => rows.reduce((n, r) => n + f(r), 0);
+const count = (s: string) => rows.filter((r) => r.status === s).length;
+const out = {
+  _: '全小分類の確認の進み具合(scripts/build-maker-coverage.ts が作る。手で書き換えない)。classificationChecked = 公式ページで本体の取扱いを確かめた行 / unsure = 判断を保留して載せている行 / unchecked = 確認の記録が無い行 / removed = 確認の結果、その小分類から外した行の数。status が all でない小分類は、未確認の行が残っている。',
+  generatedAt: new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10),
+  summary: {
+    subcategories: rows.length,
+    rows: sum((r) => r.rows),
+    classificationChecked: sum((r) => r.classificationChecked),
+    unsure: sum((r) => r.unsure),
+    unchecked: sum((r) => r.unchecked),
+    removed: sum((r) => r.removed),
+    productUrlVerified: sum((r) => r.productUrlVerified),
+    status: { all: count('all'), allWithUnsure: count('all-with-unsure'), partial: count('partial'), none: count('none'), empty: count('empty') },
+    makers0: rows.filter((r) => r.makers === 0).map((r) => `${r.category} / ${r.label}`),
+    makers1: rows.filter((r) => r.makers === 1).map((r) => `${r.category} / ${r.label}`),
+  },
+  rows,
+};
+fs.writeFileSync('src/data/maker-coverage.json', JSON.stringify(out, null, 1) + '\n');
+console.log(JSON.stringify(out.summary, null, 1));
+for (const cat of new Set(rows.map((r) => r.category))) {
+  const rs = rows.filter((r) => r.category === cat);
+  console.log(cat.padEnd(8, '　'), `小分類 ${rs.length}  行 ${rs.reduce((n, r) => n + r.rows, 0)}  分類確認 ${rs.reduce((n, r) => n + r.classificationChecked, 0)}  保留 ${rs.reduce((n, r) => n + r.unsure, 0)}  未確認 ${rs.reduce((n, r) => n + r.unchecked, 0)}`);
+}

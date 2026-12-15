@@ -4921,5 +4921,396 @@
     "note": "「閲覧」が請求フォームを開いていた。公式の WEB カタログ(デジタルカタログの一覧)へ。請求フォームは https://www.clion.co.jp/catalog-seikyu/"
    }
   ]
+ },
+ "round3": {
+  "_": "2026-12-15 (4): 未確認 39 本と候補 4 本を、実際のブラウザ(画面なしの Chrome。通常の Chrome を名乗る)で開いた結果。applied = 候補を開いて題と中身を確かめ、反映した / stillUnverified = ブラウザでも開けず、確かめられないまま載せている(理由つき。リンク切れとは決めていない)",
+  "checked": "2026-12-15",
+  "applied": [
+   {
+    "name": "３Ｍジャパン",
+    "slot": "営業所",
+    "old": "https://www.3mcompany.jp/3M/ja_JP/company-jp/about-3m/resources/",
+    "to": "https://www.3mcompany.jp/3M/ja_JP/company-jp/about-3m/location/",
+    "title": "3Mジャパングループ 国内拠点 | 3Mジャパングループについて | 3M 日本"
+   },
+   {
+    "name": "ハーフェレジャパン",
+    "slot": "営業所",
+    "old": "https://www.hafele.co.jp/ja/company/",
+    "to": "https://www.hafele.co.jp/ja/info/-/-/382/",
+    "title": "ハーフェレジャパン概要"
+   },
+   {
+    "name": "ハーフェレジャパン",
+    "slot": "問合せ",
+    "old": "https://www.hafele.co.jp/ja/contact/",
+    "to": "https://www.hafele.co.jp/ja/info/-/-/410/",
+    "title": "お問い合わせフォーム | ハーフェレ"
+   },
+   {
+    "name": "ハーフェレジャパン",
+    "slot": "商品",
+    "old": "https://www.hafele.co.jp/ja/products/",
+    "to": "https://www.hafele.co.jp/ja/info/-/92130/",
+    "title": "製品情報 | ハーフェレ"
+   }
+  ],
+  "stillUnverified": [
+   {
+    "name": "マルトク",
+    "category": "外部その他",
+    "page": "ハト小屋",
+    "slot": "カタログ",
+    "url": "https://www.marutoku.co.jp/catalog/",
+    "seen": "net::ERR_SSL_PROTOCOL_ERROR",
+    "reason": "証明書・暗号の誤りで接続できない(警告を無視して開かない)"
+   },
+   {
+    "name": "マルトク",
+    "category": "外部その他",
+    "page": "ハト小屋",
+    "slot": "営業所",
+    "url": "https://www.marutoku.co.jp/company/",
+    "seen": "net::ERR_SSL_PROTOCOL_ERROR",
+    "reason": "証明書・暗号の誤りで接続できない(警告を無視して開かない)"
+   },
+   {
+    "name": "マルトク",
+    "category": "外部その他",
+    "page": "ハト小屋",
+    "slot": "問合せ",
+    "url": "https://www.marutoku.co.jp/contact/",
+    "seen": "net::ERR_SSL_PROTOCOL_ERROR",
+    "reason": "証明書・暗号の誤りで接続できない(警告を無視して開かない)"
+   },
+   {
+    "name": "マルトク",
+    "category": "外部その他",
+    "page": "ハト小屋",
+    "slot": "商品",
+    "url": "https://www.marutoku.co.jp/pigeon-house/",
+    "seen": "net::ERR_SSL_PROTOCOL_ERROR",
+    "reason": "証明書・暗号の誤りで接続できない(警告を無視して開かない)"
+   },
+   {
+    "name": "エクセルシャノン",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "カタログ",
+    "url": "https://www.excelshanon.co.jp/catalog/",
+    "seen": "503 公式サイトのメンテナンスについて | 株式会社エクセルシャノン",
+    "reason": "サイト全体がメンテナンス中"
+   },
+   {
+    "name": "エクセルシャノン",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "営業所",
+    "url": "https://www.excelshanon.co.jp/company/outline.html",
+    "seen": "503 公式サイトのメンテナンスについて | 株式会社エクセルシャノン",
+    "reason": "サイト全体がメンテナンス中"
+   },
+   {
+    "name": "エクセルシャノン",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "問合せ",
+    "url": "https://www.excelshanon.co.jp/contact/",
+    "seen": "503 公式サイトのメンテナンスについて | 株式会社エクセルシャノン",
+    "reason": "サイト全体がメンテナンス中"
+   },
+   {
+    "name": "エクセルシャノン",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "商品",
+    "url": "https://www.excelshanon.co.jp/product/",
+    "seen": "503 公式サイトのメンテナンスについて | 株式会社エクセルシャノン",
+    "reason": "サイト全体がメンテナンス中"
+   },
+   {
+    "name": "恩加島木材工業",
+    "category": "内装壁材",
+    "page": "内装壁化粧板、内装壁装飾材",
+    "slot": "問合せ",
+    "url": "https://www.okajimawood.co.jp/contact/",
+    "seen": "net::ERR_CONNECTION_TIMED_OUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "恩加島木材工業",
+    "category": "内装壁材",
+    "page": "内装壁化粧板、内装壁装飾材",
+    "slot": "営業所",
+    "url": "https://www.okajimawood.co.jp/corporate_info/",
+    "seen": "net::ERR_CONNECTION_TIMED_OUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "恩加島木材工業",
+    "category": "内装壁材",
+    "page": "内装壁化粧板",
+    "slot": "商品",
+    "url": "https://www.okajimawood.co.jp/products/kdpanel/",
+    "seen": "net::ERR_CONNECTION_TIMED_OUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "恩加島木材工業",
+    "category": "内装壁材",
+    "page": "内装壁装飾材",
+    "slot": "商品",
+    "url": "https://www.okajimawood.co.jp/products/ribpanel-louver/",
+    "seen": "net::ERR_CONNECTION_TIMED_OUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "山本窯業化工",
+    "category": "外壁",
+    "page": "plaster",
+    "slot": "営業所",
+    "url": "https://www.y-y-k.co.jp/about/branch/",
+    "seen": "net::ERR_INVALID_AUTH_CREDENTIALS",
+    "reason": "サイト全体が ID・パスワード制"
+   },
+   {
+    "name": "山本窯業化工",
+    "category": "外壁",
+    "page": "plaster",
+    "slot": "商品",
+    "url": "https://www.y-y-k.co.jp/products_use/",
+    "seen": "net::ERR_INVALID_AUTH_CREDENTIALS",
+    "reason": "サイト全体が ID・パスワード制"
+   },
+   {
+    "name": "山本窯業化工",
+    "category": "外壁",
+    "page": "plaster",
+    "slot": "カタログ",
+    "url": "https://www.y-y-k.co.jp/support/db_catalog/",
+    "seen": "net::ERR_INVALID_AUTH_CREDENTIALS",
+    "reason": "サイト全体が ID・パスワード制"
+   },
+   {
+    "name": "山本窯業化工",
+    "category": "外壁",
+    "page": "plaster",
+    "slot": "問合せ",
+    "url": "https://www.y-y-k.co.jp/support/inquiry_step1/",
+    "seen": "net::ERR_INVALID_AUTH_CREDENTIALS",
+    "reason": "サイト全体が ID・パスワード制"
+   },
+   {
+    "name": "セイキ販売",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "問合せ",
+    "url": "https://www.seiki.gr.jp/form/trade/form.php",
+    "seen": "503 緊急メンテナンスのお知らせ | セイキグループ",
+    "reason": "サイト全体がメンテナンス中"
+   },
+   {
+    "name": "セイキ販売",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "商品",
+    "url": "https://www.seiki.gr.jp/products/screen/rakumado/",
+    "seen": "503 緊急メンテナンスのお知らせ | セイキグループ",
+    "reason": "サイト全体がメンテナンス中"
+   },
+   {
+    "name": "セイキ販売",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "営業所",
+    "url": "https://www.seiki.gr.jp/showroom.html",
+    "seen": "503 緊急メンテナンスのお知らせ | セイキグループ",
+    "reason": "サイト全体がメンテナンス中"
+   },
+   {
+    "name": "木村窯業所",
+    "category": "屋根",
+    "page": "瓦",
+    "slot": "営業所",
+    "url": "http://kimura-kawara.co.jp/about",
+    "seen": "net::ERR_BLOCKED_BY_CLIENT",
+    "reason": "サイトが一時停止中(http のみ)"
+   },
+   {
+    "name": "木村窯業所",
+    "category": "屋根",
+    "page": "瓦",
+    "slot": "問合せ",
+    "url": "http://kimura-kawara.co.jp/inquiry",
+    "seen": "net::ERR_BLOCKED_BY_CLIENT",
+    "reason": "サイトが一時停止中(http のみ)"
+   },
+   {
+    "name": "木村窯業所",
+    "category": "屋根",
+    "page": "瓦",
+    "slot": "商品",
+    "url": "http://kimura-kawara.co.jp/products",
+    "seen": "net::ERR_BLOCKED_BY_CLIENT",
+    "reason": "サイトが一時停止中(http のみ)"
+   },
+   {
+    "name": "日本エコマテリアル",
+    "category": "外構",
+    "page": "縁石、外構舗装",
+    "slot": "営業所",
+    "url": "https://ecomate.am/?page_id=14",
+    "seen": "net::ERR_CONNECTION_TIMED_OUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "日本エコマテリアル",
+    "category": "外構",
+    "page": "縁石、外構舗装",
+    "slot": "問合せ",
+    "url": "https://ecomate.am/?page_id=16",
+    "seen": "net::ERR_CONNECTION_TIMED_OUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "日本エコマテリアル",
+    "category": "外構",
+    "page": "外構舗装",
+    "slot": "商品",
+    "url": "https://ecomate.am/?page_id=8",
+    "seen": "net::ERR_CONNECTION_TIMED_OUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "日本エコマテリアル",
+    "category": "外構",
+    "page": "縁石",
+    "slot": "商品",
+    "url": "https://ecomate.am/home/?page_id=531",
+    "seen": "net::ERR_CONNECTION_TIMED_OUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "天童木工",
+    "category": "ファニチャー",
+    "page": "家具",
+    "slot": "商品",
+    "url": "https://www.tendo-mokko.co.jp/",
+    "seen": "TIMEOUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "天童木工",
+    "category": "ファニチャー",
+    "page": "家具",
+    "slot": "カタログ",
+    "url": "https://www.tendo-mokko.co.jp/catalog/",
+    "seen": "TIMEOUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "天童木工",
+    "category": "ファニチャー",
+    "page": "家具",
+    "slot": "問合せ",
+    "url": "https://www.tendo-mokko.co.jp/contact/inquiry/",
+    "seen": "TIMEOUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "天童木工",
+    "category": "ファニチャー",
+    "page": "家具",
+    "slot": "営業所",
+    "url": "https://www.tendo-mokko.co.jp/office/",
+    "seen": "TIMEOUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "マグ・イゾベール",
+    "category": "内装天井材",
+    "page": "機能性",
+    "slot": "営業所",
+    "url": "https://www.isover.co.jp/aboutus/offices",
+    "seen": "403 しばらくお待ちください...",
+    "reason": "サイト側のアクセス確認・設定で 403"
+   },
+   {
+    "name": "マグ・イゾベール",
+    "category": "内装天井材",
+    "page": "機能性",
+    "slot": "カタログ",
+    "url": "https://www.isover.co.jp/documentation",
+    "seen": "403 しばらくお待ちください...",
+    "reason": "サイト側のアクセス確認・設定で 403"
+   },
+   {
+    "name": "マグ・イゾベール",
+    "category": "内装天井材",
+    "page": "機能性",
+    "slot": "問合せ",
+    "url": "https://www.isover.co.jp/inquiry",
+    "seen": "403 しばらくお待ちください...",
+    "reason": "サイト側のアクセス確認・設定で 403"
+   },
+   {
+    "name": "マグ・イゾベール",
+    "category": "内装天井材",
+    "page": "機能性",
+    "slot": "商品",
+    "url": "https://www.isover.co.jp/products/ecophon",
+    "seen": "403 しばらくお待ちください...",
+    "reason": "サイト側のアクセス確認・設定で 403"
+   },
+   {
+    "name": "日本の窓",
+    "category": "開口部",
+    "page": "wood-sash",
+    "slot": "問合せ",
+    "url": "https://nipponnomado.jp/contact/",
+    "seen": "net::ERR_CONNECTION_TIMED_OUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "日本の窓",
+    "category": "開口部",
+    "page": "wood-sash",
+    "slot": "営業所",
+    "url": "https://nipponnomado.jp/wp/showroom.html",
+    "seen": "net::ERR_CONNECTION_TIMED_OUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "日本の窓",
+    "category": "開口部",
+    "page": "wood-sash",
+    "slot": "商品",
+    "url": "https://nipponnomado.jp/wp/woodsash-item01.html",
+    "seen": "net::ERR_CONNECTION_TIMED_OUT",
+    "reason": "サーバーが応答しない"
+   },
+   {
+    "name": "スリータック",
+    "category": "内装その他",
+    "page": "点検口",
+    "slot": "営業所",
+    "url": "https://threetack.com/outline",
+    "seen": "403 403 Forbidden",
+    "reason": "サイト側のアクセス確認・設定で 403"
+   },
+   {
+    "name": "スリータック",
+    "category": "内装その他",
+    "page": "点検口",
+    "slot": "商品",
+    "url": "https://threetack.com/product/inspection-door",
+    "seen": "403 403 Forbidden",
+    "reason": "サイト側のアクセス確認・設定で 403"
+   }
+  ],
+  "summary": {
+   "applied": 4,
+   "stillUnverified": 39
+  }
  }
 }

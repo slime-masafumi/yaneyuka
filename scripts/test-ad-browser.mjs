@@ -388,5 +388,80 @@ await session(async (b) => {
   void t0;
 });
 
+/* ═════ 2026-12-15 (3) の再監査: 広告から着いたことを、リンクの合い札で確かめる ═════ */
+
+/* ── 16. 合い札の付き方・消え方と、広告を押して移動をやめたあとの訪問 ── */
+await session(async (b) => {
+  const page = await open(b);
+  await page.goto(ALC, { width: 1440, height: 900, settle: 500 });
+  await page.waitFor(`!!document.querySelector('.yy-ad a.yy-ad__link')`);
+  await page.choose('同意する');
+  await page.sleep(2200);
+  const href1 = await page.eval(`document.querySelector('.yy-ad a.yy-ad__link').getAttribute('href')`);
+  check('広告のリンクに合い札が付いている(# の後ろ。パスは製品ページのまま)', /^\/products\/emu-test-product\/#ad=[a-z0-9]{6,20}$/.test(href1), true);
+  // 押すが、移動はやめる(押した記録は残る)
+  await page.eval(`(() => { document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a.yy-ad__link')) e.preventDefault(); }, true); return true; })()`);
+  await page.click('.yy-ad a.yy-ad__link', 'left');
+  await page.sleep(800);
+  const ref = JSON.parse((await page.eval(`localStorage.getItem('yy-ad-ref')`)) || '[]');
+  check('押した記録に、そのリンクの合い札が入る(未使用)', [ref.length, ref[0]?.used, '#ad=' + ref[0]?.n === href1.slice(href1.indexOf('#'))], [1, false, true]);
+  await page.sleep(1200);
+  check('押すたびに、リンクの合い札は作り直される', (await page.eval(`document.querySelector('.yy-ad a.yy-ad__link').getAttribute('href')`)) !== href1, true);
+  check('移動はしていない', await page.eval('location.pathname'), '/exterior-wall/alc/');
+  await page.sleep(FLUSH);
+  await page.clearSent();
+
+  // ③ 10 秒後に、合い札の無い URL を直接開く
+  await page.sleep(3500);
+  await page.goto(PRODUCT, { settle: 500 });
+  await page.waitFor(`document.querySelectorAll('a.yy-prod__doc').length > 0`);
+  await page.sleep(FLUSH);
+  check('③ 広告を押して移動をやめ、URL を直接開いた → 広告の成果 0(広告に触れたあとの訪問)', viaOf(await page.sent(), 'product_view'), ['post-ad']);
+  check('   印は未使用のまま(広告からの到着として使っていない)', JSON.parse((await page.eval(`localStorage.getItem('yy-ad-ref')`)) || '[]')[0]?.used, false);
+
+  // ④ ほかのサイトから / ⑤ Google から(参照元を付けて開く)
+  // 参照元は http で付ける。確認環境は http://localhost なので、https の参照元はブラウザが落とす(https → http では送らない決まり)
+  for (const [label, referrer, want] of [['④ ほかのサイトから', 'http://www.other-site.example/', 'post-ad'], ['⑤ Google 検索から', 'http://www.google.com/', 'search']]) {
+    await page.clearSent();
+    await page.goto(`${BASE}/about/`, { settle: 300 });
+    await page.send('Page.navigate', { url: PRODUCT, referrer });
+    await page.waitFor(`location.pathname === '/products/emu-test-product/' && document.querySelectorAll('a.yy-prod__doc').length > 0`);
+    await page.sleep(FLUSH);
+    check(`${label}開いた(参照元が届いている)→ ${want === 'search' ? '検索エンジン' : '広告の成果 0'}`, [await page.eval('document.referrer'), viaOf(await page.sent(), 'product_view')], [referrer, [want]]);
+  }
+
+  // 合い札の付いた URL を写して、別のタブで開く(押した記録の合い札と合う 1 回目だけが広告から)
+  const token = JSON.parse((await page.eval(`localStorage.getItem('yy-ad-ref')`)) || '[]')[0]?.n;
+  await page.clearSent();
+  const t1 = await open(b);
+  await t1.goto(`${PRODUCT}#ad=${token}`, { width: 1440, height: 900, settle: 500 });
+  await t1.waitFor(`document.querySelectorAll('a.yy-prod__doc').length > 0`);
+  await t1.sleep(FLUSH);
+  check('合い札の合う URL で着いた 1 回目 → 広告から。URL から合い札は消える', [viaOf(await t1.sent(), 'product_view'), await t1.eval('location.hash'), await t1.eval(`document.querySelector('link[rel="canonical"]').href.replace(location.origin, '').replace('https://yaneyuka.com', '')`)], [['ad'], '', '/products/emu-test-product/']);
+  await page.clearSent();
+  const t2 = await open(b);
+  await t2.goto(`${PRODUCT}#ad=${token}`, { width: 1440, height: 900, settle: 500 });
+  await t2.waitFor(`document.querySelectorAll('a.yy-prod__doc').length > 0`);
+  await t2.sleep(FLUSH);
+  check('⑦ 同じ合い札の URL をもう一度開いた(URL の写し)→ 広告の成果 0', viaOf(await t2.sent(), 'product_view'), ['post-ad']);
+  // 再読み込み
+  await t1.clearSent();
+  await t1.eval('location.reload()');
+  await t1.sleep(1500);
+  await t1.waitFor(`document.querySelectorAll('a.yy-prod__doc').length > 0`);
+  await t1.sleep(FLUSH);
+  check('⑦ 広告から着いたページを再読み込み → 重複の成果 0', viaOf(await t1.sent(), 'product_view'), ['post-ad']);
+});
+
+/* ── 17. 押していないのに、合い札の付いた URL で来た ── */
+await session(async (b) => {
+  const page = await open(b);
+  await page.goto(`${PRODUCT}#ad=abcdefgh12`, { width: 1440, height: 900, settle: 500 });
+  await page.waitFor(`document.querySelectorAll('a.yy-prod__doc').length > 0`);
+  await page.sleep(FLUSH + 800);
+  const sent = await page.sent();
+  check('押した記録が無いのに合い札の付いた URL で来た → 広告の成果 0', [viaOf(sent, 'product_view').filter((v) => v === 'ad' || v === 'post-ad').length, count(sent, 'product_view'), await page.eval('location.hash')], [0, 1, '']);
+});
+
 console.log(bad ? `\n${bad} 件 NG` : '\nすべて ok');
 process.exit(bad ? 1 : 0);

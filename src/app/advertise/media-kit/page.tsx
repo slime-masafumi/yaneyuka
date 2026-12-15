@@ -12,7 +12,7 @@ import { REPORT_SAMPLE } from '@/data/reportSample';
 import shots from '@/data/mediaKitShots.json';
 import { screensInGroup } from '@/lib/siteScreens';
 import { CATEGORY_SUBCATEGORIES } from '@/lib/materialCategories';
-import { TOOL_PAGES } from '@/lib/designToolPages';
+import { CALC_TOOL_COUNT, WORKSPACE_TOOLS } from '@/lib/designToolPages';
 import { totalMakerCount } from '@/lib/makerStats';
 import PrintButton from './PrintButton';
 import { MAIL, SITE, SheetFoot, ShotFigure, Url, type Shot } from './KitParts';
@@ -106,7 +106,7 @@ export default function MediaKitPage() {
             </tr>
             <tr>
               <th scope="row">設計ツール</th>
-              <td>結露検討、ガラス厚、採光、換気量、ダクト径、照度、電気容量、雨水排水など {TOOL_PAGES.length + 1} 本の計算ツールを単体ページで公開。根拠条文と計算式を併記</td>
+              <td>結露検討、ガラス厚、採光、換気量、ダクト径、照度、電気容量、雨水排水など {CALC_TOOL_COUNT} 本の計算ツールを公開。根拠条文と計算式を併記</td>
             </tr>
             <tr>
               <th scope="row">建築の調べもの</th>
@@ -114,7 +114,9 @@ export default function MediaKitPage() {
             </tr>
             <tr>
               <th scope="row">資料の保存</th>
-              <td>メーカー資料箱、最大 5 社を選んでの依頼文作成(各社の公式窓口へ案内)、物件カルテ</td>
+              <td>
+                メーカー資料箱、最大 5 社を選んでの依頼文作成(各社の公式窓口へ案内)。物件を管理する機能 {WORKSPACE_TOOLS.length} 種({WORKSPACE_TOOLS.map((t) => t.label).join('・')})
+              </td>
             </tr>
             <tr>
               <th scope="row">そのほか</th>
@@ -365,7 +367,7 @@ export default function MediaKitPage() {
             </tr>
             <tr>
               <th scope="row">広告の成果</th>
-              <td>広告を押してそのまま来た製品ページの閲覧(広告のクリック 1 回につき 1 回)と、押してから 30 分以内の資料への遷移。検索などから来た閲覧は別の行</td>
+              <td>広告のリンクから着いたと確かめられた製品ページの閲覧(1 回かぎりの合い札で照合。広告のクリック 1 回につき 1 回)と、押してから 30 分以内の資料への遷移。直接の入力・ほかのサイト・検索から来た閲覧は入れません</td>
             </tr>
             <tr>
               <th scope="row">ご報告しないもの</th>
@@ -373,7 +375,7 @@ export default function MediaKitPage() {
             </tr>
           </tbody>
         </table>
-        <p className="yy-adv-note">除外するアクセス: 運営者自身の閲覧、確認用の環境、機械的なアクセス、画像の読み込みに失敗した表示、背面のタブでの表示、クッキーの案内で「拒否」を選んだ方の閲覧。集計は日ごとの合計だけを保存し、個人を識別しません。</p>
+        <p className="yy-adv-note">除外: 運営者自身の閲覧、確認用の環境、機械的なアクセス、背面のタブでの表示、クッキーの案内で「拒否」を選んだ方の閲覧。集計は日ごとの合計だけで、個人を識別しません。</p>
       </Sheet>
 
       {/* 8 掲載の流れ・必要な素材 */}
@@ -383,14 +385,18 @@ export default function MediaKitPage() {
             <li key={s.title}>
               <span>STEP {String(i + 1).padStart(2, '0')}</span>
               <b>{s.title}</b>
-              {/* 1 つ目の文は広告案内のページ向け(「このページのフォーム」)なので、紙の資料では行き先を書く */}
-              {i === 0 ? (
-                <>
-                  掲載のご相談フォーム(<Url href={`${SITE}/advertise/#contact`} />)、またはメール(<Url href={`mailto:${MAIL}`} />)でご連絡ください。
-                </>
-              ) : (
-                s.text
-              )}
+              {/* li の直下は STEP・題・説明の 3 つだけにする(列が 3 つのグリッド)。
+                  2026-12-15: 説明の文とリンクを li の直下に並べていて、それぞれが別のマスに入り、URL が STEP の列へ回り込んでいた */}
+              <div className="yy-mkit__flowtext">
+                {/* 1 つ目の文は広告案内のページ向け(「このページのフォーム」)なので、紙の資料では行き先を書く */}
+                {i === 0 ? (
+                  <>
+                    掲載のご相談フォーム(<Url href={`${SITE}/advertise/#contact`} />)、またはメール(<Url href={`mailto:${MAIL}`} />)でご連絡ください。
+                  </>
+                ) : (
+                  s.text
+                )}
+              </div>
             </li>
           ))}
         </ol>

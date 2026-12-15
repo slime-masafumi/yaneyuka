@@ -1,5 +1,5 @@
 {
-  "_": "メーカーを小分類に載せてよいかを確かめた記録(リンクの検査とは別)。kept = 公式ページの記載で、その小分類の製品本体を製造・販売していると確かめた / removed = 根拠が見つからない・周辺品だけ・重複のため一覧から外した / unsure = 判断できず、載せたまま。画面・集計・検索はこのファイルを読まない(調査の記録)。",
+  "_": "メーカーを小分類に載せてよいかを確かめた記録(リンクの検査とは別)。kept = 公式ページの記載で、その小分類の製品本体を製造・販売していると確かめた / kept-with-note = 載せたままだが、材質・呼び方に注意がある / removed = 根拠が見つからない・周辺品だけ・材質が違う・重複のため一覧から外した(removedRows に元の行を残してあり、戻せる)/ unsure = 判断できず、載せたまま保留。画面・集計・検索はこのファイルを読まない(調査の記録)。",
   "checked": "2026-12-15",
   "entries": [
     {
@@ -445,10 +445,2456 @@
       "result": "removed",
       "evidence": "https://alumis.jp/",
       "note": "見つかった「株式会社アルミス」(佐賀県鳥栖市)はアルミ形材・板材、仮設資材、物流機材、植物工場、電動車両の会社で、公式サイトにシャッターの記載は無い。内装シャッターを扱う「アルミス」という会社は検索でも見つからず、確かめられなかった。"
+    },
+    {
+      "name": "三晃金属工業",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "丸馳折版Ⅱ型／サンコールーフロック130／折版F-200Ⅰ型／折版S-60／ルーフデッキ",
+      "evidence": "https://www.sankometal.co.jp/products/list/",
+      "officialName": "三晃金属工業株式会社",
+      "note": "製品一覧に「折版｜馳タイプ・嵌合タイプ・重ねタイプ」の金属折板本体が並ぶ。現行リンクのままでよい。"
+    },
+    {
+      "name": "元旦ビューティ工業",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "ビューティルーフL-200／ビューティルーフL-100／元旦折板G-160",
+      "evidence": "https://www.gantan.co.jp/products/buildings/folded-plate-roof/",
+      "officialName": "元旦ビューティ工業株式会社",
+      "note": "折板屋根の製品一覧に高強度・嵌合式の金属折板本体を掲載。"
+    },
+    {
+      "name": "日鉄鋼板",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "ニスクルーフL145／C200／C80／H185／H90／L80",
+      "evidence": "https://www.niscs.nipponsteel.com/products/yane/",
+      "officialName": "日鉄鋼板株式会社",
+      "note": "金属屋根ページの「折板一覧」にニスクルーフ各型を掲載。現行リンクは製品総合ページなので折板一覧へ直接つなぐのがよい。"
+    },
+    {
+      "name": "ハイデッキ",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "角馳500タイプ／ヨドルーフ166馳／重ね600・500・300タイプ",
+      "evidence": "http://www.high-deck.co.jp/index.php?id=11",
+      "officialName": "ハイデッキ株式会社",
+      "note": "成型加工品一覧に「ハゼ式折板屋根シリーズ」「重ね形折板屋根シリーズ」を掲載。屋根・壁用金属板の折曲成型加工販売の会社で本体を成型している。"
+    },
+    {
+      "name": "月星商事",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "ニスクルーフL145／MS角馳折板Ⅱ型／MS丸馳折板Ⅱ型／MS角馳折板550",
+      "evidence": "https://www.tsukiboshi-shoji.co.jp/building_material/roof/",
+      "officialName": "月星商事株式会社",
+      "note": "屋根材ページに嵌合折板・馳折板・重ね折板を掲載。商社だが自社ブランド「MS」の折板がある。"
+    },
+    {
+      "name": "淀川製鋼所",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "ヨドルーフ166ハゼ／157セキュア／192ハゼ／ヨドルーフ88／150／66",
+      "evidence": "https://yodokokenzai.jp/product/roof/166haze/",
+      "officialName": "株式会社ヨドコウ",
+      "note": "製品情報にヨドルーフ・ハゼタイプ／ボルトタイプの折板本体を掲載(166ハゼは「ハゼ締め折板」と明記)。社名は 2025 年(創立 90 周年)に「株式会社ヨドコウ」へ商号変更(https://www.yodoko.co.jp/company/history.html)。"
+    },
+    {
+      "name": "JFE日建板",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "日輪折板 キャップ500／日輪ルーフデッキ／日輪折板V-500／日輪折板 馳2型",
+      "evidence": "https://www.jfe-nikkenban.com/product/index.html",
+      "officialName": "JFE日建板株式会社",
+      "note": "製品紹介の「折板葺屋根」に日輪折板各型を掲載。"
+    },
+    {
+      "name": "稲垣商事",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "IC角はぜ折板 K-500／K-300／K-600／ICキックルーフ520／IC折板 W-500／ICルーフデッキ600",
+      "evidence": "https://www.inagakishoji.jp/yane-hizyutaku",
+      "officialName": "稲垣商事株式会社",
+      "note": "非住宅用金属屋根材ページに自社ブランド「IC」の折板本体を掲載。"
+    },
+    {
+      "name": "大島応用",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "角ハゼ・ボルトレス折板／ワイドリブ折板",
+      "evidence": "https://www.oshima-ohyo.co.jp/products.html",
+      "officialName": "大島応用株式会社",
+      "note": "製品一覧の成型品一覧表に角ハゼ・ボルトレス折板、ワイドリブ折板を掲載(耐酸被覆鋼板の成型品。個別ページは画像のみ)。"
+    },
+    {
+      "name": "NST奥平",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "高強度折板屋根／はぜ締め形折板屋根／重ね形折板屋根／二重折板(品名は画像表記)",
+      "evidence": "https://www.nsos.co.jp/products/",
+      "officialName": "NST奥平株式会社",
+      "note": "製品情報に折板屋根(高強度・はぜ締め形・重ね形・二重折板)を掲載し、事業内容に屋根・外壁材製造とある。現行の /info/#cad-haze は /products/ へ転送される。"
+    },
+    {
+      "name": "オリエンタルメタル",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "ボルトレスルーフ V-500BL／V-420BL／SVジャンボ V-300／Wジャンボ W-250／Vデッキ V-200／Vビーム V-115",
+      "evidence": "https://orimeta.co.jp/products",
+      "officialName": "オリエンタルメタル株式会社",
+      "note": "製品情報(ブラウザで表示して確認)の「折板」に 6 製品を掲載。耐酸被覆鋼板の成型品。"
+    },
+    {
+      "name": "サカタ製作所",
+      "category": "屋根",
+      "page": "折板",
+      "result": "removed",
+      "material": "金属(金具)",
+      "product": "折板屋根用建築金具(タイトフレーム・役物取付金具など)",
+      "evidence": "https://www.sakata-s.co.jp/products/kenzai/",
+      "officialName": "株式会社サカタ製作所",
+      "note": "製品は折板屋根の屋根タイプ別の「取付可能な金具や各種部材」とソーラーパネル用取付金具だけ。会社概要も「金属製折板屋根構成部品」の製造で、屋根本体は無い(https://www.sakata-s.co.jp/company/summary/)。"
+    },
+    {
+      "name": "佐渡島",
+      "category": "屋根",
+      "page": "折板",
+      "result": "unsure",
+      "material": "金属",
+      "product": "(自社の折板本体なし)サドシマZルーフⅠ〜Ⅲ型は防水下地のデッキ",
+      "evidence": "https://sadoshima.com/products_cat/sadoshima-original/",
+      "officialName": "株式会社佐渡島",
+      "note": "保留: 自社オリジナル商品に折板は無い。Zルーフは断熱材と塩ビシート防水を載せる嵌合式デッキで折板屋根の本体ではなく、折板はヨドコウ製品(ヨドルーフ)の取扱いのみ(https://sadoshima.com/products/ の「金属屋根・壁材」)。"
+    },
+    {
+      "name": "銅市金属工業",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "金属",
+      "product": "角馳Ⅱ型／DB300／DB500／DB600",
+      "evidence": "https://www.douichi.co.jp/products/",
+      "officialName": "銅市金属工業株式会社",
+      "note": "製品情報の「折板屋根」に角馳Ⅱ型・DB シリーズを掲載。現行リンク(#anchor01)のままでよい。"
+    },
+    {
+      "name": "住友ベークライト",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept-with-note",
+      "material": "樹脂(ポリカーボネート)",
+      "product": "ポリカナミ折板／ポリカナミ折板 熱線カットグレード",
+      "evidence": "https://www.sumibe.co.jp/product/plate/polycarbonate/policanami-seppan/index.html",
+      "officialName": "住友ベークライト株式会社",
+      "note": "折板形状のポリカーボネート板(採光用折板)。金属の折板は無く、樹脂の折板のみ。"
+    },
+    {
+      "name": "元旦ビューティ工業",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "立平葺",
+      "result": "kept",
+      "material": "金属",
+      "product": "スフィンクスルーフ6型(細桟キャップの立平葺き)",
+      "evidence": "https://www.gantan.co.jp/products/buildings/pitched-roof/",
+      "officialName": "元旦ビューティ工業株式会社",
+      "note": "縦葺き金属屋根の製品一覧にスフィンクスルーフ6型を「細桟キャップの立平葺き」として掲載。"
+    },
+    {
+      "name": "三晃金属工業",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "立平葺",
+      "result": "kept",
+      "material": "金属",
+      "product": "立馳 E-20／立馳スピードロック(縦葺｜立馳タイプ)",
+      "evidence": "https://www.sankometal.co.jp/products/list/detail.php?p=697",
+      "officialName": "三晃金属工業株式会社",
+      "note": "公式に「立平」の語は無いが、「縦葺｜立馳タイプ」(立馳 E-20・立馳スピードロック ほか)が立はぜ葺き=立平葺に当たる製品。個別には detail.php?p=697(E-20)・p=694(スピードロック)。"
+    },
+    {
+      "name": "元旦ビューティ工業",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属",
+      "product": "元旦スプリングルーフ-850／-800／元旦ルーフ83／ダンカクルーフ260／ダンツキルーフ182",
+      "evidence": "https://www.gantan.co.jp/products/buildings/shingled-roof/",
+      "officialName": "元旦ビューティ工業株式会社",
+      "note": "横葺き金属屋根の製品一覧に各製品を掲載。"
+    },
+    {
+      "name": "三晃金属工業",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属",
+      "product": "美段ルーフ9／15／21／35／段ルーフ200",
+      "evidence": "https://www.sankometal.co.jp/products/list/",
+      "officialName": "三晃金属工業株式会社",
+      "note": "製品一覧の「横葺」に美段ルーフ各型・段ルーフ200 を掲載。"
+    },
+    {
+      "name": "アイジー工業",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属(塗装ガルバリウム鋼板+断熱材)",
+      "product": "スーパーガルテクト／スーパーガルテクト フッ素／スーパーガルテクト C",
+      "evidence": "https://www.igkogyo.co.jp/syohin/detail/gt5.html",
+      "officialName": "アイジー工業株式会社",
+      "note": "アイジールーフは金属製屋根材で、働き幅 265mm の定尺板をかん合して段状に葺き上げる横葺の形。公式ページ・施工説明書に「横葺」の語そのものは無い。"
+    },
+    {
+      "name": "セキノ興産",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属",
+      "product": "SLルーフ1〜8(段葺)／アポロルーフ・AT2・AT3(長尺横葺)／ダンネツトップ(定尺横葺)／本ハゼ一文字",
+      "evidence": "https://www.sekino.co.jp/product/roof/yokobuki/",
+      "officialName": "株式会社セキノ興産",
+      "note": "製品情報に「横葺」の分類(段葺・一文字葺・長尺横葺・定尺横葺)があり、分類ページへ直接つなげる。"
+    },
+    {
+      "name": "JFE日建板",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属",
+      "product": "日輪ラインルーフ215／日輪リベアルーフ35",
+      "evidence": "https://www.jfe-nikkenban.com/product/index.html",
+      "officialName": "JFE日建板株式会社",
+      "note": "製品紹介の「横葺屋根」に 2 製品を掲載。"
+    },
+    {
+      "name": "月星商事",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属",
+      "product": "MSタフワイド220・MS T₂ワイド220／MSタフ段葺17／W折段葺WD-200・300",
+      "evidence": "https://www.tsukiboshi-shoji.co.jp/building_material/roof/",
+      "officialName": "月星商事株式会社",
+      "note": "屋根材ページの「横葺シリーズ」に自社ブランド MS の横葺材を掲載。"
+    },
+    {
+      "name": "ケイミュー",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属(エスジーエル鋼板)",
+      "product": "スマートメタル(K-METAL)／リコロニー(カラーベストのリフォーム専用)",
+      "evidence": "https://www.kmew.co.jp/shouhin/roof/shohin_shosai.jsp?id=240",
+      "officialName": "ケイミュー株式会社",
+      "note": "K-METAL のスマートメタルは一般名称「鋼板製屋根」、働き 2,400×270mm の定尺板を千鳥葺き・階段葺き・乱葺きで葺く横葺の形(新築・カバー工法)。公式に「横葺」の語は無い。現行リンクのカラーベストはスレートなので K-METAL へ変更が必要。"
+    },
+    {
+      "name": "NST奥平",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属",
+      "product": "横葺屋根(1型・2型・4型。品名は画像表記)",
+      "evidence": "https://www.nsos.co.jp/products/",
+      "officialName": "NST奥平株式会社",
+      "note": "製品情報の「横葺屋根」に段葺きの横葺材(1型・2型・4型)を掲載。現行の /info/#cad-yoko は /products/ へ転送される。"
+    },
+    {
+      "name": "カナメ",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属",
+      "product": "タイマルーフ M型／F25／T型",
+      "evidence": "https://www.caname-roof.jp/products/",
+      "officialName": "株式会社カナメ",
+      "note": "金属屋根製品の「横葺き屋根」にタイマルーフ各型を掲載。"
+    },
+    {
+      "name": "オリエンタルメタル",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属",
+      "product": "横葺 L-150",
+      "evidence": "https://orimeta.co.jp/products",
+      "officialName": "オリエンタルメタル株式会社",
+      "note": "製品情報(ブラウザで表示して確認)の「横葺・立平葺」に横葺 L-150 を掲載。"
+    },
+    {
+      "name": "サカタ製作所",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "removed",
+      "material": "金属(金具)",
+      "product": "折板屋根用建築金具",
+      "evidence": "https://www.sakata-s.co.jp/products/",
+      "officialName": "株式会社サカタ製作所",
+      "note": "製品は金属屋根用の金具・部品とソーラーパネル取付金具だけで、横葺の屋根本体は無い。製品検索の屋根タイプにも横葺は無い。"
+    },
+    {
+      "name": "佐渡島",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属(塗装ガルバリウム鋼板)",
+      "product": "颯ルーフ(定尺横葺屋根材)",
+      "evidence": "https://sadoshima.com/products/hayateroof/",
+      "officialName": "株式会社佐渡島",
+      "note": "自社オリジナル商品に「定尺横葺屋根材 颯ルーフ」(働き 275mm、取扱い地区限定)がある。"
+    },
+    {
+      "name": "銅市金属工業",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "kept",
+      "material": "金属",
+      "product": "W折段葺／本ハゼ一文字／タフ段葺17",
+      "evidence": "https://www.douichi.co.jp/products/622/",
+      "officialName": "銅市金属工業株式会社",
+      "note": "製品情報の「横葺屋根」に 3 製品を掲載。現行リンク #anchor01 は折板屋根の位置なので #anchor03 がよい。"
+    },
+    {
+      "name": "住友ベークライト",
+      "category": "屋根",
+      "page": "金属屋根",
+      "group": "横葺",
+      "result": "removed",
+      "material": "樹脂(ポリカーボネート)",
+      "product": "(金属屋根の横葺なし)",
+      "evidence": "https://www.sumibe.co.jp/product/plate/index.html",
+      "officialName": "住友ベークライト株式会社",
+      "note": "屋根関係はポリカーボネートの波板・折板(ポリカナミ)だけで、金属屋根の横葺製品は公式の製品一覧に無い。"
+    },
+    {
+      "name": "富士スレート",
+      "category": "屋根",
+      "page": "スレート",
+      "result": "removed",
+      "material": "セメント(高分子繊維強化セメント系瓦=FRC瓦。不燃認定はプレスセメントかわら)",
+      "product": "エアルーフ・シリーズ(ドリーム30 / ウッディシンプル / フレンチ / プロヴァンスS / ストーン)",
+      "evidence": "https://www.fujislate.com/company/",
+      "officialName": "富士スレート株式会社",
+      "note": "自社製造は高分子繊維強化セメント系瓦(FRC瓦、NM-5027 プレスセメントかわら)で、公式も「瓦」と説明。会社概要の営業種目にある「各種スレート」は波スレート=大和スレート、化粧スレート=KMEW の他社品の取扱いで、自社ブランドの波形・化粧・天然スレートは無い。瓦(セメント瓦)の側に置く会社。"
+    },
+    {
+      "name": "大和スレート",
+      "category": "屋根",
+      "page": "スレート",
+      "result": "kept",
+      "material": "スレート(繊維強化セメント板の波形スレート)",
+      "product": "大波スレート / 小波スレート / 高強度大波スレート / カラースレート(YS各色) / ソフランスレート",
+      "evidence": "https://yamatocc.co.jp/products/p_namiita/",
+      "officialName": "ヤマトC&C株式会社",
+      "note": "旧社名が大和スレート株式会社で、令和7年(2025年)7月1日にヤマトC&C株式会社へ社名変更(同一会社。住所・電話は変更なし)。根拠は公式のお知らせ https://yamatocc.co.jp/news/renewal/ と沿革 https://yamatocc.co.jp/company/history/(昭和22年 大和工業有限会社設立→昭和35年 大和スレート株式会社→令和7年7月 社名変更)。www.yamatoslate.co.jp は yamatocc.co.jp へ転送される。波形スレートの製造は継続。"
+    },
+    {
+      "name": "東京スレート",
+      "category": "屋根",
+      "page": "スレート",
+      "result": "kept",
+      "material": "スレート(繊維強化セメント板 JIS A 5430 スレート波板)",
+      "product": "波板スレート(小波板・大波板)",
+      "evidence": "http://www.mtk.co.jp/kikaku/namiita.html",
+      "officialName": "東京スレート株式会社",
+      "note": "現行リンクは開け、JIS A 5430 繊維強化セメント板(スレート波板)、不燃 NM-8576 の小波板・大波板の規格を掲載。波形スレートの本体メーカー。"
+    },
+    {
+      "name": "丸鹿セラミックス",
+      "category": "屋根",
+      "page": "スレート",
+      "result": "kept",
+      "material": "天然スレート(天然石)",
+      "product": "ブラジリアンナチュラルスレート / スパニッシュナチュラルスレート / 天然スレートPart2",
+      "evidence": "https://www.marushika.com/roof/product/",
+      "officialName": "丸鹿セラミックス株式会社",
+      "note": "商品紹介の「輸入天然石瓦」に天然スレートを自社ラインナップとして掲載(材質の絞り込みにも「天然石(スレート)」あり)。輸入品だが自社サイトの商品として販売・施工している。"
+    },
+    {
+      "name": "日本セラミックス",
+      "category": "屋根",
+      "page": "スレート",
+      "result": "kept",
+      "material": "天然スレート(天然石)",
+      "product": "天然スレート屋根",
+      "evidence": "https://japacera.com/pages/64?detail=1&b_id=310&r_id=28",
+      "officialName": "日本セラミックス株式会社",
+      "note": "取扱商品に「天然スレート屋根」を掲載。歴史的建造物の復元工事から一般住宅まで、天然スレートの提案(供給)と施工を行うと記載。"
+    },
+    {
+      "name": "井桁スレート",
+      "category": "屋根",
+      "page": "スレート",
+      "result": "kept-with-note",
+      "material": "セメント(プレスセメントがわら JIS A 5402。旧称 厚形スレート)",
+      "product": "軽量PCがわら 平形・平S形 / ヨーロピアン瓦 / アメリカン瓦 / ニュースパニッシュ",
+      "evidence": "https://www.igetaslate.com/",
+      "officialName": "井桁スレート株式会社",
+      "note": "公式は「スレートの生産・販売・施工」「スレート瓦」と称するが、製品は JIS A 5402 のプレスセメントがわら(PCがわら=いわゆる厚形スレート)で、波形・化粧・天然スレートではない。載せるなら材質(セメント瓦)を明記。"
+    },
+    {
+      "name": "ケイミュー",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "瓦",
+      "result": "kept-with-note",
+      "material": "独自素材 Hybrid PIF の軽量屋根材(粘土瓦ではない)",
+      "product": "ROOGA(ルーガ)雅 / 鉄平",
+      "evidence": "https://www.kmew.co.jp/shouhin/roof/rooga/feature1.html",
+      "officialName": "ケイミュー株式会社",
+      "note": "ROOGA は公式が「瓦タイプの屋根材」と説明する軽量屋根材で、素材は独自開発の Hybrid PIF(焼き物の粘土瓦ではない)。現行リンクは非住宅向け屋根材の総合ページなので ROOGA のページが適切。"
+    },
+    {
+      "name": "鶴弥",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "瓦",
+      "result": "kept",
+      "material": "粘土(三州瓦・陶器瓦)",
+      "product": "防災瓦(三州瓦)",
+      "evidence": "https://www.try110.com/product/",
+      "officialName": "株式会社鶴弥",
+      "note": "製品情報に三州瓦の防災瓦(屋根材)を掲載。粘土瓦の本体メーカー。"
+    },
+    {
+      "name": "マルスギ",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "瓦",
+      "result": "kept",
+      "material": "粘土(三州瓦)",
+      "product": "和形(防災瓦) / スーパーJ II / イーグルエクサMAX / 防災フィット / イーグルマキシムEX / ソレイユS49",
+      "evidence": "https://www.marusugi.co.jp/index.html",
+      "officialName": "マルスギ株式会社",
+      "note": "三州瓦の窯元として和瓦・洋瓦(防災瓦・軽量瓦)の製品を掲載。粘土瓦の本体メーカー。"
+    },
+    {
+      "name": "岩福セラミックス",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "瓦",
+      "result": "kept",
+      "material": "粘土(陶器瓦・三州瓦)",
+      "product": "クレストUU40 / プラウドプレイン / 古代いぶし / Japanese-type",
+      "evidence": "https://www.iwafuku.co.jp/company-profile.html",
+      "officialName": "岩福セラミックス株式会社",
+      "note": "現行リンク(クレストUU40)は開ける(本文は画像中心で、説明は「強雨や強風に強い防災機能」、キーワードに三州瓦・防災瓦)。会社概要に営業内容「陶器瓦の販売」、本社・工場は愛知県高浜市。カタログ一覧にクレストⅡUH防災瓦・古代いぶし等。"
+    },
+    {
+      "name": "丸鹿セラミックス",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "瓦",
+      "result": "kept",
+      "material": "粘土(陶器瓦。輸入瓦・国産瓦)",
+      "product": "輸入S型瓦(ローマン10 ほか)/ 輸入インターロッキング平板瓦(ボーヴォワーズ ほか)/ 輸入プレートタイル平板瓦 / 国産 Mフラット",
+      "evidence": "https://www.marushika.com/roof/product/",
+      "officialName": "丸鹿セラミックス株式会社",
+      "note": "商品紹介に焼成温度・吸水率を示した陶器瓦(輸入S型瓦・平板瓦、国産S型瓦・平板瓦・いぶし和瓦)を多数掲載。自社ラインナップとして販売・施工。"
+    },
+    {
+      "name": "野安",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "瓦",
+      "result": "kept",
+      "material": "粘土(三州瓦・陶器瓦)",
+      "product": "三州瓦(野安製品)",
+      "evidence": "https://www.noyasu.co.jp/",
+      "officialName": "野安株式会社",
+      "note": "公式サイトで三州瓦(陶器瓦)の製造を説明し、自社製品を掲載。粘土瓦の本体メーカー。"
+    },
+    {
+      "name": "木村窯業所",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "瓦",
+      "result": "unsure",
+      "evidence": "http://kimura-kawara.co.jp/",
+      "officialName": "株式会社木村窯業所",
+      "note": "開けず。保留。http は「ホームページ一時停止のお知らせ」(PHP のセキュリティ注意喚起を受けた予防的な一時停止。株式会社木村窯業所・島根県江津市)だけが表示され製品ページが読めない。https は証明書の期限切れで接続せず。"
+    },
+    {
+      "name": "セキノ興産",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "kept",
+      "material": "金属",
+      "product": "長尺金属瓦 かわら455 / かわら418 / ファイン瓦、金属本葺瓦 甍(いらか)",
+      "evidence": "https://www.sekino.co.jp/product/",
+      "officialName": "株式会社セキノ興産",
+      "note": "製品情報に「金属瓦」の区分があり、日本瓦の波形を表現した長尺金属瓦と金属本葺瓦を掲載。金属瓦の区分ページが直接の掲載先。"
+    },
+    {
+      "name": "カナメ",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "kept",
+      "material": "金属",
+      "product": "カナメルーフ / 洋瓦王(ヨウガオウ)",
+      "evidence": "https://www.caname-roof.jp/products/",
+      "officialName": "株式会社カナメ",
+      "note": "金属屋根製品に「金属瓦」の区分があり、軽量金属瓦カナメルーフと洋風の金属瓦 洋瓦王を掲載(ほかに社寺向けの段付本瓦葺き)。"
+    },
+    {
+      "name": "丸鹿セラミックス",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "removed",
+      "material": "金属(成型したガルバリウム鋼板に石粒をコーティング)",
+      "product": "ユーロメタル シェイクプロ / ユーロメタル シングル",
+      "evidence": "https://www.marushika.com/roof/product/",
+      "officialName": "丸鹿セラミックス株式会社",
+      "note": "金属の屋根材はユーロメタルの 2 品で、シェーク調に成型したガルバリウム鋼板に石粒を施したインターロッキング形状の屋根材。成型品だが意匠は木シェーク調・シングル調で、和瓦・洋瓦の形ではない。"
+    },
+    {
+      "name": "JFE鋼板",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "kept",
+      "material": "金属(フッ素樹脂塗装ガルバリウム鋼板 極みーフッ素GL)",
+      "product": "プレーゲル",
+      "evidence": "https://www.jfe-kouhan.co.jp/products/metal_roof/pregel.html",
+      "officialName": "JFE鋼板株式会社",
+      "note": "公式が「縦葺長尺金属瓦」と説明し、波型に段付プレス加工(瓦形状段差 14mm)を施した成型品。金属瓦に当たる。"
+    },
+    {
+      "name": "三ツ星貿易",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "unsure",
+      "material": "金属(アルミニウム合金 A3105、フッ素樹脂焼付塗装)",
+      "product": "スーパールーフ ラスティックシングル",
+      "evidence": "https://superroof.jp/",
+      "officialName": "三ツ星貿易株式会社",
+      "note": "自社ブランドのアルミ屋根材で、4 方向インターロック方式のシングル材(断熱材入り)。公式サイトの本文は「アルミ屋根材」「シングル」と呼び、瓦の形とは書いていない(形状の仕様は PDF のみで未読)。載せるならアルミの成型シングルと明記。"
+    },
+    {
+      "name": "メタル建材",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "kept",
+      "material": "金属(エスジーエル鋼板 0.4mm、銅板タイプもあり)",
+      "product": "メタルルーフ",
+      "evidence": "https://www.metalkenzai.co.jp/prod_list/yanezai-s/metal_roof/index.html",
+      "officialName": "株式会社メタル建材",
+      "note": "メタルルーフは公式が「金属成型瓦のトップランナー」と説明するプレス成型の金属瓦(日本瓦の品格、瓦桟に釘止め)。同社のリファーナ・エテルナは横葺(段葺)、オベロンは天然石付き鋼板で別物。"
+    },
+    {
+      "name": "千代田鋼鉄工業",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "removed",
+      "material": "金属(カラーガルバリウム鋼板の成形加工品)",
+      "product": "GOKUルーフ(横葺金属屋根)/ 立平金時(縦葺金属屋根)/ CK折板",
+      "evidence": "https://www.chiyoda-steel.co.jp/product/",
+      "officialName": "千代田鋼鉄工業株式会社",
+      "note": "成形加工品は折板・角波・波板・横葺(GOKUルーフ=山高 13mm の段葺調)・縦葺(立平金時)・外壁材だけで、瓦の形に成型した金属瓦は製品一覧に無い。"
+    },
+    {
+      "name": "日鉄鋼板",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "kept",
+      "material": "金属",
+      "product": "金属プレス瓦 エバールーフかわら / エバールーフ金属長尺瓦",
+      "evidence": "https://www.niscs.nipponsteel.com/products/yane/kinzokugawara/",
+      "officialName": "日鉄鋼板株式会社",
+      "note": "製品情報の金属屋根に「金属瓦」の区分があり、金属プレス瓦 2 製品(日本瓦の波のデザイン)を掲載。"
+    },
+    {
+      "name": "中山化成",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "kept",
+      "material": "金属(ガルバリウム鋼板 0.4〜0.5mm、銅板タイプもあり)",
+      "product": "ニュールーフィックス / NEWルーフィックス静涼",
+      "evidence": "http://www.nakayama-kasei.co.jp/p_roof.htm",
+      "officialName": "中山化成株式会社",
+      "note": "現行リンクは開け、公式が「最高級金属成型瓦」と説明する本体瓦と役物を掲載(日本瓦の風格、金属成型瓦山部の記載あり)。"
+    },
+    {
+      "name": "川上板金工業所",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "removed",
+      "material": "金属(折板・縦葺・横葺の鋼板屋根)",
+      "product": "ADVANCE / Closer Z / Z500 Closer Roof / Slimroof、縦葺き屋根材、横葺き屋根材(段葺き・一文字葺・アポロルーフ)",
+      "evidence": "https://www.kawakamibankin.co.jp/housing-roof-yoko/",
+      "officialName": "株式会社川上板金工業所",
+      "note": "製品は折板(V・R・S シリーズ)、縦葺き(立平・瓦棒・スリムルーフ等)、横葺き(段葺き・一文字葺・アポロルーフ)、スパンドレル、角波で、瓦の形に成型した金属瓦は製品情報に無い(トップ・縦葺き・横葺きの各ページに「金属瓦」「成型瓦」の語なし)。"
+    },
+    {
+      "name": "住友ベークライト",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "removed",
+      "material": "樹脂(ポリカーボネート)",
+      "product": "ポリカナミ折板 熱線カットグレード(ポリカーボネート折板)",
+      "evidence": "https://www.sumibe.co.jp/product/plate/polycarbonate/policanami-seppan/index.html",
+      "officialName": "住友ベークライト株式会社",
+      "note": "リンク先は折板形状のポリカーボネート板で金属でも瓦でもない。製品情報・プレート製品の一覧(ポリカエース、ポリカナミ、ヨコナミ、エコナミ、中空板など)は樹脂板だけで、金属瓦の製品は無い。"
+    },
+    {
+      "name": "田島ルーフィング",
+      "category": "屋根",
+      "page": "屋根その他",
+      "group": "アスファルトシングル",
+      "result": "kept",
+      "material": "アスファルト(彩色砂・天然石砕石粒仕上げのシングル)",
+      "product": "シングル(MG-01シングル / GS-01シングル / GS-01ロフティー)",
+      "evidence": "https://bousui.tajima.jp/category/pitched_roof/shingle/",
+      "officialName": "田島ルーフィング株式会社",
+      "note": "現行リンクは勾配屋根の「シングル」ページへ転送され、下葺材から仕上げまでのシングル屋根材システム(飛び火認定)を掲載。転送先がシングルの直接のページ。"
+    },
+    {
+      "name": "ニチハ",
+      "category": "屋根",
+      "page": "屋根その他",
+      "group": "アスファルトシングル",
+      "result": "kept",
+      "material": "アスファルト(粒状石付きアスファルトシングル)",
+      "product": "アスファルトシングル アルマ",
+      "evidence": "https://www.nichiha.co.jp/products/loof/armor/",
+      "officialName": "ニチハ株式会社",
+      "note": "商品情報に「ニチハのアスファルトシングル アルマ」を掲載(米国生まれのアスファルトシングル屋根材。地域限定の表示あり)。"
+    },
+    {
+      "name": "オーウェンスコーニングジャパン",
+      "category": "屋根",
+      "page": "屋根その他",
+      "group": "アスファルトシングル",
+      "result": "kept",
+      "material": "アスファルト(ガラス繊維マット芯材のファイバーグラスシングル)",
+      "product": "オークリッジスーパー",
+      "evidence": "https://owenscorning.jp/roofing/",
+      "officialName": "オーウェンスコーニング・アジアパシフィック",
+      "note": "屋根材ページにファイバーグラスシングル「オークリッジスーパー」を掲載。現サイトの名義は「オーウェンスコーニング・アジアパシフィック」(© Owens Corning Asia Pacific)で、2026年1月6日付のお知らせ https://owenscorning.jp/notice-1/ に運営体制変更とある。サイト上に「〜ジャパン」の法人名表記は見当たらず、法人の正式名称(合同会社等)は確かめられなかった。"
+    },
+    {
+      "name": "タニタハウジングウェア",
+      "category": "屋根",
+      "page": "屋根その他",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "金属(ガルバリウム鋼板)",
+      "product": "ガルバリウム(タニマット)本掛一文字 / ヒシルーフ",
+      "evidence": "https://www.tanita-hw.co.jp/productcategory/pc03_01/",
+      "officialName": "株式会社タニタハウジングウェア",
+      "note": "ガルバリウム商品一覧に屋根材の本掛一文字とヒシルーフ(TANITA GALVA シリーズ)を掲載。ガルバリウム鋼板の屋根本体。"
+    },
+    {
+      "name": "LIXIL",
+      "category": "屋根",
+      "page": "屋根その他",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "金属(ガルバリウム鋼板に天然石を吹き付け)",
+      "product": "T・ルーフシリーズ(クラシックR / モダンN / ヴェルウッドN)",
+      "evidence": "https://www.lixil.co.jp/lineup/solar_roof_outerwall/t-roof/",
+      "officialName": "株式会社LIXIL",
+      "note": "T・ルーフは「耐食性に優れたガルバリウム鋼板に天然石を吹き付け」た天然石付き鋼板屋根材と記載。基材がガルバリウム鋼板の屋根本体。"
+    },
+    {
+      "name": "JFE鋼板",
+      "category": "屋根",
+      "page": "屋根その他",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "金属(55%Al-Zn合金めっき鋼板=ガルバリウム鋼板、カラーGL)",
+      "product": "JFE ガルバリウム鋼板 / 住宅屋根(プレーゲル、ジョイント立平、ロック50・75、横葺、優雅やね)",
+      "evidence": "https://www.jfe-kouhan.co.jp/products/metal_roof/",
+      "officialName": "JFE鋼板株式会社",
+      "note": "現行リンクは塗装鋼板の加工性を高める「ガルフレックス オプション仕様」の説明で、屋根本体のページではない。屋根本体は住宅屋根の一覧(例: プレーゲルの原板は極みーフッ素GL)、素材そのものは https://www.jfe-kouhan.co.jp/products/steel_sheet/galva.html(JFE ガルバリウム鋼板)。"
+    },
+    {
+      "name": "ナガイ",
+      "category": "屋根",
+      "page": "屋根その他",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "金属(ガルバリウム鋼板、ポリエステル塗装)",
+      "product": "GL鋼板屋根材 ウッドピースシリーズ(ウッドピースグランデ)",
+      "evidence": "https://www.nagai.co.jp/main/product/woodpiece/",
+      "officialName": "株式会社ナガイ",
+      "note": "自社商品として「GL鋼板屋根材 ウッドピースシリーズ」を掲載し、基材はガルバリウム鋼板と明記。"
+    },
+    {
+      "name": "メタル建材",
+      "category": "屋根",
+      "page": "屋根その他",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "金属(エスジーエル=2%マグネシウム添加ガルバリウム塗装鋼板)",
+      "product": "リファーナ / エテルナ / メタルルーフ(オベロンはガルバリウム鋼板 0.39mm に天然石チップ)",
+      "evidence": "https://www.metalkenzai.co.jp/prod_list/yanezai-h/refarna/index.html",
+      "officialName": "株式会社メタル建材",
+      "note": "横葺(段葺)のリファーナ・エテルナと金属成型瓦メタルルーフの表面材がエスジーエル(次世代ガルバリウム鋼板)、オベロンはガルバリウム鋼板 0.39mm。現行リンクはトップページなので、代表製品リファーナのページが適切。"
+    },
+    {
+      "name": "太平産業",
+      "category": "屋根",
+      "page": "屋根その他",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "金属(耐候遮熱塗膜のガルバリウム鋼板)",
+      "product": "カレッセシリーズ",
+      "evidence": "https://www.taiheisangyo.jp/caresse/",
+      "officialName": "太平産業株式会社",
+      "note": "カレッセは公式が「ガルバリウム鋼板屋根材」と説明する、かぶせ葺き(重ね葺き)用の屋根本体。"
+    },
+    {
+      "name": "日鉄鋼板",
+      "category": "外壁",
+      "page": "金属パネル",
+      "result": "kept",
+      "product": "SGLサイディング(NSスパンユナイト、NSカイセイ ほか)/ニスクサイディングF750/ESメタルスパンR",
+      "evidence": "https://www.niscs.nipponsteel.com/products/siding/",
+      "officialName": "日鉄鋼板株式会社",
+      "note": "公式の製品カテゴリに「金属サイディング」「サンドイッチパネル」があり、金属サイディングのページで外壁用の製品名を確認した。"
+    },
+    {
+      "name": "JFE鋼板",
+      "category": "外壁",
+      "page": "金属パネル",
+      "result": "removed",
+      "evidence": "https://www.jfe-kouhan.co.jp/products/catalog/",
+      "officialName": "JFE鋼板株式会社",
+      "note": "公式の商品情報とカタログ一覧は めっき鋼板・カラー鋼板(素材)、住宅屋根、システム鉄骨、折板屋根(Jロック500)だけで、外壁に張る金属パネル・サイディングの成型品は見当たらない。"
+    },
+    {
+      "name": "旭トステム外装",
+      "category": "外壁",
+      "page": "exterior-wall-other",
+      "result": "kept",
+      "product": "Danサイディング(金属サイディング)/WALL-J(樹脂サイディング)",
+      "evidence": "https://at.lixil.co.jp/",
+      "officialName": "LIXIL Corporation(サイトのコピーライト表記。旧 旭トステム外装株式会社の商品と明記)",
+      "note": "at.lixil.co.jp で Danサイディングと WALL-J を外壁材として掲載しており、外壁材の本体を扱っている。サイト上の現在の運営表記は LIXIL。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "外壁",
+      "page": "exterior-wall-other",
+      "result": "kept",
+      "product": "アルカベール(アルミ外装材)",
+      "evidence": "https://www.ykkap.co.jp/business/products/exterior/alukaveil",
+      "officialName": "YKK AP株式会社",
+      "note": "「外壁まわり」の分類でアルミ外装材アルカベール(サイディング)を掲載している。現行の URL はエクステリア全体の入口で、開いた範囲ではカーポートしか出ていない。"
+    },
+    {
+      "name": "日本ペイント",
+      "category": "外壁",
+      "page": "paint",
+      "result": "kept",
+      "product": "グランセラシリーズ(外壁用塗料)/パーフェクトシリーズ",
+      "evidence": "https://www.nipponpaint.co.jp/products/",
+      "officialName": "日本ペイント株式会社",
+      "note": "公式の製品ページで外壁用のグランセラシリーズを確認し、建築用のページに「外壁用塗料」「新築外壁・外装用塗料(JIS取得品)」の分類がある。"
+    },
+    {
+      "name": "関西ペイント",
+      "category": "外壁",
+      "page": "paint",
+      "result": "unsure",
+      "evidence": "",
+      "note": "www.kansai.co.jp はトップ・製品ページとも HTTP 403 で開けず、公式で確かめられなかった。"
+    },
+    {
+      "name": "山本窯業化工",
+      "category": "外壁",
+      "page": "plaster",
+      "result": "unsure",
+      "evidence": "",
+      "note": "y-y-k.co.jp は証明書の検証エラー(unable to verify the first certificate)で開けず、警告を無視せずに止めた。"
+    },
+    {
+      "name": "吉野石膏",
+      "category": "外壁",
+      "page": "plaster",
+      "result": "removed",
+      "evidence": "https://yoshino-gypsum.com/prdt/タイガーピュアコート",
+      "officialName": "吉野石膏株式会社",
+      "note": "現行 URL の「塗り壁材/セルフレベリング床材」の絞り込みは全 0 件。確認できた塗り壁材タイガーピュアコートは用途が「内壁」で、外壁向けは下地用耐力面材(タイガーEXプログレ等)だけだった。"
+    },
+    {
+      "name": "四国化成建材",
+      "category": "外壁",
+      "page": "plaster",
+      "result": "kept",
+      "product": "パレットHG/弾性パレットクリームHG/けいそうファームコート外装",
+      "evidence": "https://kenzai.shikoku.co.jp/products/wall_outer/",
+      "officialName": "四国化成建材株式会社",
+      "note": "公式の「外装・舗装材」のページで外装用の塗り壁材を確認した。現行 URL(kenzai-search.jp)は本文が取得できず空だった。"
+    },
+    {
+      "name": "アイカ工業",
+      "category": "外壁",
+      "page": "plaster",
+      "result": "kept",
+      "product": "クライマテリア(同じ分類にジョリパット)",
+      "evidence": "https://www.aica.co.jp/products/wall-material/climateria/",
+      "officialName": "アイカ工業株式会社",
+      "note": "公式の分類「塗り壁材・外壁材」に高意匠の塗材クライマテリアを掲載している。ページ自体に「外壁専用」とは書かれていない。"
+    },
+    {
+      "name": "フッコー",
+      "category": "外壁",
+      "page": "plaster",
+      "result": "kept",
+      "product": "マヂックコート/FMX/GRANDIO/MINERALCOAT/本漆喰 KINARI",
+      "evidence": "https://www.fukko-japan.com/products/",
+      "officialName": "株式会社フッコー",
+      "note": "公式の製品ページに外装材として塗り壁・特殊左官の仕上材を掲載している。"
+    },
+    {
+      "name": "日本化成",
+      "category": "外壁",
+      "page": "plaster",
+      "result": "kept",
+      "product": "NSアートパレ(内外装用意匠塗材)",
+      "evidence": "https://www.nihonkasei.co.jp/products/detail/68",
+      "officialName": "日本化成株式会社",
+      "note": "NSアートパレは「内外装用意匠塗材」で下地はコンクリート・モルタル。同じ分類のデコリエは適用部位が屋内だけで、外装に使えるのは NSアートパレの系統。"
+    },
+    {
+      "name": "LIXIL",
+      "category": "外壁",
+      "page": "tile",
+      "result": "kept",
+      "product": "外装壁タイル(ベルパーチ、外装壁モザイクタイル、リタイル ほか)",
+      "evidence": "https://www.lixil.co.jp/lineup/tile/exterior_wall/",
+      "officialName": "LIXIL(ページ表記。コピーライトは LIXIL Corporation)",
+      "note": "公式に「外装壁タイル」の分類がある。現行 URL は https://products.biz-lixil.com/tile へ 301 転送され、転送先はタイル全般の入口で外装壁の分類が出ない。"
+    },
+    {
+      "name": "ミラタップ",
+      "category": "外壁",
+      "page": "tile",
+      "result": "unsure",
+      "evidence": "",
+      "note": "www.miratap.co.jp はトップ・カテゴリページとも HTTP 403 で開けず、公式で確かめられなかった。"
+    },
+    {
+      "name": "淡陶社",
+      "category": "外壁",
+      "page": "tile",
+      "result": "kept",
+      "product": "ボルカノ[VUL]/クラッツボーダー[TAN]/陶扇II ボーダー[TSN]",
+      "evidence": "https://danto.jp/products/list?productplus_4=5",
+      "officialName": "株式会社淡陶社",
+      "note": "現行 URL が「外装壁製品一覧」(用途別分類: 外装壁)で、外装壁タイルを多数掲載している。"
+    },
+    {
+      "name": "名古屋モザイク工業(株)",
+      "category": "外壁",
+      "page": "tile",
+      "result": "kept",
+      "product": "グラニテII/ジェムボーダー/バンデラブリック",
+      "evidence": "https://www.nagoya-mosaic.com/products/search?cat=150",
+      "officialName": "名古屋モザイク工業株式会社",
+      "note": "現行 URL が「外装壁(63 シリーズ)」の絞り込みで、外装壁タイルを掲載している。"
+    },
+    {
+      "name": "ニッタイ工業",
+      "category": "外壁",
+      "page": "tile",
+      "result": "kept",
+      "product": "セレクト LVR/LGLシリーズ/マジカルブリックプレミアム",
+      "evidence": "https://www.nittai-kogyo.co.jp/products/search.html?usecase%5B%5D=%E5%B1%8B%E5%A4%96%E5%A3%81",
+      "officialName": "ニッタイ工業株式会社",
+      "note": "公式の製品検索で用途「屋外壁」に絞ると自社タイルが出る。"
+    },
+    {
+      "name": "アイコットリョーワ",
+      "category": "外壁",
+      "page": "tile",
+      "result": "kept",
+      "product": "山茶～さんさ～(外装壁)",
+      "evidence": "https://www.ic-ryowa.com/products/",
+      "officialName": "株式会社アイコットリョーワ",
+      "note": "公式の製品カテゴリに「外装壁」「湿式タイル」があり、外装壁の製品を掲載している。"
+    },
+    {
+      "name": "ラミナムジャパン",
+      "category": "外壁",
+      "page": "tile",
+      "result": "kept",
+      "product": "ラミナム(大判磁器質セラミックタイル。SILENTIUM ほか)",
+      "evidence": "https://www.laminam.jp/",
+      "officialName": "ラミナムジャパン株式会社",
+      "note": "公式トップに大判磁器質セラミックタイルで「外装のファサードに至るまで」使えるとあり、施工ガイドの対象にも外壁が入っている。製品一覧のページ自体には外装の記載がない。"
+    },
+    {
+      "name": "マラッツィ・ジャパン",
+      "category": "外壁",
+      "page": "tile",
+      "result": "kept",
+      "product": "グランデ(大判スラブ)/マイストーン/クロジォーロ",
+      "evidence": "https://www.marazzi.jp/",
+      "officialName": "Marazzi Group S.r.l. a socio unico(サイトの運営表記)",
+      "note": "公式サイトでセラミック・磁器炻器タイルが通気層付きファサードを含む用途に適するとしている。個別シリーズごとの外壁可否は書かれておらず、日本法人の社名表記も確認できなかった。"
+    },
+    {
+      "name": "ダイナワン",
+      "category": "外壁",
+      "page": "tile",
+      "result": "unsure",
+      "evidence": "https://www.dinaone.co.jp/special/exterior-tile-guide/",
+      "officialName": "株式会社ダイナワン",
+      "note": "タイルメーカーであることと外装タイル張りの特集(RIBLADE を紹介)は確認したが、製品一覧は本文が取得できず、絞り込みで見えたのは「壁タイル」「外装床対応品」だけ。外装壁用と明記された製品を確かめられなかった。"
+    },
+    {
+      "name": "(株)マチダコーポレーション",
+      "category": "外壁",
+      "page": "stone-brick",
+      "result": "kept",
+      "product": "トレリスストーン・スタック(外装用天然石パネル)/クォーツストーン・ウォール",
+      "evidence": "https://www.machidacorp.co.jp/product_i/c02/trellisstonestack/",
+      "officialName": "マチダコーポレーション株式会社",
+      "note": "「外装材」の分類に天然石(クォーツサイト・大理石等)の外装用パネルを自社製品として掲載している。用途の例示は塀・門柱。"
+    },
+    {
+      "name": "ユニソン",
+      "category": "外壁",
+      "page": "stone-brick",
+      "result": "kept",
+      "product": "レジェンドブリックNX/パイルストーン/ヴィンテージレンガスリム",
+      "evidence": "https://www.unison-net.com/gardenexterior/product/p9410/",
+      "officialName": "UNISON Co.,Ltd.(フッター表記)",
+      "note": "現行 URL は「張材」の絞り込みで、レンガ調・石調の張り材を掲載し「外装から内装まで」と説明している。材質(焼成レンガか擬石か)は製品ページに書かれていない。"
+    },
+    {
+      "name": "安城資材",
+      "category": "外壁",
+      "page": "stone-brick",
+      "result": "kept",
+      "product": "エピソードブリック「ザ・ウォール」(内外装壁向けレンガタイル)",
+      "evidence": "https://episodebrick.com/",
+      "officialName": "安城資材株式会社(エピソードブリック事業部)",
+      "note": "自社ブランドのエピソードブリックでレンガ・レンガタイルを扱い、内外装壁向けの製品がある。"
+    },
+    {
+      "name": "ヤブ原産業",
+      "category": "外壁",
+      "page": "stone-brick",
+      "result": "removed",
+      "evidence": "https://yabuhara-ind.co.jp/araidashi_yabuhara/products/bwa/",
+      "officialName": "ヤブ原産業株式会社",
+      "note": "ビーンズウォールA は天然石を骨材にした洗い出し樹脂仕上材(腰壁・基礎・擁壁などの立上りに塗る材料)で、石材・レンガの本体ではない。このサイトの製品一覧も洗い出し・樹脂舗装材だけだった。"
+    },
+    {
+      "name": "ニチハ（破風/幕板）",
+      "category": "外壁",
+      "page": "decorative",
+      "result": "kept",
+      "product": "アウティ(破風・幕板・付柱・飾縁)",
+      "evidence": "https://www.nichiha.co.jp/products/outy/",
+      "officialName": "ニチハ株式会社",
+      "note": "外装部材アウティとして破風・幕板・付柱・飾縁を掲載している。"
+    },
+    {
+      "name": "神島化学工業",
+      "category": "外壁",
+      "page": "decorative",
+      "result": "kept",
+      "product": "KCモール・KCセットモール/DRESSE(造作材・破風板)",
+      "evidence": "https://www.konoshima.co.jp/bm/exterior/index.html",
+      "officialName": "神島化学工業株式会社",
+      "note": "不燃外装材のページにモール・破風板・造作材を掲載している。"
+    },
+    {
+      "name": "フクビ化学工業",
+      "category": "外壁",
+      "page": "decorative",
+      "result": "kept",
+      "product": "クラシカルEXA(モールディング、装飾枠/角装飾石/破風、ルーバー・サンバースト、クオイン・壁付け柱)",
+      "evidence": "https://www.fukuvi.co.jp/product/14/03",
+      "officialName": "フクビ化学工業株式会社",
+      "note": "「ウレタン系外装材」の分類で、発泡ウレタン製の外装装飾部材を 4 製品掲載している。"
+    },
+    {
+      "name": "LIXIL",
+      "category": "外壁",
+      "page": "decorative",
+      "result": "kept",
+      "product": "オーナメント(鋳物飾り)",
+      "evidence": "https://www.lixil.co.jp/lineup/exterior/series/appearance/",
+      "officialName": "LIXIL(ページ表記)",
+      "note": "「外観意匠建材」に外壁へ付ける鋳物飾りオーナメントがある。現行 URL は Danサイディングと WALL-J(外壁材)だけで装飾部材は載っていない。ページに販売状況の記載はない。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "外壁",
+      "page": "decorative",
+      "result": "kept",
+      "product": "シャローネ 壁飾り(ほかに 外壁ボーダー、多機能ルーバー)",
+      "evidence": "https://www.ykkap.co.jp/consumer/products/exterior/shalone-outerwall",
+      "officialName": "YKK AP株式会社",
+      "note": "建物に付けるアクセント装飾としてシャローネ 壁飾りを掲載している(シンプル系は 2027 年 3 月販売終了予定の表示)。現行 URL はエクステリア全体で、「外壁まわり」の分類のほうが合う。"
+    },
+    {
+      "name": "三協立山",
+      "category": "外壁",
+      "page": "decorative",
+      "result": "kept",
+      "product": "外装ルーバー タワースクリーン/エクリーン/グレインシリーズ/トーンスクリーン",
+      "evidence": "https://buildingsash.net/products/decor/louver/",
+      "officialName": "三協立山株式会社",
+      "note": "ビル建材サイト(buildingsash.net。alumi.st-grp.co.jp から公式にリンク)の「内外装建材」に外装ルーバーを掲載している。現行 URL は「お探しのページは見つかりませんでした」になる。"
+    },
+    {
+      "name": "旭トステム外装",
+      "category": "外壁",
+      "page": "other-finish",
+      "result": "kept",
+      "product": "Danサイディング(金属サイディング)/WALL-J(樹脂サイディング)",
+      "evidence": "https://at.lixil.co.jp/",
+      "officialName": "LIXIL Corporation(サイトのコピーライト表記。旧 旭トステム外装株式会社の商品と明記)",
+      "note": "at.lixil.co.jp で Danサイディングと WALL-J を外壁材として掲載しており、外壁の仕上げ材の本体を扱っている。サイト上の現在の運営表記は LIXIL。"
+    },
+    {
+      "name": "AGCポリマー建材",
+      "category": "防水",
+      "page": "ウレタン防水",
+      "result": "kept",
+      "product": "サラセーヌ",
+      "evidence": "http://www.saracenu.com/",
+      "officialName": "AGCポリマー建材株式会社",
+      "note": "公式のサラセーヌ専用サイトの題が「ウレタン塗膜防水 サラセーヌ」で、運営は AGCポリマー建材。製品一覧ページにもサラセーヌが載っている。"
+    },
+    {
+      "name": "エスケー化研",
+      "category": "防水",
+      "page": "ウレタン防水",
+      "result": "kept",
+      "product": "アーキルーフUAエコ",
+      "evidence": "https://www.sk-kaken.co.jp/product/roof-waterproof-materials/",
+      "officialName": "エスケー化研株式会社",
+      "note": "屋上塗膜防水材のページにウレタン塗膜防水材「アーキルーフUAエコ」、ウレタン塗膜防水遮熱工法「クールタイトHIエコ工法」がある。"
+    },
+    {
+      "name": "大関化学工業",
+      "category": "防水",
+      "page": "ウレタン防水",
+      "result": "kept",
+      "product": "U-HIT",
+      "evidence": "https://www.ozeki-chemical.co.jp/products/u-hit/index.php",
+      "officialName": "大関化学工業株式会社",
+      "note": "製品ページに「U-HITは速硬化性と環境への配慮を兼ね備えたウレタン塗膜防水材です」とある。主力のパラテックスは水性樹脂エマルション+無機粉体の塗膜防水材でウレタンではない。"
+    },
+    {
+      "name": "ボース",
+      "category": "防水",
+      "page": "ウレタン防水",
+      "result": "kept",
+      "product": "ボースウレボンR-200 / ワンレタン",
+      "evidence": "http://www.both.co.jp/product_3.html",
+      "officialName": "株式会社ボース",
+      "note": "防水材のページに「ウレタン塗膜防水材」として 2 液性のボースウレボンR-200、一液のボースユニボン・ワンレタンが載っている。https で開くと証明書の名前が合わないため、http のまま読んだ。"
+    },
+    {
+      "name": "シーカ・ジャパン",
+      "category": "防水",
+      "page": "ウレタン防水",
+      "result": "kept",
+      "product": "DSカラー・ゼロ / エバーコート Zero-1シリーズ",
+      "evidence": "https://jpn.sika.com/ja/construction/roofing-method.html",
+      "officialName": "シーカ・ジャパン株式会社",
+      "note": "屋上防水の一覧に 1 成分形・2 成分形・超速硬化のウレタン防水工法があり、DSカラー・ゼロ、エバーコート Zero-1、クイックスプレーなどが載っている。"
+    },
+    {
+      "name": "アイカ工業",
+      "category": "防水",
+      "page": "ウレタン防水",
+      "result": "kept",
+      "product": "ウレタン防水(ST2仕様・ST3仕様・SX-1仕様・SX-2仕様)",
+      "evidence": "https://www.aica.co.jp/products/flooring-material/urethane/",
+      "officialName": "アイカ工業株式会社",
+      "note": "塗り床材・防水材の「ウレタン防水」のページに 1 液のウレタン防水材と各仕様が載っている。"
+    },
+    {
+      "name": "エフワンエヌ",
+      "category": "防水",
+      "page": "ウレタン防水",
+      "result": "unsure",
+      "evidence": "https://fonen.co.jp/fonen/about/",
+      "officialName": "株式会社エフワンエヌ",
+      "note": "AXSP は「高強度ウレタン・ゴムアス複合塗膜防水」の独自工法で、会社概要には「調査から施工まで一貫して管理する責任施工」とある。独自材料とは書かれているが、材料を製造・販売していることを公式で確かめられなかった。"
+    },
+    {
+      "name": "ロンシール工業",
+      "category": "防水",
+      "page": "ウレタン防水",
+      "result": "kept",
+      "product": "ロンレタン防水(U-1・U-2・3・U-4仕様)",
+      "evidence": "https://www.lonseal.co.jp/products/waterproof/u1/",
+      "officialName": "ロンシール工業株式会社",
+      "note": "防水製品の一覧に「ウレタン工法」としてロンレタン防水 U-1〜U-4 仕様がある。主力は塩ビシート防水で、ウレタンはシートで納めにくい箇所向けの位置づけ。"
+    },
+    {
+      "name": "アーキヤマデ",
+      "category": "防水",
+      "page": "ウレタン防水",
+      "result": "kept",
+      "product": "アクシスコート",
+      "evidence": "https://www.a-yamade.co.jp/products/axis/",
+      "officialName": "アーキヤマデ株式会社",
+      "note": "ウレタン樹脂系塗膜防水「アクシスコート」シリーズの製品ページがある。"
+    },
+    {
+      "name": "日本特殊塗料",
+      "category": "防水",
+      "page": "ウレタン防水",
+      "result": "kept",
+      "product": "プルーフロン シリーズ",
+      "evidence": "https://www2.nttoryo.co.jp/products/index.php/search?cell003=%E9%98%B2%E6%B0%B4%E6%9D%90&label=1",
+      "officialName": "日本特殊塗料株式会社",
+      "note": "防水材の一覧にウレタン防水材(プルーフロン シリーズ、1 液ウレタン塗膜防水材、ウレタンゴム系高伸長形など)がある。"
+    },
+    {
+      "name": "日新工業",
+      "category": "防水",
+      "page": "アスファルト防水",
+      "result": "kept",
+      "product": "クリンアス・NEO工法 / プレストシステム",
+      "evidence": "https://www.nisshinkogyo.co.jp/product/building-waterproof/asphalt-waterproof/",
+      "officialName": "日新工業株式会社",
+      "note": "アスファルト防水のページにクリンアス・NEO工法、ピロウエルド新熱工法、シェーン密着工法、プレストシステムなどが載っている。"
+    },
+    {
+      "name": "田島ルーフィング",
+      "category": "防水",
+      "page": "アスファルト防水",
+      "result": "kept",
+      "product": "プライムアス工法 / BANKS工法",
+      "evidence": "https://bousui.tajima.jp/category/asphalt/",
+      "officialName": "田島ルーフィング(サイト表記。著作権表示は TAJIMA ROOFING INC.。株式会社付きの表記は開いたページでは確認できず)",
+      "note": "アスファルト防水のページにストライプ工法、BANKS工法、プライムアス工法、アスレイヤーネオ工法などが載っている。"
+    },
+    {
+      "name": "日本特殊塗料",
+      "category": "防水",
+      "page": "アスファルト防水",
+      "result": "removed",
+      "evidence": "https://www2.nttoryo.co.jp/products/index.php/search?cell003=%E9%98%B2%E6%B0%B4%E6%9D%90&label=1",
+      "officialName": "日本特殊塗料株式会社",
+      "note": "防水材の一覧はウレタン・FRP・ポリマーセメント系などで、アスファルト防水材の本体は無い。アスファルトに関わるのは既存露出アスファルト防水の改修用下地調整材だけ。"
+    },
+    {
+      "name": "ニッタ化工品",
+      "category": "防水",
+      "page": "アスファルト防水",
+      "result": "removed",
+      "evidence": "https://www.nitta-ci.co.jp/product/civil_construction/",
+      "officialName": "ニッタ化工品株式会社",
+      "note": "建築・土木製品は遮水、弾性舗装材、ゴムシート防水材だけで、アスファルト防水材は無い。現行の URL(nitta.co.jp/product/)は親会社ニッタ株式会社のページで防水材は載っていない。"
+    },
+    {
+      "name": "シーカ・ジャパン",
+      "category": "防水",
+      "page": "アスファルト防水",
+      "result": "kept",
+      "product": "ダイナトーチ",
+      "evidence": "https://jpn.sika.com/ja/construction/roofing-method/other.html",
+      "officialName": "シーカ・ジャパン株式会社",
+      "note": "屋上防水の「その他」のページに改質アスファルトシート防水工法「ダイナトーチ」がある。屋上防水の一覧ページ自体にはアスファルトの項目が無い。"
+    },
+    {
+      "name": "日新工業",
+      "category": "防水",
+      "page": "シート防水",
+      "result": "kept",
+      "product": "メカファイン / NPシート2号防水",
+      "evidence": "https://www.nisshinkogyo.co.jp/product/building-waterproof/synthetic-polymer-roofing-sheet-waterproof/",
+      "officialName": "日新工業株式会社",
+      "note": "合成高分子系シート防水のページに塩化ビニル樹脂系シート「メカファイン」と加硫ゴムシート「NPシート2号防水」がある。"
+    },
+    {
+      "name": "アーキヤマデ",
+      "category": "防水",
+      "page": "シート防水",
+      "result": "kept",
+      "product": "リベットルーフ",
+      "evidence": "https://www.a-yamade.co.jp/products/rivet/",
+      "officialName": "アーキヤマデ株式会社",
+      "note": "塩ビ樹脂系シート防水システム「リベットルーフ」の製品ページがある。"
+    },
+    {
+      "name": "シーカ・ジャパン",
+      "category": "防水",
+      "page": "シート防水",
+      "result": "kept",
+      "product": "シーカプラン / Sarnafil G 410-15 SA Feltback",
+      "evidence": "https://jpn.sika.com/ja/construction/roofing-method.html",
+      "officialName": "シーカ・ジャパン株式会社",
+      "note": "屋上防水の一覧に塩ビシート防水工法があり、シーカプラン、Sarnafil が載っている。"
+    },
+    {
+      "name": "ニッタ化工品",
+      "category": "防水",
+      "page": "シート防水",
+      "result": "kept",
+      "product": "ニッタシートエキストラ / ニッタメカシート",
+      "evidence": "https://www.nitta-roofing.com/catalog/index.html",
+      "officialName": "ニッタ化工品株式会社",
+      "note": "加硫ゴムシート防水材としてニッタシートエキストラ、ニッタメカシート、ニッタ瓦棒シートなどが載っている。"
+    },
+    {
+      "name": "早川ゴム",
+      "category": "防水",
+      "page": "シート防水",
+      "result": "kept",
+      "product": "サンタックIBシート",
+      "evidence": "https://www.hrc.co.jp/product/waterproof/",
+      "officialName": "早川ゴム株式会社",
+      "note": "防水のページに塩化ビニル樹脂系防水シート「サンタックIBシート」がある。"
+    },
+    {
+      "name": "三ツ星ベルト",
+      "category": "防水",
+      "page": "シート防水",
+      "result": "kept",
+      "product": "ネオ・ルーフィングE / ニューブレン",
+      "evidence": "https://mbl-waterproofing.com/products/index.html",
+      "officialName": "三ツ星ベルト(サイト表記。著作権表示は Mitsuboshi Belting Ltd.。株式会社付きの表記は開いたページでは確認できず)",
+      "note": "加硫ゴム系シート防水材(ニューブレン、ネオ・ルーフィング各種)と EVA 樹脂系シート防水材(ウェドリーシート)が載っている。現行 URL は追跡用のクエリが付いているので、クエリ無しの URL がよい。"
+    },
+    {
+      "name": "シバタ工業",
+      "category": "防水",
+      "page": "シート防水",
+      "result": "kept",
+      "product": "エスシート",
+      "evidence": "https://www.sbt.co.jp/product/kenchiku/waterproofing/s-sheet.html",
+      "officialName": "シバタ工業株式会社",
+      "note": "製品ページに「EPDMを主成分とした加硫ゴム系防水シート」とある。"
+    },
+    {
+      "name": "田島ルーフィング",
+      "category": "防水",
+      "page": "シート防水",
+      "result": "kept",
+      "product": "ビュートップ / プラストシート",
+      "evidence": "https://bousui.tajima.jp/category/sheet/",
+      "officialName": "田島ルーフィング(サイト表記。著作権表示は TAJIMA ROOFING INC.。株式会社付きの表記は開いたページでは確認できず)",
+      "note": "合成高分子系ルーフィングシート防水のページに塩化ビニル樹脂系「ビュートップ」と加硫ゴム系「プラストシート」がある。"
+    },
+    {
+      "name": "ロンシール工業",
+      "category": "防水",
+      "page": "シート防水",
+      "result": "kept",
+      "product": "ロンプルーフ / ベストプルーフ(塩ビシート防水)",
+      "evidence": "https://www.lonseal.co.jp/products/waterproof/",
+      "officialName": "ロンシール工業株式会社",
+      "note": "防水製品の一覧の大半が塩ビシート防水(接着・機械的固定の各仕様、ベストプルーフプラス、ロンプルーフシャネツなど)。"
+    },
+    {
+      "name": "住べシート防水",
+      "category": "防水",
+      "page": "シート防水",
+      "result": "kept",
+      "product": "サンロイドDN防水システム(DNシート)",
+      "evidence": "https://www.sunloid-dn.jp/products/roof/standard/",
+      "officialName": "住ベシート防水株式会社",
+      "note": "陸屋根のページに「特殊配合の軟質塩化ビニル系シート」とあり、塩ビシート防水の本体。公式の社名表記は「住ベ」(カタカナのベ)。productsUrl は公式トップに載っている防水システム一覧へのリンクで、そのページ自体は開いていない。"
+    },
+    {
+      "name": "アイカ工業",
+      "category": "防水",
+      "page": "FRP防水",
+      "result": "kept",
+      "product": "ジョリエースFRP",
+      "evidence": "https://www.aica.co.jp/products/flooring-material/frp/",
+      "officialName": "アイカ工業株式会社",
+      "note": "塗り床材・防水材の「FRP防水」のページにジョリエースFRP と住宅ベランダ・バスルームなどの各仕様が載っている。"
+    },
+    {
+      "name": "エフワンエヌ",
+      "category": "防水",
+      "page": "FRP防水",
+      "result": "unsure",
+      "evidence": "https://fonen.co.jp/fonen/service/f-unix/frp_waterproof/",
+      "officialName": "株式会社エフワンエヌ",
+      "note": "現行 URL は浴室リニューアル工法「エフユニックス」のページ。FRP 防水(M.コート)は独自材料と書かれているが責任施工の形で、材料を製造・販売していることを公式で確かめられなかった。"
+    },
+    {
+      "name": "双和化学産業",
+      "category": "防水",
+      "page": "FRP防水",
+      "result": "kept",
+      "product": "ポリルーフ",
+      "evidence": "https://www.sowa-chem.co.jp/products/bousui/index.html",
+      "officialName": "双和化学産業株式会社",
+      "note": "自社開発の FRP 複合防水材「ポリルーフ」があり、駐車場・木造バルコニー・浴室など用途別の FRP 防水工法が載っている。"
+    },
+    {
+      "name": "大泰化工",
+      "category": "防水",
+      "page": "FRP防水",
+      "result": "kept",
+      "product": "コンパック",
+      "evidence": "https://daitai.co.jp/products/conpack/index.html",
+      "officialName": "大泰化工株式会社",
+      "note": "軟質 FRP 防水工法「コンパック」の製品ページがある。公式トップでは塗料、不飽和ポリエステル(ゲルコート・パテ)、FRP 防水・防食を自社製品として挙げている。"
+    },
+    {
+      "name": "前田工繊産資",
+      "category": "防水",
+      "page": "FRP防水",
+      "result": "kept",
+      "product": "リマスター",
+      "evidence": "https://maedakosensanshi.jp/system/system_2fr01.html",
+      "officialName": "前田工繊産資株式会社",
+      "note": "「FRP防水工法/リマスター」のページがあり、弾性 FRP の複層防水システムとして載っている。"
+    },
+    {
+      "name": "日豊化学産業",
+      "category": "防水",
+      "page": "FRP防水",
+      "result": "kept",
+      "product": "ニッポー軟質FRP防水・防食工法",
+      "evidence": "https://nippow.com/",
+      "officialName": "日豊化学産業株式会社",
+      "note": "公式トップに FRP 防水・防食の専門メーカーとあり、「FRP防水・防食材を一流の施工店様に供給しています」と書かれている。"
+    },
+    {
+      "name": "日本特殊塗料",
+      "category": "防水",
+      "page": "FRP防水",
+      "result": "kept",
+      "product": "タフシール シリーズ",
+      "evidence": "https://www2.nttoryo.co.jp/products/index.php/search?cell003=%E9%98%B2%E6%B0%B4%E6%9D%90&label=1",
+      "officialName": "日本特殊塗料株式会社",
+      "note": "防水材の一覧に FRP 防水材(タフシール シリーズ、速硬化型弾性 FRP 防水材)がある。"
+    },
+    {
+      "name": "ボース",
+      "category": "防水",
+      "page": "FRP防水",
+      "result": "kept",
+      "product": "ボースエフパック",
+      "evidence": "http://www.both.co.jp/product_3.html",
+      "officialName": "株式会社ボース",
+      "note": "防水材のページに「FRP防水材」としてポリエステル樹脂防水システム「ボースエフパック」が載っている。https で開くと証明書の名前が合わないため、http のまま読んだ。"
+    },
+    {
+      "name": "シーカ・ジャパン",
+      "category": "防水",
+      "page": "防水その他",
+      "result": "kept",
+      "product": "シーカガード 8100 / プロテクトシル BHN",
+      "evidence": "https://jpn.sika.com/ja/construction/civil-method/surface-impregnation.html",
+      "officialName": "シーカ・ジャパン株式会社",
+      "note": "4 工法以外では、シラン・シロキサン系の表面含浸材(浸透性)が土木構造物用のページにある。屋上防水の一覧(現行 URL)に載るのはウレタン・塩ビシート・FRP・改質アスファルトで、4 工法以外の防水材は見当たらない。"
+    },
+    {
+      "name": "日新工業",
+      "category": "防水",
+      "page": "防水その他",
+      "result": "kept",
+      "product": "NS防水",
+      "evidence": "https://www.nisshinkogyo.co.jp/catalog/liquid/",
+      "officialName": "日新工業株式会社",
+      "note": "塗膜防水のカタログ一覧にクロロプレン系塗膜防水「NS防水」がある(ほかの塗膜防水はウレタン系)。"
+    },
+    {
+      "name": "日本特殊塗料",
+      "category": "防水",
+      "page": "防水その他",
+      "result": "kept",
+      "product": "プルーフロンアクア",
+      "evidence": "https://www2.nttoryo.co.jp/products/index.php/search?cell003=%E9%98%B2%E6%B0%B4%E6%9D%90&cell004=%E6%B0%B4%E6%80%A7%E5%A1%97%E8%86%9C%E9%98%B2%E6%B0%B4%E6%9D%90&label=1",
+      "officialName": "日本特殊塗料株式会社",
+      "note": "水性塗膜防水材の一覧にプルーフロンアクアがあり、成分・組成が「ポリマーセメント系塗膜防水材」と書かれている。"
+    },
+    {
+      "name": "ニッタ化工品",
+      "category": "防水",
+      "page": "防水その他",
+      "result": "removed",
+      "evidence": "https://www.nitta-ci.co.jp/product/civil_construction/",
+      "officialName": "ニッタ化工品株式会社",
+      "note": "建築・土木製品は遮水(処分場向け遮水シート)、弾性舗装材、ゴムシート防水材だけで、4 工法以外の建築用防水材は無い。現行の URL(nitta.co.jp/product/)は親会社ニッタ株式会社のページ。"
+    },
+    {
+      "name": "ニチハ",
+      "category": "外壁",
+      "page": "窯業サイディング",
+      "result": "kept",
+      "product": "モエンエクセラード16 / Fu-ge / モエンサイディング",
+      "evidence": "https://www.nichiha.co.jp/products/wall/yogyo/",
+      "officialName": "ニチハ株式会社",
+      "note": "2026-12-15 に追加。サンプル請求の専用ページは無く、公式の案内は最寄りの営業所への依頼。"
+    },
+    {
+      "name": "ケイミュー",
+      "category": "外壁",
+      "page": "窯業サイディング",
+      "result": "kept",
+      "product": "光セラ(ネオロック / エクセレージ / レジェール)",
+      "evidence": "https://www.kmew.co.jp/shouhin/siding.html",
+      "officialName": "ケイミュー株式会社",
+      "note": "2026-12-15 に追加。CAD データの公開ページは公式サイト内で見つからなかった。"
+    },
+    {
+      "name": "神島化学工業",
+      "category": "外壁",
+      "page": "窯業サイディング",
+      "result": "kept",
+      "product": "不燃外装材 DRESSE(防火サイディング)",
+      "evidence": "https://www.konoshima.co.jp/bm/exterior/index.html",
+      "officialName": "神島化学工業株式会社",
+      "note": "2026-12-15 に追加。CAD データの公開ページは公式サイト内で見つからなかった。"
+    },
+    {
+      "name": "東レ建材",
+      "category": "外壁",
+      "page": "窯業サイディング",
+      "result": "kept",
+      "product": "ラップサイディング(ラップ14)",
+      "evidence": "https://www.lapsiding.toray/about/",
+      "officialName": "東レ建材株式会社",
+      "note": "2026-12-15 に追加。繊維補強セメント板を基材とする重ね張りの窯業系サイディングで、日本窯業外装材協会の会員。"
+    },
+    {
+      "name": "ニチハ",
+      "category": "外壁",
+      "page": "siding",
+      "group": "窯業系サイディング",
+      "result": "kept",
+      "product": "モエンエクセラード16 / Fu-ge / モエンサイディング",
+      "evidence": "https://www.nichiha.co.jp/products/wall/yogyo/",
+      "officialName": "ニチハ株式会社",
+      "note": "2026-12-15 に追加。サンプル請求の専用ページは無く、公式の案内は最寄りの営業所への依頼。"
+    },
+    {
+      "name": "ケイミュー",
+      "category": "外壁",
+      "page": "siding",
+      "group": "窯業系サイディング",
+      "result": "kept",
+      "product": "光セラ(ネオロック / エクセレージ / レジェール)",
+      "evidence": "https://www.kmew.co.jp/shouhin/siding.html",
+      "officialName": "ケイミュー株式会社",
+      "note": "2026-12-15 に追加。CAD データの公開ページは公式サイト内で見つからなかった。"
+    },
+    {
+      "name": "神島化学工業",
+      "category": "外壁",
+      "page": "siding",
+      "group": "窯業系サイディング",
+      "result": "kept",
+      "product": "不燃外装材 DRESSE(防火サイディング)",
+      "evidence": "https://www.konoshima.co.jp/bm/exterior/index.html",
+      "officialName": "神島化学工業株式会社",
+      "note": "2026-12-15 に追加。CAD データの公開ページは公式サイト内で見つからなかった。"
+    },
+    {
+      "name": "東レ建材",
+      "category": "外壁",
+      "page": "siding",
+      "group": "窯業系サイディング",
+      "result": "kept",
+      "product": "ラップサイディング(ラップ14)",
+      "evidence": "https://www.lapsiding.toray/about/",
+      "officialName": "東レ建材株式会社",
+      "note": "2026-12-15 に追加。繊維補強セメント板を基材とする重ね張りの窯業系サイディングで、日本窯業外装材協会の会員。"
+    },
+    {
+      "name": "中本造林",
+      "category": "外壁",
+      "page": "wood-board",
+      "result": "kept",
+      "product": "焼杉(15mm)無塗装 <外装用・軒下天井用>",
+      "evidence": "https://www.nakamotozourin.co.jp/products/2523-4-4-2/",
+      "officialName": "中本造林株式会社",
+      "note": "2026-12-15 に追加。contact のページは題名が「カタログ請求」で、問い合わせは電話の案内が中心。"
+    },
+    {
+      "name": "共栄木材",
+      "category": "外壁",
+      "page": "wood-board",
+      "result": "kept",
+      "product": "焼杉(クロ / 美杉 / モダンブラック)・暖杉・WRC サイディング",
+      "evidence": "https://www.kyoei-lumber.co.jp/product/type/1",
+      "officialName": "株式会社共栄木材",
+      "note": "2026-12-15 に追加。サンプルは問い合わせページから依頼する案内で、専用ページは無い。"
+    },
+    {
+      "name": "チャネルオリジナル",
+      "category": "外壁",
+      "page": "wood-board",
+      "result": "kept",
+      "product": "ウイルウォール(WILL WALL)/ J.WILL WALL / 屋久島地杉 外壁材",
+      "evidence": "https://www.channel-o.co.jp/willwall",
+      "officialName": "チャネルオリジナル株式会社",
+      "note": "2026-12-15 に追加。木製外壁で準耐火構造認定を取得した防火木材外壁材と公式ページに記載。"
+    },
+    {
+      "name": "越井木材工業",
+      "category": "外壁",
+      "page": "wood-board",
+      "result": "kept",
+      "product": "防耐火木製外壁 コシフネンD(コシイ・スーパーサーモ)",
+      "evidence": "https://www.koshii.co.jp/products/koshifunen/koshifunen-d.html",
+      "officialName": "越井木材工業株式会社",
+      "note": "2026-12-15 に追加。サーモウッドの外装材で、カタログは各製品ページ下部の PDF という案内。"
+    },
+    {
+      "name": "アイジー工業",
+      "category": "外壁",
+      "page": "金属サイディング",
+      "result": "kept",
+      "product": "アイジーサイディング",
+      "evidence": "https://www.igkogyo.co.jp/syohin/siding/",
+      "officialName": "アイジー工業株式会社",
+      "note": "2026-12-15 に追加。sample はカタログ・サンプル共通の請求フォーム。"
+    },
+    {
+      "name": "LIXIL",
+      "category": "外壁",
+      "page": "金属サイディング",
+      "result": "kept",
+      "product": "Danサイディング",
+      "evidence": "https://at.lixil.co.jp/dan/",
+      "officialName": "株式会社LIXIL",
+      "note": "2026-12-15 に追加。旧旭トステム外装の商品で、asahitostem.co.jp は at.lixil.co.jp へ転送され、同サイトの掲載は金属の Danサイディングと樹脂の WALL-J のみ(窯業系は載っていない)。"
+    },
+    {
+      "name": "ケイミュー",
+      "category": "外壁",
+      "page": "金属サイディング",
+      "result": "kept",
+      "product": "金属サイディング はる・一番",
+      "evidence": "https://www.kmew.co.jp/shouhin/siding/haruichi/",
+      "officialName": "ケイミュー株式会社",
+      "note": "2026-12-15 に追加。日本金属サイディング工業会の加盟会社。"
+    },
+    {
+      "name": "ニチハ",
+      "category": "外壁",
+      "page": "金属サイディング",
+      "result": "kept",
+      "product": "金属製外壁材 センターサイディング",
+      "evidence": "https://www.nichiha.co.jp/products/center-siding-roof/",
+      "officialName": "ニチハ株式会社",
+      "note": "2026-12-15 に追加。グループ会社のチューオーは工業会の加盟会社だが、自社サイトに商品ページが無いためニチハで挙げた。"
+    },
+    {
+      "name": "東邦シートフレーム",
+      "category": "外壁",
+      "page": "金属サイディング",
+      "result": "kept",
+      "product": "TOHO の金属サイディング(T-WALL / 光彩)",
+      "evidence": "https://www.toho-sf.co.jp/category/3",
+      "officialName": "東邦シートフレーム株式会社",
+      "note": "2026-12-15 に追加。日本金属サイディング工業会の加盟会社。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "外壁",
+      "page": "金属サイディング",
+      "result": "kept",
+      "product": "アルミ外装材 アルカベール",
+      "evidence": "https://www.ykkap.co.jp/consumer/products/exterior/alukaveil",
+      "officialName": "YKK AP株式会社",
+      "note": "2026-12-15 に追加。鋼板ではなくアルミの金属サイディングで、日本金属サイディング工業会の加盟会社。"
+    },
+    {
+      "name": "美濃クラフト",
+      "category": "エクステリア",
+      "page": "表札",
+      "result": "kept",
+      "product": "表札(濃い顔シリーズ / ハローサイン)・看板・銘板",
+      "evidence": "https://www.minocraft.co.jp/search/prod_h/",
+      "officialName": "株式会社美濃クラフト",
+      "note": "2026-12-15 に追加。ビル・店舗向けの看板・銘板は https://www.minocraft.co.jp/search/prod_p/ に別掲。"
+    },
+    {
+      "name": "オンリーワンクラブ",
+      "category": "エクステリア",
+      "page": "表札",
+      "result": "kept",
+      "product": "表札(ネームプレート)",
+      "evidence": "https://www.onlyoneclub.jp/products/nameplate/",
+      "officialName": "株式会社オンリーワンクラブ",
+      "note": "2026-12-15 に追加。データダウンロードのページはあるが CAD かどうかを確かめられなかったため cad は空。"
+    },
+    {
+      "name": "LIXIL",
+      "category": "エクステリア",
+      "page": "表札",
+      "result": "kept",
+      "product": "表札・サイン(チタンサイン / ガラスサイン / 切り文字サイン)",
+      "evidence": "https://www.lixil.co.jp/lineup/gate_fence/sign/",
+      "officialName": "株式会社LIXIL",
+      "note": "2026-12-15 に追加。"
+    },
+    {
+      "name": "LIXIL",
+      "category": "開口部",
+      "page": "aluminum-sash",
+      "result": "kept",
+      "product": "サーモスA(アルミ窓)/サーモスⅡ-H・L(ハイブリッド窓)",
+      "evidence": "https://www.lixil.co.jp/lineup/window/series/",
+      "officialName": "株式会社LIXIL",
+      "note": "窓シリーズのページに「アルミ窓」としてサーモスAが載っている。現行 URL の窓トップには材質の記載が無いので、シリーズ一覧のほうが分かりやすい。社名は各ページでは LIXIL 表記のみ。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "開口部",
+      "page": "aluminum-sash",
+      "result": "kept",
+      "product": "アルミ樹脂複合窓",
+      "evidence": "https://www.ykkap.co.jp/consumer/search/products/window/pvc-alumi",
+      "officialName": "YKK AP株式会社",
+      "note": "個人向けの商品検索にはアルミ単体の区分が無く、確認できたのはアルミ樹脂複合窓の区分(アルミと樹脂形材の組合せ)。アルミ樹脂複合としてアルミサッシ側に載せる扱い。"
+    },
+    {
+      "name": "三協立山",
+      "category": "開口部",
+      "page": "aluminum-sash",
+      "result": "kept",
+      "product": "アルミサッシ マディオP/アルミ樹脂複合サッシ マディオJ・M",
+      "evidence": "https://alumi.st-grp.co.jp/products/window/madio/index.html",
+      "officialName": "三協立山株式会社(三協アルミ)",
+      "note": "マディオのページに「アルミサッシ マディオP」「アルミ樹脂複合サッシ マディオJ・M」と明記。現行 URL の窓トップは入口だけで製品名が出ない。"
+    },
+    {
+      "name": "不二サッシ",
+      "category": "開口部",
+      "page": "aluminum-sash",
+      "result": "kept",
+      "product": "ビルサッシ FNS シリーズ(FNS-II100CF、アルミ樹脂複合サッシ FNS-II100R ほか)",
+      "evidence": "https://www.fujisash.co.jp/hp/product/pdf/building.html",
+      "officialName": "不二サッシ株式会社",
+      "note": "ビルサッシのカタログ一覧に FNS シリーズが並ぶ。「アルミ」の語が付くのはアルミ樹脂複合サッシ FNS-II100R と事業区分「アルミ形材・加工品」で、一般のビルサッシには材質の語が付いていない。"
+    },
+    {
+      "name": "昭和フロント",
+      "category": "開口部",
+      "page": "aluminum-sash",
+      "result": "kept",
+      "product": "スリムフロント(外美・内美)、昭和フロントアルミ防火設備",
+      "evidence": "https://www.sfn.co.jp/product/series.html",
+      "officialName": "昭和フロント株式会社",
+      "note": "公式が「店舗用アルミサッシ・カーテンウォール」「アルミフロントのパイオニア」と表記。住宅用の窓ではなく店舗用フロントサッシ。"
+    },
+    {
+      "name": "豊和工業",
+      "category": "開口部",
+      "page": "aluminum-sash",
+      "result": "unsure",
+      "evidence": "https://www.howa.co.jp/products/fittings/product02/",
+      "officialName": "豊和工業株式会社",
+      "note": "一般サッシ(HBS-70 / HBA-100)はビル用サッシ本体だが、製品ページ・シリーズページとも材質の記載が無く「金属製建具」としか書かれていない。アルミと明記があるのは高気密建具 HAA シリーズ(https://www.howa.co.jp/products/fittings/product07.html)だけ。"
+    },
+    {
+      "name": "森田アルミ工業",
+      "category": "開口部",
+      "page": "aluminum-sash",
+      "result": "removed",
+      "evidence": "https://moritaalumi.co.jp/product/detail.php?id=45",
+      "officialName": "森田アルミ工業株式会社",
+      "note": "現行 URL の fitframe は窓まわりに付ける極薄の窓枠(窓台・額縁)で、サッシ本体ではない。製品一覧(https://moritaalumi.co.jp/product/)にも窓サッシ本体は無い。"
+    },
+    {
+      "name": "LIXIL",
+      "category": "開口部",
+      "page": "resin-sash",
+      "result": "kept",
+      "product": "樹脂窓 EW/樹脂窓 EW防火戸",
+      "evidence": "https://www.lixil.co.jp/lineup/window/ew/",
+      "officialName": "株式会社LIXIL",
+      "note": "ページ名が「樹脂窓 EW」。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "開口部",
+      "page": "resin-sash",
+      "result": "kept",
+      "product": "APW 330(高性能樹脂窓)",
+      "evidence": "https://www.ykkap.co.jp/consumer/products/window/apw330",
+      "officialName": "YKK AP株式会社",
+      "note": "APW 330 が樹脂フレームの樹脂窓。現行 URL は樹脂窓の区分ページで開ける。"
+    },
+    {
+      "name": "三協立山",
+      "category": "開口部",
+      "page": "resin-sash",
+      "result": "kept",
+      "product": "樹脂窓 スマージュⅡ/トリプルスマージュⅡ",
+      "evidence": "https://alumi.st-grp.co.jp/products/window/smarju/",
+      "officialName": "三協立山株式会社(三協アルミ)",
+      "note": "ページ見出しが「スマージュⅡ／トリプルスマージュⅡ 樹脂窓」。"
+    },
+    {
+      "name": "エクセルシャノン",
+      "category": "開口部",
+      "page": "resin-sash",
+      "result": "unsure",
+      "evidence": "https://www.excelshanon.co.jp/product/",
+      "note": "公式サイトが HTTP 503 で開けず、製品を読めなかった。"
+    },
+    {
+      "name": "フクビ化学工業",
+      "category": "開口部",
+      "page": "resin-sash",
+      "result": "kept",
+      "product": "メルツエンサッシ内窓(樹脂製内窓)",
+      "evidence": "https://www.fukuvi.co.jp/product/5/01/47",
+      "officialName": "フクビ化学工業株式会社",
+      "note": "既存の窓の室内側に後付けする樹脂製内窓で、外窓の樹脂サッシではない。公式に「関連会社取扱い商品」と書かれ、取扱会社名はページに無い。"
+    },
+    {
+      "name": "ハウディー",
+      "category": "開口部",
+      "page": "resin-sash",
+      "result": "removed",
+      "evidence": "https://www.howdy-inc.com/lineup/window",
+      "officialName": "ハウディー株式会社",
+      "note": "輸入資材の調達・在庫販売の会社で、窓はアンダーセン・ペラ・レノホンダ・ベルックスを「取り扱いメーカー」として載せているだけ。自社ブランドのサッシは無い。"
+    },
+    {
+      "name": "ナガイ",
+      "category": "開口部",
+      "page": "resin-sash",
+      "result": "removed",
+      "evidence": "https://www.nagai.co.jp/main/product/montage/",
+      "officialName": "株式会社ナガイ",
+      "note": "樹脂窓モンタージュは「クレトイシが独自開発」と書かれた他社製品で、ナガイは建築資材販売の立場。自社ブランドの樹脂サッシではない。"
+    },
+    {
+      "name": "昭和フロント",
+      "category": "開口部",
+      "page": "resin-sash",
+      "result": "removed",
+      "evidence": "https://www.sfn.co.jp/product.html",
+      "officialName": "昭和フロント株式会社",
+      "note": "製品一覧は店舗用アルミフロント・アルミ防火設備だけで、樹脂サッシの記載が無い。"
+    },
+    {
+      "name": "セイキ販売",
+      "category": "開口部",
+      "page": "resin-sash",
+      "result": "unsure",
+      "evidence": "https://www.seiki.gr.jp/products/screen/rakumado/",
+      "note": "公式サイトが HTTP 503 で開けず、製品を読めなかった。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "開口部",
+      "page": "wood-sash",
+      "result": "kept",
+      "product": "APW 651(トリプルガラス木製窓)",
+      "evidence": "https://www.ykkap.co.jp/consumer/products/window/apw651",
+      "officialName": "YKK AP株式会社",
+      "note": "国産ヒノキ集成材のフレームで、屋外側はアルミクラッド。"
+    },
+    {
+      "name": "NORD",
+      "category": "開口部",
+      "page": "wood-sash",
+      "result": "kept",
+      "product": "木製サッシ窓(固定窓 FK、回転窓 TVF ほか)/アルミウッド窓",
+      "evidence": "https://www.ric-nord.co.jp/lineup/index.html",
+      "officialName": "株式会社ノルド",
+      "note": "公式トップに「木製窓・木とアルミの複合サッシのメーカー」と明記。製造場所の記載は無い。"
+    },
+    {
+      "name": "文化シャッター",
+      "category": "開口部",
+      "page": "wood-sash",
+      "result": "removed",
+      "evidence": "https://bunka-s-pro.jp/product_category/shutter/w-shutter/",
+      "officialName": "文化シヤッター株式会社",
+      "note": "現行 URL は「窓シャッター」(マドマスターなど)の区分で、木製サッシではない。品名の「木造」は建物の構造のこと。"
+    },
+    {
+      "name": "ハウディー",
+      "category": "開口部",
+      "page": "wood-sash",
+      "result": "removed",
+      "evidence": "https://www.howdy-inc.com/lineup/window",
+      "officialName": "ハウディー株式会社",
+      "note": "北米の木製サッシなど他社メーカー品(アンダーセン、ペラ、レノホンダ)の輸入販売で、自社ブランドの木製サッシは無い。"
+    },
+    {
+      "name": "上野住宅建材",
+      "category": "開口部",
+      "page": "wood-sash",
+      "result": "removed",
+      "evidence": "https://uenojyuken.co.jp/products/brand/",
+      "officialName": "上野住宅建材株式会社",
+      "note": "窓はアンダーセン・クネアズード・ベルックスという他社ブランドの取扱い。自社ブランドと書かれているのは無垢フロアだけ。"
+    },
+    {
+      "name": "プレイリーホームズ",
+      "category": "開口部",
+      "page": "wood-sash",
+      "result": "unsure",
+      "product": "レノホンダ エリートフェンスター",
+      "evidence": "https://www.prairie.co.jp/product/wooden_sash.html",
+      "officialName": "プレイリーホームズ株式会社",
+      "note": "木製サッシ本体のページはあるが「スウェーデンで生まれた」とあるだけで、自社ブランドか他社品の輸入かがページに書かれていない。ハウディーの公式サイトはレノホンダを「取り扱いメーカー」の 1 つとして載せている。"
+    },
+    {
+      "name": "ナガイ",
+      "category": "開口部",
+      "page": "wood-sash",
+      "result": "unsure",
+      "product": "木製サッシ「いぶき」",
+      "evidence": "https://www.nagai.co.jp/main/product/ibuki/",
+      "officialName": "株式会社ナガイ",
+      "note": "国産杉の木製サッシ本体として掲載されているが、製造元・自社ブランドかどうかの記載が無い。ナガイ自身は建築資材販売の会社。"
+    },
+    {
+      "name": "アルス",
+      "category": "開口部",
+      "page": "wood-sash",
+      "result": "kept",
+      "product": "夢まど(YUMEMADO)",
+      "evidence": "https://yumemado.com/yumemado/",
+      "officialName": "アルス株式会社",
+      "note": "山形県米沢市のアルス株式会社が製造・販売する木製サッシ。"
+    },
+    {
+      "name": "日本の窓",
+      "category": "開口部",
+      "page": "wood-sash",
+      "result": "unsure",
+      "evidence": "https://nipponnomado.jp/wp/woodsash-item01.html",
+      "note": "公式サイトが接続拒否(トップ・製品ページとも、https / http 両方)で開けず、製品を読めなかった。"
+    },
+    {
+      "name": "ニュースト",
+      "category": "開口部",
+      "page": "wood-sash",
+      "result": "kept",
+      "product": "ウッドウィンドウ(木製サッシ)",
+      "evidence": "https://www.newxt.co.jp/products/wwf.html",
+      "officialName": "株式会社ニュースト",
+      "note": "公式トップに「木とアルミを融合したオリジナルサッシ…メーカー」と明記。製品ページでウッドウィンドウを木製サッシと紹介。"
+    },
+    {
+      "name": "文化シャッター",
+      "category": "開口部",
+      "page": "light-shutter",
+      "result": "kept",
+      "product": "セレクトシャッター エスプリ、汎用シャッター セーヌ、電動ワイドシャッター モートW",
+      "evidence": "https://bunka-s-pro.jp/product_category/shutter/k-shutter/",
+      "officialName": "文化シヤッター株式会社",
+      "note": "公式の「軽量シャッター」区分に 12 製品。社名の正式表記は「シヤッター」。"
+    },
+    {
+      "name": "東洋シヤッター",
+      "category": "開口部",
+      "page": "light-shutter",
+      "result": "kept",
+      "product": "軽量スプリングシャッター、TS耐風セーブ、軽量電動シャッター C62型・E63型",
+      "evidence": "https://www.toyo-shutter.co.jp/product/cat-s/keiryou/",
+      "officialName": "東洋シヤッター株式会社",
+      "note": "公式の「軽量シャッター」区分に掲載。"
+    },
+    {
+      "name": "小俣シャッター工業",
+      "category": "開口部",
+      "page": "light-shutter",
+      "result": "kept",
+      "product": "軽量 電動シャッター/軽量 手動シャッター",
+      "evidence": "https://www.omata-s.co.jp/products/",
+      "officialName": "小俣シャッター工業株式会社",
+      "note": "製品一覧の「軽量タイプ」に 2 製品。"
+    },
+    {
+      "name": "大和シヤッター",
+      "category": "開口部",
+      "page": "light-shutter",
+      "result": "kept",
+      "product": "軽量シャッター(カラー鋼板)、軽量電動シャッター",
+      "evidence": "https://www.daiwa-sh.co.jp/products.html",
+      "officialName": "大和シヤッター株式会社",
+      "note": "軽量シャッターの商品案内ページ。会社概要の商号は「大和シヤッター株式会社」(サイト内の題名・挨拶文は「大和シャッター」表記)。"
+    },
+    {
+      "name": "鈴木シャッター",
+      "category": "開口部",
+      "page": "light-shutter",
+      "result": "kept",
+      "product": "プラテアⅡ、静々動々/エレガノ",
+      "evidence": "https://suzuki-sh.co.jp/shutter/keiryou-shop/",
+      "officialName": "株式会社鈴木シャッター",
+      "note": "軽量シャッター・店舗用シャッターのページ。同じページの後半にグリルシャッターなど重量側の店舗用製品も載っている。"
+    },
+    {
+      "name": "安中製作所",
+      "category": "開口部",
+      "page": "light-shutter",
+      "result": "kept",
+      "product": "ノイレスシャッター 軽量シャッター",
+      "evidence": "https://www.annaka-ss.co.jp/noiless-shutter/light_weight/index.html",
+      "officialName": "株式会社 安中製作所",
+      "note": "スラット形状・最大間口・材質(ガルバリウム鋼板)など本体の仕様が載っており、部品ではなくシャッター本体。"
+    },
+    {
+      "name": "文化シャッター",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "重量シャッター",
+      "result": "kept",
+      "product": "防火シャッター、防火／防煙シャッター、管理用シャッター、重量グリルシャッター",
+      "evidence": "https://bunka-s-pro.jp/product_category/shutter/z-shutter/",
+      "officialName": "文化シヤッター株式会社",
+      "note": "公式の「重量シャッター」区分に掲載。"
+    },
+    {
+      "name": "東洋シャッター",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "重量シャッター",
+      "result": "kept",
+      "product": "防火シャッター、防火防煙シャッター、管理用シャッター、重量グリルシャッター(電動式)",
+      "evidence": "https://www.toyo-shutter.co.jp/product/cat-s/zyuuryou/",
+      "officialName": "東洋シヤッター株式会社",
+      "note": "公式の「重量シャッター」区分に掲載。入力の社名は「シャッター」だが正式表記は「東洋シヤッター」。"
+    },
+    {
+      "name": "小俣シャッター工業",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "重量シャッター",
+      "result": "kept",
+      "product": "防火シャッター、防煙シャッター、一般重量シャッター",
+      "evidence": "https://www.omata-s.co.jp/products/",
+      "officialName": "小俣シャッター工業株式会社",
+      "note": "製品一覧の「重量タイプ」に 9 製品。"
+    },
+    {
+      "name": "大和シャッター",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "重量シャッター",
+      "result": "kept",
+      "product": "重量シャッター(防火・防煙シャッターを含む)",
+      "evidence": "https://www.daiwa-sh.co.jp/products/index/1",
+      "officialName": "大和シヤッター株式会社",
+      "note": "重量シャッターの商品案内ページ(構成部材・スラットの種類・納まり例)。入力の社名は「シャッター」だが商号は「大和シヤッター株式会社」。"
+    },
+    {
+      "name": "鈴木シャッター",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "重量シャッター",
+      "result": "kept",
+      "product": "開口王Ⅲ、ピラーステルスⅡ、スーパーローヘッドⅡ",
+      "evidence": "https://suzuki-sh.co.jp/shutter/jyuryo/",
+      "officialName": "株式会社鈴木シャッター",
+      "note": "重量〈防火・防煙〉シャッター、重量〈管理〉シャッターのページ。"
+    },
+    {
+      "name": "安中製作所",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "重量シャッター",
+      "result": "kept",
+      "product": "ノイレスシャッター 重量シャッター",
+      "evidence": "https://www.annaka-ss.co.jp/noiless-shutter/heavy_weight/index.html",
+      "officialName": "株式会社 安中製作所",
+      "note": "ビル・公共施設・工場の大開口向けのシャッター本体として掲載。"
+    },
+    {
+      "name": "文化シャッター",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "その他シャッター",
+      "result": "kept",
+      "product": "ガレージシャッター、オーバースライディングドア、パネルシャッター、高速シートシャッター、窓シャッター",
+      "evidence": "https://bunka-s-pro.jp/product_category/shutter/",
+      "officialName": "文化シヤッター株式会社",
+      "note": "シャッター区分の下に重量・軽量以外の 8 区分があり、その他シャッターの本体メーカーとして確認。"
+    },
+    {
+      "name": "東洋シャッター",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "その他シャッター",
+      "result": "kept",
+      "product": "アルミシャッター、オーバードア、ハンガードア",
+      "evidence": "https://www.toyo-shutter.co.jp/product/",
+      "officialName": "東洋シヤッター株式会社",
+      "note": "製品情報に重量・軽量以外のアルミシャッター・オーバードア・ハンガードアの区分がある。正式表記は「東洋シヤッター」。"
+    },
+    {
+      "name": "LIXIL",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "その他シャッター",
+      "result": "kept",
+      "product": "住宅用窓シャッター、リフォームシャッター、ガレージシャッター、土間シャッター イタリヤ",
+      "evidence": "https://www.lixil.co.jp/lineup/window/shutter/",
+      "officialName": "株式会社LIXIL",
+      "note": "すべて住宅用の窓シャッター・ガレージシャッターで、ビル用の重量シャッターは無い。その他シャッターの区分としてのみ該当。"
+    },
+    {
+      "name": "横引シャッター",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "その他シャッター",
+      "result": "kept",
+      "product": "横引きシャッター(上吊式)、パイプシャッター、フォールディングゲート",
+      "evidence": "https://www.yokobiki.com/products",
+      "officialName": "株式会社横引シャッター",
+      "note": "会社案内(https://www.yokobiki.com/companyoutline/)に、上吊式横引きシャッターを開発した小規模メーカーでメーカー保証を付けていると記載。重量シャッターではなく横引きシャッター。"
+    },
+    {
+      "name": "横引SR",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "その他シャッター",
+      "result": "kept",
+      "product": "防火防煙横引シャッターSR(特定防火設備 CAS-0857 ほか)、水平引シャッターSR、横引シャッターSR",
+      "evidence": "https://www.yokobiki-sr.co.jp/product.html",
+      "officialName": "株式会社横引SR",
+      "note": "自社名 SR を冠した横引き・水平引きシャッターで、会社案内(https://www.yokobiki-sr.co.jp/company.html)の事業内容に大臣認定番号付きで列挙。「自社で製造」という文言そのものは無い。"
+    },
+    {
+      "name": "石黒製作所",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "その他シャッター",
+      "result": "removed",
+      "evidence": "https://www.pla-part.com/service/%e3%83%97%e3%83%a9%e3%82%b7%e3%83%a3%e3%83%83%e3%82%bf%e3%83%bc%e3%81%a8%e3%81%af/",
+      "officialName": "株式会社石黒製作所",
+      "note": "プラシャッターは「軽量・屋内・家具」向けのプラスチック製シャッター(洗面所の収納、什器、キャンピングカーなど)で、会社は家具金物パーツメーカー。建物の開口部に付けるシャッターではない。"
+    },
+    {
+      "name": "日本ドアコーポレーション",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "その他シャッター",
+      "result": "unsure",
+      "evidence": "https://www.nidoco.co.jp/products/",
+      "officialName": "日本ドアコーポレーション株式会社",
+      "note": "保留: ガレージドアだけ。ガレージドアを「その他シャッター」に含めるかで判断が分かれる。製品は木製・スチール製のガレージドア(オーバースライダー)と電動オープナー、ガーデンハウスだけで、シャッターの製品が無い。ガレージドアをその他シャッターに含める方針なら keep に変わる。"
+    },
+    {
+      "name": "ユニテック",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "その他シャッター",
+      "result": "unsure",
+      "product": "サイドパイプカーテン、防火防煙横引きシャッター、サイドロールシャッター、スライドシャッター",
+      "evidence": "https://unitek.jp/product/shutter",
+      "officialName": "株式会社ユニテック",
+      "note": "間仕切りシャッター(横引きシャッター)4 種を載せているが、会社は非鉄金属の商社で他社品(ハンターダグラス社製など)と自社開発品が混在し、このシャッターが自社製品かどうかページに書かれていない。"
+    },
+    {
+      "name": "アルラックス",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "その他シャッター",
+      "result": "kept",
+      "product": "ALULUX(アルミ電動窓シャッター)、GRANDE(車庫シャッター)、VERTICO(横引きシャッター)",
+      "evidence": "http://www.alracs.co.jp/index.html",
+      "officialName": "アルラックス株式会社",
+      "note": "公式が「電動シャッター・アルミシャッターメーカー」と表記。https では接続拒否になり、http でだけ開けた。重量シャッターではなくアルミの窓・車庫シャッター。"
+    },
+    {
+      "name": "日本シャッター製作所",
+      "category": "開口部",
+      "page": "heavy-shutter",
+      "group": "その他シャッター",
+      "result": "kept",
+      "product": "重量電動シャッター、軽量電動シャッター、バランスシャッター、パイプシャッター、横引きシャッター、シートシャッター",
+      "evidence": "https://nihon-shutter.co.jp/service/",
+      "officialName": "株式会社日本シャッター製作所",
+      "note": "電動シャッターを主とした鋼製建具を「群馬県高崎市所在の関連会社工場とで製販一体」で運営と記載。重量・軽量の両方を持つ。"
     }
   ],
   "notChecked": [
     "外壁の alc・ecp・metal-panel・金属サイディング・窯業サイディング・siding と、見直し候補に挙がった行だけを確かめた。ほかの小分類(約 110)は未確認",
     "旭トステム外装(現 LIXIL)の other-finish・exterior-wall-other の行は未確認"
+  ],
+  "removedRows": [
+    {
+      "name": "サカタ製作所",
+      "pages": [
+        "折板"
+      ],
+      "group": "",
+      "products": "https://www.sakata-s.co.jp/products/kenzai/",
+      "catalog": "https://www.sakata-s.co.jp/catalog/",
+      "office": "https://www.sakata-s.co.jp/campany/access/",
+      "contact": "https://www.sakata-s.co.jp/contact_menu/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "屋根",
+      "reason": "製品は折板屋根の屋根タイプ別の「取付可能な金具や各種部材」とソーラーパネル用取付金具だけ。会社概要も「金属製折板屋根構成部品」の製造で、屋根本体は無い(https://www.sakata-s.co.jp/company/summary/)。"
+    },
+    {
+      "name": "サカタ製作所",
+      "pages": [
+        "金属屋根"
+      ],
+      "group": "横葺",
+      "products": "https://www.sakata-s.co.jp/products/kenzai/",
+      "catalog": "https://www.sakata-s.co.jp/catalog/",
+      "office": "https://www.sakata-s.co.jp/campany/access/",
+      "contact": "https://www.sakata-s.co.jp/contact_menu/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "屋根",
+      "reason": "製品は金属屋根用の金具・部品とソーラーパネル取付金具だけで、横葺の屋根本体は無い。製品検索の屋根タイプにも横葺は無い。"
+    },
+    {
+      "name": "住友ベークライト",
+      "pages": [
+        "金属屋根"
+      ],
+      "group": "横葺",
+      "products": "https://www.sumibe.co.jp/product/plate/polycarbonate/policanami-seppan/index.html",
+      "catalog": "",
+      "office": "https://www.sumibe.co.jp/company/offices/",
+      "contact": "https://www.sumibe.co.jp/inquiry/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "屋根",
+      "reason": "屋根関係はポリカーボネートの波板・折板(ポリカナミ)だけで、金属屋根の横葺製品は公式の製品一覧に無い。"
+    },
+    {
+      "name": "富士スレート",
+      "pages": [
+        "スレート"
+      ],
+      "group": "",
+      "products": "https://www.fujislate.com/airroof/",
+      "catalog": "https://www.fujislate.com/download/",
+      "office": "https://www.fujislate.com/company/",
+      "contact": "https://www.fujislate.com/contact/",
+      "sample": "",
+      "cad": "https://www.fujislate.com/download/cad/",
+      "removedFrom": "屋根",
+      "reason": "自社製造は高分子繊維強化セメント系瓦(FRC瓦、NM-5027 プレスセメントかわら)で、公式も「瓦」と説明。会社概要の営業種目にある「各種スレート」は波スレート=大和スレート、化粧スレート=KMEW の他社品の取扱いで、自社ブランドの波形・化粧・天然スレートは無い。瓦(セメント瓦)の側に置く会社。"
+    },
+    {
+      "name": "丸鹿セラミックス",
+      "pages": [
+        "瓦"
+      ],
+      "group": "金属瓦",
+      "products": "https://www.marushika.com/roof/product/",
+      "catalog": "https://www.marushika.com/catalog/",
+      "office": "https://www.marushika.com/about/",
+      "contact": "http://www.marushika.com/contact/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "屋根",
+      "reason": "金属の屋根材はユーロメタルの 2 品で、シェーク調に成型したガルバリウム鋼板に石粒を施したインターロッキング形状の屋根材。成型品だが意匠は木シェーク調・シングル調で、和瓦・洋瓦の形ではない。"
+    },
+    {
+      "name": "千代田鋼鉄工業",
+      "pages": [
+        "瓦"
+      ],
+      "group": "金属瓦",
+      "products": "https://www.chiyoda-steel.co.jp/product/#molded-article",
+      "catalog": "",
+      "office": "https://www.chiyoda-steel.co.jp/company/access.php",
+      "contact": "https://www.chiyoda-steel.co.jp/contact/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "屋根",
+      "reason": "成形加工品は折板・角波・波板・横葺(GOKUルーフ=山高 13mm の段葺調)・縦葺(立平金時)・外壁材だけで、瓦の形に成型した金属瓦は製品一覧に無い。"
+    },
+    {
+      "name": "川上板金工業所",
+      "pages": [
+        "瓦"
+      ],
+      "group": "金属瓦",
+      "products": "https://www.kawakamibankin.co.jp/lineup/lineup.html",
+      "catalog": "https://www.kawakamibankin.co.jp/catarog_select/catalog_03/catalog03.html",
+      "office": "https://www.kawakamibankin.co.jp/infomation/company.html",
+      "contact": "https://www.kawakamibankin.co.jp/contact/mail.html",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "屋根",
+      "reason": "製品は折板(V・R・S シリーズ)、縦葺き(立平・瓦棒・スリムルーフ等)、横葺き(段葺き・一文字葺・アポロルーフ)、スパンドレル、角波で、瓦の形に成型した金属瓦は製品情報に無い(トップ・縦葺き・横葺きの各ページに「金属瓦」「成型瓦」の語なし)。"
+    },
+    {
+      "name": "住友ベークライト",
+      "pages": [
+        "瓦"
+      ],
+      "group": "金属瓦",
+      "products": "https://www.sumibe.co.jp/product/plate/polycarbonate/policanami-seppan/index.html",
+      "catalog": "",
+      "office": "https://www.sumibe.co.jp/company/offices/",
+      "contact": "https://www.sumibe.co.jp/inquiry/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "屋根",
+      "reason": "リンク先は折板形状のポリカーボネート板で金属でも瓦でもない。製品情報・プレート製品の一覧(ポリカエース、ポリカナミ、ヨコナミ、エコナミ、中空板など)は樹脂板だけで、金属瓦の製品は無い。"
+    },
+    {
+      "name": "JFE鋼板",
+      "pages": [
+        "金属パネル"
+      ],
+      "group": "",
+      "products": "https://www.jfe-kouhan.co.jp/products/",
+      "catalog": "",
+      "office": "https://www.jfe-kouhan.co.jp/company/base.html",
+      "contact": "https://cpjb.f.msgs.jp/webapp/form/24052_cpjb_1/index.do",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "外壁",
+      "reason": "公式の商品情報とカタログ一覧は めっき鋼板・カラー鋼板(素材)、住宅屋根、システム鉄骨、折板屋根(Jロック500)だけで、外壁に張る金属パネル・サイディングの成型品は見当たらない。"
+    },
+    {
+      "name": "吉野石膏",
+      "pages": [
+        "plaster"
+      ],
+      "group": "",
+      "products": "https://yoshino-gypsum.com/prdt/result?category=%E5%A1%97%E3%82%8A%E5%A3%81%E6%9D%90/%E3%82%BB%E3%83%AB%E3%83%95%E3%83%AC%E3%81%B9%E3%83%AA%E3%83%B3%E3%82%B0%E5%BA%8A%E6%9D%90",
+      "catalog": "https://yoshino-gypsum.com/support/list_catalog#c5",
+      "office": "https://yoshino-gypsum.com/cprt/office",
+      "contact": "https://yoshino-gypsum.com/support/contact",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "外壁",
+      "reason": "現行 URL の「塗り壁材/セルフレベリング床材」の絞り込みは全 0 件。確認できた塗り壁材タイガーピュアコートは用途が「内壁」で、外壁向けは下地用耐力面材(タイガーEXプログレ等)だけだった。"
+    },
+    {
+      "name": "ヤブ原産業",
+      "pages": [
+        "stone-brick"
+      ],
+      "group": "",
+      "products": "https://yabuhara-ind.co.jp/araidashi_yabuhara/products/bwa/",
+      "catalog": "https://www.yabuhara-ind.co.jp/catalog/",
+      "office": "https://www.yabuhara-ind.co.jp/profile/access/",
+      "contact": "https://yabuhara-ind.co.jp/araidashi_yabuhara/welcome/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "外壁",
+      "reason": "ビーンズウォールA は天然石を骨材にした洗い出し樹脂仕上材(腰壁・基礎・擁壁などの立上りに塗る材料)で、石材・レンガの本体ではない。このサイトの製品一覧も洗い出し・樹脂舗装材だけだった。"
+    },
+    {
+      "name": "日本特殊塗料",
+      "pages": [
+        "アスファルト防水"
+      ],
+      "group": "",
+      "products": "https://www2.nttoryo.co.jp/products/index.php/search?cell003=%E9%98%B2%E6%B0%B4%E6%9D%90&label=1",
+      "catalog": "",
+      "office": "https://www2.nttoryo.co.jp/company.html",
+      "contact": "https://www2.nttoryo.co.jp/contact.html",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "防水",
+      "reason": "防水材の一覧はウレタン・FRP・ポリマーセメント系などで、アスファルト防水材の本体は無い。アスファルトに関わるのは既存露出アスファルト防水の改修用下地調整材だけ。"
+    },
+    {
+      "name": "ニッタ化工品",
+      "pages": [
+        "アスファルト防水"
+      ],
+      "group": "",
+      "products": "https://www.nitta.co.jp/product/",
+      "catalog": "",
+      "office": "https://www.nitta.co.jp/company/office/",
+      "contact": "https://www.nitta.co.jp/inquiry/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "防水",
+      "reason": "建築・土木製品は遮水、弾性舗装材、ゴムシート防水材だけで、アスファルト防水材は無い。現行の URL(nitta.co.jp/product/)は親会社ニッタ株式会社のページで防水材は載っていない。"
+    },
+    {
+      "name": "ニッタ化工品",
+      "pages": [
+        "防水その他"
+      ],
+      "group": "",
+      "products": "https://www.nitta.co.jp/product/",
+      "catalog": "",
+      "office": "https://www.nitta.co.jp/company/office/",
+      "contact": "https://www.nitta.co.jp/inquiry/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "防水",
+      "reason": "建築・土木製品は遮水(処分場向け遮水シート)、弾性舗装材、ゴムシート防水材だけで、4 工法以外の建築用防水材は無い。現行の URL(nitta.co.jp/product/)は親会社ニッタ株式会社のページ。"
+    },
+    {
+      "name": "森田アルミ工業",
+      "pages": [
+        "aluminum-sash"
+      ],
+      "group": "",
+      "products": "https://moritaalumi.co.jp/product/detail.php?id=45",
+      "catalog": "https://moritaalumi.co.jp/catalog/",
+      "office": "https://moritaalumi.co.jp/company/accessmap.php",
+      "contact": "https://moritaalumi.co.jp/contact/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "開口部",
+      "reason": "現行 URL の fitframe は窓まわりに付ける極薄の窓枠(窓台・額縁)で、サッシ本体ではない。製品一覧(https://moritaalumi.co.jp/product/)にも窓サッシ本体は無い。"
+    },
+    {
+      "name": "ハウディー",
+      "pages": [
+        "resin-sash"
+      ],
+      "group": "",
+      "products": "https://www.howdy-inc.com/lineup/window",
+      "catalog": "https://www.howdy-inc.com/catalog#shouhin",
+      "office": "https://www.howdy-inc.com/room",
+      "contact": "https://www.howdy-inc.com/contact",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "開口部",
+      "reason": "輸入資材の調達・在庫販売の会社で、窓はアンダーセン・ペラ・レノホンダ・ベルックスを「取り扱いメーカー」として載せているだけ。自社ブランドのサッシは無い。"
+    },
+    {
+      "name": "ナガイ",
+      "pages": [
+        "resin-sash"
+      ],
+      "group": "",
+      "products": "https://www.nagai.co.jp/main/product_cat/window/",
+      "catalog": "https://www.nagai.co.jp/support/catalog.html",
+      "office": "https://www.nagai.co.jp/company/office.html",
+      "contact": "https://www.nagai.co.jp/first/formail/contact/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "開口部",
+      "reason": "樹脂窓モンタージュは「クレトイシが独自開発」と書かれた他社製品で、ナガイは建築資材販売の立場。自社ブランドの樹脂サッシではない。"
+    },
+    {
+      "name": "昭和フロント",
+      "pages": [
+        "resin-sash"
+      ],
+      "group": "",
+      "products": "https://www.sfn.co.jp/product.html",
+      "catalog": "https://www.sfn.co.jp/web_catalog.html",
+      "office": "https://www.sfn.co.jp/company/office.html",
+      "contact": "https://www.sfn.co.jp/contact.html",
+      "sample": "",
+      "cad": "https://www.sfn.co.jp/data_service.html",
+      "removedFrom": "開口部",
+      "reason": "製品一覧は店舗用アルミフロント・アルミ防火設備だけで、樹脂サッシの記載が無い。"
+    },
+    {
+      "name": "文化シャッター",
+      "pages": [
+        "wood-sash"
+      ],
+      "group": "",
+      "products": "https://bunka-s-pro.jp/product_category/shutter/w-shutter/",
+      "catalog": "https://bunka-s.actibookone.com/category/list?param=eyJjYXRlZ29yeV9udW0iOjQ5NDgyfQ==",
+      "office": "https://www.bunka-s.co.jp/corporate/group/",
+      "contact": "https://faq-bunka-s.dga.jp/",
+      "sample": "",
+      "cad": "https://bunka-s-pro.jp/cad/",
+      "removedFrom": "開口部",
+      "reason": "現行 URL は「窓シャッター」(マドマスターなど)の区分で、木製サッシではない。品名の「木造」は建物の構造のこと。"
+    },
+    {
+      "name": "ハウディー",
+      "pages": [
+        "wood-sash"
+      ],
+      "group": "",
+      "products": "https://www.howdy-inc.com/lineup/window",
+      "catalog": "https://www.howdy-inc.com/catalog#shouhin",
+      "office": "https://www.howdy-inc.com/room",
+      "contact": "https://www.howdy-inc.com/contact",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "開口部",
+      "reason": "北米の木製サッシなど他社メーカー品(アンダーセン、ペラ、レノホンダ)の輸入販売で、自社ブランドの木製サッシは無い。"
+    },
+    {
+      "name": "上野住宅建材",
+      "pages": [
+        "wood-sash"
+      ],
+      "group": "",
+      "products": "https://uenojyuken.co.jp/products/brand/",
+      "catalog": "https://uenojyuken.co.jp/wp/wp-content/uploads/2024/07/Ueno_catalog_24-25_full_xs.pdf",
+      "office": "https://uenojyuken.co.jp/about/access/",
+      "contact": "https://uenojyuken.co.jp/inquiry/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "開口部",
+      "reason": "窓はアンダーセン・クネアズード・ベルックスという他社ブランドの取扱い。自社ブランドと書かれているのは無垢フロアだけ。"
+    },
+    {
+      "name": "石黒製作所",
+      "pages": [
+        "heavy-shutter"
+      ],
+      "group": "その他シャッター",
+      "products": "https://www.pla-part.com/service/%e3%83%97%e3%83%a9%e3%82%b7%e3%83%a3%e3%83%83%e3%82%bf%e3%83%bc%e3%81%a8%e3%81%af/",
+      "catalog": "https://www.pla-part.com/%e3%82%ab%e3%82%bf%e3%83%ad%e3%82%b0",
+      "office": "https://www.pla-part.com/company/%e4%bc%9a%e7%a4%be%e6%a6%82%e8%a6%81/",
+      "contact": "https://www.pla-part.com/%e3%81%8a%e5%95%8f%e3%81%84%e5%90%88%e3%82%8f%e3%81%9b/",
+      "sample": "",
+      "cad": "https://www.pla-part.com/service/%e8%a3%bd%e5%93%81%e4%b8%80%e8%a6%a7/",
+      "removedFrom": "開口部",
+      "reason": "プラシャッターは「軽量・屋内・家具」向けのプラスチック製シャッター(洗面所の収納、什器、キャンピングカーなど)で、会社は家具金物パーツメーカー。建物の開口部に付けるシャッターではない。"
+    }
   ]
 }

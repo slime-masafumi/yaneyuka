@@ -840,7 +840,7 @@
         "ウレタン防水"
       ],
       "group": "",
-      "products": "https://www.ozeki-chemical.co.jp/products/index.php",
+      "products": "https://www.ozeki-chemical.co.jp/products/u-hit/index.php",
       "catalog": "https://www.ozeki-chemical.co.jp/member/pdf_catalog/PARATEX.pdf",
       "office": "https://www.ozeki-chemical.co.jp/company/branch.php",
       "contact": "https://www.ozeki-chemical.co.jp/contact/index.php",
@@ -957,36 +957,10 @@
         "アスファルト防水"
       ],
       "group": "",
-      "products": "https://bousui.tajima.jp/",
+      "products": "https://bousui.tajima.jp/category/asphalt/",
       "catalog": "https://tajima.actibookone.com/category/list?param=eyJjYXRlZ29yeV9udW0iOjUxODEzfQ==",
       "office": "https://tajima.jp/corporate/about/office/",
       "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1u4b081*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "日本特殊塗料",
-      "pages": [
-        "アスファルト防水"
-      ],
-      "group": "",
-      "products": "https://www2.nttoryo.co.jp/products/index.php/search?cell003=%E9%98%B2%E6%B0%B4%E6%9D%90&label=1",
-      "catalog": "",
-      "office": "https://www2.nttoryo.co.jp/company.html",
-      "contact": "https://www2.nttoryo.co.jp/contact.html",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "ニッタ化工品",
-      "pages": [
-        "アスファルト防水"
-      ],
-      "group": "",
-      "products": "https://www.nitta.co.jp/product/",
-      "catalog": "",
-      "office": "https://www.nitta.co.jp/company/office/",
-      "contact": "https://www.nitta.co.jp/inquiry/",
       "sample": "",
       "cad": ""
     },
@@ -996,7 +970,7 @@
         "アスファルト防水"
       ],
       "group": "",
-      "products": "https://jpn.sika.com/ja/construction/roofing-method.html",
+      "products": "https://jpn.sika.com/ja/construction/roofing-method/other.html",
       "catalog": "",
       "office": "https://jpn.sika.com/ja/about-us/sika-japan/locations-in-japan.html",
       "contact": "https://jpn.sika.com/ja/system/contact-us.html",
@@ -1074,7 +1048,7 @@
         "シート防水"
       ],
       "group": "",
-      "products": "https://mbl-waterproofing.com/products/index.html?__hstc=197682672.a28656ae8f5831cdfd703c84c6d203e7.1750819379951.1750819379951.1750819379951.1&__hssc=197682672.3.1750819379951&__hsfp=191911065&_fsi=fdfZ8yy6",
+      "products": "https://mbl-waterproofing.com/products/index.html",
       "catalog": "https://mbl-waterproofing.com/catalog/index.html",
       "office": "",
       "contact": "https://mbl-waterproofing.com/inquiry/index.html",
@@ -1100,7 +1074,7 @@
         "シート防水"
       ],
       "group": "",
-      "products": "https://bousui.tajima.jp/",
+      "products": "https://bousui.tajima.jp/category/sheet/",
       "catalog": "https://tajima.actibookone.com/category/list?param=eyJjYXRlZ29yeV9udW0iOjUxODEzfQ==",
       "office": "https://tajima.jp/corporate/about/office/",
       "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1u4b081*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
@@ -1126,7 +1100,7 @@
         "シート防水"
       ],
       "group": "",
-      "products": "https://www.sunloid-dn.jp/index.html",
+      "products": "https://www.sunloid-dn.jp/products/index.html",
       "catalog": "https://www.sunloid-dn.jp/catalog/",
       "office": "https://www.sunloid-dn.jp/company/office/office.html",
       "contact": "https://www.sunloid-dn.jp/contact/",
@@ -1243,7 +1217,7 @@
         "防水その他"
       ],
       "group": "",
-      "products": "https://jpn.sika.com/ja/construction/roofing-method.html",
+      "products": "https://jpn.sika.com/ja/construction/civil-method/surface-impregnation.html",
       "catalog": "",
       "office": "https://jpn.sika.com/ja/about-us/sika-japan/locations-in-japan.html",
       "contact": "https://jpn.sika.com/ja/system/contact-us.html",
@@ -1256,7 +1230,7 @@
         "防水その他"
       ],
       "group": "",
-      "products": "https://www.nisshinkogyo.co.jp/product/",
+      "products": "https://www.nisshinkogyo.co.jp/catalog/liquid/",
       "catalog": "",
       "office": "https://www.nisshinkogyo.co.jp/company/office/",
       "contact": "https://www.nisshinkogyo.co.jp/contact/product/",
@@ -1269,23 +1243,10 @@
         "防水その他"
       ],
       "group": "",
-      "products": "https://www2.nttoryo.co.jp/products/index.php/search?cell003=%E9%98%B2%E6%B0%B4%E6%9D%90&label=1",
+      "products": "https://www2.nttoryo.co.jp/products/index.php/search?cell003=%E9%98%B2%E6%B0%B4%E6%9D%90&cell004=%E6%B0%B4%E6%80%A7%E5%A1%97%E8%86%9C%E9%98%B2%E6%B0%B4%E6%9D%90&label=1",
       "catalog": "",
       "office": "https://www2.nttoryo.co.jp/company.html",
       "contact": "https://www2.nttoryo.co.jp/contact.html",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "ニッタ化工品",
-      "pages": [
-        "防水その他"
-      ],
-      "group": "",
-      "products": "https://www.nitta.co.jp/product/",
-      "catalog": "",
-      "office": "https://www.nitta.co.jp/company/office/",
-      "contact": "https://www.nitta.co.jp/inquiry/",
       "sample": "",
       "cad": ""
     }
@@ -1791,10 +1752,10 @@
         "家具金物"
       ],
       "group": "",
-      "products": "https://www.hafele.co.jp/ja/products/",
+      "products": "https://www.hafele.co.jp/ja/info/-/92130/",
       "catalog": "",
-      "office": "https://www.hafele.co.jp/ja/company/",
-      "contact": "https://www.hafele.co.jp/ja/contact/",
+      "office": "https://www.hafele.co.jp/ja/info/-/-/382/",
+      "contact": "https://www.hafele.co.jp/ja/info/-/-/410/",
       "sample": "",
       "cad": ""
     },
@@ -4239,6 +4200,45 @@
       "contact": "https://asuzac-space.jp/contact/form.htm",
       "sample": "",
       "cad": ""
+    },
+    {
+      "name": "美濃クラフト",
+      "pages": [
+        "表札"
+      ],
+      "group": "",
+      "products": "https://www.minocraft.co.jp/search/prod_h/",
+      "catalog": "https://www.minocraft.co.jp/catalog/",
+      "office": "",
+      "contact": "https://www.minocraft.co.jp/support/",
+      "sample": "",
+      "cad": ""
+    },
+    {
+      "name": "オンリーワンクラブ",
+      "pages": [
+        "表札"
+      ],
+      "group": "",
+      "products": "https://www.onlyoneclub.jp/products/nameplate/",
+      "catalog": "https://www.onlyoneclub.jp/catalog/",
+      "office": "",
+      "contact": "https://www.onlyoneclub.jp/contact/",
+      "sample": "",
+      "cad": ""
+    },
+    {
+      "name": "LIXIL",
+      "pages": [
+        "表札"
+      ],
+      "group": "",
+      "products": "https://www.lixil.co.jp/lineup/gate_fence/sign/",
+      "catalog": "https://www.lixil.co.jp/catalog/",
+      "office": "https://www.lixil.co.jp/showroom/",
+      "contact": "https://www.lixil.co.jp/support/",
+      "sample": "",
+      "cad": ""
     }
   ],
   "屋根": [
@@ -4274,7 +4274,7 @@
         "折板"
       ],
       "group": "",
-      "products": "https://www.niscs.nipponsteel.com/products/",
+      "products": "https://www.niscs.nipponsteel.com/products/yane/seppan/",
       "catalog": "https://www.niscs.nipponsteel.com/data/catalog.html",
       "office": "https://www.niscs.nipponsteel.com/company/access.html",
       "contact": "https://www.niscs.nipponsteel.com/contact/",
@@ -4300,7 +4300,7 @@
         "折板"
       ],
       "group": "",
-      "products": "https://www.tsukiboshi-shoji.co.jp/building_material/roof/",
+      "products": "https://www.tsukiboshi-shoji.co.jp/building_material/roof/#roof01",
       "catalog": "https://www.tsukiboshi-shoji.co.jp/document/",
       "office": "https://www.tsukiboshi-shoji.co.jp/company/office/",
       "contact": "https://www.tsukiboshi-shoji.co.jp/contact/",
@@ -4326,7 +4326,7 @@
         "折板"
       ],
       "group": "",
-      "products": "https://www.jfe-nikkenban.com/product/index.html",
+      "products": "https://www.jfe-nikkenban.com/product/index.html#product01",
       "catalog": "https://www.jfe-nikkenban.com/product/download.html",
       "office": "https://www.jfe-nikkenban.com/company/office-locations.html",
       "contact": "",
@@ -4365,7 +4365,7 @@
         "折板"
       ],
       "group": "",
-      "products": "http://www.nsos.co.jp/info/#cad-haze",
+      "products": "https://www.nsos.co.jp/products/#products-roof",
       "catalog": "http://www.nsos.co.jp/catalogue/#cat-all",
       "office": "http://www.nsos.co.jp/about/",
       "contact": "http://www.nsos.co.jp/contact/",
@@ -4382,19 +4382,6 @@
       "catalog": "",
       "office": "https://orimeta.co.jp/company",
       "contact": "https://orimeta.co.jp/contact",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "サカタ製作所",
-      "pages": [
-        "折板"
-      ],
-      "group": "",
-      "products": "https://www.sakata-s.co.jp/products/kenzai/",
-      "catalog": "https://www.sakata-s.co.jp/catalog/",
-      "office": "https://www.sakata-s.co.jp/campany/access/",
-      "contact": "https://www.sakata-s.co.jp/contact_menu/",
       "sample": "",
       "cad": ""
     },
@@ -4508,7 +4495,7 @@
         "金属屋根"
       ],
       "group": "横葺",
-      "products": "https://www.sekino.co.jp/product/",
+      "products": "https://www.sekino.co.jp/product/roof/yokobuki/",
       "catalog": "https://www.sekino.co.jp/support/inquiry-catalog/",
       "office": "https://www.sekino.co.jp/company/network/",
       "contact": "https://www.sekino.co.jp/support/",
@@ -4521,7 +4508,7 @@
         "金属屋根"
       ],
       "group": "横葺",
-      "products": "https://www.jfe-nikkenban.com/product/index.html",
+      "products": "https://www.jfe-nikkenban.com/product/index.html#product02",
       "catalog": "https://www.jfe-nikkenban.com/product/download.html",
       "office": "https://www.jfe-nikkenban.com/company/office-locations.html",
       "contact": "",
@@ -4534,7 +4521,7 @@
         "金属屋根"
       ],
       "group": "横葺",
-      "products": "https://www.tsukiboshi-shoji.co.jp/building_material/roof/",
+      "products": "https://www.tsukiboshi-shoji.co.jp/building_material/roof/#roof06",
       "catalog": "https://www.tsukiboshi-shoji.co.jp/document/",
       "office": "https://www.tsukiboshi-shoji.co.jp/company/office/",
       "contact": "https://www.tsukiboshi-shoji.co.jp/contact/",
@@ -4547,7 +4534,7 @@
         "金属屋根"
       ],
       "group": "横葺",
-      "products": "https://www.kmew.co.jp/shouhin/roof/colorbest/",
+      "products": "https://www.kmew.co.jp/shouhin/roof/k-metal/",
       "catalog": "https://www.kmew.co.jp/catalog/",
       "office": "https://www.kmew.co.jp/company/location.html",
       "contact": "https://www.kmew.co.jp/inquiry/",
@@ -4560,7 +4547,7 @@
         "金属屋根"
       ],
       "group": "横葺",
-      "products": "http://www.nsos.co.jp/info/#cad-yoko",
+      "products": "https://www.nsos.co.jp/products/#products-horizontal",
       "catalog": "http://www.nsos.co.jp/catalogue/#cat-all",
       "office": "http://www.nsos.co.jp/about/",
       "contact": "http://www.nsos.co.jp/contact/",
@@ -4573,7 +4560,7 @@
         "金属屋根"
       ],
       "group": "横葺",
-      "products": "https://www.caname-roof.jp/products/",
+      "products": "https://www.caname-roof.jp/products/#horizontal",
       "catalog": "https://www.caname-roof.jp/contact/pdf/pmf_products.pdf?v=4162eb7c1b8414cc1afd3dffeb742441",
       "office": "https://www.caname.net/company/outline.html",
       "contact": "https://www.caname.net/contact/",
@@ -4594,25 +4581,12 @@
       "cad": ""
     },
     {
-      "name": "サカタ製作所",
-      "pages": [
-        "金属屋根"
-      ],
-      "group": "横葺",
-      "products": "https://www.sakata-s.co.jp/products/kenzai/",
-      "catalog": "https://www.sakata-s.co.jp/catalog/",
-      "office": "https://www.sakata-s.co.jp/campany/access/",
-      "contact": "https://www.sakata-s.co.jp/contact_menu/",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "佐渡島",
       "pages": [
         "金属屋根"
       ],
       "group": "横葺",
-      "products": "https://sadoshima.com/products/?e-filter-e0d4cad-products_cat=sadoshima-original",
+      "products": "https://sadoshima.com/products/hayateroof/",
       "catalog": "",
       "office": "",
       "contact": "https://sadoshima.com/contact/",
@@ -4625,7 +4599,7 @@
         "金属屋根"
       ],
       "group": "横葺",
-      "products": "https://www.douichi.co.jp/products/#anchor01",
+      "products": "https://www.douichi.co.jp/products/#anchor03",
       "catalog": "https://www.douichi.co.jp/catalog/",
       "office": "https://www.douichi.co.jp/company/overview/",
       "contact": "https://www.douichi.co.jp/contact/",
@@ -4633,38 +4607,12 @@
       "cad": ""
     },
     {
-      "name": "住友ベークライト",
-      "pages": [
-        "金属屋根"
-      ],
-      "group": "横葺",
-      "products": "https://www.sumibe.co.jp/product/plate/polycarbonate/policanami-seppan/index.html",
-      "catalog": "",
-      "office": "https://www.sumibe.co.jp/company/offices/",
-      "contact": "https://www.sumibe.co.jp/inquiry/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "富士スレート",
-      "pages": [
-        "スレート"
-      ],
-      "group": "",
-      "products": "https://www.fujislate.com/airroof/",
-      "catalog": "https://www.fujislate.com/download/",
-      "office": "https://www.fujislate.com/company/",
-      "contact": "https://www.fujislate.com/contact/",
-      "sample": "",
-      "cad": "https://www.fujislate.com/download/cad/"
-    },
-    {
       "name": "大和スレート",
       "pages": [
         "スレート"
       ],
       "group": "",
-      "products": "https://www.yamatoslate.co.jp/products/p_namiita/",
+      "products": "https://yamatocc.co.jp/products/p_namiita/",
       "catalog": "https://www.yamatoslate.co.jp/book/namigataslate/",
       "office": "https://www.yamatoslate.co.jp/service-support/",
       "contact": "https://www.yamatoslate.co.jp/contact/",
@@ -4729,7 +4677,7 @@
         "瓦"
       ],
       "group": "瓦",
-      "products": "https://www.kmew.co.jp/biz/shouhin/roof/",
+      "products": "https://www.kmew.co.jp/shouhin/roof/rooga/",
       "catalog": "https://www.kmew.co.jp/catalog/",
       "office": "https://www.kmew.co.jp/company/location.html",
       "contact": "https://www.kmew.co.jp/inquiry/",
@@ -4820,7 +4768,7 @@
         "瓦"
       ],
       "group": "金属瓦",
-      "products": "https://www.sekino.co.jp/product/",
+      "products": "https://www.sekino.co.jp/product/roof/metal-tile/",
       "catalog": "https://www.sekino.co.jp/support/inquiry-catalog/",
       "office": "https://www.sekino.co.jp/company/network/",
       "contact": "https://www.sekino.co.jp/support/",
@@ -4833,23 +4781,10 @@
         "瓦"
       ],
       "group": "金属瓦",
-      "products": "https://www.caname-roof.jp/products/",
+      "products": "https://www.caname-roof.jp/products/#metal",
       "catalog": "https://www.caname-roof.jp/contact/pdf/pmf_products.pdf?v=4162eb7c1b8414cc1afd3dffeb742441",
       "office": "https://www.caname.net/company/outline.html",
       "contact": "https://www.caname.net/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "丸鹿セラミックス",
-      "pages": [
-        "瓦"
-      ],
-      "group": "金属瓦",
-      "products": "https://www.marushika.com/roof/product/",
-      "catalog": "https://www.marushika.com/catalog/",
-      "office": "https://www.marushika.com/about/",
-      "contact": "http://www.marushika.com/contact/",
       "sample": "",
       "cad": ""
     },
@@ -4885,23 +4820,10 @@
         "瓦"
       ],
       "group": "金属瓦",
-      "products": "https://www.metalkenzai.co.jp/index.html",
+      "products": "https://www.metalkenzai.co.jp/prod_list/yanezai-s/metal_roof/index.html",
       "catalog": "https://www.metalkenzai.co.jp/catalog/index.html",
       "office": "https://www.metalkenzai.co.jp/k_gaiyo/index.html#office",
       "contact": "https://www.metalkenzai.co.jp/request/index.html",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "千代田鋼鉄工業",
-      "pages": [
-        "瓦"
-      ],
-      "group": "金属瓦",
-      "products": "https://www.chiyoda-steel.co.jp/product/#molded-article",
-      "catalog": "",
-      "office": "https://www.chiyoda-steel.co.jp/company/access.php",
-      "contact": "https://www.chiyoda-steel.co.jp/contact/",
       "sample": "",
       "cad": ""
     },
@@ -4932,38 +4854,12 @@
       "cad": ""
     },
     {
-      "name": "川上板金工業所",
-      "pages": [
-        "瓦"
-      ],
-      "group": "金属瓦",
-      "products": "https://www.kawakamibankin.co.jp/lineup/lineup.html",
-      "catalog": "https://www.kawakamibankin.co.jp/catarog_select/catalog_03/catalog03.html",
-      "office": "https://www.kawakamibankin.co.jp/infomation/company.html",
-      "contact": "https://www.kawakamibankin.co.jp/contact/mail.html",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "住友ベークライト",
-      "pages": [
-        "瓦"
-      ],
-      "group": "金属瓦",
-      "products": "https://www.sumibe.co.jp/product/plate/polycarbonate/policanami-seppan/index.html",
-      "catalog": "",
-      "office": "https://www.sumibe.co.jp/company/offices/",
-      "contact": "https://www.sumibe.co.jp/inquiry/",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "田島ルーフィング",
       "pages": [
         "屋根その他"
       ],
       "group": "アスファルトシングル",
-      "products": "https://tajima.jp/koubai_yane/",
+      "products": "https://bousui.tajima.jp/category/pitched_roof/shingle/",
       "catalog": "",
       "office": "https://tajima.jp/corporate/about/office/",
       "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*tpwa7t*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
@@ -5028,7 +4924,7 @@
         "屋根その他"
       ],
       "group": "ガルバリウム鋼板",
-      "products": "https://www.jfe-kouhan.co.jp/products/option.html",
+      "products": "https://www.jfe-kouhan.co.jp/products/metal_roof/",
       "catalog": "",
       "office": "https://www.jfe-kouhan.co.jp/company/base.html",
       "contact": "https://cpjb.f.msgs.jp/webapp/form/24052_cpjb_1/index.do",
@@ -5054,7 +4950,7 @@
         "屋根その他"
       ],
       "group": "ガルバリウム鋼板",
-      "products": "https://www.metalkenzai.co.jp/index.html",
+      "products": "https://www.metalkenzai.co.jp/prod_list/yanezai-h/refarna/index.html",
       "catalog": "https://www.metalkenzai.co.jp/catalog/index.html",
       "office": "https://www.metalkenzai.co.jp/k_gaiyo/index.html#office",
       "contact": "https://www.metalkenzai.co.jp/request/index.html",
@@ -5316,7 +5212,7 @@
         "decorative"
       ],
       "group": "",
-      "products": "https://www.lixil.co.jp/lineup/solar_roof_outerwall/outerwall/",
+      "products": "https://www.lixil.co.jp/lineup/exterior/series/appearance/",
       "catalog": "https://www.biz-lixil.com/JSCATALOGVOL1/iportal/CatalogSearch.do?method=catalogSearchByDefaultSettingCategories&volumeID=JSCATALOGVOL1",
       "office": "https://www.lixil.co.jp/showroom/",
       "contact": "https://www.lixil.co.jp/inquiry/products/",
@@ -5329,7 +5225,7 @@
         "decorative"
       ],
       "group": "",
-      "products": "https://www.ykkap.co.jp/consumer/search/products/exterior",
+      "products": "https://www.ykkap.co.jp/consumer/search/products/exterior/wall",
       "catalog": "https://webcatalog.ykkap.co.jp/",
       "office": "https://www.ykkap.co.jp/business/showroom/",
       "contact": "https://www.ykkap.co.jp/business/support/",
@@ -5342,7 +5238,7 @@
         "decorative"
       ],
       "group": "",
-      "products": "https://alumi.st-grp.co.jp/products/business/exterior/accessories/",
+      "products": "https://buildingsash.net/products/decor/louver/",
       "catalog": "https://alumi.st-grp.co.jp/catalog/",
       "office": "https://www.st-grp.co.jp/company/network.html",
       "contact": "https://alumi.st-grp.co.jp/inquiry/",
@@ -5381,7 +5277,7 @@
         "paint"
       ],
       "group": "",
-      "products": "https://www.nipponpaint.co.jp/products/",
+      "products": "https://www.nipponpaint.co.jp/products/building/",
       "catalog": "",
       "office": "https://www.nipponpaint.co.jp/about/network/",
       "contact": "https://www.nipponpaint.co.jp/contact/",
@@ -5446,23 +5342,10 @@
         "金属パネル"
       ],
       "group": "",
-      "products": "https://www.niscs.nipponsteel.com/products/",
+      "products": "https://www.niscs.nipponsteel.com/products/siding/",
       "catalog": "https://www.niscs.nipponsteel.com/data/catalog.html",
       "office": "https://www.niscs.nipponsteel.com/company/access.html",
       "contact": "https://www.niscs.nipponsteel.com/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "JFE鋼板",
-      "pages": [
-        "金属パネル"
-      ],
-      "group": "",
-      "products": "https://www.jfe-kouhan.co.jp/products/",
-      "catalog": "",
-      "office": "https://www.jfe-kouhan.co.jp/company/base.html",
-      "contact": "https://cpjb.f.msgs.jp/webapp/form/24052_cpjb_1/index.do",
       "sample": "",
       "cad": ""
     },
@@ -5485,7 +5368,7 @@
         "exterior-wall-other"
       ],
       "group": "",
-      "products": "https://www.ykkap.co.jp/business/exterior/",
+      "products": "https://www.ykkap.co.jp/business/products/exterior/alukaveil",
       "catalog": "https://webcatalog.ykkap.co.jp/",
       "office": "https://www.ykkap.co.jp/business/showroom/",
       "contact": "https://www.ykkap.co.jp/business/support/",
@@ -5506,25 +5389,12 @@
       "cad": ""
     },
     {
-      "name": "吉野石膏",
-      "pages": [
-        "plaster"
-      ],
-      "group": "",
-      "products": "https://yoshino-gypsum.com/prdt/result?category=%E5%A1%97%E3%82%8A%E5%A3%81%E6%9D%90/%E3%82%BB%E3%83%AB%E3%83%95%E3%83%AC%E3%81%B9%E3%83%AA%E3%83%B3%E3%82%B0%E5%BA%8A%E6%9D%90",
-      "catalog": "https://yoshino-gypsum.com/support/list_catalog#c5",
-      "office": "https://yoshino-gypsum.com/cprt/office",
-      "contact": "https://yoshino-gypsum.com/support/contact",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "四国化成建材",
       "pages": [
         "plaster"
       ],
       "group": "",
-      "products": "https://kenzai-search.jp/makers/shikoku/products/categories/193",
+      "products": "https://kenzai.shikoku.co.jp/products/wall_outer/",
       "catalog": "https://download.shikoku.co.jp/iportal/CatalogSearch.do?method=catalogSearchByDefaultSettingCategories&volumeID=CATALOG",
       "office": "https://www.shikoku.co.jp/company/group/shikoku-kenzai/",
       "contact": "https://kenzai.shikoku.co.jp/support/",
@@ -5576,7 +5446,7 @@
         "tile"
       ],
       "group": "",
-      "products": "https://www.biz-lixil.com/product/tile/c1005/",
+      "products": "https://www.lixil.co.jp/lineup/tile/exterior_wall/",
       "catalog": "https://www.biz-lixil.com/catalog/",
       "office": "https://www.lixil.co.jp/showroom/",
       "contact": "https://www.lixil.co.jp/support/",
@@ -5727,15 +5597,236 @@
       "cad": ""
     },
     {
-      "name": "ヤブ原産業",
+      "name": "ニチハ",
       "pages": [
-        "stone-brick"
+        "窯業サイディング"
       ],
       "group": "",
-      "products": "https://yabuhara-ind.co.jp/araidashi_yabuhara/products/bwa/",
-      "catalog": "https://www.yabuhara-ind.co.jp/catalog/",
-      "office": "https://www.yabuhara-ind.co.jp/profile/access/",
-      "contact": "https://yabuhara-ind.co.jp/araidashi_yabuhara/welcome/",
+      "products": "https://www.nichiha.co.jp/products/wall/yogyo/",
+      "catalog": "https://www.nichiha.co.jp/catalogs/",
+      "office": "https://www.nichiha.co.jp/company/network_2/",
+      "contact": "https://www.nichiha.co.jp/about/support/",
+      "sample": "",
+      "cad": "https://www.nichiha.co.jp/download/cad/"
+    },
+    {
+      "name": "ケイミュー",
+      "pages": [
+        "窯業サイディング"
+      ],
+      "group": "",
+      "products": "https://www.kmew.co.jp/shouhin/siding/",
+      "catalog": "https://www.kmew.co.jp/catalog/",
+      "office": "https://www.kmew.co.jp/company/location.html",
+      "contact": "https://www.kmew.co.jp/inquiry/",
+      "sample": "https://www.kmew.co.jp/inquiry/inquiry.php?tabid=select-tab1-2",
+      "cad": ""
+    },
+    {
+      "name": "神島化学工業",
+      "pages": [
+        "窯業サイディング"
+      ],
+      "group": "",
+      "products": "https://www.konoshima.co.jp/bm/exterior/siding.html",
+      "catalog": "https://www.konoshima.co.jp/web_catalog/index.html",
+      "office": "https://www.konoshima.co.jp/corporate/base.html",
+      "contact": "https://www.konoshima.co.jp/contact/index.html",
+      "sample": "https://www.konoshima.co.jp/contact/catalog-bm.html",
+      "cad": ""
+    },
+    {
+      "name": "東レ建材",
+      "pages": [
+        "窯業サイディング"
+      ],
+      "group": "",
+      "products": "https://www.lapsiding.toray/products/",
+      "catalog": "https://www.tbm.toray/service/catalog/",
+      "office": "https://www.tbm.toray/aboutus/location.html",
+      "contact": "https://www.lapsiding.toray/contact/index.html",
+      "sample": "",
+      "cad": ""
+    },
+    {
+      "name": "ニチハ",
+      "pages": [
+        "siding"
+      ],
+      "group": "窯業系サイディング",
+      "products": "https://www.nichiha.co.jp/products/wall/yogyo/",
+      "catalog": "https://www.nichiha.co.jp/catalogs/",
+      "office": "https://www.nichiha.co.jp/company/network_2/",
+      "contact": "https://www.nichiha.co.jp/about/support/",
+      "sample": "",
+      "cad": "https://www.nichiha.co.jp/download/cad/"
+    },
+    {
+      "name": "ケイミュー",
+      "pages": [
+        "siding"
+      ],
+      "group": "窯業系サイディング",
+      "products": "https://www.kmew.co.jp/shouhin/siding/",
+      "catalog": "https://www.kmew.co.jp/catalog/",
+      "office": "https://www.kmew.co.jp/company/location.html",
+      "contact": "https://www.kmew.co.jp/inquiry/",
+      "sample": "https://www.kmew.co.jp/inquiry/inquiry.php?tabid=select-tab1-2",
+      "cad": ""
+    },
+    {
+      "name": "神島化学工業",
+      "pages": [
+        "siding"
+      ],
+      "group": "窯業系サイディング",
+      "products": "https://www.konoshima.co.jp/bm/exterior/siding.html",
+      "catalog": "https://www.konoshima.co.jp/web_catalog/index.html",
+      "office": "https://www.konoshima.co.jp/corporate/base.html",
+      "contact": "https://www.konoshima.co.jp/contact/index.html",
+      "sample": "https://www.konoshima.co.jp/contact/catalog-bm.html",
+      "cad": ""
+    },
+    {
+      "name": "東レ建材",
+      "pages": [
+        "siding"
+      ],
+      "group": "窯業系サイディング",
+      "products": "https://www.lapsiding.toray/products/",
+      "catalog": "https://www.tbm.toray/service/catalog/",
+      "office": "https://www.tbm.toray/aboutus/location.html",
+      "contact": "https://www.lapsiding.toray/contact/index.html",
+      "sample": "",
+      "cad": ""
+    },
+    {
+      "name": "中本造林",
+      "pages": [
+        "wood-board"
+      ],
+      "group": "",
+      "products": "https://www.nakamotozourin.co.jp/products/?anchor-id=pdt-exterior",
+      "catalog": "https://www.nakamotozourin.co.jp/download/",
+      "office": "",
+      "contact": "https://www.nakamotozourin.co.jp/contact/",
+      "sample": "",
+      "cad": ""
+    },
+    {
+      "name": "共栄木材",
+      "pages": [
+        "wood-board"
+      ],
+      "group": "",
+      "products": "https://www.kyoei-lumber.co.jp/product/type/11",
+      "catalog": "",
+      "office": "",
+      "contact": "https://www.kyoei-lumber.co.jp/contact",
+      "sample": "",
+      "cad": ""
+    },
+    {
+      "name": "チャネルオリジナル",
+      "pages": [
+        "wood-board"
+      ],
+      "group": "",
+      "products": "https://www.channel-o.co.jp/category/gaisou",
+      "catalog": "https://www.channel-o.co.jp/category/web-catalog",
+      "office": "https://www.channel-o.co.jp/company/office",
+      "contact": "https://www.channel-o.co.jp/inquiry-o2",
+      "sample": "https://www.channel-o.co.jp/inquiry-o1",
+      "cad": ""
+    },
+    {
+      "name": "越井木材工業",
+      "pages": [
+        "wood-board"
+      ],
+      "group": "",
+      "products": "https://www.koshii.co.jp/products/thermowood-archi/index.html",
+      "catalog": "https://www.koshii.co.jp/products/download/index.html",
+      "office": "https://www.koshii.co.jp/company/access/index.html",
+      "contact": "https://www.koshii.co.jp/contact/index.html",
+      "sample": "",
+      "cad": ""
+    },
+    {
+      "name": "アイジー工業",
+      "pages": [
+        "金属サイディング"
+      ],
+      "group": "",
+      "products": "https://www.igkogyo.co.jp/syohin/siding/lineup/",
+      "catalog": "https://www.igkogyo.co.jp/catalog/",
+      "office": "https://www.igkogyo.co.jp/company/kyoten.html",
+      "contact": "https://www.igkogyo.co.jp/inquiry/",
+      "sample": "https://www.igkogyo.co.jp/igkogyo-cgi/form/EN01",
+      "cad": "https://www.igkogyo.co.jp/download/cad/"
+    },
+    {
+      "name": "LIXIL",
+      "pages": [
+        "金属サイディング"
+      ],
+      "group": "",
+      "products": "https://at.lixil.co.jp/dan/",
+      "catalog": "https://www.lixil.co.jp/catalog/",
+      "office": "https://www.lixil.co.jp/showroom/",
+      "contact": "https://at.lixil.co.jp/contact/",
+      "sample": "https://at.lixil.co.jp/sample/",
+      "cad": "https://at.lixil.co.jp/scripts/cad/"
+    },
+    {
+      "name": "ケイミュー",
+      "pages": [
+        "金属サイディング"
+      ],
+      "group": "",
+      "products": "https://www.kmew.co.jp/shouhin/siding/haruichi/",
+      "catalog": "https://www.kmew.co.jp/catalog/",
+      "office": "https://www.kmew.co.jp/company/location.html",
+      "contact": "https://www.kmew.co.jp/inquiry/",
+      "sample": "https://www.kmew.co.jp/inquiry/inquiry.php?tabid=select-tab1-2",
+      "cad": ""
+    },
+    {
+      "name": "ニチハ",
+      "pages": [
+        "金属サイディング"
+      ],
+      "group": "",
+      "products": "https://www.nichiha.co.jp/products/center-siding-roof/",
+      "catalog": "https://www.nichiha.co.jp/catalogs/",
+      "office": "https://www.nichiha.co.jp/company/network_2/",
+      "contact": "https://www.nichiha.co.jp/about/support/",
+      "sample": "",
+      "cad": "https://www.nichiha.co.jp/download/cad/"
+    },
+    {
+      "name": "東邦シートフレーム",
+      "pages": [
+        "金属サイディング"
+      ],
+      "group": "",
+      "products": "https://www.toho-sf.co.jp/category/3",
+      "catalog": "https://www.toho-sf.co.jp/catalog",
+      "office": "https://www.toho-sf.co.jp/location",
+      "contact": "https://www.toho-sf.co.jp/contact-total",
+      "sample": "",
+      "cad": ""
+    },
+    {
+      "name": "YKK AP",
+      "pages": [
+        "金属サイディング"
+      ],
+      "group": "",
+      "products": "https://www.ykkap.co.jp/consumer/products/exterior/alukaveil",
+      "catalog": "https://webcatalog.ykkap.co.jp/",
+      "office": "https://www.ykkap.co.jp/consumer/showroom/",
+      "contact": "https://www.ykkap.co.jp/ask/contact/c_index.php",
       "sample": "",
       "cad": ""
     }
@@ -5747,7 +5838,7 @@
         "aluminum-sash"
       ],
       "group": "",
-      "products": "https://www.lixil.co.jp/lineup/window/",
+      "products": "https://www.lixil.co.jp/lineup/window/series/",
       "catalog": "https://ctlgsearch.lixil.co.jp/public/index.php?target=builder&category=CTGMC_4168793",
       "office": "https://www.lixil.co.jp/showroom/",
       "contact": "https://www.lixil.co.jp/support/",
@@ -5760,7 +5851,7 @@
         "aluminum-sash"
       ],
       "group": "",
-      "products": "https://www.ykkap.co.jp/consumer/search/products/window",
+      "products": "https://www.ykkap.co.jp/consumer/search/products/window/pvc-alumi",
       "catalog": "https://webcatalog.ykkap.co.jp/",
       "office": "https://www.ykkap.co.jp/business/showroom/",
       "contact": "https://www.ykkap.co.jp/business/support/",
@@ -5773,7 +5864,7 @@
         "aluminum-sash"
       ],
       "group": "",
-      "products": "https://alumi.st-grp.co.jp/products/window/index.html",
+      "products": "https://alumi.st-grp.co.jp/products/window/madio/index.html",
       "catalog": "https://alumi.st-grp.co.jp/catalog/",
       "office": "https://alumi.st-grp.co.jp/shr/",
       "contact": "https://alumi.st-grp.co.jp/inquiry/",
@@ -5816,19 +5907,6 @@
       "catalog": "",
       "office": "https://www.howa.co.jp/corporate/about.html#office",
       "contact": "https://www.howa.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "森田アルミ工業",
-      "pages": [
-        "aluminum-sash"
-      ],
-      "group": "",
-      "products": "https://moritaalumi.co.jp/product/detail.php?id=45",
-      "catalog": "https://moritaalumi.co.jp/catalog/",
-      "office": "https://moritaalumi.co.jp/company/accessmap.php",
-      "contact": "https://moritaalumi.co.jp/contact/",
       "sample": "",
       "cad": ""
     },
@@ -5890,51 +5968,12 @@
         "resin-sash"
       ],
       "group": "",
-      "products": "https://www.fukuvi.co.jp/product/5/01?place=house",
+      "products": "https://www.fukuvi.co.jp/product/5/01/47",
       "catalog": "https://www.fukuvi.co.jp/data/cat/454",
       "office": "https://www.fukuvi.co.jp/company/office",
       "contact": "https://www.fukuvi.co.jp/contact",
       "sample": "",
       "cad": "https://www.fukuvi.co.jp/contact/cad"
-    },
-    {
-      "name": "ハウディー",
-      "pages": [
-        "resin-sash"
-      ],
-      "group": "",
-      "products": "https://www.howdy-inc.com/lineup/window",
-      "catalog": "https://www.howdy-inc.com/catalog#shouhin",
-      "office": "https://www.howdy-inc.com/room",
-      "contact": "https://www.howdy-inc.com/contact",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "ナガイ",
-      "pages": [
-        "resin-sash"
-      ],
-      "group": "",
-      "products": "https://www.nagai.co.jp/main/product_cat/window/",
-      "catalog": "https://www.nagai.co.jp/support/catalog.html",
-      "office": "https://www.nagai.co.jp/company/office.html",
-      "contact": "https://www.nagai.co.jp/first/formail/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "昭和フロント",
-      "pages": [
-        "resin-sash"
-      ],
-      "group": "",
-      "products": "https://www.sfn.co.jp/product.html",
-      "catalog": "https://www.sfn.co.jp/web_catalog.html",
-      "office": "https://www.sfn.co.jp/company/office.html",
-      "contact": "https://www.sfn.co.jp/contact.html",
-      "sample": "",
-      "cad": "https://www.sfn.co.jp/data_service.html"
     },
     {
       "name": "セイキ販売",
@@ -5972,45 +6011,6 @@
       "catalog": "",
       "office": "https://www.ric-nord.co.jp/about/index.html",
       "contact": "https://www.ric-nord.co.jp/contact/index.html",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "文化シャッター",
-      "pages": [
-        "wood-sash"
-      ],
-      "group": "",
-      "products": "https://bunka-s-pro.jp/product_category/shutter/w-shutter/",
-      "catalog": "https://bunka-s.actibookone.com/category/list?param=eyJjYXRlZ29yeV9udW0iOjQ5NDgyfQ==",
-      "office": "https://www.bunka-s.co.jp/corporate/group/",
-      "contact": "https://faq-bunka-s.dga.jp/",
-      "sample": "",
-      "cad": "https://bunka-s-pro.jp/cad/"
-    },
-    {
-      "name": "ハウディー",
-      "pages": [
-        "wood-sash"
-      ],
-      "group": "",
-      "products": "https://www.howdy-inc.com/lineup/window",
-      "catalog": "https://www.howdy-inc.com/catalog#shouhin",
-      "office": "https://www.howdy-inc.com/room",
-      "contact": "https://www.howdy-inc.com/contact",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "上野住宅建材",
-      "pages": [
-        "wood-sash"
-      ],
-      "group": "",
-      "products": "https://uenojyuken.co.jp/products/brand/",
-      "catalog": "https://uenojyuken.co.jp/wp/wp-content/uploads/2024/07/Ueno_catalog_24-25_full_xs.pdf",
-      "office": "https://uenojyuken.co.jp/about/access/",
-      "contact": "https://uenojyuken.co.jp/inquiry/",
       "sample": "",
       "cad": ""
     },
@@ -6325,19 +6325,6 @@
       "contact": "https://www.yokobiki-sr.co.jp/contact.html",
       "sample": "",
       "cad": ""
-    },
-    {
-      "name": "石黒製作所",
-      "pages": [
-        "heavy-shutter"
-      ],
-      "group": "その他シャッター",
-      "products": "https://www.pla-part.com/service/%e3%83%97%e3%83%a9%e3%82%b7%e3%83%a3%e3%83%83%e3%82%bf%e3%83%bc%e3%81%a8%e3%81%af/",
-      "catalog": "https://www.pla-part.com/%e3%82%ab%e3%82%bf%e3%83%ad%e3%82%b0",
-      "office": "https://www.pla-part.com/company/%e4%bc%9a%e7%a4%be%e6%a6%82%e8%a6%81/",
-      "contact": "https://www.pla-part.com/%e3%81%8a%e5%95%8f%e3%81%84%e5%90%88%e3%82%8f%e3%81%9b/",
-      "sample": "",
-      "cad": "https://www.pla-part.com/service/%e8%a3%bd%e5%93%81%e4%b8%80%e8%a6%a7/"
     },
     {
       "name": "日本ドアコーポレーション",
@@ -8942,7 +8929,7 @@
       "group": "",
       "products": "https://www.3mcompany.jp/3M/ja_JP/architectural-design-jp/",
       "catalog": "https://3m.icata.net/iportal/CatalogViewInterfaceStartUpAction.do?method=startUp&mode=PAGE&volumeID=TMJ00001&catalogId=2519580000&pageGroupId=1&designID=JAJP&catalogCategoryId=&designConfirmFlg=&pagePosition=R",
-      "office": "https://www.3mcompany.jp/3M/ja_JP/company-jp/about-3m/resources/",
+      "office": "https://www.3mcompany.jp/3M/ja_JP/company-jp/about-3m/location/",
       "contact": "https://www.3mcompany.jp/3M/ja_JP/architectural-design-jp/support/contact-us/",
       "sample": "",
       "cad": ""

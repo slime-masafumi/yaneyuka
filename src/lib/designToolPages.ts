@@ -4,6 +4,7 @@
  * 単体ページを持たないもの: 物件カルテ(/karte/)・面積表(別ウィンドウ)・ガラス厚と構造フロー(専用ページが既にある)。
  */
 import { DESIGN_TOOL_MENU } from './designToolsMenu';
+import { FORCE_FLOW_PUBLIC } from './forceFlowGate';
 
 const EXCLUDE = new Set(['property-card', 'area-table', 'glass-thickness', 'force-flow']);
 /** 専用ページが既にあるもの(一覧ではそちらへ飛ばす) */
@@ -38,6 +39,18 @@ export const TOOL_PAGES: ToolPage[] = DESIGN_TOOL_MENU.flatMap((c) =>
     .filter((t) => !EXCLUDE.has(t.id))
     .map((t) => ({ id: t.id, title: t.title || t.label, label: t.label, description: t.description, category: c.label, categoryId: c.id, basis: BASIS[t.id] }))
 );
+
+/**
+ * 公開している計算ツールの本数。ホーム・計算ツール一覧・媒体資料が、同じこの値を出す。
+ *   = 単体ページ(TOOL_PAGES)+ 専用ページを持つ計算ツール(ガラス厚。構造フローは公開したときだけ)
+ * 2026-12-15 まで: ホームは設計ツールのメニューの項目数(物件カルテ・面積表も入れて 41)、一覧と媒体資料は 39 で、数字が合っていなかった。
+ * ⚠️ 本数を直接書いたり、+1 のような固定の足し算をしたりしない。ここから取る。
+ */
+export const DEDICATED_CALC_IDS: string[] = ['glass-thickness', 'force-flow'].filter((id) => id !== 'force-flow' || FORCE_FLOW_PUBLIC);
+export const CALC_TOOL_COUNT = TOOL_PAGES.length + DEDICATED_CALC_IDS.length;
+/** 計算ツールではない、物件を管理する機能(設計ツールのメニューには並ぶが、計算ツールの本数には数えない) */
+export const WORKSPACE_TOOL_IDS = ['property-card', 'area-table'];
+export const WORKSPACE_TOOLS: { id: string; label: string }[] = DESIGN_TOOL_MENU.flatMap((c) => c.subTabs).filter((t) => WORKSPACE_TOOL_IDS.includes(t.id)).map((t) => ({ id: t.id, label: t.label }));
 
 export const toolPage = (id: string) => TOOL_PAGES.find((t) => t.id === id);
 

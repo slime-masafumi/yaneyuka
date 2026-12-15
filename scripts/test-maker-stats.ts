@@ -56,9 +56,10 @@ check('全 122 小分類で索引と詳細の社数が一致', mismatch, []);
 
 // 2. 以前ずれていた分類(監査 2026-12-14)
 const n = (c: string, s: string) => subStats(c, s).count;
-check('金属屋根(行 16 → 14 社)', n('roof', '金属屋根'), 14);
-check('瓦(行 18 → 17 社)', n('roof', '瓦'), 17);
-check('重量シャッター(行 17 → 15 社)', n('opening', 'heavy-shutter'), 15);
+// 2026-12-15 (4): 屋根材 64 行を公式ページで確かめ、金具だけ・樹脂だけ・瓦の形でない行を外した
+check('金属屋根(行 14 → 12 社)', n('roof', '金属屋根'), 12);
+check('瓦(行 14 → 14 社)', n('roof', '瓦'), 14);
+check('重量シャッター(行 16 → 14 社)', n('opening', 'heavy-shutter'), 14);
 check('庇オーニング(行 31 → 26 社)', n('exterior-other', '庇オーニング'), 26);
 check('カーペット(行 12 → 10 社)', n('internal-floor', 'カーペット'), 10);
 check('内装天井ボード(索引に出ていなかった → 6 社)', n('internal-ceiling', '内装天井ボード'), 6);

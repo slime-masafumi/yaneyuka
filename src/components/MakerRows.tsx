@@ -90,8 +90,25 @@ const MakerRows: React.FC<MakerRowsProps> = ({ category, page, group = '', empty
   // 見出しの「CAD ◯」などで絞り込み中なら、その資料を開ける社だけ(切れているリンクは資料ありに数えない)
   const rows = rowsOfPage(category, page, group).filter((m) => !filter || isOpenable(linkState(m[filter])));
 
-  if (!rows.length)
-    return empty && !filter ? (
+  if (!rows.length) {
+    // その小分類に 1 社も載っていないとき(群に分けていても、ページ全体で 0 社)。空の表を出さず、調査中であることと、情報の送り先を出す。
+    // 掲載は、公式サイトで本体の取扱いを確かめられた会社だけ(src/data/maker-classification-review.json)。確かめて外した結果 0 社になった分類もある
+    const none = !filter && rowsOfPage(category, page).length === 0;
+    if (none && group === '')
+      return (
+        <p className="yy-mk2-empty" data-empty="researching">
+          この分類は、掲載するメーカーを調査中です。公式サイトで製品の取扱いを確かめられた会社から順に載せています。掲載すべきメーカーをご存じの方は{' '}
+          <a href="/advertise/correction/" className="yy-mk2-emptylink">
+            掲載情報の訂正・追加(無料)
+          </a>{' '}
+          からお知らせください。メーカーの方は{' '}
+          <AdvertiseLink placement="empty" className="yy-mk2-emptylink">
+            掲載のご案内
+          </AdvertiseLink>{' '}
+          をご覧ください。
+        </p>
+      );
+    return empty && !filter && !none ? (
       <p className="yy-mk2-empty">
         この分類のメーカーは、いまは載せていません。建材の検索や Chatbot で探せます。メーカーの方は{' '}
         <AdvertiseLink placement="empty" className="yy-mk2-emptylink">
@@ -100,6 +117,7 @@ const MakerRows: React.FC<MakerRowsProps> = ({ category, page, group = '', empty
         をご覧ください。
       </p>
     ) : null;
+  }
 
   const hasPic = rows.some((m) => iconOf(m));
   // その表のどの行にも無い資料は列ごと出さない(空の列で表を狭くしない)

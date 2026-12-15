@@ -7,6 +7,7 @@
 // 密度は保つ(大きな写真や巨大な見出しのページにはしない)。
 //
 // 本文はサーバーで組み立てて配信 HTML に載せる(検索エンジン向け)。案件・NEWS・新製品・イベントだけブラウザで読む。
+import { CALC_TOOL_COUNT, WORKSPACE_TOOLS } from '@/lib/designToolPages';
 import { FORCE_FLOW_PUBLIC } from '@/lib/forceFlowGate';
 import Link from 'next/link';
 import { screensInGroup, screenPath } from '@/lib/siteScreens';
@@ -61,7 +62,6 @@ const EXAMPLES = ['ALC', '金属屋根', '断熱材', 'ガラス厚', '換気量
 
 const toolTitle = (cat: string, sub: string) =>
   DESIGN_TOOL_MENU.find((c) => c.id === cat)?.subTabs.find((t) => t.id === sub)?.label ?? sub;
-const designToolCount = DESIGN_TOOL_MENU.reduce((n, c) => n + c.subTabs.length, 0);
 
 function SecHead({ no, title, right, id }: { no: string; title: string; right?: React.ReactNode; id?: string }) {
   return (
@@ -103,7 +103,9 @@ export default function Home() {
             </Link>
             <Link href="/calc/">
               <b>設計ツール</b>
-              <span>計算・検討 {designToolCount} 本</span>
+              <span>
+                計算ツール {CALC_TOOL_COUNT} 本 · 物件管理 {WORKSPACE_TOOLS.length} 種
+              </span>
             </Link>
             <Link href="/lookup/">
               <b>建築の調べもの</b>
@@ -158,7 +160,7 @@ export default function Home() {
 
         {/* ── II 設計ツール ── */}
         <section className="yy-hp__tools">
-          <SecHead no="II" title="よく使う設計ツール" right={<Link href="/calc/">{designToolCount} 本すべて ›</Link>} />
+          <SecHead no="II" title="よく使う設計ツール" right={<Link href="/calc/">計算ツール {CALC_TOOL_COUNT} 本すべて ›</Link>} />
           <ul className="yy-hp__toollist">
             {FAVORITES.map((t) => {
               const href = toolHref(t.sub);

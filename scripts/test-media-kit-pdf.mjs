@@ -38,6 +38,22 @@ const INSPECT = `(() => {
     // 料金の欄が不自然に折り返していない
     priceLines: [...document.querySelectorAll('.yy-mkit__price')].map((td) => { const r = document.createRange(); r.selectNodeContents(td); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; }),
     marks: document.querySelectorAll('.yy-mkit__mark').length,
+    // 掲載までの流れ: 各行の直下は STEP・題・説明の 3 つ。説明とその中のリンクは、題の右(3 列目)に収まる
+    flow: [...document.querySelectorAll('.yy-mkit__flow li')].map((li, i) => {
+      const kids = [...li.children];
+      const [step, title, text] = kids.map((k) => k.getBoundingClientRect());
+      const lr = li.getBoundingClientRect();
+      const links = text ? [...kids[2].querySelectorAll('a')].flatMap((a) => [...a.getClientRects()]) : [];
+      const bad = [];
+      if (kids.length !== 3) bad.push('直下の要素が ' + kids.length + ' 個');
+      else {
+        if (!(step.right <= title.left + 1 && title.right <= text.left + 1)) bad.push('列の順が崩れている');
+        if (text.right > lr.right + 1) bad.push('説明が行の外');
+        if (Math.abs(text.top - title.top) > 12) bad.push('説明が題と同じ行に無い');
+        for (const r of links) if (r.left < text.left - 1 || r.right > text.right + 1) bad.push('リンクが 3 列目の外(' + Math.round(r.left) + ')');
+      }
+      return { i: i + 1, links: links.length, bad };
+    }),
     chrome,
   };
 })()`;
@@ -65,6 +81,7 @@ try {
       check(`${doc.path} ページ番号 1 / 9 〜 9 / 9`, s.foots.map((t) => (t.match(/(\d) \/ 9/) || [])[1]).join(''), '123456789');
       check(`${doc.path} 料金の欄は 1 行(「個別にお見積り」が折り返さない)`, s.priceLines.length === 4 && s.priceLines.every((n) => n <= 1), s.priceLines);
       check(`${doc.path} 画面の写真に番号の枠が付いている(${s.marks})`, s.marks >= 9, s.marks);
+      check(`${doc.path} 掲載までの流れ ${s.flow.length} 行: 説明とリンクが 3 列目に収まる(STEP 01 のリンク ${s.flow[0]?.links} 本)`, s.flow.length === 7 && s.flow[0].links >= 2 && s.flow.every((f) => f.bad.length === 0), s.flow.filter((f) => f.bad.length));
     }
     await page.send('Emulation.setEmulatedMedia', { media: '' });
     const tmp = path.join(OUT || process.env.TEMP || '.', doc.file);

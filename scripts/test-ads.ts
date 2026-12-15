@@ -2,7 +2,7 @@
 //   node --import ./scripts/lib/register-ts.mjs scripts/test-ads.ts
 import { AD_SIDE_MIN_WIDTH, AD_SP_MAX_WIDTH, deviceOf, effectiveStatus, isLive, lintAds, matches, nextBoundary, pickAds, type Ad } from '../src/lib/ads.ts';
 import { createImpression, createViewTimer, VIEWABLE_MS, type AdViewEvent } from '../src/lib/adView.ts';
-import { AD_ARRIVAL_MS, AD_REF_TTL_MS, NAV_VIA_TTL_MS, actionVia, addAdRef, resolveVia, withoutAd } from '../src/lib/adAttribution.ts';
+import { AD_ARRIVAL_MS, AD_REF_TTL_MS, NAV_VIA_TTL_MS, actionVia, addAdRef, arrivalTokenOf, resolveVia, withArrivalToken, withoutAd } from '../src/lib/adAttribution.ts';
 import { cleanParams, counterKey, isTrackEvent, isUntrackedPath, parseCounterKey, screenIdOf } from '../src/lib/trackSpec.ts';
 import { ADS } from '../src/data/ads.ts';
 import { SAMPLE_ADS } from '../src/data/adSamples.ts';
@@ -143,80 +143,84 @@ function clock() {
   check('600 通りの順番で、数え方の定義どおり', wrong, 0);
 }
 
-/* 製品ページへ来た経路:広告の成果と、広告と関係のない閲覧・広告に触れたあとの再訪を分ける */
+/* 製品ページへ来た経路:広告の成果と、広告と関係のない閲覧・広告に触れたあとの再訪を分ける。
+   広告から着いたことは、広告のリンクに付けた 1 回かぎりの合い札(arrival)で確かめる(2026-12-15 (3) の再監査) */
 {
   const T = 1_800_000_000_000;
   const MIN = 60_000;
-  const base = { product: 'p-1', path: '/products/p-1/', adRef: null, navRef: null, referrer: '', host: 'yaneyuka.com', now: T };
-  const ad = { ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - 12_000, used: false };
-  const used = { ...ad, used: true };
+  const b = { product: 'p-1', path: '/products/p-1/', adRef: null, navRef: null, referrer: '', host: 'yaneyuka.com', now: T, arrival: '' };
   const own = 'https://yaneyuka.com/exterior-wall/alc/';
-  check('広告を押して、そのまま来た', resolveVia({ ...base, adRef: ad, referrer: own }), { via: 'ad', ad: 'ad-1', campaign: 'cp-1', adAt: T - 12_000 });
-  check('別のタブで開いた(中クリック)。参照元が無くても、押した直後の最初の閲覧は広告から', resolveVia({ ...base, adRef: ad }).via, 'ad');
-  check('検索エンジンから(広告は押していない)', resolveVia({ ...base, referrer: 'https://www.google.co.jp/' }), { via: 'search' });
-  check('サイト内検索の結果から', resolveVia({ ...base, navRef: { path: '/products/p-1/', t: T - 3000 }, referrer: own }), { via: 'site-search' });
-  check('サイト内のほかのページから', resolveVia({ ...base, referrer: own }), { via: 'internal' });
-  check('参照元なし', resolveVia(base), { via: 'direct' });
-  check('ほかのサイトから', resolveVia({ ...base, referrer: 'https://example.com/blog/' }), { via: 'other' });
-  // 2026-12-15 の再監査: 広告に触れたあとの別の入口は、新しい入口を優先する(以前は 30 分以内なら全部「広告から」)
-  check('広告のあと、サイト内検索で同じ製品を探し直した → サイト内検索', resolveVia({ ...base, adRef: used, navRef: { path: '/products/p-1/', t: T - 2000 }, referrer: own }), { via: 'site-search' });
-  check('広告のあと 30 分以内に、Google から同じ製品に来た → 検索エンジン', resolveVia({ ...base, adRef: used, referrer: 'https://www.google.com/' }), { via: 'search' });
-  check('広告のあと、再読み込み → 広告に触れたあとの再訪(成果に入れない)', resolveVia({ ...base, adRef: used, referrer: own, navType: 'reload' }).via, 'post-ad');
-  check('広告のあと、戻る / 進むで開き直した → 再訪', resolveVia({ ...base, adRef: used, referrer: own, navType: 'back_forward' }).via, 'post-ad');
-  check('広告のあと、URL を直接入れて開いた → 再訪', resolveVia({ ...base, adRef: used }).via, 'post-ad');
-  check('広告のあと、サイト内のリンクでもう一度開いた → 再訪', resolveVia({ ...base, adRef: used, referrer: own }), { via: 'post-ad', ad: 'ad-1', campaign: 'cp-1', adAt: T - 12_000 });
-  check('広告のクリック 1 回につき、広告からの閲覧は 1 回(2 回目は再訪)', [resolveVia({ ...base, adRef: ad, referrer: own }).via, resolveVia({ ...base, adRef: used, referrer: own }).via], ['ad', 'post-ad']);
-  check('押した直後でも、再読み込みで開いた閲覧は広告からにしない', resolveVia({ ...base, adRef: ad, referrer: own, navType: 'reload' }).via, 'post-ad');
-  check('別の製品の広告を押したあとで、この製品を検索から開いた', resolveVia({ ...base, adRef: { ...ad, product: 'p-2' }, referrer: 'https://www.google.com/' }), { via: 'search' });
-  check('別の製品の広告の印は、この製品の閲覧に使わない', resolveVia({ ...base, adRef: { ...ad, product: 'p-2' }, referrer: own }), { via: 'internal' });
-  check('広告を押してから 30 分を過ぎて開いた → 広告と関係のない閲覧', resolveVia({ ...base, adRef: { ...ad, t: T - AD_REF_TTL_MS - 1 }, referrer: own }), { via: 'internal' });
-  check('時刻が先の印(端末の時計のずれ・細工)は使わない', resolveVia({ ...base, adRef: { ...ad, t: T + 1000 } }), { via: 'direct' });
-  check('サイト内検索の印は、開いた行き先のページでだけ使う', resolveVia({ ...base, navRef: { path: '/exterior-wall/alc/', t: T - 3000 }, referrer: own }), { via: 'internal' });
-  check('サイト内検索の印は 5 分まで', resolveVia({ ...base, navRef: { path: '/products/p-1/', t: T - NAV_VIA_TTL_MS - 1 }, referrer: own }), { via: 'internal' });
+  const K = 'k3f9a71x2';
+  /** 押した広告の印(ago ミリ秒前に押した。合い札 K・未使用) */
+  const ref = (ago = 12_000, more: Partial<{ used: boolean; n: string; product: string }> = {}) => ({ ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - ago, used: false, n: K, ...more });
+  const via = (x: Partial<Parameters<typeof resolveVia>[0]>) => resolveVia({ ...b, ...x }).via;
+
+  // 1・2. 広告のリンクから着いた
+  check('① 広告を押して着いた(合い札が合う)→ 広告から', resolveVia({ ...b, adRef: ref(), arrival: K, referrer: own }), { via: 'ad', ad: 'ad-1', campaign: 'cp-1', adAt: T - 12_000 });
+  check('② 中クリックで別のタブ(参照元なしでも、合い札が合えば)→ 広告から', via({ adRef: ref(1500), arrival: K }), 'ad');
+  // 3〜6. 広告を押したが、移動をやめた(印は未使用のまま残る)。合い札の付いていない URL で来たものは広告の成果にしない
+  check('③ 中断 → 10 秒後に URL を直接入力 → 広告の成果 0(広告に触れたあとの訪問)', via({ adRef: ref(10_000) }), 'post-ad');
+  check('④ 中断 → 10 秒後にほかのサイトから → 広告の成果 0', via({ adRef: ref(10_000), referrer: 'https://www.other-site.example/' }), 'post-ad');
+  check('⑤ 中断 → Google 検索から → 検索エンジン', resolveVia({ ...b, adRef: ref(10_000), referrer: 'https://www.google.com/' }), { via: 'search' });
+  check('⑥ 中断 → サイト内検索から → サイト内検索', resolveVia({ ...b, adRef: ref(40_000), navRef: { path: '/products/p-1/', t: T - 3000 }, referrer: own }), { via: 'site-search' });
+  check('中断 → サイト内のほかのリンクから同じ製品へ → 広告の成果 0', via({ adRef: ref(10_000), referrer: own }), 'post-ad');
+  check('再監査の再現条件(未使用の印・10 秒後・navigate・参照元なし / ほかのサイト)は、どちらも ad にならない', [via({ adRef: ref(10_000), navType: 'navigate', referrer: '' }), via({ adRef: ref(10_000), navType: 'navigate', referrer: 'https://www.other-site.example/' })].includes('ad'), false);
+  // 合い札の照合
+  check('合い札が違う → 広告からにしない', via({ adRef: ref(), arrival: 'zzzzzzzz', referrer: own }), 'post-ad');
+  check('印に合い札が無い(以前の版の印)→ 広告からにしない', via({ adRef: ref(12_000, { n: '' }), arrival: K, referrer: own }), 'post-ad');
+  check('押していない(印が無い)のに、合い札の付いた URL で来た → 広告からにしない', via({ arrival: K, referrer: own }), 'internal');
+  check('別の製品の広告の合い札は、この製品に使えない', via({ adRef: ref(12_000, { product: 'p-2' }), arrival: K, referrer: own }), 'internal');
+  // 7. 同じ到着を 2 回使わない
+  check('⑦ 使用済みの印: 同じ合い札の URL をもう一度開いても(写した URL・戻る)広告からにしない', [via({ adRef: ref(12_000, { used: true }), arrival: K, referrer: own }), via({ adRef: ref(12_000, { used: true }), arrival: K, navType: 'back_forward' })], ['post-ad', 'post-ad']);
+  check('⑦ 再読み込み・戻る / 進む(URL から合い札は消えている)→ 重複の成果 0', [via({ adRef: ref(12_000, { used: true }), navType: 'reload', referrer: own }), via({ adRef: ref(12_000, { used: true }), navType: 'back_forward', referrer: own })], ['post-ad', 'post-ad']);
+  check('広告のクリック 1 回につき、広告からの閲覧は 1 回', [via({ adRef: ref(), arrival: K }), via({ adRef: ref(12_000, { used: true }), arrival: K })], ['ad', 'post-ad']);
+  // 10. 時間の境目
+  check('⑩ 押してからちょうど 2 分で着いた → 広告 / 2 分 1 ミリ秒 → 広告の成果 0', [via({ adRef: ref(AD_ARRIVAL_MS), arrival: K }), via({ adRef: ref(AD_ARRIVAL_MS + 1), arrival: K })], ['ad', 'post-ad']);
+  check('30 分を過ぎた印は、再訪の行にも入れない(広告と関係のない閲覧)', resolveVia({ ...b, adRef: ref(AD_REF_TTL_MS + 1), referrer: own }), { via: 'internal' });
+  check('時刻が先の印(端末の時計のずれ・細工)は使わない', resolveVia({ ...b, adRef: ref(-1000), arrival: K }), { via: 'direct' });
+  // 広告と関係のない閲覧
+  check('検索エンジンから(広告は押していない)', resolveVia({ ...b, referrer: 'https://www.google.co.jp/' }), { via: 'search' });
+  check('サイト内検索の結果から', resolveVia({ ...b, navRef: { path: '/products/p-1/', t: T - 3000 }, referrer: own }), { via: 'site-search' });
+  check('サイト内のほかのページから / 参照元なし / ほかのサイトから', [via({ referrer: own }), via({}), via({ referrer: 'https://example.com/blog/' })], ['internal', 'direct', 'other']);
+  check('サイト内検索の印は、開いた行き先のページでだけ使う・5 分まで', [via({ navRef: { path: '/exterior-wall/alc/', t: T - 3000 }, referrer: own }), via({ navRef: { path: '/products/p-1/', t: T - NAV_VIA_TTL_MS - 1 }, referrer: own })], ['internal', 'internal']);
+  check('サイト内検索の結果に出ていた広告を押して着いた(合い札が合う)→ 広告から', via({ adRef: ref(2000), arrival: K, navRef: { path: '/products/p-1/', t: T - 60_000 }, referrer: own }), 'ad');
+
+  // 合い札の読み書き
+  check('リンクに合い札を付ける(# の後ろ。パスは変えない)', [withArrivalToken('/products/p-1/', K), withArrivalToken('/products/p-1/', '')], ['/products/p-1/#ad=' + K, '/products/p-1/']);
+  check('URL から合い札を読む(形が違うものは読まない)', [arrivalTokenOf('#ad=' + K), arrivalTokenOf(''), arrivalTokenOf('#contact'), arrivalTokenOf('#ad=<script>'), arrivalTokenOf('#ad=' + 'a'.repeat(40))], [K, '', '', '', '']);
 
   // 資料を開いた時点の経路(ページを開いたときの経路を使い続けない)
   const clickAt = T;
-  const view = resolveVia({ ...base, adRef: { ...ad, t: clickAt }, referrer: own, now: clickAt + 12_000 }); // 広告を押して 12 秒後に製品ページ
+  const view = resolveVia({ ...b, adRef: { ...ref(0), t: clickAt }, arrival: K, referrer: own, now: clickAt + 12_000 }); // 広告を押して 12 秒後に製品ページ
   const at = (sec: number) => actionVia(view, clickAt + sec * 1000).via;
-  check('再監査の再現: 広告から 12 秒後に製品ページ、1900 秒後にカタログ → 広告の成果にしない', [view.via, at(1900)], ['ad', 'post-ad']);
-  check('資料の期限: 29 分 59 秒 = 広告 / ちょうど 30 分 = 広告 / 30 分 1 秒 = 対象外', [at(29 * 60 + 59), at(30 * 60), at(30 * 60 + 1)], ['ad', 'ad', 'post-ad']);
+  check('広告から 12 秒後に製品ページ、1900 秒後にカタログ → 広告の成果にしない', [view.via, at(1900)], ['ad', 'post-ad']);
+  check('⑩ 資料の期限: 29 分 59 秒 = 広告 / ちょうど 30 分 = 広告 / 30 分 1 秒 = 対象外', [at(29 * 60 + 59), at(30 * 60), at(30 * 60 + 1)], ['ad', 'ad', 'post-ad']);
   check('期限後の操作にも、どの広告に触れたかは残す(別の行で報告するため)', actionVia(view, clickAt + 40 * MIN), { via: 'post-ad', ad: 'ad-1', campaign: 'cp-1', adAt: clickAt });
   check('検索から来たページでの資料は、いつ開いても検索', actionVia({ via: 'search' }, T + 90 * MIN), { via: 'search' });
-  check('再訪のページでの資料は再訪', actionVia({ via: 'post-ad', ad: 'ad-1', campaign: 'cp-1', adAt: T }, T + 1000).via, 'post-ad');
   check('経路は決まった値だけが集計に通る', [cleanParams({ via: 'ad' }), cleanParams({ via: 'post-ad' }), cleanParams({ via: 'taro@example.jp' })], [{ via: 'ad' }, { via: 'post-ad' }, {}]);
-  check('集計のキーに経路と企画が入る', counterKey('product_view', { product: 'p-1', via: 'ad', ad: 'ad-1', campaign: 'cp-1' }), 'product_view|ad=ad-1|campaign=cp-1|product=p-1|via=ad');
-}
+  check('集計のキーに経路と企画が入る(合い札は入らない)', counterKey('product_view', { product: 'p-1', via: 'ad', ad: 'ad-1', campaign: 'cp-1' }), 'product_view|ad=ad-1|campaign=cp-1|product=p-1|via=ad');
+  check('合い札は集計に送れない(決まった項目ではない)', cleanParams({ via: 'ad', n: K, arrival: K } as never), { via: 'ad' });
 
-/* 2026-12-15 (2) の再監査: 移動の中断・再同意・複数の製品・端末別の配信・掲載期間またぎ */
-{
-  const T = 1_800_000_000_000;
-  const b = { product: 'p-1', path: '/products/p-1/', navRef: null, referrer: '', host: 'yaneyuka.com', now: T };
-  const own = 'https://yaneyuka.com/exterior-wall/alc/';
-  const unused = (ago: number) => ({ ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - ago, used: false });
-  // 広告を押したが、移動をやめた(印は未使用のまま残る)
-  check('広告を押して移動をやめ、Google から同じ製品を開いた → 検索エンジン(広告の成果にしない)', resolveVia({ ...b, adRef: unused(40_000), referrer: 'https://www.google.com/' }), { via: 'search' });
-  check('広告を押して移動をやめ、サイト内検索から開いた → サイト内検索', resolveVia({ ...b, adRef: unused(40_000), navRef: { path: '/products/p-1/', t: T - 3000 }, referrer: own }), { via: 'site-search' });
-  check('サイト内検索の結果のページに出ていた広告を押した(検索の印のほうが古い)→ 広告', resolveVia({ ...b, adRef: unused(2000), navRef: { path: '/products/p-1/', t: T - 60_000 }, referrer: own }).via, 'ad');
-  check('押してからちょうど 2 分で開いた → 広告 / 2 分 1 ミリ秒 → 広告に触れたあとの訪問', [resolveVia({ ...b, adRef: unused(AD_ARRIVAL_MS), referrer: own }).via, resolveVia({ ...b, adRef: unused(AD_ARRIVAL_MS + 1), referrer: own }).via], ['ad', 'post-ad']);
-  check('移動をやめて 10 分後に、サイト内のリンクから開いた → 広告の成果にしない', resolveVia({ ...b, adRef: unused(10 * 60_000), referrer: own }).via, 'post-ad');
-  check('別のタブで開いた(中クリック。参照元はサイト内)→ 広告', resolveVia({ ...b, adRef: unused(1500), referrer: own }), { via: 'ad', ad: 'ad-1', campaign: 'cp-1', adAt: T - 1500 });
+  // 8. 複数のタブ・複数の製品: 印は製品ごとに持ち、合い札も別
+  let refs = addAdRef([], { ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - 5000, used: false, n: 'tok1aaaa' }, T);
+  refs = addAdRef(refs, { ad: 'ad-2', campaign: 'cp-2', product: 'p-2', t: T - 2000, used: false, n: 'tok2bbbb' }, T);
+  check('⑧ 2 つの製品の広告を続けて押しても、先の印が消えない', refs.map((r) => r.product), ['p-1', 'p-2']);
+  const open = (p: string, arrival: string) => resolveVia({ ...b, product: p, path: `/products/${p}/`, adRef: refs.find((r) => r.product === p) ?? null, arrival, referrer: own });
+  check('⑧ それぞれの製品ページが、それぞれの広告の成果になる', [open('p-1', 'tok1aaaa').ad, open('p-2', 'tok2bbbb').ad], ['ad-1', 'ad-2']);
+  check('⑧ 合い札を取り違えたら(p-1 のページに p-2 の合い札)広告からにしない', [open('p-1', 'tok2bbbb').via, open('p-2', 'tok1aaaa').via], ['post-ad', 'post-ad']);
+  check('同じ製品の広告をもう一度押したら、印は 1 件のまま新しくなる', addAdRef(refs, { ad: 'ad-9', campaign: 'cp-1', product: 'p-1', t: T, used: false, n: 'tok9cccc' }, T).map((r) => `${r.product}:${r.ad}:${r.n}`), ['p-2:ad-2:tok2bbbb', 'p-1:ad-9:tok9cccc']);
+  check('期限切れの印は足すときに捨てる。最大 8 件', [addAdRef([{ ad: 'old', campaign: 'c', product: 'p-0', t: T - AD_REF_TTL_MS - 1 }], ref(0), T).length, Array.from({ length: 12 }, (_, i) => i).reduce((l, i) => addAdRef(l, { ad: 'a', campaign: 'c', product: `q-${i}`, t: T }, T), [] as ReturnType<typeof addAdRef>).length], [1, 8]);
 
-  // 複数のタブ・複数の製品: 印は製品ごとに持つ
-  let refs = addAdRef([], { ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - 5000, used: false }, T);
-  refs = addAdRef(refs, { ad: 'ad-2', campaign: 'cp-2', product: 'p-2', t: T - 2000, used: false }, T);
-  check('2 つの製品の広告を続けて押しても、先の印が消えない', refs.map((r) => r.product), ['p-1', 'p-2']);
-  check('それぞれの製品ページが、それぞれの広告の成果になる', ['p-1', 'p-2'].map((p) => resolveVia({ ...b, product: p, path: `/products/${p}/`, adRef: refs.find((r) => r.product === p) ?? null, referrer: own }).ad), ['ad-1', 'ad-2']);
-  check('同じ製品の広告をもう一度押したら、印は 1 件のまま新しくなる', addAdRef(refs, { ad: 'ad-9', campaign: 'cp-1', product: 'p-1', t: T, used: false }, T).map((r) => `${r.product}:${r.ad}`), ['p-2:ad-2', 'p-1:ad-9']);
-  check('期限切れの印は足すときに捨てる。最大 8 件', [addAdRef([{ ad: 'old', campaign: 'c', product: 'p-0', t: T - AD_REF_TTL_MS - 1 }], unused(0), T).length, Array.from({ length: 12 }, (_, i) => i).reduce((l, i) => addAdRef(l, { ad: 'a', campaign: 'c', product: `q-${i}`, t: T }, T), [] as ReturnType<typeof addAdRef>).length], [1, 8]);
-
-  // 拒否 → 同じページのまま再同意: 拒否の前の広告の接触を引き継がない
-  const view = resolveVia({ ...b, adRef: unused(3000), referrer: own });
+  // 9. 拒否 → 同じページのまま再同意: 拒否の前の広告の接触を引き継がない
   const fallback = resolveVia({ ...b, adRef: null, referrer: own }).via;
   const afterDeny = withoutAd(view, fallback);
-  check('拒否したら、開いたときの「広告から」の判定を外す', [view.via, afterDeny], ['ad', { via: 'internal' }]);
-  check('再同意のあとで開いた資料は、広告の成果にも再訪にもならない', actionVia(afterDeny, T + 60_000), { via: 'internal' });
+  check('⑨ 拒否したら、開いたときの「広告から」の判定を外す', [view.via, afterDeny], ['ad', { via: 'internal' }]);
+  check('⑨ 再同意のあとで開いた資料は、広告の成果にも再訪にもならない', actionVia(afterDeny, T + 60_000), { via: 'internal' });
   check('再訪(post-ad)の判定も外す。検索から来た判定はそのまま', [withoutAd({ via: 'post-ad', ad: 'ad-1', campaign: 'cp-1', adAt: T }, 'direct'), withoutAd({ via: 'search' }, 'direct')], [{ via: 'direct' }, { via: 'search' }]);
+}
 
+/* 端末別の配信・掲載期間またぎ(2026-12-15 (2) の再監査) */
+{
   // 端末別の配信
   const pcOnly: Ad = { ...base, id: 'pc-only', devices: ['pc'] };
   const spOnly: Ad = { ...base, id: 'sp-only', devices: ['sp'] };

@@ -105,3 +105,6 @@
 /* 1 枚の媒体概要は項目が多いので、行を詰める */
 .yy-mkit__one .yy-mkit__table--tight th, .yy-mkit__one .yy-mkit__table--tight td { padding-top: 4px; padding-bottom: 4px; line-height: 1.6; }
 @media (max-width: 700px) { .yy-mkit__shots { width: 100%; } }
+/* 掲載までの流れ: 説明は 3 列目の中だけで折り返す(長い URL も) */
+.yy-mkit__flowtext { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .yy-mkit__flow li > .yy-mkit__flowtext { grid-column: 2; } }

@@ -1,8 +1,7 @@
 import Link from 'next/link';
-import { FORCE_FLOW_PUBLIC } from '@/lib/forceFlowGate';
 import type { Metadata } from 'next';
 import PageHead, { Stat } from '@/components/ui/PageHead';
-import { TOOL_PAGES } from '@/lib/designToolPages';
+import { CALC_TOOL_COUNT, DEDICATED_CALC_IDS, TOOL_PAGES } from '@/lib/designToolPages';
 import '@/components/karte/karte-premium.css';
 
 export const metadata: Metadata = {
@@ -28,7 +27,8 @@ const ALL_TOOLS = [
   },
 ];
 /** 構造フローは公開前(src/lib/forceFlowGate.ts) */
-const TOOLS = ALL_TOOLS.filter((t) => FORCE_FLOW_PUBLIC || !t.href.startsWith('/calc/force-flow'));
+// 公開している専用ページ(本数の数え方は src/lib/designToolPages.ts の CALC_TOOL_COUNT と同じ)
+const TOOLS = ALL_TOOLS.filter((t) => DEDICATED_CALC_IDS.some((id) => t.href === `/calc/${id}/`));
 
 // 単体ページはまだ無いが、物件カルテの中では使える検討。
 const IN_KARTE = [
@@ -72,7 +72,7 @@ export default function CalcIndexPage() {
         desc="ログイン不要・物件登録不要 · 根拠条文と計算式を併記"
         right={
           <>
-            <Stat n={TOOLS.length + TOOL_PAGES.length} label="公開中" />
+            <Stat n={CALC_TOOL_COUNT} label="公開中" />
             <Stat n={IN_KARTE.length} label="カルテ内" />
           </>
         }

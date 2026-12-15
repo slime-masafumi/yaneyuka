@@ -13,7 +13,7 @@ import { ADS } from '@/data/ads';
 import { SAMPLE_ADS } from '@/data/adSamples';
 import { AD_SP_MAX_WIDTH, deviceOf, matches, nextBoundary, pickAds, type Ad, type AdDevice, type AdSlotId } from '@/lib/ads';
 import { createImpression, createViewTimer } from '@/lib/adView';
-import { rememberAdClick } from '@/lib/adAttribution';
+import { newArrivalToken, rememberAdClick, withArrivalToken } from '@/lib/adAttribution';
 import { track } from '@/lib/track';
 import { subcategoryLabel, subSlug, CATEGORY_SUBCATEGORIES } from '@/lib/materialCategories';
 import { SCREEN_LABEL } from '@/lib/siteScreens';
@@ -42,6 +42,12 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const external = /^https?:\/\//.test(ad.href);
+  // サイト内の製品ページへの広告には、行き先に 1 回かぎりの合い札を付ける(# の後ろ。src/lib/adAttribution.ts)。
+  // 製品ページは、この合い札が合うときだけ「広告から着いた」とする。押すたびに作り直す(1 回の表示で 2 回押されたら、合い札も 2 つ)
+  const [token, setToken] = useState('');
+  useEffect(() => {
+    if (!external && !ad.sample) setToken(newArrivalToken());
+  }, [external, ad.sample, ad.id]);
   // この表示(同じページ表示・同じ枠・同じ原稿)の中の、視認とクリックの数え方(src/lib/adView.ts)。
   // 延べクリックと「クリックされた視認表示」を分けて送る(クリック率が 100% を超えないように)
   const impression = useRef<ReturnType<typeof createImpression> | null>(null);
@@ -86,7 +92,12 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
     if (ad.sample) return;
     impression.current?.click();
     // 行き先がサイト内の製品紹介ページなら、広告から来たことを 30 分だけ覚えておく(製品ページの閲覧・資料への遷移を広告経由として数えるため)
-    if (!external) rememberAdClick(ad);
+    if (!external) {
+      rememberAdClick(ad, token);
+      // 合い札の作り直しは、この操作が済んでから。すぐ作り直すと、中クリックでブラウザが新しいタブを開く時点で
+      // リンクの合い札が入れ替わっていて、押したときに記録した合い札と合わなくなる(2026-12-15 に実ブラウザのテストで分かった)
+      setTimeout(() => setToken(newArrivalToken()), 800);
+    }
   };
   const body = (
     <>
@@ -114,7 +125,7 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
           {body}
         </a>
       ) : (
-        <Link className="yy-ad__link" href={ad.href} onClick={onClick} onAuxClick={(e) => e.button === 1 && onClick()}>
+        <Link className="yy-ad__link" href={withArrivalToken(ad.href, token)} onClick={onClick} onAuxClick={(e) => e.button === 1 && onClick()}>
           {body}
         </Link>
       )}
