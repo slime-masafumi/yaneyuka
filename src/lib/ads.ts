@@ -139,6 +139,22 @@ export function matches(ad: Ad, ctx: AdContext): boolean {
   return true;
 }
 
+/**
+ * 広告 1 本ぶんの表示の単位(原稿)。広告 ID・枠・原稿 ID・画像が同じあいだは同じもの。
+ * 画像の読み込み状態(読めた / 失敗した)・表示回数・視認の計時は、この単位ごとに持つ。
+ * 2026-12-15 まで: 読み込み状態を枠の部品が持ち続けていて、PC 用の広告の画像が失敗したあと、
+ * 画面の幅を変えてスマートフォン用の広告に替わっても「失敗」のままで、何も出なかった(読み込み直すまで)。
+ */
+export const adRenderKey = (ad: Pick<Ad, 'id' | 'creativeId' | 'image'>, slot: AdSlotId): string => `${ad.id}|${slot}|${ad.creativeId}|${ad.image}`;
+
+/**
+ * 画像の読み込みに失敗した原稿を除いて、出す広告を決める(候補の順のまま、最初に残ったもの)。
+ * 全部失敗していれば null(枠には掲載の案内を出す。空白を残さない)。
+ */
+export function firstLoadable(candidates: Ad[], slot: AdSlotId, failed: ReadonlySet<string>): Ad | null {
+  return candidates.find((ad) => !failed.has(adRenderKey(ad, slot))) ?? null;
+}
+
 /** その枠に出す広告(公開中のものだけ)。並びは決まった順 */
 export function pickAds(ads: Ad[], ctx: AdContext, now: Date, limit = 1): Ad[] {
   return ads

@@ -54,7 +54,8 @@ export const FIXTURE_ADS: Ad[] = [
     productName: device === 'pc' ? 'PC 限定の確認用広告' : 'スマートフォン限定の確認用広告',
     title: '端末別の配信の確認用です',
     description: '本番には出ません。',
-    image: '/image/mat/exterior-wall.jpg',
+    // 画像の URL を広告ごとに変えてある(片方だけ読み込みを失敗させる確認のため。同じ写真)
+    image: `/image/mat/exterior-wall.jpg?emu=${device}`,
     imageAlt: '外壁材の写真(確認用)',
     imageWidth: 1200,
     imageHeight: 800,
@@ -83,7 +84,7 @@ export const FIXTURE_ADS: Ad[] = [
     productName: '掲載期間の確認用広告',
     title: '掲載期間をまたぐ確認用です',
     description: '本番には出ません。',
-    image: '/image/mat/exterior-wall.jpg',
+    image: '/image/mat/exterior-wall.jpg?emu=window',
     imageAlt: '外壁材の写真(確認用)',
     imageWidth: 1200,
     imageHeight: 800,

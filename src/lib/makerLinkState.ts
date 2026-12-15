@@ -20,7 +20,10 @@ export type LinkState = 'verified' | 'available' | 'login_required' | 'needs_rev
 type Entry = { url: string; status?: number; fallback?: string; reason?: string; final?: string; fails?: number };
 type Report = { generatedAt?: string; broken?: Entry[]; unreachable?: Entry[]; error?: Entry[]; redirectedToTop?: Entry[] };
 const R = report as Report;
-const REVIEW = review as { verified: Record<string, string>; loginRequired: Record<string, string> };
+const REVIEW = review as { verified: Record<string, string>; loginRequired: Record<string, string>; profilePages?: Record<string, string> };
+
+/** 営業所の欄に入れているが、中身は営業所の一覧ではなく会社概要・所在地のページ(人が確かめたもの)。表では「所在地」と出す */
+export const isProfilePage = (url?: string): boolean => Boolean(url && REVIEW.profilePages?.[url]);
 
 const index = (list: Entry[] | undefined) => new Map((list ?? []).map((e) => [e.url, e]));
 const BROKEN = index(R.broken);

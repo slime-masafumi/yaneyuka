@@ -45,6 +45,8 @@
     "test:regulations": "node scripts/test-regulation-rules.mjs",
     "test:contact": "node scripts/test-contact.ts",
     "test:maker-stats": "node --import ./scripts/lib/register-ts.mjs scripts/test-maker-stats.ts",
+    "test:usage-report": "node --import ./scripts/lib/register-ts.mjs scripts/test-usage-report.ts",
+    "usage-report": "node --env-file=.env.local --import ./scripts/lib/register-ts.mjs scripts/usage-report.mjs",
     "test:tool-count": "node --import ./scripts/lib/register-ts.mjs scripts/test-tool-count.ts",
     "test:ads": "node --import ./scripts/lib/register-ts.mjs scripts/test-ads.ts",
     "test:maker-table": "node scripts/test-maker-table.mjs",

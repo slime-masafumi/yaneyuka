@@ -960,7 +960,7 @@
       "products": "https://bousui.tajima.jp/category/asphalt/",
       "catalog": "https://tajima.actibookone.com/category/list?param=eyJjYXRlZ29yeV9udW0iOjUxODEzfQ==",
       "office": "https://tajima.jp/corporate/about/office/",
-      "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1u4b081*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
+      "contact": "https://find.tajima.jp/inquiry/company/contactus/",
       "sample": "",
       "cad": ""
     },
@@ -1077,7 +1077,7 @@
       "products": "https://bousui.tajima.jp/category/sheet/",
       "catalog": "https://tajima.actibookone.com/category/list?param=eyJjYXRlZ29yeV9udW0iOjUxODEzfQ==",
       "office": "https://tajima.jp/corporate/about/office/",
-      "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1u4b081*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
+      "contact": "https://find.tajima.jp/inquiry/company/contactus/",
       "sample": "",
       "cad": ""
     },
@@ -1274,7 +1274,7 @@
       "products": "https://search.sugatsune.co.jp/product/arch/c/c2001/",
       "catalog": "https://digital-book.sugatsune.com/iportal/CatalogSearch.do?method=catalogSearchByDefaultSettingCategories&volumeID=SGT00001&designID=ARCH",
       "office": "https://www.sugatsune.co.jp/showroom/",
-      "contact": "https://search.sugatsune.co.jp/product/contact/contact.aspx?_gl=1*11ybeoi*_ga*MTY2MzYwODE0OC4xNzQwMzc3NDQw*_ga_VNZXBLMNKC*MTc0MzEyMTk0Mi42LjEuMTc0MzEyMjAyMS41MS4wLjA.",
+      "contact": "https://search.sugatsune.co.jp/product/contact/contact.aspx",
       "sample": "",
       "cad": ""
     },
@@ -1612,7 +1612,7 @@
       "products": "https://search.sugatsune.co.jp/product/arch/c/c2005/",
       "catalog": "https://digital-book.sugatsune.com/iportal/CatalogSearch.do?method=catalogSearchByDefaultSettingCategories&volumeID=SGT00001&designID=ARCH",
       "office": "https://www.sugatsune.co.jp/showroom/",
-      "contact": "https://search.sugatsune.co.jp/product/contact/contact.aspx?_gl=1*11ybeoi*_ga*MTY2MzYwODE0OC4xNzQwMzc3NDQw*_ga_VNZXBLMNKC*MTc0MzEyMTk0Mi42LjEuMTc0MzEyMjAyMS41MS4wLjA.",
+      "contact": "https://search.sugatsune.co.jp/product/contact/contact.aspx",
       "sample": "",
       "cad": ""
     },
@@ -1781,7 +1781,7 @@
       "products": "https://search.sugatsune.co.jp/product/arch/c/c2011/",
       "catalog": "https://digital-book.sugatsune.com/iportal/CatalogSearch.do?method=catalogSearchByDefaultSettingCategories&volumeID=SGT00001&designID=ARCH",
       "office": "https://www.sugatsune.co.jp/showroom/",
-      "contact": "https://search.sugatsune.co.jp/product/contact/contact.aspx?_gl=1*11ybeoi*_ga*MTY2MzYwODE0OC4xNzQwMzc3NDQw*_ga_VNZXBLMNKC*MTc0MzEyMTk0Mi42LjEuMTc0MzEyMjAyMS41MS4wLjA.",
+      "contact": "https://search.sugatsune.co.jp/product/contact/contact.aspx",
       "sample": "",
       "cad": ""
     },
@@ -2079,7 +2079,7 @@
         "家具"
       ],
       "group": "家具（屋内）",
-      "products": "https://products.karimoku.co.jp/?_gl=1*rzlvzc*_gcl_au*NTg1MzI3NTAyLjE3NDY1OTYxMTc.*_ga*MjkzMjE4OTQ4LjE3NDY1OTYxMTc.*_ga_ZHPP6VSVW8*czE3NDY1OTYxMTckbzEkZzAkdDE3NDY1OTYxMTckajYwJGwwJGgw",
+      "products": "https://products.karimoku.co.jp/",
       "catalog": "https://www.karimoku.co.jp/documentrequest/",
       "office": "https://www.karimoku.co.jp/corporateinfo/",
       "contact": "https://www.karimoku.co.jp/contactus.html",
@@ -2225,7 +2225,7 @@
       "products": "https://www.sangetsu.co.jp/product/?wall_type_wall#search02",
       "catalog": "https://www.sangetsu.co.jp/digital_book/curtain.html",
       "office": "https://www.sangetsu.co.jp/showroom/",
-      "contact": "https://qa.sangetsu.co.jp/public/?_gl=1*1064n3w*_ga*MTkzMTUxODg4Ny4xNzMwMTAyOTY3*_ga_84EXXWDYNY*MTc0Mjk3NTAwOC4xNS4xLjE3NDI5NzUxMTMuNDQuMC4w&_ga=2.177791526.262530188.1742899184-1931518887.1730102967",
+      "contact": "https://qa.sangetsu.co.jp/public/",
       "sample": "",
       "cad": ""
     },
@@ -2316,7 +2316,7 @@
       "products": "https://www.sangetsu.co.jp/product/?wall_type_wall#search02",
       "catalog": "https://www.sangetsu.co.jp/digital_book/chair.html",
       "office": "https://www.sangetsu.co.jp/showroom/",
-      "contact": "https://qa.sangetsu.co.jp/public/?_gl=1*1064n3w*_ga*MTkzMTUxODg4Ny4xNzMwMTAyOTY3*_ga_84EXXWDYNY*MTc0Mjk3NTAwOC4xNS4xLjE3NDI5NzUxMTMuNDQuMC4w&_ga=2.177791526.262530188.1742899184-1931518887.1730102967",
+      "contact": "https://qa.sangetsu.co.jp/public/",
       "sample": "",
       "cad": ""
     },
@@ -2409,7 +2409,7 @@
       "products": "https://panasonic.jp/light/products.html",
       "catalog": "https://esctlg.panasonic.biz/iportal/CatalogSearch.do?method=catalogSearchByAnyCategories&volumeID=PEWJ0001&categoryID=352920000&designID=",
       "office": "",
-      "contact": "https://www2.panasonic.biz/jp/support/?_gl=1*smahuz*_gcl_au*MTc1NDU0NDE0NS4xNzQzMzg1MDkx#tabPurp",
+      "contact": "https://www2.panasonic.biz/jp/support/#tabPurp",
       "sample": "",
       "cad": ""
     },
@@ -2682,7 +2682,7 @@
       "products": "https://www.lixil.co.jp/lineup/gate_fence/exterior_light/",
       "catalog": "https://webcatalog.lixil.co.jp/iportal/CatalogViewInterfaceStartUpAction.do?method=startUp&mode=PAGE&catalogId=17010670000&pageGroupId=361&volumeID=LXL13001&designID=newinter&pagePosition=L",
       "office": "https://www.lixil.co.jp/showroom/",
-      "contact": "https://www.lixil.co.jp/support/?_gl=1*vbpak9*_gcl_au*NjI4NTkzNjY2LjE3NDMzOTY5MzI.*_ga*MTYwNjUxMDY5NC4xNzQzMzk2OTMx*_ga_L1RLBQ788C*MTc0MzM5NjkzMS4xLjEuMTc0MzM5NzA5OC40My4wLjA.*_ga_81CGHJ6TE8*MTc0MzM5Njg5My4zLjEuMTc0MzM5NzA5OC4yLjAuMA..",
+      "contact": "https://www.lixil.co.jp/support/",
       "sample": "",
       "cad": ""
     },
@@ -2695,7 +2695,7 @@
       "products": "https://www2.panasonic.biz/jp/lighting/home/exterior/",
       "catalog": "https://esctlg.panasonic.biz/iportal/CatalogSearch.do?method=catalogSearchByAnyCategories&volumeID=PEWJ0001&categoryID=352950000&designID=",
       "office": "",
-      "contact": "https://www2.panasonic.biz/jp/support/?_gl=1*smahuz*_gcl_au*MTc1NDU0NDE0NS4xNzQzMzg1MDkx#tabPurp",
+      "contact": "https://www2.panasonic.biz/jp/support/#tabPurp",
       "sample": "",
       "cad": "https://www2.panasonic.biz/jp/ai/cad/download/"
     },
@@ -2824,7 +2824,7 @@
       ],
       "group": "",
       "products": "https://www2.panasonic.biz/jp/densetsu/",
-      "catalog": "https://esctlg.panasonic.biz/iportal/CatalogSearch.do?method=catalogSearchByAnyCategories&volumeID=PEWJ0001&categoryID=352970000&designID=&_ga=2.127524749.1053640670.1746776720-2106627852.1743048702",
+      "catalog": "https://esctlg.panasonic.biz/iportal/CatalogSearch.do?method=catalogSearchByAnyCategories&volumeID=PEWJ0001&categoryID=352970000&designID=",
       "office": "",
       "contact": "https://www2.panasonic.biz/jp/support/call/",
       "sample": "",
@@ -4386,19 +4386,6 @@
       "cad": ""
     },
     {
-      "name": "佐渡島",
-      "pages": [
-        "折板"
-      ],
-      "group": "",
-      "products": "https://sadoshima.com/products/?e-filter-e0d4cad-products_cat=sadoshima-original",
-      "catalog": "",
-      "office": "",
-      "contact": "https://sadoshima.com/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "銅市金属工業",
       "pages": [
         "折板"
@@ -4802,19 +4789,6 @@
       "cad": ""
     },
     {
-      "name": "三ツ星貿易",
-      "pages": [
-        "瓦"
-      ],
-      "group": "金属瓦",
-      "products": "https://superroof.jp/",
-      "catalog": "https://superroof.jp/wp-content/uploads/2021/09/roofcatalog9.3.pdf",
-      "office": "https://superroof.jp/company/",
-      "contact": "https://superroof.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "メタル建材",
       "pages": [
         "瓦"
@@ -4862,7 +4836,7 @@
       "products": "https://bousui.tajima.jp/category/pitched_roof/shingle/",
       "catalog": "",
       "office": "https://tajima.jp/corporate/about/office/",
-      "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*tpwa7t*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
+      "contact": "https://find.tajima.jp/inquiry/company/contactus/",
       "sample": "",
       "cad": ""
     },
@@ -4914,7 +4888,7 @@
       "products": "https://www.lixil.co.jp/lineup/solar_roof_outerwall/t-roof/",
       "catalog": "https://webcatalog.lixil.co.jp/iportal/CatalogViewInterfaceStartUpAction.do?method=startUp&mode=PAGE&volumeID=LXL13001&catalogId=16091660000&pageGroupId=1&designID=newinter&catalogCategoryId=&designConfirmFlg=&pagePosition=R",
       "office": "https://www.lixil.co.jp/showroom/",
-      "contact": "https://www.lixil.co.jp/support/?_gl=1*vbpak9*_gcl_au*NjI4NTkzNjY2LjE3NDMzOTY5MzI.*_ga*MTYwNjUxMDY5NC4xNzQzMzk2OTMx*_ga_L1RLBQ788C*MTc0MzM5NjkzMS4xLjEuMTc0MzM5NzA5OC40My4wLjA.*_ga_81CGHJ6TE8*MTc0MzM5Njg5My4zLjEuMTc0MzM5NzA5OC4yLjAuMA..",
+      "contact": "https://www.lixil.co.jp/support/",
       "sample": "",
       "cad": ""
     },
@@ -5055,7 +5029,7 @@
       "pages": [
         "metal-panel"
       ],
-      "group": "ガルバリウム鋼板",
+      "group": "アルミ",
       "products": "https://www.ykkap.co.jp/business/products/exterior/alukaveil",
       "catalog": "https://webcatalog.ykkap.co.jp/",
       "office": "https://www.ykkap.co.jp/business/showroom/",
@@ -5120,7 +5094,7 @@
       "pages": [
         "metal-panel"
       ],
-      "group": "ガルバリウム鋼板",
+      "group": "アルミ",
       "products": "https://buildingsash.net/products/decor/tenjo/",
       "catalog": "https://alumi.st-grp.co.jp/catalog/",
       "office": "https://www.st-grp.co.jp/company/network.html",
@@ -5146,7 +5120,7 @@
       "pages": [
         "metal-panel"
       ],
-      "group": "アルミ",
+      "group": "ガルバリウム鋼板",
       "products": "https://www.sankometal.co.jp/products/list/detail.php?p=553",
       "catalog": "https://www.sankometal.co.jp/webcatalog01/#target/page_no=1",
       "office": "https://www.sankometal.co.jp/corporate/list/",
@@ -6389,7 +6363,7 @@
       "products": "https://www.biz-lixil.com/product/tile/c1004/",
       "catalog": "https://www.biz-lixil.com/catalog/",
       "office": "https://www.lixil.co.jp/showroom/",
-      "contact": "https://www.lixil.co.jp/support/?_gl=1*vbpak9*_gcl_au*NjI4NTkzNjY2LjE3NDMzOTY5MzI.*_ga*MTYwNjUxMDY5NC4xNzQzMzk2OTMx*_ga_L1RLBQ788C*MTc0MzM5NjkzMS4xLjEuMTc0MzM5NzA5OC40My4wLjA.*_ga_81CGHJ6TE8*MTc0MzM5Njg5My4zLjEuMTc0MzM5NzA5OC4yLjAuMA..",
+      "contact": "https://www.lixil.co.jp/support/",
       "sample": "",
       "cad": "https://cad.biz-lixil.com/"
     },
@@ -6467,7 +6441,7 @@
       "products": "https://www.ic-ryowa.com/products/",
       "catalog": "https://www.ic-ryowa.com/catalog/",
       "office": "https://www.ic-ryowa.com/office/",
-      "contact": "https://www.icot-ryowa.net/contactform/?_gl=1*1jpbe0n*_gcl_au*MTc2MzEzMjQ0Ni4xNzQyODg4ODE5*_ga*NzYyMTE0NzM0LjE3NDI4ODg4MjM.*_ga_3YDQXRE39P*MTc0Mjg4ODgyNC4xLjEuMTc0Mjg4ODkxNi4zNi4wLjA.&_fsi=QPz7V1zy",
+      "contact": "https://www.icot-ryowa.net/contactform/",
       "sample": "",
       "cad": ""
     },
@@ -6636,7 +6610,7 @@
       "products": "https://www.sangetsu.co.jp/product/list/search_common",
       "catalog": "https://www.sangetsu.co.jp/digital_book/carpet.html",
       "office": "https://www.sangetsu.co.jp/showroom/",
-      "contact": "https://qa.sangetsu.co.jp/public/?_gl=1*1064n3w*_ga*MTkzMTUxODg4Ny4xNzMwMTAyOTY3*_ga_84EXXWDYNY*MTc0Mjk3NTAwOC4xNS4xLjE3NDI5NzUxMTMuNDQuMC4w&_ga=2.177791526.262530188.1742899184-1931518887.1730102967",
+      "contact": "https://qa.sangetsu.co.jp/public/",
       "sample": "",
       "cad": ""
     },
@@ -7620,19 +7594,6 @@
       "cad": ""
     },
     {
-      "name": "イシカワ",
-      "pages": [
-        "フローリング"
-      ],
-      "group": "",
-      "products": "https://parador.jp/products",
-      "catalog": "",
-      "office": "https://parador.jp/showroom",
-      "contact": "https://parador.jp/contact",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "リリカラ",
       "pages": [
         "フローリング"
@@ -7732,7 +7693,7 @@
       "products": "https://flooring.tajima.jp/product",
       "catalog": "https://flooring.tajima.jp/catalog",
       "office": "https://tajima.jp/corporate/about/office/",
-      "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1vq7oii*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
+      "contact": "https://find.tajima.jp/inquiry/company/contactus/",
       "sample": "",
       "cad": ""
     },
@@ -7755,10 +7716,10 @@
         "ビニールタイル"
       ],
       "group": "",
-      "products": "https://www.toli.co.jp/product/search/floor_result",
+      "products": "https://www.sangetsu.co.jp/product/?carpet",
       "catalog": "https://www.sangetsu.co.jp/digital_book/carpet.html",
       "office": "https://www.sangetsu.co.jp/showroom/",
-      "contact": "https://qa.sangetsu.co.jp/public/?_gl=1*1064n3w*_ga*MTkzMTUxODg4Ny4xNzMwMTAyOTY3*_ga_84EXXWDYNY*MTc0Mjk3NTAwOC4xNS4xLjE3NDI5NzUxMTMuNDQuMC4w&_ga=2.177791526.262530188.1742899184-1931518887.1730102967",
+      "contact": "https://qa.sangetsu.co.jp/public/",
       "sample": "",
       "cad": ""
     },
@@ -7776,41 +7737,15 @@
       "cad": ""
     },
     {
-      "name": "大日本印刷",
-      "pages": [
-        "ビニールシート"
-      ],
-      "group": "",
-      "products": "https://livingspace.dnp.co.jp/product/brand/brand05/",
-      "catalog": "https://sc.livingspace.dnp.co.jp/category/102_EBF/",
-      "office": "https://livingspace.dnp.co.jp/showroom/",
-      "contact": "https://livingspace.dnp.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "TOPPAN",
-      "pages": [
-        "ビニールシート"
-      ],
-      "group": "",
-      "products": "https://forest.toppan.com/products/residential/101reprea/",
-      "catalog": "https://forest.toppan.com/catalog/",
-      "office": "https://forest.toppan.com/divison/office-list/",
-      "contact": "https://forest.toppan.com/form/contact_jp_privacy.html",
-      "sample": "https://forest.toppan.com/sample-search/",
-      "cad": ""
-    },
-    {
       "name": "サンゲツ",
       "pages": [
         "ビニールシート"
       ],
       "group": "",
-      "products": "https://www.sangetsu.co.jp/product/?wall_type_wall",
+      "products": "https://www.sangetsu.co.jp/product/?carpet",
       "catalog": "https://www.sangetsu.co.jp/digital_book/wall.html",
       "office": "https://www.sangetsu.co.jp/showroom/",
-      "contact": "https://qa.sangetsu.co.jp/public/?_gl=1*1064n3w*_ga*MTkzMTUxODg4Ny4xNzMwMTAyOTY3*_ga_84EXXWDYNY*MTc0Mjk3NTAwOC4xNS4xLjE3NDI5NzUxMTMuNDQuMC4w&_ga=2.177791526.262530188.1742899184-1931518887.1730102967",
+      "contact": "https://qa.sangetsu.co.jp/public/",
       "sample": "",
       "cad": ""
     },
@@ -7823,7 +7758,7 @@
       "products": "https://flooring.tajima.jp/product",
       "catalog": "https://flooring.tajima.jp/catalog",
       "office": "https://tajima.jp/corporate/about/office/",
-      "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1vq7oii*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
+      "contact": "https://find.tajima.jp/inquiry/company/contactus/",
       "sample": "",
       "cad": ""
     },
@@ -7885,7 +7820,7 @@
         "ビニールシート"
       ],
       "group": "",
-      "products": "https://www.lilycolor.co.jp/interior/search/?cat=floorcoverings",
+      "products": "https://www.lilycolor.co.jp/interior/search/search.php?cmd=search&db_select=floorcoverings&srch_floor_item_id%5B%5D=1",
       "catalog": "https://www.lilycolor.co.jp/interior/catalog/",
       "office": "https://www.lilycolor.co.jp/company/about/office.html",
       "contact": "https://www.lilycolor.co.jp/company/ir/faq/",
@@ -7919,19 +7854,6 @@
       "cad": ""
     },
     {
-      "name": "睦屋",
-      "pages": [
-        "カーペット"
-      ],
-      "group": "タイルカーペット",
-      "products": "https://www.mutsumi-ya.com/brand/cat3.html",
-      "catalog": "",
-      "office": "https://www.mutsumi-ya.com/showroom/",
-      "contact": "https://www.mutsumi-ya.com/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "田島ルーフィング",
       "pages": [
         "カーペット"
@@ -7940,7 +7862,7 @@
       "products": "https://flooring.tajima.jp/product",
       "catalog": "https://flooring.tajima.jp/catalog",
       "office": "https://tajima.jp/corporate/about/office/",
-      "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*gyzyx3*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
+      "contact": "https://find.tajima.jp/inquiry/company/contactus/",
       "sample": "",
       "cad": ""
     },
@@ -7966,7 +7888,7 @@
       "products": "https://www.sangetsu.co.jp/product/list/search_common",
       "catalog": "https://www.sangetsu.co.jp/digital_book/carpet.html",
       "office": "https://www.sangetsu.co.jp/showroom/",
-      "contact": "https://qa.sangetsu.co.jp/public/?_gl=1*1064n3w*_ga*MTkzMTUxODg4Ny4xNzMwMTAyOTY3*_ga_84EXXWDYNY*MTc0Mjk3NTAwOC4xNS4xLjE3NDI5NzUxMTMuNDQuMC4w&_ga=2.177791526.262530188.1742899184-1931518887.1730102967",
+      "contact": "https://qa.sangetsu.co.jp/public/",
       "sample": "",
       "cad": ""
     },
@@ -8158,25 +8080,12 @@
         "内装タイル"
       ],
       "group": "",
-      "products": "https://www.biz-lixil.com/product/tile/c1002/",
+      "products": "https://www.lixil.co.jp/lineup/tile/floor/",
       "catalog": "https://www.biz-lixil.com/catalog/",
       "office": "https://www.lixil.co.jp/showroom/",
       "contact": "",
       "sample": "",
       "cad": "https://cad.biz-lixil.com/"
-    },
-    {
-      "name": "田島ルーフィング",
-      "pages": [
-        "内装タイル"
-      ],
-      "group": "",
-      "products": "https://flooring.tajima.jp/product",
-      "catalog": "https://flooring.tajima.jp/catalog",
-      "office": "https://tajima.jp/corporate/about/office/",
-      "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*gyzyx3*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
-      "sample": "",
-      "cad": ""
     },
     {
       "name": "関ケ原石材",
@@ -8197,7 +8106,7 @@
         "内装床石レンガ"
       ],
       "group": "",
-      "products": "https://www.abc-t.co.jp/products/material/floor/ceramicTile/",
+      "products": "https://www.abc-t.co.jp/products/category/ceramic-tile/",
       "catalog": "https://www.abc-t.co.jp/apps/contact/catalog_list",
       "office": "https://www.abc-t.co.jp/company/establishments.html",
       "contact": "https://www.abc-t.co.jp/apps/contact/select",
@@ -8262,7 +8171,7 @@
         "畳"
       ],
       "group": "",
-      "products": "https://www.koyoweb.com/products/build-tatami/pd_build-tatami-6/",
+      "products": "https://www.koyoweb.com/products/build-tatami/pd_build-tatami/reface-tatami/",
       "catalog": "",
       "office": "https://www.koyoweb.com/about/bases/",
       "contact": "https://www.koyoweb.com/contact/",
@@ -8379,7 +8288,7 @@
         "巾木床見切"
       ],
       "group": "巾木",
-      "products": "https://www.eidai.com/product/flooring/#yuka_anc",
+      "products": "https://www.eidai.com/product/door/",
       "catalog": "https://prosite.eidai-sangyo.co.jp/iportal/CatalogSearch.do?method=catalogSearchByCategory&volumeID=GAZOU&categoryID=64300000&sortKey=CatalogMain270000&sortOrder=ASC",
       "office": "https://www.eidai.com/showroom/",
       "contact": "https://www.eidai.com/contact/",
@@ -8444,7 +8353,7 @@
         "巾木床見切"
       ],
       "group": "巾木",
-      "products": "https://www.hou-tech.jp/products/",
+      "products": "https://www.hou-tech.jp/speciality/",
       "catalog": "",
       "office": "https://www.hou-tech.jp/company/access/",
       "contact": "https://www.hou-tech.jp/contact/",
@@ -8457,7 +8366,7 @@
         "巾木床見切"
       ],
       "group": "床見切",
-      "products": "https://www.fukuvi.co.jp/product/12/09",
+      "products": "https://www.fukuvi.co.jp/product/11/01",
       "catalog": "https://www.fukuvi.co.jp/data",
       "office": "https://www.fukuvi.co.jp/company/office/",
       "contact": "https://www.fukuvi.co.jp/contact/",
@@ -8509,7 +8418,7 @@
         "内装床機能性"
       ],
       "group": "制振・遮音材",
-      "products": "",
+      "products": "https://www.sekisui.co.jp/search/detail-0511.html",
       "catalog": "",
       "office": "",
       "contact": "https://www.sekisui.co.jp/contact/",
@@ -8548,7 +8457,7 @@
         "内装床機能性"
       ],
       "group": "床暖房",
-      "products": "https://www.noritz.co.jp/product/floor_heating/",
+      "products": "https://www.noritz.co.jp/product/living/yukadan/",
       "catalog": "https://www.noritz.co.jp/support/catalog/",
       "office": "https://www.noritz.co.jp/company/office/",
       "contact": "https://www.noritz.co.jp/support/contact/",
@@ -8618,7 +8527,7 @@
       "products": "https://www.sangetsu.co.jp/product/?wall_type_wall#search02",
       "catalog": "https://www.sangetsu.co.jp/digital_book/wall.html",
       "office": "https://www.sangetsu.co.jp/showroom/",
-      "contact": "https://qa.sangetsu.co.jp/public/?_gl=1*1064n3w*_ga*MTkzMTUxODg4Ny4xNzMwMTAyOTY3*_ga_84EXXWDYNY*MTc0Mjk3NTAwOC4xNS4xLjE3NDI5NzUxMTMuNDQuMC4w&_ga=2.177791526.262530188.1742899184-1931518887.1730102967",
+      "contact": "https://qa.sangetsu.co.jp/public/",
       "sample": "",
       "cad": ""
     },
@@ -8710,19 +8619,6 @@
       "catalog": "https://www.nagai.co.jp/support/catalog.html",
       "office": "https://www.nagai.co.jp/company/office.html",
       "contact": "https://www.nagai.co.jp/first/formail/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "睦屋",
-      "pages": [
-        "内装壁壁紙"
-      ],
-      "group": "",
-      "products": "https://www.mutsumi-ya.com/brand/cat4.html",
-      "catalog": "",
-      "office": "https://www.mutsumi-ya.com/showroom/",
-      "contact": "https://www.mutsumi-ya.com/contact/",
       "sample": "",
       "cad": ""
     },
@@ -8865,7 +8761,7 @@
       "products": "https://www.sangetsu.co.jp/product/?wall",
       "catalog": "https://www.sangetsu.co.jp/digital_book/wall.html",
       "office": "https://www.sangetsu.co.jp/showroom/",
-      "contact": "https://qa.sangetsu.co.jp/public/?_gl=1*1064n3w*_ga*MTkzMTUxODg4Ny4xNzMwMTAyOTY3*_ga_84EXXWDYNY*MTc0Mjk3NTAwOC4xNS4xLjE3NDI5NzUxMTMuNDQuMC4w&_ga=2.177791526.262530188.1742899184-1931518887.1730102967",
+      "contact": "https://qa.sangetsu.co.jp/public/",
       "sample": "",
       "cad": ""
     },
@@ -8879,32 +8775,6 @@
       "catalog": "https://www.toli.co.jp/sample/#pageLink07",
       "office": "https://www.toli.co.jp/showroom/",
       "contact": "https://www.toli.co.jp/member/faq",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "リリカラ",
-      "pages": [
-        "内装壁化粧シート"
-      ],
-      "group": "",
-      "products": "https://www.lilycolor.co.jp/interior/search/?cat=wall",
-      "catalog": "https://www.lilycolor.co.jp/interior/catalog/",
-      "office": "https://www.lilycolor.co.jp/company/about/office.html",
-      "contact": "https://www.lilycolor.co.jp/company/ir/faq/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "トキワ産業",
-      "pages": [
-        "内装壁化粧シート"
-      ],
-      "group": "",
-      "products": "https://www.tokiwa.net/",
-      "catalog": "https://www.tokiwa.net/digicatalog/decorativefilm.php",
-      "office": "",
-      "contact": "https://www.tokiwa.net/contactlist/contact/?id=2",
       "sample": "",
       "cad": ""
     },
@@ -9054,19 +8924,6 @@
       "cad": ""
     },
     {
-      "name": "長田通商",
-      "pages": [
-        "内装壁化粧パネル"
-      ],
-      "group": "金属パネル",
-      "products": "https://lb.d-nagata.co.jp/bandoxaldecor/",
-      "catalog": "",
-      "office": "https://lb.d-nagata.co.jp/about_us.html",
-      "contact": "https://lb.d-nagata.co.jp/contact.html",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "エヌ・エス・ケー ニシダ工業",
       "pages": [
         "内装壁化粧パネル"
@@ -9164,7 +9021,7 @@
         "内装壁塗り壁"
       ],
       "group": "",
-      "products": "https://www.aica.co.jp/products/wall-material/climateria/",
+      "products": "https://www.aica.co.jp/products/wall-material/jolypate/",
       "catalog": "https://www.aica.co.jp/order/catalog/list",
       "office": "https://www.aica.co.jp/company/profile/hub/sales_office/",
       "contact": "https://www.aica.co.jp/contact/",
@@ -9177,7 +9034,7 @@
         "内装壁塗り壁"
       ],
       "group": "",
-      "products": "https://kenzai-search.jp/makers/shikoku/products/categories/193",
+      "products": "https://kenzai.shikoku.co.jp/products/wall_inner/",
       "catalog": "https://download.shikoku.co.jp/iportal/CatalogSearch.do?method=catalogSearchByDefaultSettingCategories&volumeID=CATALOG",
       "office": "https://www.shikoku.co.jp/company/group/shikoku-kenzai/",
       "contact": "https://kenzai.shikoku.co.jp/support/",
@@ -9458,19 +9315,6 @@
       "cad": ""
     },
     {
-      "name": "ダイワ建材",
-      "pages": [
-        "内装壁石レンガ"
-      ],
-      "group": "人工大理石",
-      "products": "https://daiwakenzai.co.jp/lineup/",
-      "catalog": "",
-      "office": "https://daiwakenzai.co.jp/company/#base",
-      "contact": "https://daiwakenzai.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "日本デコラックス",
       "pages": [
         "内装壁石レンガ"
@@ -9502,7 +9346,7 @@
         "内装壁装飾材"
       ],
       "group": "ルーバー",
-      "products": "https://www.daiken.jp/buildingmaterials/wall/lineup/hunenwallforpublic.html",
+      "products": "https://www.daiken.jp/buildingmaterials/interiorlouver/lineup/",
       "catalog": "https://www.daiken.jp/img/iportal/CatalogViewInterfaceStartUpAction.do?method=startUp&mode=PAGE&volumeID=DKK00001&catalogId=74478830000&pageGroupId=1&designID=PUBLIC&catalogCategoryId=",
       "office": "https://www.daiken.jp/showroom/",
       "contact": "https://faq.daiken.jp/faq/show/948?site_domain=user",
@@ -9593,7 +9437,7 @@
         "内装壁壁見切"
       ],
       "group": "出入隅",
-      "products": "",
+      "products": "https://www.nagoya-mosaic.com/products/detail/999900129400",
       "catalog": "https://www.nagoya-mosaic.co.jp/catalogue/2026.html",
       "office": "https://www.nagoya-mosaic.co.jp/companyguide/branch.html",
       "contact": "https://www.nagoya-mosaic.co.jp/secure/contact/contactfrm2?nonlogin",

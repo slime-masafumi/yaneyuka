@@ -11,7 +11,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ADS } from '@/data/ads';
 import { SAMPLE_ADS } from '@/data/adSamples';
-import { AD_SP_MAX_WIDTH, deviceOf, matches, nextBoundary, pickAds, type Ad, type AdDevice, type AdSlotId } from '@/lib/ads';
+import { AD_SP_MAX_WIDTH, adRenderKey, deviceOf, firstLoadable, matches, nextBoundary, pickAds, type Ad, type AdDevice, type AdSlotId } from '@/lib/ads';
 import { createImpression, createViewTimer } from '@/lib/adView';
 import { newArrivalToken, rememberAdClick, withArrivalToken } from '@/lib/adAttribution';
 import { track } from '@/lib/track';
@@ -37,10 +37,25 @@ export function SponsorLabel({ company, sample }: { company: string; sample?: bo
  * 協賛製品の 1 件。layout: card = 縦(左列・関連製品)/ row = 横 1 行(記事・ツールの関連資料・スマホ)
  * 掲載見本(sample)は集計しない。
  */
-export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: AdSlotId; layout?: 'card' | 'row' }) {
+/**
+ * ⚠️ 呼ぶ側は key に adRenderKey(ad, slot) を渡すこと(原稿が替わったら部品ごと作り直す)。
+ *    画像の読み込み状態・表示の計数・視認の計時を、前の原稿から引き継がない。
+ *    key を渡し忘れても、下の renderKey の照合で、前の原稿の状態は使わない。
+ * onFail: 画像が取れなかったとき(呼ぶ側が、次の候補か掲載の案内に替える)
+ */
+export function SponsoredProduct({ ad, slot, layout = 'card', onFail }: { ad: Ad; slot: AdSlotId; layout?: 'card' | 'row'; onFail?: (key: string) => void }) {
   const ref = useRef<HTMLElement>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
+  // 画像の読み込み状態は、原稿(広告 ID・枠・原稿 ID・画像)ごと。別の原稿の状態が残っていても使わない
+  const renderKey = adRenderKey(ad, slot);
+  const [img, setImg] = useState({ key: renderKey, loaded: false, failed: false });
+  const loaded = img.key === renderKey && img.loaded;
+  const failed = img.key === renderKey && img.failed;
+  // 画像の出来事は、その画像を出したときの原稿に付ける(古い原稿の遅れて届いた結果を、新しい原稿に付けない)
+  const setLoaded = (key: string) => setImg((p) => (p.key === key ? (p.loaded ? p : { ...p, loaded: true }) : key === renderKey ? { key, loaded: true, failed: false } : p));
+  const setFailed = (key: string) => {
+    setImg((p) => (p.key === key ? { ...p, failed: true } : key === renderKey ? { key, loaded: false, failed: true } : p));
+    onFail?.(key);
+  };
   const external = /^https?:\/\//.test(ad.href);
   // サイト内の製品ページへの広告には、行き先に 1 回かぎりの合い札を付ける(# の後ろ。src/lib/adAttribution.ts)。
   // 製品ページは、この合い札が合うときだけ「広告から着いた」とする。押すたびに作り直す(1 回の表示で 2 回押されたら、合い札も 2 つ)
@@ -81,7 +96,7 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
       document.removeEventListener('visibilitychange', update);
       timer.stop();
     };
-  }, [ad, slot, loaded, failed]);
+  }, [ad, slot, loaded, failed, renderKey]);
 
   // 画像が取れない広告は枠ごと出さない(空白を残さない・数えない)
   if (failed) return null;
@@ -96,14 +111,15 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
       rememberAdClick(ad, token);
       // 合い札の作り直しは、この操作が済んでから。すぐ作り直すと、中クリックでブラウザが新しいタブを開く時点で
       // リンクの合い札が入れ替わっていて、押したときに記録した合い札と合わなくなる(2026-12-15 に実ブラウザのテストで分かった)
-      setTimeout(() => setToken(newArrivalToken()), 800);
+      // 待つのは「いまの操作が済むまで」だけ(0 ミリ秒 = 次の処理の番)。長く待つと、そのあいだにもう一度押されたとき同じ合い札になる
+      setTimeout(() => setToken(newArrivalToken()), 0);
     }
   };
   const body = (
     <>
       <span className="yy-ad__img" style={{ aspectRatio: layout === 'card' ? '4 / 3' : '1 / 1' }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- 広告主から預かった画像をそのまま出す。寸法を先に取って位置ずれを防ぐ */}
-        <img src={ad.image} alt={ad.imageAlt} width={ad.imageWidth} height={ad.imageHeight} loading="lazy" decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} ref={(el) => { if (el?.complete && el.naturalWidth > 0) setLoaded(true); }} />
+        <img src={ad.image} alt={ad.imageAlt} width={ad.imageWidth} height={ad.imageHeight} loading="lazy" decoding="async" onLoad={() => setLoaded(renderKey)} onError={() => setFailed(renderKey)} ref={(el) => { if (el?.complete && el.naturalWidth > 0) setLoaded(renderKey); }} />
       </span>
       <span className="yy-ad__text">
         <span className="yy-ad__name">{ad.productName}</span>
@@ -213,13 +229,18 @@ export default function SponsorSlot({ slot, category, subcategory, tool, post, l
   const [demo, setDemo] = useState(false);
   useEffect(() => setDemo(new URLSearchParams(window.location.search).has('adsample')), []);
   const ctx = { slot, category, subcategory: sub, tool, post };
-  const live = now && device ? pickAds(pool, { ...ctx, device }, now, 1) : [];
+  // 画像の読み込みに失敗した原稿(このページ表示のあいだ)。失敗したものは出さず、次の候補か掲載の案内に替える(枠に空白を残さない)
+  const [failedKeys, setFailedKeys] = useState<ReadonlySet<string>>(() => new Set());
+  const onFail = (key: string) => setFailedKeys((prev) => (prev.has(key) ? prev : new Set(prev).add(key)));
+  const candidates = now && device ? pickAds(pool, { ...ctx, device }, now, 5) : [];
+  const liveAd = firstLoadable(candidates, slot, failedKeys);
+  const live = liveAd ? [liveAd] : [];
   const ads = live.length || !demo || !device ? live : SAMPLE_ADS.filter((a) => matches(a, { ...ctx, device })).slice(0, slot === 'related' ? 0 : 1);
   const sidebar = slot === 'sidebar';
   if (ads.length) {
     return (
       <div className={`yy-adslot yy-adslot--${slot}`}>
-        <SponsoredProduct ad={ads[0]} slot={slot} layout={layout ?? (sidebar ? 'card' : 'row')} />
+        <SponsoredProduct key={adRenderKey(ads[0], slot)} ad={ads[0]} slot={slot} layout={layout ?? (sidebar ? 'card' : 'row')} onFail={onFail} />
       </div>
     );
   }

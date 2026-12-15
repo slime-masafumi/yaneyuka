@@ -5312,5 +5312,150 @@
    "applied": 4,
    "stillUnverified": 39
   }
+ },
+ "round4": {
+  "_": "2026-12-15 (5): 計測パラメータ(_gl・_ga・_fsi など)を外した URL と、追加調査 14 件を実ブラウザで開いた記録",
+  "checked": "2026-12-15",
+  "stripped": [
+   {
+    "old": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1u4b081*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
+    "to": "https://find.tajima.jp/inquiry/company/contactus/",
+    "places": 2,
+    "title": "製品以外のお問い合わせ｜田島ルーフィング",
+    "note": ""
+   },
+   {
+    "old": "https://search.sugatsune.co.jp/product/contact/contact.aspx?_gl=1*11ybeoi*_ga*MTY2MzYwODE0OC4xNzQwMzc3NDQw*_ga_VNZXBLMNKC*MTc0MzEyMTk0Mi42LjEuMTc0MzEyMjAyMS41MS4wLjA.",
+    "to": "https://search.sugatsune.co.jp/product/contact/contact.aspx",
+    "places": 3,
+    "title": "お問い合わせ【スガツネ工業】",
+    "note": ""
+   },
+   {
+    "old": "https://products.karimoku.co.jp/?_gl=1*rzlvzc*_gcl_au*NTg1MzI3NTAyLjE3NDY1OTYxMTc.*_ga*MjkzMjE4OTQ4LjE3NDY1OTYxMTc.*_ga_ZHPP6VSVW8*czE3NDY1OTYxMTckbzEkZzAkdDE3NDY1OTYxMTckajYwJGwwJGgw",
+    "to": "https://products.karimoku.co.jp/",
+    "places": 1,
+    "title": "【公式】カリモク家具ホームページ｜karimoku｜木製家具国内生産メーカー",
+    "note": "開くと https://www.karimoku.co.jp/index.cgi へ移る"
+   },
+   {
+    "old": "https://qa.sangetsu.co.jp/public/?_gl=1*1064n3w*_ga*MTkzMTUxODg4Ny4xNzMwMTAyOTY3*_ga_84EXXWDYNY*MTc0Mjk3NTAwOC4xNS4xLjE3NDI5NzUxMTMuNDQuMC4w&_ga=2.177791526.262530188.1742899184-1931518887.1730102967",
+    "to": "https://qa.sangetsu.co.jp/public/",
+    "places": 8,
+    "title": "お問い合わせ｜サンゲツ｜カーテン、壁装材、床材、椅子生地、ラグ等のインテリア製品の販売",
+    "note": ""
+   },
+   {
+    "old": "https://www2.panasonic.biz/jp/support/?_gl=1*smahuz*_gcl_au*MTc1NDU0NDE0NS4xNzQzMzg1MDkx#tabPurp",
+    "to": "https://www2.panasonic.biz/jp/support/#tabPurp",
+    "places": 2,
+    "title": "お客様サポート | 電気・建築設備（ビジネス） | Panasonic",
+    "note": ""
+   },
+   {
+    "old": "https://www.lixil.co.jp/support/?_gl=1*vbpak9*_gcl_au*NjI4NTkzNjY2LjE3NDMzOTY5MzI.*_ga*MTYwNjUxMDY5NC4xNzQzMzk2OTMx*_ga_L1RLBQ788C*MTc0MzM5NjkzMS4xLjEuMTc0MzM5NzA5OC40My4wLjA.*_ga_81CGHJ6TE8*MTc0MzM5Njg5My4zLjEuMTc0MzM5NzA5OC4yLjAuMA..",
+    "to": "https://www.lixil.co.jp/support/",
+    "places": 3,
+    "title": "LIXIL | お客さまサポート | TOP",
+    "note": ""
+   },
+   {
+    "old": "https://esctlg.panasonic.biz/iportal/CatalogSearch.do?method=catalogSearchByAnyCategories&volumeID=PEWJ0001&categoryID=352970000&designID=&_ga=2.127524749.1053640670.1746776720-2106627852.1743048702",
+    "to": "https://esctlg.panasonic.biz/iportal/CatalogSearch.do?method=catalogSearchByAnyCategories&volumeID=PEWJ0001&categoryID=352970000&designID=",
+    "places": 1,
+    "title": "WEBカタログ | Panasonic",
+    "note": ""
+   },
+   {
+    "old": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*tpwa7t*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
+    "to": "https://find.tajima.jp/inquiry/company/contactus/",
+    "places": 1,
+    "title": "製品以外のお問い合わせ｜田島ルーフィング",
+    "note": ""
+   },
+   {
+    "old": "https://www.icot-ryowa.net/contactform/?_gl=1*1jpbe0n*_gcl_au*MTc2MzEzMjQ0Ni4xNzQyODg4ODE5*_ga*NzYyMTE0NzM0LjE3NDI4ODg4MjM.*_ga_3YDQXRE39P*MTc0Mjg4ODgyNC4xLjEuMTc0Mjg4ODkxNi4zNi4wLjA.&_fsi=QPz7V1zy",
+    "to": "https://www.icot-ryowa.net/contactform/",
+    "places": 1,
+    "title": "お問い合わせ | タイルのアイコットリョーワ",
+    "note": "開くと https://www.icot-ryowa.net/contactform へ移る"
+   },
+   {
+    "old": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1vq7oii*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
+    "to": "https://find.tajima.jp/inquiry/company/contactus/",
+    "places": 2,
+    "title": "製品以外のお問い合わせ｜田島ルーフィング",
+    "note": ""
+   },
+   {
+    "old": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*gyzyx3*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
+    "to": "https://find.tajima.jp/inquiry/company/contactus/",
+    "places": 2,
+    "title": "製品以外のお問い合わせ｜田島ルーフィング",
+    "note": ""
+   }
+  ],
+  "confirmed": [
+   {
+    "url": "https://www.marazzi.jp/",
+    "title": "壁/床用セラミックタイルと磁器質タイル | Marazzi"
+   },
+   {
+    "url": "https://www.marazzi.jp/contacts/",
+    "title": "Contatti | Marazzi"
+   },
+   {
+    "url": "https://search.sugatsune.co.jp/product/arch/c/c2001/",
+    "title": "家具金物・建築金物/ハンドル・つまみ・ドアハンドル【スガツネ工業】"
+   },
+   {
+    "url": "https://search.sugatsune.co.jp/product/arch/c/c2005/",
+    "title": "家具金物・建築金物/建具・建築用ドア金物／間仕切り【スガツネ工業】"
+   },
+   {
+    "url": "https://search.sugatsune.co.jp/product/arch/c/c2011/",
+    "title": "家具金物・建築金物/カギ・カマ錠・セキュリティ【スガツネ工業】"
+   },
+   {
+    "url": "https://search.sugatsune.co.jp/product/arch/c/c2016/",
+    "title": "家具金物・建築金物/スイッチ・コンセントカバー・電気関連部品【スガツネ工業】"
+   },
+   {
+    "url": "https://search.sugatsune.co.jp/product/contact/contact.aspx",
+    "title": "お問い合わせ【スガツネ工業】"
+   },
+   {
+    "url": "https://www.ohmura-trading.co.jp/contact",
+    "title": "お問い合わせ(入力ページ) ｜ 株式会社オオムラ"
+   },
+   {
+    "url": "https://www.ohmura-trading.co.jp/help/company",
+    "title": "会社概要 ｜ 株式会社オオムラ"
+   },
+   {
+    "url": "https://www.ohmura-trading.co.jp/products/list?category_id=1",
+    "title": "タイル | 輸入建材通販 ｜ 株式会社オオムラ"
+   },
+   {
+    "url": "https://www.ohmura-trading.co.jp/products/list?category_id=2",
+    "title": "石材 | 輸入建材通販 ｜ 株式会社オオムラ"
+   },
+   {
+    "url": "https://www.takara-kizai.com/",
+    "title": "グレーチングの設計・製造メーカー｜宝機材のトップページ"
+   },
+   {
+    "url": "https://www.takara-kizai.com/company/outline/",
+    "title": "グレーチング、縞鋼板、鉄加工品のメーカー宝機材の企業情報。会社の基本情報や営業日カレンダーはこちら | 宝機材"
+   },
+   {
+    "url": "https://www.takara-kizai.com/contact/",
+    "title": "グレーチング製品・鋼製排水溝・めっき加工品などお問い合わせやオンライン見積り | 宝機材"
+   },
+   {
+    "url": "https://search.sugatsune.co.jp/product/arch/c/c201601/",
+    "title": "家具金物・建築金物/スイッチ・コンセントカバー・電気関連部品/スイッチ・コンセントプレート【スガツネ工業】"
+   }
+  ]
  }
 }

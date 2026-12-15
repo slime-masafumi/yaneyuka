@@ -463,5 +463,120 @@ await session(async (b) => {
   check('押した記録が無いのに合い札の付いた URL で来た → 広告の成果 0', [viaOf(sent, 'product_view').filter((v) => v === 'ad' || v === 'post-ad').length, count(sent, 'product_view'), await page.eval('location.hash')], [0, 1, '']);
 });
 
+/* ═════ 2026-12-15 (4) の再監査: 画像の読み込み失敗を次の広告に引き継がない / 同じ製品を続けて押す ═════ */
+const ECP = `${BASE}/exterior-wall/ecp/`;
+const slotState = (page) => page.eval(`(() => { const slot = document.querySelector('.yy-adslot--sidebar'); const r = slot ? slot.getBoundingClientRect() : null; return { ads: [...document.querySelectorAll('.yy-adslot--sidebar .yy-ad[data-ad]')].map((e) => e.dataset.ad), cta: !!document.querySelector('.yy-adslot--sidebar.is-empty .yy-adcta'), blank: !!slot && r.height > 4 && slot.innerText.trim() === '' }; })()`);
+
+/* ── 18. PC 用の広告の画像が失敗 → 画面の幅を変えると、スマートフォン用の広告が出る(読み込み直さない)── */
+await session(async (b) => {
+  const page = await open(b);
+  await page.send('Network.enable');
+  await page.send('Network.setBlockedURLs', { urls: ['*emu=pc*'] });
+  await page.goto(ECP, { width: 1440, height: 900, settle: 800 });
+  await page.waitFor(`!!document.querySelector('.yy-adslot--sidebar')`);
+  await page.choose('同意する');
+  await page.sleep(2500);
+  check('PC 用の画像が読めない: 広告は出さず、掲載の案内に替える(空白を残さない)', await slotState(page), { ads: [], cta: true, blank: false });
+  await page.sleep(FLUSH);
+  check('画像が読めなかった広告の表示・視認は数えない', AD_EVENTS(await page.sent()).filter((e) => e.startsWith('ad_')), []);
+  // 画像を読める状態に戻し、画面の幅だけ変える
+  await page.send('Network.setBlockedURLs', { urls: [] });
+  await page.size(390, 844);
+  await page.waitFor(`!!document.querySelector('.yy-ad[data-ad="emu-test-sp"]')`, 8000);
+  await page.sleep(2500);
+  check('画面の幅を 390px に: 読み込み直さなくても、スマートフォン用の広告が出る', (await slotState(page)).ads, ['emu-test-sp']);
+  await page.sleep(FLUSH);
+  const sent = await page.sent();
+  check('出たスマートフォン用の広告だけ、表示 1 回', [count(sent, 'ad_impression', (p) => p.ad === 'emu-test-sp'), count(sent, 'ad_impression', (p) => p.ad === 'emu-test-pc')], [1, 0]);
+});
+
+/* ── 19. 逆: スマートフォン用の画像が失敗 → PC の幅にすると PC 用の広告が出る ── */
+await session(async (b) => {
+  const page = await open(b);
+  await page.send('Network.enable');
+  await page.send('Network.setBlockedURLs', { urls: ['*emu=sp*'] });
+  await page.goto(ECP, { width: 390, height: 844, settle: 800 });
+  await page.waitFor(`!!document.querySelector('.yy-adslot--sidebar')`);
+  await page.choose('同意する');
+  await page.sleep(2500);
+  const st = await slotState(page);
+  check('スマートフォン用の画像が読めない: 広告は出さない・空白なし', [st.ads, st.blank], [[], false]);
+  await page.send('Network.setBlockedURLs', { urls: [] });
+  await page.size(1440, 900);
+  await page.waitFor(`!!document.querySelector('.yy-ad[data-ad="emu-test-pc"]')`, 8000);
+  await page.sleep(2500 + FLUSH);
+  const sent = await page.sent();
+  check('画面の幅を 1440px に: PC 用の広告が出て、表示 1・視認表示 1', [(await slotState(page)).ads, count(sent, 'ad_impression', (p) => p.ad === 'emu-test-pc'), count(sent, 'ad_viewable', (p) => p.ad === 'emu-test-pc'), count(sent, 'ad_impression', (p) => p.ad === 'emu-test-sp')], [['emu-test-pc'], 1, 1, 0]);
+});
+
+/* ── 20. 読めた広告から、別の広告に替わる: 前の広告の「読み込み済み」を引き継がない(新しい画像が読めるまで表示を数えない)── */
+await session(async (b) => {
+  const page = await open(b);
+  await page.send('Network.enable');
+  await page.goto(ECP, { width: 1440, height: 900, settle: 800 });
+  await page.waitFor(`!!document.querySelector('.yy-ad[data-ad="emu-test-pc"]')`);
+  await page.choose('同意する');
+  await page.sleep(2500 + FLUSH);
+  check('PC 用の広告が読めて、表示 1', count(await page.sent(), 'ad_impression', (p) => p.ad === 'emu-test-pc'), 1);
+  await page.clearSent();
+  // スマートフォン用の画像を読めなくしてから、幅を変える(広告 A 成功 → 広告 B 失敗)
+  await page.send('Network.setBlockedURLs', { urls: ['*emu=sp*'] });
+  await page.size(390, 844);
+  await page.sleep(3000 + FLUSH);
+  const st = await slotState(page);
+  const sent = await page.sent();
+  check('替わった広告の画像が読めない: 出さない・空白なし・表示も視認も数えない', [st.ads, st.blank, sent.filter((x) => x.e.startsWith('ad_') && x.p.ad === 'emu-test-sp').length], [[], false, 0]);
+  check('前の広告(PC 用)の表示が、もう一度数えられていない', count(sent, 'ad_impression', (p) => p.ad === 'emu-test-pc'), 0);
+});
+
+/* ── 21. 同じ製品の広告を続けて押す: 記録はクリックごと。どの順で着いても、それぞれ 1 回ずつ広告から ── */
+await session(async (b) => {
+  const page = await open(b);
+  await page.goto(ALC, { width: 1440, height: 900, settle: 500 });
+  await page.waitFor(`!!document.querySelector('.yy-ad a.yy-ad__link')`);
+  await page.choose('同意する');
+  await page.sleep(2200);
+  await page.eval(`(() => { document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a.yy-ad__link')) e.preventDefault(); }, true); return true; })()`);
+  const refs = async () => JSON.parse((await page.eval(`localStorage.getItem('yy-ad-ref')`)) || '[]');
+  await page.click('.yy-ad a.yy-ad__link', 'left');
+  await page.sleep(1000);
+  await page.click('.yy-ad a.yy-ad__link', 'left');
+  await page.sleep(600);
+  let list = await refs();
+  check('約 1 秒あけて 2 回押す: 記録は 2 件・合い札は別・どちらも未使用', [list.length, new Set(list.map((r) => r.n)).size, list.map((r) => r.used)], [2, 2, [false, false]]);
+  // すぐ続けて(約 0.1 秒)もう 2 回
+  await page.click('.yy-ad a.yy-ad__link', 'left');
+  await page.sleep(100);
+  await page.click('.yy-ad a.yy-ad__link', 'left');
+  await page.sleep(600);
+  list = await refs();
+  check('すぐ続けて 2 回押しても、合い札は使い回されない(記録 4 件・合い札 4 種)', [list.length, new Set(list.map((r) => r.n)).size], [4, 4]);
+  await page.sleep(FLUSH);
+  check('延べクリックは 4', count(await page.sent(), 'ad_click'), 4);
+  const [n1, n2] = list.map((r) => r.n);
+  const arrive = async (token) => {
+    await page.clearSent();
+    const t = await open(b);
+    await t.goto(`${PRODUCT}#ad=${token}`, { width: 1440, height: 900, settle: 500 });
+    await t.waitFor(`document.querySelectorAll('a.yy-prod__doc').length > 0`);
+    await t.sleep(FLUSH);
+    const v = viaOf(await t.sent(), 'product_view');
+    await t.close();
+    return v;
+  };
+  // 逆の順(2 回目のクリックが先に着く)
+  check('2 回目のクリックの合い札で先に着く → 広告から', await arrive(n2), ['ad']);
+  check('あとから 1 回目のクリックの合い札で着く → これも広告から', await arrive(n1), ['ad']);
+  check('同じ合い札をもう一度 → 広告の成果は増えない', await arrive(n1), ['post-ad']);
+  list = await refs();
+  check('使用済みになったのは、着いた 2 件だけ', list.map((r) => r.used), [true, true, false, false]);
+  // 複数回押したあとに拒否 → 再同意
+  await consent(page, 'deny');
+  await page.sleep(400);
+  check('拒否で、記録を全部捨てる', await page.eval(`localStorage.getItem('yy-ad-ref')`), null);
+  await consent(page, 'all');
+  check('再同意のあと、残っていた合い札で着いても広告の成果にならない', (await arrive(list[2].n)).filter((v) => v === 'ad' || v === 'post-ad'), []);
+});
+
 console.log(bad ? `\n${bad} 件 NG` : '\nすべて ok');
 process.exit(bad ? 1 : 0);

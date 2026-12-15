@@ -33,7 +33,7 @@
  *   移動をやめた 10 秒後に URL の直接入力や、ほかのサイトから同じ製品を開いても広告の成果になっていた。
  *
  * 端末に残す印(個人を識別する情報は入れない。クッキーの案内で「拒否」のあいだは残さず、拒否した瞬間に消す):
- *   localStorage   yy-ad-ref  … 押した広告の一覧(製品ごとに 1 件・最大 8 件)。広告の ID・企画 ID・製品 ID・時刻・合い札・使ったかどうか。
+ *   localStorage   yy-ad-ref  … 押した広告の一覧(クリックごとに 1 件・最大 12 件)。広告の ID・企画 ID・製品 ID・時刻・合い札・使ったかどうか。
  *                               30 分を過ぎたら使わない(別のタブで開いた製品ページでも読めるよう、タブをまたぐ保存にしている)
  *   sessionStorage yy-nav-via … サイト内検索の結果から開いた行き先のパスと時刻。5 分・1 回だけ
  * 集計に送るのは経路の種類(via)と広告・企画の ID だけ。
@@ -46,7 +46,8 @@ export const AD_REF_TTL_MS = 30 * 60_000;
 /** 広告を押してから、これ以内に製品ページを開いた閲覧だけを「広告から」とする */
 export const AD_ARRIVAL_MS = 2 * 60_000;
 export const NAV_VIA_TTL_MS = 5 * 60_000;
-const AD_REF_MAX = 8;
+/** 端末に持つ記録の上限(全体)。超えたら古いものから捨てる */
+export const AD_REF_MAX = 12;
 
 /** n = 合い札(広告のリンクに付けた乱数)。無い印(以前の版が書いたもの)は、広告から着いたことの照合に使えない */
 export type AdRef = { ad: string; campaign: string; product: string; t: number; used?: boolean; n?: string };
@@ -101,9 +102,31 @@ export function actionVia(view: Attribution, now: number): Attribution {
   return view;
 }
 
-/** 押した広告の一覧に 1 件足す(同じ製品の古い印は置き換える。期限切れは捨てる。最大 8 件)。保存する前の形を返す */
+/**
+ * 押した広告の一覧に 1 件足す。保存する前の形を返す。
+ *   - 記録はクリックごと(合い札ごと)に 1 件。同じ製品の広告を続けて押しても、前のクリックの記録を消さない
+ *     (2026-12-15 (4) の再監査: 同じ製品の記録を 1 件に置き換えていて、続けて 2 回押すと最初のクリックの到着を照合できなかった)
+ *   - 同じ製品・同じ合い札の記録は 1 件(同じリンクを続けて押したとき)。合い札の無い記録は、製品ごとに 1 件
+ *   - 30 分を過ぎた記録は捨てる。全体で最大 12 件(古いものから捨てる)
+ */
 export function addAdRef(list: AdRef[], ref: AdRef, now: number): AdRef[] {
-  return [...list.filter((r) => r.product !== ref.product && within(now, r.t, AD_REF_TTL_MS)), ref].slice(-AD_REF_MAX);
+  const same = (r: AdRef) => r.product === ref.product && (r.n || '') === (ref.n || '');
+  return [...list.filter((r) => within(now, r.t, AD_REF_TTL_MS) && !same(r)), ref].slice(-AD_REF_MAX);
+}
+
+/**
+ * いまの製品ページに当てる記録を 1 件選ぶ。
+ *   1. URL の合い札と合う記録(製品と合い札の両方で照合。未使用でも使用済みでも、その 1 件)
+ *   2. 無ければ、その製品のいちばん新しい記録(広告に触れたあとの訪問として数えるため。広告からにはならない)
+ */
+export function pickAdRef(list: AdRef[], product: string, arrival: string): AdRef | null {
+  const mine = list.filter((r) => r.product === product);
+  return (arrival ? mine.find((r) => r.n === arrival) : undefined) ?? mine.sort((a, b) => b.t - a.t)[0] ?? null;
+}
+
+/** 合い札の合った 1 件だけを使用済みにする(同じ製品の、ほかのクリックの記録は未使用のまま) */
+export function markAdRefUsed(list: AdRef[], product: string, arrival: string): AdRef[] {
+  return list.map((r) => (r.product === product && r.n === arrival ? { ...r, used: true } : r));
 }
 
 /** 経路から、広告に関する部分を外したもの(拒否したあとに使う) */
@@ -232,7 +255,7 @@ export function attributionOf(product: string): Attribution {
   }
   if (decided && decided.path === location.pathname && decided.product === product) return decided.result;
   const refs = readAdRefs();
-  const adRef = refs.find((r) => r.product === product) ?? null;
+  const adRef = pickAdRef(refs, product, arrival);
   const navRef = read<NavRef>('session', NAV_VIA_KEY);
   // 最初に開いたページと違うパスに居る、または 2 回以上移っている = サイトの中をリンクで移って来た
   const spa = location.pathname !== initialPath || routeChanges > 1;
@@ -248,7 +271,7 @@ export function attributionOf(product: string): Attribution {
   const base = { product, path: location.pathname, navRef, referrer: spa ? location.origin : document.referrer, host: location.hostname, now: Date.now(), navType, arrival };
   const result = resolveVia({ ...base, adRef });
   const fallback = resolveVia({ ...base, adRef: null }).via;
-  if (result.via === 'ad') write('local', AD_REF_KEY, refs.map((r) => (r.product === product ? { ...r, used: true } : r)));
+  if (result.via === 'ad') write('local', AD_REF_KEY, markAdRefUsed(refs, product, arrival));
   if (result.via === 'site-search') write('session', NAV_VIA_KEY, null);
   decided = { path: location.pathname, product, result, fallback };
   return result;

@@ -58,10 +58,10 @@ check('全 122 小分類で索引と詳細の社数が一致', mismatch, []);
 const n = (c: string, s: string) => subStats(c, s).count;
 // 2026-12-15 (4): 屋根材 64 行を公式ページで確かめ、金具だけ・樹脂だけ・瓦の形でない行を外した
 check('金属屋根(行 14 → 12 社)', n('roof', '金属屋根'), 12);
-check('瓦(行 14 → 14 社)', n('roof', '瓦'), 14);
+check('瓦(行 13 → 13 社)', n('roof', '瓦'), 13);
 check('重量シャッター(行 16 → 14 社)', n('opening', 'heavy-shutter'), 14);
 check('庇オーニング(行 31 → 26 社)', n('exterior-other', '庇オーニング'), 26);
-check('カーペット(行 12 → 10 社)', n('internal-floor', 'カーペット'), 10);
+check('カーペット(行 11 → 9 社)', n('internal-floor', 'カーペット'), 9);
 check('内装天井ボード(索引に出ていなかった → 6 社)', n('internal-ceiling', '内装天井ボード'), 6);
 // 2026-12-15: ALC パネル本体の製造・販売を公式ページで確かめられた 3 社だけ(src/data/maker-classification-review.json)
 check('ALC は 3 社', n('exterior-wall', 'alc'), 3);

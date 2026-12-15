@@ -11,6 +11,8 @@ import { PICK_MAX, useMakerPick } from '@/components/MakerPick';
 import SaveRowToMakerBox from '@/components/materials/SaveRowToMakerBox';
 import MakerLinkLogger from '@/components/MakerLinkLogger';
 import { CATEGORY_SUBCATEGORIES, subcategoryLabel, subSlug } from '@/lib/materialCategories';
+import { makerRowNote } from '@/data/makerRowNotes';
+import { isProfilePage } from '@/lib/makerLinkState';
 import { categoryOfKey, currentMakerName, formerMakerName, isOpenable, makerIdOf, rowsOfPage, type MakerRow, type MakerSlot } from '@/lib/makerStats';
 import { linkState } from '@/lib/makerLinkState';
 import { correctionHref } from '@/lib/advertiseLink';
@@ -192,6 +194,8 @@ const MakerRows: React.FC<MakerRowsProps> = ({ category, page, group = '', empty
                   {currentMakerName(m.name)}
                   {formerMakerName(m.name) && <span className="yy-mk__former">旧 {m.name}</span>}
                 </span>
+                {/* 材質・種類の補足(src/data/makerRowNotes.ts)。色の付いた印にはしない */}
+                {makerRowNote(category, page, m.group || '', m.name) && <span className="yy-mk__matnote">{makerRowNote(category, page, m.group || '', m.name)}</span>}
                 {/* この表の分類は見出しで分かるので、ほかに扱っている分類だけ */}
                 {m.pages.some((p) => p !== page) && (
                   <span className="yy-mk__pages">
@@ -213,7 +217,8 @@ const MakerRows: React.FC<MakerRowsProps> = ({ category, page, group = '', empty
                     if ((e.target as HTMLElement).closest('a')) track(slot.event, { maker: id, category: categoryId, ...(subId ? { sub: subId2slug(categoryId, subId) } : {}), resource: slot.key });
                   }}
                 >
-                  <MakerLink url={m[slot.key]} label={slot.label} go={slot.go} maker={m.name} variant="cell" />
+                  {/* 営業所の欄: 行き先が営業所の一覧ではなく会社概要(所在地)のときは「所在地」と出す(src/data/maker-link-review.json の profilePages) */}
+                  <MakerLink url={m[slot.key]} label={slot.key === 'office' && isProfilePage(m[slot.key]) ? '所在地(会社概要)' : slot.label} go={slot.key === 'office' && isProfilePage(m[slot.key]) ? '所在地' : slot.go} maker={m.name} variant="cell" />
                 </span>
               ))}
             </MakerLinkLogger>

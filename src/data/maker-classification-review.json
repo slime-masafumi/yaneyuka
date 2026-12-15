@@ -2559,6 +2559,1837 @@
       "evidence": "https://nihon-shutter.co.jp/service/",
       "officialName": "株式会社日本シャッター製作所",
       "note": "電動シャッターを主とした鋼製建具を「群馬県高崎市所在の関連会社工場とで製販一体」で運営と記載。重量・軽量の両方を持つ。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "アルミ",
+      "result": "kept",
+      "material": "アルカベール: アルミ外装材(本体の芯材はノンフロン硬質プラスチックフォーム断熱材)",
+      "materialChecked": true,
+      "groupFixed": "ガルバリウム鋼板 → アルミ",
+      "evidence": "https://www.ykkap.co.jp/business/products/exterior/alukaveil",
+      "note": "外壁用の金属サイディングはアルカベールで、公式ページに「アルミ外装材」「錆びずに長期間安心のアルミ外装材」と書かれている。ガルバリウム鋼板ではない。 合金名・板厚までは製品ページに記載なし。WEBカタログ(金属外装材 総合カタログ)は画像ビューアで本文を読めなかった。ページ内に「シェリストーン・シャインウォール S3型 追加」とあるが、これはアルカベールのラインアップ。",
+      "resolved": true
+    },
+    {
+      "name": "LIXIL",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "Danサイディング スチール 深絞り(トロワSF ほか 23 品): ガルバリウム(耐食性の高い55%アルミ-亜鉛合金めっき鋼板)。芯材は硬質発泡ポリウレタン / Danサイディング スチール ニュースタンダード(スパンサイディングS ほか 7 品): ガルバリウム(耐食性の高い55%アルミ-亜鉛合金めっき鋼板) / Danサイディング スチール スタンダード(デューネ・ティーレⅢ・スタッコ): ガルバリウム(耐食性の高い55%アルミ-亜鉛合金めっき鋼板)",
+      "materialChecked": true,
+      "evidence": "https://at.lixil.co.jp/dan/list/206.html",
+      "note": "現行の Dan サイディングは「スチール」3 シリーズ(深絞り・ニュースタンダード・スタンダード)で、製品別ページ 33 件すべてに「ガルバリウム :: 耐食性の高い55%アルミ-亜鉛合金めっき鋼板です。」の表示がある。 製品別ページ 33 件(lineup/16 が 23 件、17 が 7 件、18 が 3 件)を全部開いて表示を確かめた。現行のラインアップにアルミのシリーズは見当たらない。",
+      "resolved": true
+    },
+    {
+      "name": "ニチハ",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "センターサイディング(M型スマートフラットPH、ST型センターストライプU、FB型コルモロック、D型ノースウッド ほか): 塗装高耐食GLめっき鋼板(めっき層組成の図: 質量比 アルミニウム55% / 亜鉛43.4% / シリコン1.6%)。芯材はイソシアヌレートフォームまたは硬質ウレタンフォーム / センターサイディング プレミアムシリーズ(NS型ネオスパン プレミアム、M型スマートフラット プレミアム ほか): フッ素塗装高耐食GLめっき鋼板",
+      "materialChecked": true,
+      "evidence": "https://www.nichiha.co.jp/products/center-siding-roof/centerSiding/",
+      "note": "外壁用はセンターサイディングで、表面材は「塗装高耐食GLめっき鋼板」(プレミアムシリーズは「フッ素塗装高耐食GLめっき鋼板」)。公式の組成図はアルミニウム55%・亜鉛43.4%・シリコン1.6%で、ガルバリウム鋼板の組成。 組成は同ページの図(https://www.nichiha.co.jp/products/center-siding-roof/centersiding_01-03-02.png)で読んだ。外壁材のページにマグネシウム添加の記載はない(検索結果では屋根材センタールーフの一部にマグネシウム2%添加の記載があるとされたが、屋根材のページは開いていない)。表面材と製品名の対応表は",
+      "resolved": true
+    },
+    {
+      "name": "アイジー工業",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "アイジーヴァンド 耐火ヴァンドRZ / 断熱ヴァンドNZ(ポリエステル樹脂塗装品・特注色品): ガルバリウム鋼板 / アイジーヴァンド 耐火ヴァンドRZ / 断熱ヴァンドNZ(フッ素樹脂塗装品): 超高耐久GL鋼板ガルマックス(めっきの組成は本文に記載なし) / アイジーサイディング(通常品): ガルバ鋼板(55%アルミニウム-亜鉛合金めっき鋼板。アイジー工業の登録商標) / アイジーサイディング SP-ガルボウ / SP-ガルスクエア: 超高耐久ガルバ(2%マグネシウム-55%アルミニウム-亜鉛合金めっき鋼板)",
+      "materialChecked": true,
+      "evidence": "https://www.igkogyo.co.jp/syohin/wand/point03.html",
+      "note": "現在のリンク先アイジーヴァンド(鉄骨造非住宅向けの金属サンドイッチパネル。耐火ヴァンドRZ75/RZ75V/RZ50/RZ50V、断熱ヴァンドNZ50/NZ50F/NZ35/NZ35F)は、ポリエステル樹脂塗装品がガルバリウム鋼板、フッ素樹脂塗装品が「超高耐久GL鋼板ガルマックス」。住宅向けのアイジーサイディングは「ガルバ鋼板」(55%アルミニウム-亜鉛合金めっき鋼板)で、SP-ガルボウ・SP-ガルスクエアだけマグネシウム 2% 入り。 自社製造。マグネシウム入りの鋼板を同社は「超高耐久ガルバ」と呼び、「SGL」「エスジーエル」という語は使っていない(kind は組成に合わせて SGL とした",
+      "resolved": true
+    },
+    {
+      "name": "月星商事",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "角波D-Ⅰ型・D-Ⅱ型: GLカラーSELiOS Prime、SGLカラーSELiOS Prime、ガルバリウム鋼板、その他各種鋼板(板厚 0.27 / 0.35 / 0.4 / 0.5mm) / MSタフウォール780Ⅰ型・Ⅱ型: GLカラーSELiOS Prime、SGLカラーSELiOS Prime、ガルバリウム鋼板、その他各種鋼板 / MSBLタフウォール320: GLカラーSELiOS Prime、SGLカラーSELiOS Prime、ガルバリウム鋼板、その他各種鋼板 / 長尺大波・長尺小波: GLカラーSELiOS Prime、SGLカラーSELiOS Prime、ガルバリウム鋼板",
+      "materialChecked": true,
+      "evidence": "https://www.tsukiboshi-shoji.co.jp/building_material/wall/square-d1/",
+      "note": "外壁材は角波・MSタフウォール・MSタフスパン・スパンドレルなど 17 製品のサイディングで、開いた製品の使用材料は「GLカラーSELiOS Prime、SGLカラーSELiOS Prime、ガルバリウム鋼板、その他各種鋼板」。ガルバリウム鋼板が基本で、SGL(SGLカラーSELiOS Prime)も選べる。 17 製品のうち開いたのは 5 製品(ほかに ST─外壁材 のページも開いたが使用材料の記載を拾えなかった)。1 製品で GL と SGL の両方を使用材料に挙げているので、products は製品ごとに 1 行、kind は先頭の材料に合わせた。自社製造か取扱いかは製品ページに明記なし",
+      "resolved": true
+    },
+    {
+      "name": "三協立山",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "アルミ",
+      "result": "kept",
+      "material": "外装・天井材スパンドレル: アルミ(公式WEBカタログの名称が「アルミ壁材・天井材「スパンドレル」カタログ」)",
+      "materialChecked": true,
+      "groupFixed": "ガルバリウム鋼板 → アルミ",
+      "evidence": "http://appsp.st-grp.co.jp/iportal/CatalogViewInterfaceStartUpAction.do?method=startUp&mode=PAGE&volumeID=STAWC001&catalogId=19191430000&pageGroupId=1&designID=WCAT001&catalogCategoryId=",
+      "note": "現在のリンク先の製品は「外装・天井材スパンドレル」で、製品ページから開く公式WEBカタログの名称が「アルミ壁材・天井材「スパンドレル」カタログ」。アルミの製品で、ガルバリウム鋼板ではない。 製品ページ(buildingsash.net。著作表示は Sankyo Tateyama, Inc.)の本文には材質の記載が無い。根拠はWEBカタログの名称だけで、カタログ本体は画像ビューアのため合金名・形材か板かなどの仕様は読めなかった。",
+      "resolved": true
+    },
+    {
+      "name": "淀川製鋼所",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "ヨド角波サイディング(H800、800/800N、700/720、横張600ワイド): ヨドHyperGLカラー(萠・カラーGL・EXEエグゼ・タフロン ほか)、カラーガルバリウム鋼板。裏面材 カラーガルバリウム鋼板(サービスコート) / ヨドスパンシリーズ: ヨドHyperGLカラー萠・カラーGL、カラーガルバリウム鋼板 0.5mm / ヨドロッキーサイディング: 表面材 カラーガルバリウム鋼板 0.27mm、芯材 ロックウールボード / ヨドボルトレスウォール デュアル60: ヨドHyperGLカラー萠・カラーGL ほか 0.5/0.6mm",
+      "materialChecked": true,
+      "evidence": "https://yodokokenzai.jp/product/roof_and_siding/kakunami_series/",
+      "note": "外壁材は角波サイディング・ヨドスパン・ロッキーサイディング・Hyperパネル各種で、表面材は自社製の「ヨドHyperGLカラー」「カラーガルバリウム鋼板」。鋼板素材のページで、これらは塗装溶融55%Al-Zn合金めっき鋼板(ガルバリウム鋼板、GL・AZ150)と説明されている。 サイトの会社名は「株式会社ヨドコウ」(YODOKO, Ltd.)。素材の説明は https://yodokokenzai.jp/material/ 。素材から成形まで自社一貫生産と記載。開いた範囲にマグネシウム入り(SGL)・アルミ・ステンレスの外壁材の記載は無い。www.yodoko.co.jp 側の同じパスは 40",
+      "resolved": true
+    },
+    {
+      "name": "三晃金属工業",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "material": "サイディングS: カラーアルミ亜鉛合金めっき鋼板、フッ素アルミ亜鉛合金めっき鋼板(0.4〜0.6mm) / サイディングL: カラーアルミ亜鉛合金めっき鋼板、フッ素アルミ亜鉛合金めっき鋼板(0.4〜0.6mm) / サイディングF: カラーアルミ亜鉛合金めっき鋼板、フッ素アルミ亜鉛合金めっき鋼板(0.4〜0.6mm)/ カラーステンレス鋼板(0.4〜0.6mm)/ NS耐酸被覆鋼板(0.4、0.5mm) / SKリブ38: カラーアルミ亜鉛合金めっき鋼板、フッ素アルミ亜鉛合金めっき鋼板(0.4〜0.8mm)/ NS耐酸被覆鋼板(0.4〜0.6mm)",
+      "materialChecked": true,
+      "groupFixed": "アルミ → ガルバリウム鋼板",
+      "evidence": "https://www.sankometal.co.jp/products/list/detail.php?p=653",
+      "note": "サイディング 8 製品はどれも「カラーアルミ亜鉛合金めっき鋼板/フッ素アルミ亜鉛合金めっき鋼板」が標準で、公式に「アルミ亜鉛合金めっき鋼板(ガルバリウム鋼板)」「アルミ亜鉛合金めっき鋼板(55%Al)」と書かれている。アルミ(カラーアルミ)を使えるのは美段パネルだけで、アルミの製品ではなくガルバリウム鋼板の製品。 名称の「アルミ亜鉛合金めっき鋼板」は鋼板(ガルバリウム鋼板)で、アルミ板ではない。現在のリンク先 p=553 は「外壁|サイディング」の一覧ページで、材質の記載は個別の製品ページにある。サイディングF・ハイシャドー・美段パネルはカラーステンレス鋼板も選べる(材種は問い合わせ)。自社製",
+      "resolved": true
+    },
+    {
+      "name": "アルミック",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "アルミ",
+      "result": "kept",
+      "material": "パッとパネル: パネル材: アルミ、スチール、アルミ樹脂複合板 ほか / フレーム材: アルミ押出材(A6063-T5)。用途は内外装用化粧パネル",
+      "materialChecked": true,
+      "evidence": "https://www.almic.co.jp/pdf/catalog-patpanel.pdf",
+      "note": "外装用はオーダーメイドの外装パネルとパッとパネル。パッとパネルは、フレームがアルミ押出材(A6063-T5)、パネル材は「アルミ、スチール、アルミ樹脂複合板 ほか」で、アルミだけではない。オーダーメイドの外装パネルの材質は公式の文字情報で確かめられなかった。 groupOk は、パッとパネルのフレームがアルミで、パネル材の筆頭もアルミ(最大寸法も「アルミ t=3mm の場合」で表示)であることによる。ただしスチール・アルミ樹脂複合板も選べる。取扱品目ページ(item.html)の外装パネルの説明には材質が無く、パネル総合カタログ(https://www.almic.co.jp/pdf/cata",
+      "resolved": true
+    },
+    {
+      "name": "日鉄鋼板",
+      "category": "外壁",
+      "page": "金属パネル",
+      "result": "kept",
+      "material": "SGLサイディング NSスパン: 表面材: ニスクカラーPro / SGLカラーSELiOS Prime 0.27mm、芯材: 硬質プラスチックフォーム(ウレタン)16mm / SGLサイディング NSスパンユナイト: 表面材: SGL UNITE、芯材: 硬質プラスチックフォーム(ウレタン)16mm / セリオスサイディング 輝石: 表面材: 塗装溶融55%アルミニウム・亜鉛合金めっき鋼板 0.27mm、芯材: 硬質プラスチックフォーム(ウレタン)16mm",
+      "materialChecked": true,
+      "evidence": "https://www.niscs.nipponsteel.com/products/siding/sgl-siding/ns.html",
+      "note": "外壁用は SGLサイディング(NSスパン、NSスパンユナイト、NSスパンプレミア、NSカイセイ ほか)、セリオスサイディング(輝石・サガン・木星・すい星)、角波・スパンドレル(F750 ほか)。SGLサイディングの表面材は SGL(SGLカラーSELiOS Prime、SGL UNITE)、セリオスサイディングの輝石は塗装溶融55%アルミニウム・亜鉛合金めっき鋼板(ガルバリウム鋼板)。 角波・スパンドレルの製品ページは板厚(F750 は 0.4・0.5mm)と「標準原板には高級塗装鋼板を使用」の記載だけで、めっきの種類が書かれていない。SGL の組成(マグネシウム添加)の説明は開いたページでは",
+      "resolved": true
+    },
+    {
+      "name": "住友ベークライト",
+      "category": "屋根",
+      "page": "折板",
+      "result": "kept",
+      "material": "ポリカナミ折板: ポリカーボネート板(「折板形状のポリカーボネート板」)",
+      "materialChecked": true,
+      "evidence": "https://www.sumibe.co.jp/product/plate/polycarbonate/policanami-seppan/index.html",
+      "note": "公式の記載は「ポリカナミ折板は、優れた耐衝撃性・透明性・耐寒、耐熱性・耐候性を兼ね備えた折板形状のポリカーボネート板です。」。材質はポリカーボネート。 製品ページの URL の区分も plate/polycarbonate。「ポリカーボネート樹脂」という言い方ではなく「ポリカーボネート板」と書かれている。自社製品。",
+      "resolved": true
+    },
+    {
+      "name": "井桁スレート",
+      "category": "屋根",
+      "page": "スレート",
+      "result": "kept",
+      "material": "軽量PCがわら(平形・平S形、ヨーロピアン山高): PCがわら(JIS A 5402 の認証工場) / 厚型スレート瓦(アメリカン瓦(平板)・ヨーロピアン瓦・ニュースパニッシュ瓦): 厚型スレート瓦 / 復刻生産 PCがわら(平形、平S形、和型L判 ほか): PCがわら(JIS相当品)",
+      "materialChecked": true,
+      "evidence": "https://www.igetaslate.com/",
+      "note": "製品は厚形スレート(公式の表記は「厚型スレート瓦」「PCがわら」「軽量PCがわら」)で、化粧スレートではない。トップページに「JIS A 5402」の認証工場、「全国PCがわら組合連合会 会員」と書かれている。 自社生産(「スレートの生産・販売・施工」、工場に自動プレス機・手動プレス機)。開いたページの文字には「セメント」「プレスセメントがわら」という語そのものは出てこず、材質の語としては「PCがわら」「厚型スレート瓦」だけ(JIS A 5402 の規格名はプレスセメントがわら)。kind のセメントは JIS 番号と PCがわらの表記による。事業内容には三州陶器瓦・日本瓦の販売と波形スレート",
+      "resolved": true
+    },
+    {
+      "name": "三ツ星貿易",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "金属瓦",
+      "result": "removed",
+      "material": "スーパールーフ ラスティックシングル: アルミニウム(厚さ 0.5mm、表面塗装 フッ素樹脂焼付塗装(KYNAR-500)、裏打ち材 難燃性発泡ポリスチレン)",
+      "materialChecked": true,
+      "evidence": "https://superroof.jp/wp-content/uploads/2020/05/product-specification6.pdf",
+      "note": "製品仕様書の素材は「アルミニウム」(厚さ 0.5mm、働き寸法 610×305mm、フッ素樹脂焼付塗装、生産国 アメリカ合衆国)。製品名は「ラスティックシングル」で、仕様書の図も小さな板を重ねて葺くシングル形。瓦の形に成型したものという記載は無い。 groupOk は材質が金属(アルミ)であることだけを見た判定。形状は製品名どおりシングル形で、公式ページの呼び方は「アルミ屋根材」。「瓦」という語は公式の製品説明に見当たらない。鋼板・石粒の記載は無い。米国製の輸入品で、三ツ星貿易は輸入・販売元(裏打ち材は日本製)。不燃材認定 NM-0198。",
+      "resolved": true
+    },
+    {
+      "name": "佐渡島",
+      "category": "屋根",
+      "page": "折板",
+      "result": "removed",
+      "material": "サドシマZルーフⅠ型: クロムフリー処理のガルバリウム鋼板(使用材料: ガルバリウム鋼板、GLカラー。板厚 1.0 / 1.2mm)",
+      "materialChecked": true,
+      "evidence": "https://sadoshima.com/products/z-roof-1/",
+      "note": "製品情報で「折板」と書かれているのは「ヨドコウ鋼板・建材商品」区分のヨドルーフ(かん合型折板タイプ ほか)だけで、これは他社(ヨドコウ)製品の取扱い。Zルーフ(Ⅰ〜Ⅲ型)は「自社オリジナル商品」区分だが、公式の説明は「嵌合方法を採用した独自性の高い屋根材」「デッキ同士の溶接は不要」で、断熱材と塩ビシート防水を上に重ねる屋根 30 分耐火認定の下地(デッキ)であり、折板とは書かれていない。 Zルーフは「自社オリジナル商品」に分類されているが、自社工場で製造・成形しているという記載は製品ページには無い(会社紹介には「加工や製造といったモノづくりの機能も有しています」とある)。製品情報 26 ページ",
+      "resolved": true
+    },
+    {
+      "name": "ケイミュー",
+      "category": "屋根",
+      "page": "瓦",
+      "group": "瓦",
+      "result": "kept",
+      "material": "ROOGA[雅]: 樹脂繊維混入軽量セメント瓦(ROOGA の一般名称) / ROOGA[鉄平]: 樹脂繊維混入軽量セメント瓦(ROOGA の一般名称)",
+      "materialChecked": true,
+      "evidence": "https://www.kmew.co.jp/shouhin/roof/pdf/rg_spec_tobihi.pdf",
+      "note": "公式の設計・施工基準に「ROOGAの一般名称:樹脂繊維混入軽量セメント瓦」と書かれている。セメント系の瓦で、粘土瓦(陶器瓦)ではない。 groupOk は、一般名称に「瓦」が入っていることによる。group の「瓦」が粘土瓦を指すなら合わない(材質はセメント系)。製品ページでは陶器瓦・陶器平板瓦を比較の相手として挙げている(「色変化の少なさは陶器平板瓦とほぼ同等」など)。製品ページ本体と特長ページ 4 枚には材質の一般名称の記載が無く、商品詳細ページ(shohin_shosai.jsp?id=228)の「一般名称」欄は取得した HTML では空だった。不燃材料認定 NM-4863。自社製品。",
+      "resolved": true
+    },
+    {
+      "name": "サンゲツ",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "kept",
+      "product": "壁紙(製品検索の「壁紙」区分)",
+      "evidence": "https://www.sangetsu.co.jp/product/?wall_type_wall#search02",
+      "officialName": "株式会社サンゲツ(ページ表記は Sangetsu Corporation)",
+      "note": "公式の製品検索に壁紙の区分があり自社ブランドで販売している。"
+    },
+    {
+      "name": "東リ",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "kept",
+      "product": "VS 2026-2028(壁装材見本帳)",
+      "evidence": "https://www.toli.co.jp/product_wall/vs/",
+      "officialName": "東リ株式会社(ページ表記は TOLI Corporation)",
+      "note": "自社の壁紙見本帳 VS(79 点)を公式で確認。"
+    },
+    {
+      "name": "リリカラ",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "kept",
+      "product": "ビニル壁紙・織物・紙・フリース壁紙ほか(壁紙検索)",
+      "evidence": "https://www.lilycolor.co.jp/interior/search/?cat=wall",
+      "officialName": "リリカラ株式会社",
+      "note": "公式の壁紙検索にビニル壁紙など自社の壁紙区分がある。"
+    },
+    {
+      "name": "トキワ産業",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "kept",
+      "product": "PINEBULL(パインブル)、MUSCLE WALL、TSクロス",
+      "evidence": "https://www.tokiwa.net/company/",
+      "officialName": "トキワ工業株式会社(tokiwa.net の表記。TOKIWA Group)",
+      "note": "壁紙の企画・製造・販売と明記。ただしリンク先サイトの社名表記は「トキワ工業」で、掲載名「トキワ産業」とは表記が違う。"
+    },
+    {
+      "name": "シンコール",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "kept",
+      "product": "エスエルプラス、ベスト、ビッグエース、ウォールプロ",
+      "evidence": "https://www.sincol.co.jp/search/list?item_type=wallpaper&comkey[]=%E5%A3%81%E7%B4%99",
+      "officialName": "シンコール株式会社",
+      "note": "公式の壁紙検索に自社見本帳と品番(SW〜)が 1984 件ある。"
+    },
+    {
+      "name": "ルノン",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "unsure",
+      "evidence": "https://ssl.runon.co.jp/product/",
+      "note": "掲載 URL は PHP の致命的エラー表示で製品が読めず、www.runon.co.jp は証明書エラー(自己署名)で開けなかった。製品名を確認できていない。"
+    },
+    {
+      "name": "ニップコーポレーション",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "kept",
+      "product": "商業施設用壁紙総合カタログ CREA VOL.3",
+      "evidence": "https://www.nip-co.co.jp/catalog/crea3/",
+      "officialName": "株式会社ニップコーポレーション",
+      "note": "自社の商業施設用壁紙カタログ(503 点、不燃・準不燃)を確認。"
+    },
+    {
+      "name": "ナガイ",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "kept",
+      "product": "eterno、エコフリース、しっくいフリース、ビオフリース、ルナファーザー",
+      "evidence": "https://www.nagai.co.jp/main/product_cat/kabe_naisou/",
+      "officialName": "株式会社ナガイ",
+      "note": "自社名の壁紙(エコフリース等)を販売。ルナファーザーはドイツ製の輸入品。"
+    },
+    {
+      "name": "睦屋",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "removed",
+      "evidence": "https://www.mutsumi-ya.com/brand/cat4.html",
+      "officialName": "株式会社睦屋",
+      "note": "壁紙は「取扱ブランド」(DESIGNERS GUILD、CASAMANCE、marimekko、Xorel、creation baumann)で他社ブランドの輸入販売。自社ブランドの壁紙は確認できない。"
+    },
+    {
+      "name": "SAIN",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "unsure",
+      "evidence": "",
+      "note": "www.sain-int.co.jp は証明書のホスト名不一致(*.alpha-mail.jp)で開けず、内容を確認できていない。"
+    },
+    {
+      "name": "GSタカハシ",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "kept",
+      "product": "エアウォッシュ(AIR WASH)",
+      "evidence": "https://www.gs-takahashi.co.jp/airwash.html",
+      "officialName": "株式会社GSタカハシ",
+      "note": "「GSタカハシオリジナル商品」のビニル壁紙と明記。"
+    },
+    {
+      "name": "野原グループ",
+      "category": "内装壁材",
+      "page": "内装壁壁紙",
+      "result": "kept",
+      "product": "WhO WALLPAPER",
+      "evidence": "https://whohw.jp/about/",
+      "officialName": "野原グループ株式会社",
+      "note": "壁紙ブランド WhO の受注生産の塩ビ壁紙。WhO サイトに運営会社名の明記は無いが、規約類のリンク先が nohara-inc.co.jp で、同社サイト(https://www.nohara-inc.co.jp/)のお知らせに WhO が載る。"
+    },
+    {
+      "name": "大建工業",
+      "category": "内装壁材",
+      "page": "内装壁化粧板",
+      "result": "kept",
+      "product": "グラビオ(LA / LB / UB / US / エッジ)、スタイルアート",
+      "evidence": "https://www.daiken.jp/buildingmaterials/wall/",
+      "officialName": "大建工業株式会社(ページ表記は DAIKEN Corporation)",
+      "note": "不燃壁材グラビオ、化粧シート貼りのスタイルアートなど化粧壁材を自社で展開。"
+    },
+    {
+      "name": "アイカ工業",
+      "category": "内装壁材",
+      "page": "内装壁化粧板",
+      "result": "kept",
+      "product": "メラミン化粧板",
+      "evidence": "https://www.aica.co.jp/products/veneer/melamine/",
+      "officialName": "アイカ工業株式会社",
+      "note": "自社のメラミン化粧板を確認。"
+    },
+    {
+      "name": "イビケン",
+      "category": "内装壁材",
+      "page": "内装壁化粧板",
+      "result": "kept",
+      "product": "イビボード(高圧メラミン化粧板)、イビポリ(ポリエステル化粧板)",
+      "evidence": "https://www.ibiboard.jp/product/",
+      "officialName": "イビケン株式会社",
+      "note": "自社のメラミン化粧板・ポリエステル化粧板(腰壁・パネル用途)を確認。"
+    },
+    {
+      "name": "イクタ",
+      "category": "内装壁材",
+      "page": "内装壁化粧板",
+      "result": "kept",
+      "product": "銘木ウォールラスティック、不燃銘木ウォール",
+      "evidence": "https://ikuta.co.jp/products/wallseries/",
+      "officialName": "株式会社ikuta(イクタ)",
+      "note": "天然銘木ツキ板の内装壁・天井材を自社で展開。メラミン等の樹脂化粧板ではなく天然木化粧の壁材。"
+    },
+    {
+      "name": "日本デコラックス",
+      "category": "内装壁材",
+      "page": "内装壁化粧板",
+      "result": "kept",
+      "product": "パニート(不燃メラミン化粧板)",
+      "evidence": "https://www.decoluxe.co.jp/product/product_category/plates-1/",
+      "officialName": "日本デコラックス株式会社",
+      "note": "不燃メラミン化粧板パニート各種を自社で製造販売。"
+    },
+    {
+      "name": "恩加島木材工業",
+      "category": "内装壁材",
+      "page": "内装壁化粧板",
+      "result": "unsure",
+      "evidence": "",
+      "note": "www.okajimawood.co.jp が接続拒否(ECONNREFUSED)で開けず、製品を確認できていない。"
+    },
+    {
+      "name": "大日本印刷",
+      "category": "内装壁材",
+      "page": "内装壁化粧板",
+      "result": "kept",
+      "product": "サフマーレWS 型押化粧板",
+      "evidence": "https://livingspace.dnp.co.jp/product/brand/brand06/",
+      "officialName": "大日本印刷株式会社",
+      "note": "MDF 基材の内装用化粧板(WS 型押化粧板)を確認。"
+    },
+    {
+      "name": "サンゲツ",
+      "category": "内装壁材",
+      "page": "内装壁化粧シート",
+      "result": "kept",
+      "product": "リアテック(粘着剤付化粧フィルム)",
+      "evidence": "https://www.sangetsu.co.jp/product/?wall_type_wall#search02",
+      "officialName": "株式会社サンゲツ(ページ表記は Sangetsu Corporation)",
+      "note": "製品検索に粘着剤付化粧フィルム「リアテック」がある。"
+    },
+    {
+      "name": "東リ",
+      "category": "内装壁材",
+      "page": "内装壁化粧シート",
+      "result": "unsure",
+      "evidence": "https://www.toli.co.jp/product_wall/nc/",
+      "officialName": "東リ株式会社(ページ表記は TOLI Corporation)",
+      "note": "確認できたのは「東リ 不燃腰壁シート」(腰壁用の塩ビシート)だけで、粘着剤付化粧フィルムにあたる製品は公式で確認できなかった。腰壁シートを化粧シートに含めるかで判断が分かれる。"
+    },
+    {
+      "name": "リリカラ",
+      "category": "内装壁材",
+      "page": "内装壁化粧シート",
+      "result": "removed",
+      "evidence": "https://www.lilycolor.co.jp/interior/search/?cat=wall",
+      "officialName": "リリカラ株式会社",
+      "note": "壁装材の検索区分は壁紙(ビニル・織物・紙・フリース等)だけで、粘着化粧フィルム・化粧シートの区分も製品も無い。トップ(http://www.lilycolor.co.jp/)でも壁紙・カーテン・床材のみ。"
+    },
+    {
+      "name": "トキワ産業",
+      "category": "内装壁材",
+      "page": "内装壁化粧シート",
+      "result": "removed",
+      "evidence": "https://www.tokiwa.net/company/filmdivision/",
+      "officialName": "トキワ工業株式会社(tokiwa.net の表記)",
+      "note": "製品は壁紙。フィルム事業部は PET フィルムのコーティング加工で、内装向けはインクジェット粘着クロスと書き消しフィルム「ペタット」だけ。化粧シート(化粧フィルム)は無い。"
+    },
+    {
+      "name": "アイカ工業",
+      "category": "内装壁材",
+      "page": "内装壁化粧シート",
+      "result": "kept",
+      "product": "オルティノ(化粧フィルム)",
+      "evidence": "https://www.aica.co.jp/products/film/altyno/",
+      "officialName": "アイカ工業株式会社",
+      "note": "裏面に粘着剤を塗布した高意匠化粧フィルムと明記。"
+    },
+    {
+      "name": "３Ｍジャパン",
+      "category": "内装壁材",
+      "page": "内装壁化粧シート",
+      "result": "unsure",
+      "evidence": "",
+      "note": "www.3mcompany.jp が 403 で開けず(掲載 URL と別ページの 2 回)、製品名を確認できていない。"
+    },
+    {
+      "name": "野原グループ",
+      "category": "内装壁材",
+      "page": "内装壁化粧シート",
+      "result": "kept",
+      "product": "WhO INTERIOR SHEET",
+      "evidence": "https://whohw.jp/series/interior_sheet/",
+      "officialName": "野原グループ株式会社",
+      "note": "金属下地にも対応する粘着材付塩ビシート。WhO サイトに運営会社名の明記は無いが、規約類のリンク先が nohara-inc.co.jp。"
+    },
+    {
+      "name": "タキロンシーアイ",
+      "category": "内装壁材",
+      "page": "内装壁化粧シート",
+      "result": "kept",
+      "product": "ベルビアン",
+      "evidence": "https://www.belbien.net/about/index.html",
+      "officialName": "タキロンシーアイ株式会社(ページ表記は C.I. TAKIRON Corporation。問い合わせ先はタキロンマテックス株式会社)",
+      "note": "粘着剤付き化粧フィルム。製造はタキロンシーアイと記載。"
+    },
+    {
+      "name": "大日本印刷",
+      "category": "内装壁材",
+      "page": "内装壁化粧シート",
+      "result": "kept",
+      "product": "サフマーレWS(DNP内装用化粧シート)",
+      "evidence": "https://livingspace.dnp.co.jp/product/brand/brand01/",
+      "officialName": "大日本印刷株式会社",
+      "note": "EB オレフィンの内装用化粧シート。建具・造作材向けの貼り合わせ用シートで、現場貼りの粘着フィルムとは種類が違う。"
+    },
+    {
+      "name": "リンテックサインシステム",
+      "category": "内装壁材",
+      "page": "内装壁化粧シート",
+      "result": "kept",
+      "product": "パロア(PAROI)",
+      "evidence": "https://www.sign-japan.com/products/paroi/",
+      "officialName": "リンテックサインシステム株式会社",
+      "note": "粘着剤付化粧フィルムと明記。"
+    },
+    {
+      "name": "ダイト工業",
+      "category": "内装壁材",
+      "page": "内装壁化粧パネル",
+      "group": "金属パネル",
+      "result": "unsure",
+      "evidence": "https://www.daito-kogyo.co.jp/design-coat/",
+      "officialName": "ダイト工業株式会社",
+      "note": "デザインコートは木目などを印刷したガルバリウム鋼板・アルミ板(板材)で「内外装のあらゆる用途」とあるだけ。内装壁の化粧パネルとしての製品・用途の記載は確認できなかった(会社概要は金物建材の塗装印刷・製造・販売。ほかはスパンドレル、断熱パネル)。"
+    },
+    {
+      "name": "日創プロニティ",
+      "category": "内装壁材",
+      "page": "内装壁化粧パネル",
+      "group": "金属パネル",
+      "result": "kept",
+      "product": "Timber WALL",
+      "evidence": "https://www.kakou-nisso.co.jp/product/timber-wall",
+      "officialName": "日創プロニティ株式会社",
+      "note": "ZAM 鋼板 0.5mm の木目調内外装化粧パネル。材質は金属で group と一致。"
+    },
+    {
+      "name": "フロント",
+      "category": "内装壁材",
+      "page": "内装壁化粧パネル",
+      "group": "金属パネル",
+      "result": "kept",
+      "product": "ZCFC、CRAFT AL.、CRAFT STAINLESS、CRAFT X",
+      "evidence": "https://arc-front.co.jp/?page_id=8649",
+      "officialName": "株式会社フロント",
+      "note": "自社の金属パネル(高耐食めっき鋼板・ステンレス・アルミ)の一覧で壁パネルを含む。内装専用との明記は無い。"
+    },
+    {
+      "name": "トップライズ",
+      "category": "内装壁材",
+      "page": "内装壁化粧パネル",
+      "group": "金属パネル",
+      "result": "unsure",
+      "evidence": "https://www.toprise.co.jp/products/01panel.html",
+      "officialName": "トップライズ株式会社",
+      "note": "取扱品目に壁アルミカットパネル等の内外装化粧金属パネルがあるが、会社の紹介は「内外装金属工事の設計・施工」。自社製造のパネルか施工会社かを確かめられなかった(会社概要ページは 403)。"
+    },
+    {
+      "name": "菊川工業",
+      "category": "内装壁材",
+      "page": "内装壁化粧パネル",
+      "group": "金属パネル",
+      "result": "kept",
+      "product": "水面(みなも)パネル、ラフトーンメタル",
+      "evidence": "https://www.kikukawa.com/citytexture/minamo-panel/",
+      "officialName": "菊川工業株式会社(ページ表記は KIKUKAWA KOGYO CO., LTD.)",
+      "note": "鏡面ステンレス(SUS304)にエンボス加工したパネル建材。ホテルロビー・エントランス壁などの内装事例を記載。"
+    },
+    {
+      "name": "長田通商",
+      "category": "内装壁材",
+      "page": "内装壁化粧パネル",
+      "group": "金属パネル",
+      "result": "removed",
+      "evidence": "https://lb.d-nagata.co.jp/bandoxaldecor/",
+      "officialName": "長田通商株式会社",
+      "note": "バンドクサルデコールは内装用アルミ意匠建材だが、製造メーカーはアルメコ社と明記。他社品の販売で自社ブランド品ではない。"
+    },
+    {
+      "name": "エヌ・エス・ケー ニシダ工業",
+      "category": "内装壁材",
+      "page": "内装壁化粧パネル",
+      "group": "金属パネル",
+      "result": "unsure",
+      "evidence": "https://www.nsk24.com/product/alstone",
+      "officialName": "エヌ・エス・ケー ニシダ工業株式会社",
+      "note": "アルミストーン等のアルミ意匠建材(材質は金属)はあるが、形状(板かパネルか)と壁・内装用途の記載が無く、内装壁の化粧パネルと確かめられなかった。"
+    },
+    {
+      "name": "日鉄ステンレスアート",
+      "category": "内装壁材",
+      "page": "内装壁化粧パネル",
+      "group": "金属パネル",
+      "result": "unsure",
+      "evidence": "https://www.ms-art.co.jp/products/",
+      "officialName": "日鉄ステンレスアート株式会社",
+      "note": "製品はステンレス意匠鋼板(研磨・エッチング・カラー)という板材で、パネル加工品の掲載は無い。材質は金属で group と合うが、製品の種類が化粧パネルではなく金属板。"
+    },
+    {
+      "name": "朝日ウッドテック",
+      "category": "内装壁材",
+      "page": "内装壁化粧パネル",
+      "group": "木質パネル",
+      "result": "kept",
+      "product": "woodtec the wall(ザ・ウォール)",
+      "evidence": "https://www.woodtec.co.jp/thewall/",
+      "officialName": "朝日ウッドテック株式会社",
+      "note": "無垢・挽き板・突き板(不燃あり)の壁・天井材。材質は木で group と一致。"
+    },
+    {
+      "name": "プレイリーホームズ",
+      "category": "内装壁材",
+      "page": "内装壁化粧パネル",
+      "group": "木質パネル",
+      "result": "kept",
+      "product": "無垢羽目板・腰板",
+      "evidence": "https://www.prairie.co.jp/archives/product_cat/cat05",
+      "officialName": "プレイリーホームズ株式会社",
+      "note": "内装壁材として無垢羽目板・腰板を掲載。同じページに天然石シートと瓦タイルもある(木質ではない)。"
+    },
+    {
+      "name": "ボード",
+      "category": "内装壁材",
+      "page": "内装壁化粧パネル",
+      "group": "木質パネル",
+      "result": "kept",
+      "product": "ウッドペッカー不燃ウォール、ウッドペッカー不燃パネル、パスポートウォール",
+      "evidence": "https://www.board.co.jp/product/wall-ceiling",
+      "officialName": "ボード株式会社",
+      "note": "突板・無垢の壁・天井材を自社ブランドで 41 件掲載。材質は木で group と一致。"
+    },
+    {
+      "name": "トップライズ",
+      "category": "内装壁材",
+      "page": "内装壁金属板",
+      "group": "金属パネル",
+      "result": "unsure",
+      "evidence": "https://www.toprise.co.jp/products/01panel.html",
+      "officialName": "トップライズ株式会社",
+      "note": "アルミ・スチール・ステンレスの内外装化粧パネルを掲載するが、会社は「内外装金属工事の設計・施工」とあり、自社製造か施工会社かを確かめられなかった(会社概要ページは 403)。"
+    },
+    {
+      "name": "菊川工業",
+      "category": "内装壁材",
+      "page": "内装壁金属板",
+      "group": "金属パネル",
+      "result": "kept",
+      "product": "水面(みなも)パネル、ラフトーンメタル",
+      "evidence": "https://www.kikukawa.com/citytexture/minamo-panel/",
+      "officialName": "菊川工業株式会社(ページ表記は KIKUKAWA KOGYO CO., LTD.)",
+      "note": "鏡面ステンレス 1.0 / 1.5mm のエンボスパネル。エントランス壁などの内装事例あり。"
+    },
+    {
+      "name": "日鉄ステンレスアート",
+      "category": "内装壁材",
+      "page": "内装壁金属板",
+      "group": "金属パネル",
+      "result": "kept",
+      "product": "ステンレス意匠鋼板(研磨・ショット、エッチング、ファインカラー、ノイエス)",
+      "evidence": "https://www.ms-art.co.jp/products/",
+      "officialName": "日鉄ステンレスアート株式会社",
+      "note": "SUS304 の意匠鋼板を自社で製造。公式トップ(https://www.ms-art.co.jp/)の施工事例に「内装」「エレベーター」の区分がある。形は板材(切板販売あり)。"
+    },
+    {
+      "name": "タカラスタンダード",
+      "category": "内装壁材",
+      "page": "内装壁金属板",
+      "result": "unsure",
+      "evidence": "",
+      "note": "www.takara-standard.co.jp が 403 で開けず(掲載 URL とトップ)、製品を確認できていない。"
+    },
+    {
+      "name": "三菱ケミカルインフラテック",
+      "category": "内装壁材",
+      "page": "内装壁金属板",
+      "result": "kept",
+      "product": "アルポリック(fr RF、fr NEW BRIGHT、fr INNER LIGHT)",
+      "evidence": "https://www.alpolic.com/japan/use/interior/",
+      "officialName": "三菱ケミカルインフラテック株式会社",
+      "note": "内装専用銘柄のあるアルミ複合板。金属の単板ではなく樹脂芯の複合板。"
+    },
+    {
+      "name": "エービーシー商会",
+      "category": "内装壁材",
+      "page": "内装壁塗り壁",
+      "result": "unsure",
+      "evidence": "https://www.abc-t.co.jp/products/material/insideWall/nurikabe/",
+      "note": "掲載 URL は商品一覧が読み込まれず(「該当する商品が見つかりませんでした」)、取得できた見出しは「塗り床」だった。塗り壁材の製品名を確認できていない。"
+    },
+    {
+      "name": "フッコー",
+      "category": "内装壁材",
+      "page": "内装壁塗り壁",
+      "result": "kept",
+      "product": "マヂックコート FN / IN、ベイビースキンウォール、じゅらくHR",
+      "evidence": "https://www.fukko-japan.com/products/",
+      "officialName": "株式会社フッコー",
+      "note": "内装材の区分に塗り壁・左官仕上げ材を多数掲載。"
+    },
+    {
+      "name": "アイカ工業",
+      "category": "内装壁材",
+      "page": "内装壁塗り壁",
+      "result": "kept",
+      "product": "ジョリパット不燃 JQ-200、ジョリパットシルキーパレット、ジョリパット爽土",
+      "evidence": "https://www.aica.co.jp/products/wall-material/jolypate/",
+      "officialName": "アイカ工業株式会社",
+      "note": "内装向け塗り壁材はジョリパットのページで確認。現行リンクのクライマテリアは「塗り壁材・外壁材」の高級意匠性塗材で、内装用との明記は無い。"
+    },
+    {
+      "name": "四国化成建材",
+      "category": "内装壁材",
+      "page": "内装壁塗り壁",
+      "result": "kept",
+      "product": "けいそうモダンコート内装、パレットHG、現代塗り壁 JULUX",
+      "evidence": "https://kenzai.shikoku.co.jp/products/wall_inner/",
+      "officialName": "四国化成建材株式会社(ページ表記は SHIKOKU KASEI KENZAI CORPORATION)",
+      "note": "公式の内装材ページで塗り壁材を確認。現行リンク(kenzai-search.jp)は公式サイトではなく、取得した内容も空だった。"
+    },
+    {
+      "name": "日本化成",
+      "category": "内装壁材",
+      "page": "内装壁塗り壁",
+      "result": "kept",
+      "product": "デコリエ(NSアートパレシリーズ)",
+      "evidence": "https://www.nihonkasei.co.jp/products/detail/75",
+      "officialName": "日本化成株式会社",
+      "note": "こて塗りの仕上材で、適用部位は屋内の壁・天井・床。"
+    },
+    {
+      "name": "淡陶社",
+      "category": "内装壁材",
+      "page": "内装壁タイル",
+      "result": "kept",
+      "product": "ジャパン、古陶木、ドレープ ほか(内装壁製品一覧 703 件)",
+      "evidence": "https://danto.jp/products/list?productplus_4=81",
+      "officialName": "株式会社淡陶社",
+      "note": "内装壁タイルの自社製品一覧。淡路島工場の案内あり。"
+    },
+    {
+      "name": "アドヴァン",
+      "category": "内装壁材",
+      "page": "内装壁タイル",
+      "result": "kept",
+      "product": "壁タイル(オンラインショップの区分)",
+      "evidence": "https://www.advan.co.jp/eshop/category/K00001/interiorwall/",
+      "officialName": "株式会社アドヴァングループ(サイトのロゴ・会社情報の表記)",
+      "note": "会社情報(https://www.advan.co.jp/company/)にタイル・石材などの建材を開発・販売とある。壁タイルの区分ページで個別の製品名までは読み取れなかった。"
+    },
+    {
+      "name": "名古屋モザイク工業",
+      "category": "内装壁材",
+      "page": "内装壁タイル",
+      "result": "kept",
+      "product": "デザイン内装壁(ARTIERRA、KIST、SFUMATO ほか)",
+      "evidence": "https://www.nagoya-mosaic.com/products/search?cat=130",
+      "officialName": "名古屋モザイク工業株式会社",
+      "note": "屋内壁用のデザイン内装壁タイルを自社ブランドで約 50 シリーズ掲載。"
+    },
+    {
+      "name": "ニッタイ工業",
+      "category": "内装壁材",
+      "page": "内装壁タイル",
+      "result": "kept",
+      "product": "内装壁・内装モザイク(製品検索の区分)",
+      "evidence": "https://www.nittai-kogyo.co.jp/products/",
+      "officialName": "ニッタイ工業株式会社",
+      "note": "製品検索に内装壁・内装モザイクの区分と「屋内壁」の用途がある。"
+    },
+    {
+      "name": "キャンエンタープライゼズ",
+      "category": "内装壁材",
+      "page": "内装壁タイル",
+      "result": "unsure",
+      "evidence": "https://www.can-net.co.jp/product/tiles",
+      "officialName": "キャン'エンタープライゼズ株式会社",
+      "note": "このページのタイルはテラコッタ調・舗石調のセメント二次製品と「イタリア・スペインからの輸入床タイル」で、床用の説明だけ。屋内壁に使えるかの記載を確認できなかった。"
+    },
+    {
+      "name": "セラコア",
+      "category": "内装壁材",
+      "page": "内装壁タイル",
+      "result": "unsure",
+      "evidence": "https://www.ceracore.net/view/company",
+      "officialName": "株式会社セラコア",
+      "note": "事業内容は「内外装タイル・レンガ・床材・石材等のネット販売」。壁タイルの掲載はあるが、自社ブランド品か他社品の小売かを公式で確かめられなかった。"
+    },
+    {
+      "name": "丸鹿セラミックス",
+      "category": "内装壁材",
+      "page": "内装壁タイル",
+      "result": "kept",
+      "product": "モハブ、ハーレム、ベルクストーン ほか",
+      "evidence": "https://www.marushika.com/others/product/tile/",
+      "officialName": "丸鹿セラミックス株式会社",
+      "note": "自社シリーズ名の磁器質タイル(壁用・屋内外可の記載あり)。「世界各地より厳選」とあり輸入品を含む。"
+    },
+    {
+      "name": "プレイリーホームズ",
+      "category": "内装壁材",
+      "page": "内装壁タイル",
+      "result": "kept",
+      "product": "KAWARA TILE IBUSHI(ARARE、INABA、REGO、LINE-MIX)",
+      "evidence": "https://www.prairie.co.jp/product/tile.html",
+      "officialName": "プレイリーホームズ株式会社",
+      "note": "いぶし瓦のタイルで、壁・天井用(PANEL)が 7 製品ある。"
+    },
+    {
+      "name": "ラミナムジャパン",
+      "category": "内装壁材",
+      "page": "内装壁タイル",
+      "result": "kept",
+      "product": "ラミナム(LAMINAM)",
+      "evidence": "https://www.laminam.jp/",
+      "officialName": "ラミナムジャパン株式会社",
+      "note": "天然原料 93% の大判磁器質セラミックタイルで、用途に壁材を挙げる。会社概要の事業内容は「タイルの販売及び輸出入」で、伊 Laminam 社との資本関係の記載は無い。"
+    },
+    {
+      "name": "マラッツィ・ジャパン",
+      "category": "内装壁材",
+      "page": "内装壁タイル",
+      "result": "kept",
+      "product": "グランデ ルーメ、マイストーン、クロジォーロ",
+      "evidence": "https://www.marazzi.jp/",
+      "officialName": "Marazzi Group S.r.l. a socio unico(marazzi.jp の表記。「マラッツィ・ジャパン」という社名はページで確認できず)",
+      "note": "マラッツィ自身の日本語サイトで、壁面に適したセラミック・磁器質タイルを掲載。1 回目は接続拒否、再取得で開けた。"
+    },
+    {
+      "name": "ダイナワン",
+      "category": "内装壁材",
+      "page": "内装壁タイル",
+      "result": "kept",
+      "product": "壁タイル(DINAONE ブランド)",
+      "evidence": "https://www.dinaone.co.jp/",
+      "officialName": "株式会社ダイナワン",
+      "note": "タイルを企画・開発・販売する自社ブランド(https://www.dinaone.co.jp/company/)。製品区分に壁タイルがあるが、個別のシリーズ名は読み取れなかった。"
+    },
+    {
+      "name": "エービーシー商会",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "石",
+      "result": "unsure",
+      "evidence": "https://www.abc-t.co.jp/products/material/insideWall/ceramicTile/",
+      "note": "「セラミックタイル・石」の区分はあるが商品一覧が読み込まれず、石の製品名と材質を確認できていない。"
+    },
+    {
+      "name": "キャンエンタープライゼズ",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "石",
+      "result": "unsure",
+      "product": "CAN'STONE",
+      "evidence": "https://www.can-net.co.jp/product/canstone",
+      "officialName": "キャン'エンタープライゼズ株式会社",
+      "note": "材質が group と違う: 実際は自然石の風合いを再現した擬石タイル(自社工場製の人造品。天然石ではない)。屋内外の壁材として自社で製造販売している。"
+    },
+    {
+      "name": "セラコア",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "石",
+      "result": "unsure",
+      "evidence": "https://www.ceracore.net/view/category/ct114",
+      "officialName": "株式会社セラコア",
+      "note": "天然石の壁パネル・シート(レッジボーダー、ライトストーン等)の掲載はあり材質は group と合うが、会社はネット販売業で、自社ブランド品か他社品の小売かを確かめられなかった。"
+    },
+    {
+      "name": "丸鹿セラミックス",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "石",
+      "result": "unsure",
+      "product": "ベサメブリック & ストーン(スタックストーンXP、カントリーラブル)",
+      "evidence": "https://www.marushika.com/others/product/besamebrick_stone/",
+      "officialName": "丸鹿セラミックス株式会社",
+      "note": "材質が group と違う: 実際はセメント系の擬石(ストーン)とブリックタイル・スライスレンガで、天然石ではない。屋内外の壁に対応。"
+    },
+    {
+      "name": "プレイリーホームズ",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "石",
+      "result": "kept",
+      "product": "ストーンスタイル(StonesTile)",
+      "evidence": "https://www.prairie.co.jp/product-interior-wall/natural-stone/",
+      "officialName": "プレイリーホームズ株式会社",
+      "note": "極薄の天然石をシート状にした内装壁材。材質は天然石で group と一致。"
+    },
+    {
+      "name": "キャンエンタープライゼズ",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "レンガ",
+      "result": "unsure",
+      "product": "CAN'BRICK",
+      "evidence": "https://www.can-net.co.jp/products/canbrick/standard",
+      "officialName": "キャン'エンタープライゼズ株式会社",
+      "note": "材質が group と違う: 実際はセメント製品(「CAN'BRICKはセメント製品です」)のブリックタイルで、焼成レンガではない。自社工場で製造、屋内壁は使用可。"
+    },
+    {
+      "name": "セラコア",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "レンガ",
+      "result": "unsure",
+      "evidence": "https://www.ceracore.net/view/category/ct113",
+      "officialName": "株式会社セラコア",
+      "note": "レンガ調の壁タイルと中国の古レンガ(アンテウォール)を掲載するが、会社はネット販売業で、自社ブランド品か他社品の小売かを確かめられなかった。多くの商品で材質の記載も無い。"
+    },
+    {
+      "name": "デュポン・MCC",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "人工大理石",
+      "result": "unsure",
+      "product": "コーリアン",
+      "evidence": "https://dupont-mcc.co.jp/about/",
+      "officialName": "デュポン・MCC株式会社",
+      "note": "メタクリル樹脂の人工大理石で材質は group と合う。ただし公式で読めた範囲に壁・壁面用途の記載が無く(「建物のインテリア」、カウンター)、内装壁材としての扱いを確かめられなかった。"
+    },
+    {
+      "name": "ロッテケミカルジャパン",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "人工大理石",
+      "result": "kept",
+      "product": "スタロン(STARON)",
+      "evidence": "https://staron.jp/works",
+      "officialName": "ロッテケミカルジャパン株式会社",
+      "note": "「プレミアム人工大理石スタロン」(https://staron.jp/introduction)。施工事例に店舗の壁面への使用がある。"
+    },
+    {
+      "name": "ダイワ建材",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "人工大理石",
+      "result": "removed",
+      "evidence": "https://daiwakenzai.co.jp/lineup/",
+      "officialName": "ダイワ建材株式会社",
+      "note": "ラインアップはシーザーストーン、サイルストーン、ハイマックス、コーリアン、スタロン、デクトンなど他社ブランドの素材で、自社ブランドの人工大理石は無い(加工・販売)。"
+    },
+    {
+      "name": "日本デコラックス",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "人工大理石",
+      "result": "unsure",
+      "product": "バイオマーブル",
+      "evidence": "https://www.decoluxe.co.jp/product/marble-biomarble-dxv/",
+      "officialName": "日本デコラックス株式会社",
+      "note": "植物由来原料 50% 以上の人工大理石(板厚 10mm・6mm)で材質は group と合う。用途の欄が画像だけで、壁面用途を公式の文字情報で確かめられなかった。"
+    },
+    {
+      "name": "キャンエンタープライゼズ",
+      "category": "内装壁材",
+      "page": "内装壁石レンガ",
+      "group": "ブロック",
+      "result": "kept",
+      "product": "CAN'STYLE BLOCK FACE(ブロックフェイス)",
+      "evidence": "https://www.can-net.co.jp/products/canstyle/block-face",
+      "officialName": "キャン'エンタープライゼズ株式会社",
+      "note": "顔料入りモルタルの自社工場製で、屋内壁は使用可。コンクリートブロックそのものではなく、張って使うブロック調タイル。"
+    },
+    {
+      "name": "大建工業",
+      "category": "内装壁材",
+      "page": "内装壁装飾材",
+      "group": "ルーバー",
+      "result": "kept",
+      "product": "グラビオルーバーUB、グラビオルーバーUS",
+      "evidence": "https://www.daiken.jp/buildingmaterials/interiorlouver/lineup/",
+      "officialName": "大建工業株式会社(ページ表記は DAIKEN Corporation)",
+      "note": "天井や壁に使う不燃の内装ルーバー材を確認。現行リンク(施設向け不燃壁材)はグラビオの壁材一覧で、ルーバーは載っていない。"
+    },
+    {
+      "name": "エービーシー商会",
+      "category": "内装壁材",
+      "page": "内装壁装飾材",
+      "group": "ルーバー",
+      "result": "unsure",
+      "evidence": "https://www.abc-t.co.jp/products/material/fitting/louverPanel/",
+      "note": "「内外装ルーバー」の区分はあるが商品一覧が読み込まれず、製品名を確認できていない。区分の説明は「外壁、天井を彩る」で内装壁の記載は無い。"
+    },
+    {
+      "name": "理研軽金属工業",
+      "category": "内装壁材",
+      "page": "内装壁装飾材",
+      "group": "ルーバー",
+      "result": "kept",
+      "product": "アイフィット(内装専用)、スカイフィット",
+      "evidence": "https://www.rikenkeikinzoku.co.jp/building/louver/index.html",
+      "officialName": "理研軽金属工業株式会社",
+      "note": "アルミ製の内外装ルーバー。内装専用の直付けタイプ「アイフィット」がある。"
+    },
+    {
+      "name": "恩加島木材工業",
+      "category": "内装壁材",
+      "page": "内装壁装飾材",
+      "group": "ルーバー",
+      "result": "unsure",
+      "evidence": "",
+      "note": "www.okajimawood.co.jp が接続拒否(ECONNREFUSED)で開けず、製品を確認できていない。"
+    },
+    {
+      "name": "ウッドワン",
+      "category": "内装壁材",
+      "page": "内装壁装飾材",
+      "group": "ルーバー",
+      "result": "unsure",
+      "evidence": "",
+      "note": "www.woodone.co.jp が 403 で開けず(掲載 URL とトップ)、ルーバー製品を確認できていない。"
+    },
+    {
+      "name": "エービーシー商会",
+      "category": "内装壁材",
+      "page": "内装壁機能性",
+      "group": "GW吸音板",
+      "result": "unsure",
+      "evidence": "https://www.abc-t.co.jp/products/material/insideWall/kyuon/",
+      "note": "「防音材・吸音材」の区分はあるが商品一覧が読み込まれず、製品名と材質(グラスウールかどうか)を確認できていない。"
+    },
+    {
+      "name": "三洋工業",
+      "category": "内装壁材",
+      "page": "内装壁機能性",
+      "group": "GW吸音板",
+      "result": "unsure",
+      "product": "カベックス",
+      "evidence": "https://www.sanyo-industries.co.jp/products/floorsystem/kabex.html",
+      "officialName": "三洋工業株式会社",
+      "note": "材質が group と違う: 実際は合板基材に天然木突板貼りの緩衝・吸音型内壁システム(スリット目地・有孔で吸音。不燃仕様は火山性ガラス質複層板)。グラスウール吸音板ではない。"
+    },
+    {
+      "name": "名古屋モザイク工業",
+      "category": "内装壁材",
+      "page": "内装壁壁見切",
+      "group": "出入隅",
+      "result": "kept",
+      "product": "コーナービットⅡ(PGP-PG08)",
+      "evidence": "https://www.nagoya-mosaic.com/products/detail/999900129400",
+      "officialName": "名古屋モザイク工業株式会社",
+      "note": "屋内壁用のタイルのコーナー(出隅)仕上げ材を自社品番で販売。プラスチック製・イタリア製。副資材カテゴリの一覧 URL は確認できていない(nagoya-mosaic.co.jp の cat=180 は 404)。"
+    },
+    {
+      "name": "フクビ化学工業",
+      "category": "内装壁材",
+      "page": "内装壁壁見切",
+      "group": "出入隅",
+      "result": "kept",
+      "product": "カドマモール、ワンタッチ出隅、スーパージョイナー",
+      "evidence": "https://www.fukuvi.co.jp/product/12/07?place=house",
+      "officialName": "フクビ化学工業株式会社",
+      "note": "樹脂製の出隅材・ジョイナー・アングルを自社で製造販売。このページに入隅用の記載は無い。"
+    },
+    {
+      "name": "ie-mon",
+      "category": "内装壁材",
+      "page": "内装壁壁見切",
+      "group": "笠木",
+      "result": "kept",
+      "product": "薄壁用笠木 オーク、大壁用笠木 オーク 無垢 ほか(7 件)",
+      "evidence": "https://www.ie-mon-asia.net/online-shop_category/kasagi/",
+      "officialName": "株式会社ie-mon",
+      "note": "建材商社だが自社ブランド「ie-mon」の木製笠木を掲載(https://www.ie-mon-asia.net/company/ に自社ブランド 280 点)。自社製造か委託かは記載が無い。"
+    },
+    {
+      "name": "大建工業",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "コミュニケーションタフ バイオリーフ DW、オフコレフロア、ユカフィット",
+      "evidence": "https://www.daiken.jp/buildingmaterials/public/flooring/",
+      "officialName": "DAIKEN株式会社",
+      "note": "公共・商業施設向けの木質床材を自社ブランドで掲載。公式サイトの社名表記は「DAIKEN株式会社」(http://www.daiken.jp/about/ で確認)。"
+    },
+    {
+      "name": "永大産業",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "銘樹・ロイヤルセレクション、スキスムTフロア、ダイレクトエクセルネオ45T",
+      "evidence": "https://www.eidai.com/product/flooring/",
+      "officialName": "永大産業株式会社(開いたページの表記は EIDAI Co.,Ltd.)",
+      "note": "挽き板・ツキ板・化粧シートのフローリングを自社ブランドで掲載。"
+    },
+    {
+      "name": "朝日ウッドテック",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "MESSAGE(メッセージハード、メッセージオフィス ほか)",
+      "evidence": "https://www.woodtec.co.jp/products/public/",
+      "officialName": "朝日ウッドテック株式会社",
+      "note": "非住宅・土足用フローリング「MESSAGE」を自社ブランドで掲載。"
+    },
+    {
+      "name": "ウッドワン",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "無垢フローリング ピノアース足感フロア、コンビットソリッドJ、コンビット挽板3.0",
+      "evidence": "https://www.woodone.co.jp/product/item/housing_cat/floor/",
+      "officialName": "株式会社ウッドワン(開いたページの表記は WOODONE)",
+      "note": "無垢・挽板・突板・シートのフローリングを自社ブランドで掲載。自動取得は 403 だがブラウザでは開ける。"
+    },
+    {
+      "name": "イクタ",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "銘木フロアーラスティック、ビンテージフロアーラスティック、エアー・ウォッシュ・フローリング プリオス",
+      "evidence": "https://ikuta.co.jp/products/",
+      "officialName": "株式会社ikuta",
+      "note": "自社ブランドのフローリングを多数掲載。フッターに「本社/ファクトリー」(愛知県瀬戸市)。公式の社名表記は「株式会社ikuta」。"
+    },
+    {
+      "name": "ノダ",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "ラスティック フェイス・Jベース VC、カナエル Cデザイン、Jクラレス",
+      "evidence": "https://www.noda-co.jp/products/flooring/",
+      "officialName": "株式会社ノダ",
+      "note": "天然木フロア・化粧シートフロア・直貼りフロアを自社ブランドで掲載。"
+    },
+    {
+      "name": "ハウディー",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "Howdy Flooring(アメリカンオークラスティックヘリンボーン、プランクフローリング、アカシアフローリング)",
+      "evidence": "https://www.howdy-inc.com/lineup/floor/howdy-floor",
+      "officialName": "HOWDY(開いたページの表記。法人名の表記は確認できず)",
+      "note": "自社ブランド「Howdy Flooring」の木質フローリング。素材選定・海外加工輸入・自社工場在庫の一貫体制と記載。"
+    },
+    {
+      "name": "プレイリーホームズ",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "ドナオーク [DONA OAK]、あづみの松、無垢フローリング・三層複合フローリング",
+      "evidence": "https://www.prairie.co.jp/archives/product_cat/cat01",
+      "officialName": "プレイリーホームズ株式会社",
+      "note": "無垢フローリングの専門会社として自社名のブランド(ドナオーク等)を掲載。自社製造か輸入かの明記はない。"
+    },
+    {
+      "name": "ボード",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "スリムウッド、スリムウッド/シンシア、シンシアヘリンボーン",
+      "evidence": "https://www.board.co.jp/product/thin-flooring",
+      "officialName": "ボード株式会社",
+      "note": "厚さ2.8mm の天然木突板タイル(薄型の木質床材)を自社ブランドで掲載。製造元の明記はない。"
+    },
+    {
+      "name": "イシカワ",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "removed",
+      "evidence": "https://parador.jp/products",
+      "officialName": "株式会社イシカワ",
+      "note": "parador.jp はドイツの床材ブランド Parador の紹介サイトで、運営は「インテリア内装資材の総合商社」株式会社イシカワ。他社ブランドの輸入販売で、自社ブランドの床材は確認できない。"
+    },
+    {
+      "name": "リリカラ",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "リリカラウッド 2014(品番 LF-87701 ネイキッドライト、13.5×290×900)",
+      "evidence": "https://www.lilycolor.co.jp/interior/search/product.php?data_id=1392&d=floorcoverings",
+      "officialName": "リリカラ株式会社",
+      "note": "公式の商品検索に木質フローリング 14 点を自社見本帳「リリカラウッド」で掲載。掲載カタログが 2014 年版で、現行販売かどうかは確認できていない。"
+    },
+    {
+      "name": "ナガイ",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "ボルドーパイン 無垢フローリング、レッドパイン 無垢フローリング、ノッティーアルダー 無垢フローリング",
+      "evidence": "https://www.nagai.co.jp/main/product_cat/flooring/",
+      "officialName": "株式会社ナガイ",
+      "note": "建築資材販売の会社だが、無垢フローリングを自社の商品名で掲載。Quick-Step は他社ブランドの取扱い。"
+    },
+    {
+      "name": "木曽アルテック社",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "アカマツ無垢(木地仕上・拭き漆仕上)、ナラ無垢、クリ無垢 拭き漆",
+      "evidence": "https://www.kiso-artech.co.jp/products/floor/flooring.html",
+      "officialName": "木曽アルテック社(開いたページの表記。法人格の表記は確認できず)",
+      "note": "無垢フローリング(木地仕上・拭き漆仕上)を自社の製品として掲載。自社製造の明記はこのページにはない。"
+    },
+    {
+      "name": "ie-mon",
+      "category": "内部床",
+      "page": "フローリング",
+      "result": "kept",
+      "product": "GYRO 125 / 158 / 190、MONSTER、NOVA(SPC)",
+      "evidence": "https://www.ie-mon-asia.net/flooring/",
+      "officialName": "株式会社イエモン(ie-mon,inc.)",
+      "note": "自らを建材商社と説明しているが、ブランド「ie-mon」の三層・無垢フローリングを自社ブランドで掲載。"
+    },
+    {
+      "name": "ロンシール工業",
+      "category": "内部床",
+      "page": "ビニールタイル",
+      "result": "kept",
+      "product": "ロンタイルOA クラウド CT(置敷きビニル床タイル 500×500×4.5mm)",
+      "evidence": "https://www.lonseal.co.jp/products/floor/floor-33818/",
+      "officialName": "ロンシール工業株式会社",
+      "note": "製品ページに「ノーワックス・帯電防止ビニル床タイル」と記載。"
+    },
+    {
+      "name": "スミノエ",
+      "category": "内部床",
+      "page": "ビニールタイル",
+      "result": "kept",
+      "product": "エルブイティー(CLASSIC OAK、ZINC)、アヴァンセラ フロア",
+      "evidence": "https://suminoe.jp/pages/series",
+      "officialName": "株式会社スミノエ インテリア プロダクツ",
+      "note": "ビニル床材のシリーズとして LVT・アヴァンセラ フロアを掲載。ツーテックツー(2tec2)も同じ区分に掲載。"
+    },
+    {
+      "name": "リリカラ",
+      "category": "内部床",
+      "page": "ビニールタイル",
+      "result": "kept",
+      "product": "エルワイタイル、レイグランタイル",
+      "evidence": "https://www.lilycolor.co.jp/interior/search/?cat=floorcoverings",
+      "officialName": "リリカラ株式会社",
+      "note": "床材の分類に「ビニル床タイル」があり、自社ブランド エルワイタイル・レイグランタイルを掲載。"
+    },
+    {
+      "name": "田島ルーフィング",
+      "category": "内部床",
+      "page": "ビニールタイル",
+      "result": "kept",
+      "product": "Pタイル modern、ニューソフトン、デニムフロア",
+      "evidence": "https://flooring.tajima.jp/product",
+      "officialName": "田島ルーフィング株式会社(開いたページの表記は 田島ルーフィング / TAJIMA ROOFING INC.)",
+      "note": "製品検索の区分「タイル」にビニル床タイルを掲載。一覧はスクリプトで表示されるためブラウザで確認した。"
+    },
+    {
+      "name": "東リ",
+      "category": "内部床",
+      "page": "ビニールタイル",
+      "result": "kept",
+      "product": "コンポジションビニル床タイル、複層ビニル床タイル、置敷きビニル床タイル(会社概要の主要製品)",
+      "evidence": "https://www.toli.co.jp/company/company_outline.html",
+      "officialName": "東リ株式会社",
+      "note": "会社概要に「ビニル床タイル、ビニル床シート、クッションフロア等の製造・販売」と記載。商品検索にも区分「ビニル床タイル」がある。"
+    },
+    {
+      "name": "サンゲツ",
+      "category": "内部床",
+      "page": "ビニールタイル",
+      "result": "kept",
+      "product": "フロアタイル(ビニル床タイル、置き敷きビニル床タイル、リフォームタイル)",
+      "evidence": "https://www.sangetsu.co.jp/product/?carpet",
+      "officialName": "株式会社サンゲツ(開いたページの表記は Sangetsu Corporation)",
+      "note": "床材の種類に「フロアタイル」があり、ビニル床タイルを掲載。現行の製品 URL は東リのページになっている。"
+    },
+    {
+      "name": "NAGATA",
+      "category": "内部床",
+      "page": "ビニールタイル",
+      "result": "unsure",
+      "evidence": "https://www.nagata-eco.co.jp/ofloorproduct",
+      "officialName": "NAGATA Co.,Ltd.(開いたページの表記。日本語の社名表記は確認できず)",
+      "note": "OFLOOR は「オレフィン製フローリング」(重ね貼り用の板状床材)で塩ビのビニル床タイルではない。もう一つのクラテツフロアは公式ページに材質の記載がなく、ビニル床タイルかどうか判断できない。"
+    },
+    {
+      "name": "大日本印刷",
+      "category": "内部床",
+      "page": "ビニールシート",
+      "result": "removed",
+      "evidence": "https://livingspace.dnp.co.jp/product/brand/brand05/",
+      "officialName": "大日本印刷株式会社",
+      "note": "サフマーレEB-F は「DNPフローリング用化粧シート」(オレフィン系)。フローリングの表面に貼る化粧シートで、ビニル床シートの本体ではない。"
+    },
+    {
+      "name": "TOPPAN",
+      "category": "内部床",
+      "page": "ビニールシート",
+      "result": "removed",
+      "evidence": "https://forest.toppan.com/products/residential/101reprea/",
+      "officialName": "TOPPAN株式会社",
+      "note": "101レプリア は住宅用フローリング向けの「内装用床用化粧シート」。シートだけの供給で完成した床材ではなく、ビニル床シートの本体ではない。"
+    },
+    {
+      "name": "サンゲツ",
+      "category": "内部床",
+      "page": "ビニールシート",
+      "result": "kept",
+      "product": "住宅用フロア(1.8mm厚・3.5mm厚)、施設用フロア(単層・複層)、ノンスキッド(防滑性ビニル床シート)",
+      "evidence": "https://www.sangetsu.co.jp/product/?carpet",
+      "officialName": "株式会社サンゲツ(開いたページの表記は Sangetsu Corporation)",
+      "note": "床材の種類「フロア」にビニル床シートを掲載。現行の製品 URL は壁紙の絞り込みになっている。"
+    },
+    {
+      "name": "田島ルーフィング",
+      "category": "内部床",
+      "page": "ビニールシート",
+      "result": "kept",
+      "product": "パーマリュームEM ニュートラル、パーマリュームEM ビビット",
+      "evidence": "https://flooring.tajima.jp/product",
+      "officialName": "田島ルーフィング株式会社(開いたページの表記は 田島ルーフィング / TAJIMA ROOFING INC.)",
+      "note": "製品検索の区分「シート」にビニル床シートを掲載。"
+    },
+    {
+      "name": "川島織物セルコン",
+      "category": "内部床",
+      "page": "ビニールシート",
+      "result": "unsure",
+      "evidence": "https://www.kawashimaselkon.co.jp/product/floor/",
+      "officialName": "株式会社川島織物セルコン(開いたページの表記は 川島織物セルコン / Kawashima Selkon Textiles Co.,Ltd.)",
+      "note": "掲載のビニル系床材はエグザフロア・ベスタフロア等すべてビニル床タイル。織物ビニルフロア「和織床」がシート状かタイル状かはページに記載がなく、ビニル床シートがあるか判断できない。"
+    },
+    {
+      "name": "ロンシール工業",
+      "category": "内部床",
+      "page": "ビニールシート",
+      "result": "kept",
+      "product": "ロンリウム プレーン、ロンリウム マーブル、ロンMoku",
+      "evidence": "https://www.lonseal.co.jp/products/floor/",
+      "officialName": "ロンシール工業株式会社",
+      "note": "床材の分類に「ビニル床シート」があり、ロンリウム等を自社ブランドで掲載。"
+    },
+    {
+      "name": "アドヴァン",
+      "category": "内部床",
+      "page": "ビニールシート",
+      "result": "kept",
+      "product": "フィオナ コースト 長尺(FIA-178R ほか、織物ビニル床材)",
+      "evidence": "https://www.advan.co.jp/eshop/category/K00004/",
+      "officialName": "株式会社アドヴァングループ",
+      "note": "自社の織物ビニル床材「フィオナ」に長尺(ロール)品がある。同じカテゴリのボロン(BOLON)は他社ブランド。"
+    },
+    {
+      "name": "東リ",
+      "category": "内部床",
+      "page": "ビニールシート",
+      "result": "kept",
+      "product": "単層ビニル床シート、複層ビニル床シート、クッションフロア(会社概要の主要製品)",
+      "evidence": "https://www.toli.co.jp/company/company_outline.html",
+      "officialName": "東リ株式会社",
+      "note": "会社概要に製造・販売品目として記載。商品検索にも区分「ビニル床シート」がある。"
+    },
+    {
+      "name": "リリカラ",
+      "category": "内部床",
+      "page": "ビニールシート",
+      "result": "kept",
+      "product": "クッションフロア(品番 LH-81501 ほか)",
+      "evidence": "https://www.lilycolor.co.jp/interior/search/search.php?cmd=search&db_select=floorcoverings&srch_floor_item_id%5B%5D=1",
+      "officialName": "リリカラ株式会社",
+      "note": "床材の分類「クッションフロア」に自社品番 LH を掲載。現行 URL は床材全体の検索入口。"
+    },
+    {
+      "name": "ロンシール工業",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "タイルカーペット",
+      "result": "kept",
+      "product": "パーホロンタイルカーペット LL-1100",
+      "evidence": "https://www.lonseal.co.jp/products/floor/ll/",
+      "officialName": "ロンシール工業株式会社",
+      "note": "自社サイトにタイルカーペットを掲載。ただし同じ一覧の ECOS LP-2000N / LX-1000 等はスミノエ公式にも同じ品番があり、スミノエのブランド品とみられる。"
+    },
+    {
+      "name": "スミノエ",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "タイルカーペット",
+      "result": "kept",
+      "product": "ECOS NEO EX-1000、ECOS LX シリーズ、ECOS iD シリーズ",
+      "evidence": "https://suminoe.jp/pages/series",
+      "officialName": "株式会社スミノエ インテリア プロダクツ",
+      "note": "タイルカーペット ECOS を自社ブランドで掲載。"
+    },
+    {
+      "name": "睦屋",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "タイルカーペット",
+      "result": "removed",
+      "evidence": "https://www.mutsumi-ya.com/brand/cat3.html",
+      "officialName": "株式会社睦屋",
+      "note": "掲載は DESIGNERS GUILD、TISCA、KASTHALL など海外他社ブランドの「取扱ブランド」。自社ブランドのタイルカーペットは確認できない。"
+    },
+    {
+      "name": "田島ルーフィング",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "タイルカーペット",
+      "result": "kept",
+      "product": "タピス ルシール、タピス プレーヌII、タピス スタイルTS",
+      "evidence": "https://flooring.tajima.jp/product",
+      "officialName": "田島ルーフィング株式会社(開いたページの表記は 田島ルーフィング / TAJIMA ROOFING INC.)",
+      "note": "製品検索の区分「カーペットタイル」にタピス シリーズを掲載。"
+    },
+    {
+      "name": "TUNTEX",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "タイルカーペット",
+      "result": "kept",
+      "product": "T736 Reentry、T737 Earthbound、LA16 Orbit",
+      "evidence": "https://www.tuntex-carpet.com/ja/product",
+      "officialName": "Tuntex(開いたページの表記。法人名の表記は確認できず)",
+      "note": "自社ブランドのタイルカーペットと自社バッキング・パイル糸を掲載。中国に自社工場があると記載。"
+    },
+    {
+      "name": "サンゲツ",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "タイルカーペット",
+      "result": "kept",
+      "product": "カーペットタイル",
+      "evidence": "https://www.sangetsu.co.jp/product/list/search_common",
+      "officialName": "株式会社サンゲツ(開いたページの表記は Sangetsu Corporation)",
+      "note": "床材の種類に「カーペットタイル」がある。個別の製品名はこのページでは読み取れなかった。"
+    },
+    {
+      "name": "リリカラ",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "タイルカーペット",
+      "result": "unsure",
+      "evidence": "https://www.lilycolor.co.jp/interior/search/product.php?data_id=3879&d=floorcoverings",
+      "officialName": "リリカラ株式会社",
+      "note": "タイルカーペット 82 件のうち確認した先頭 20 件はすべて掲載カタログが「Tarkett DESSO」(他社ブランド)。自社ブランドのタイルカーペットがあるかは残りを確認できておらず判断できない。"
+    },
+    {
+      "name": "東リ",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "タイルカーペット",
+      "result": "kept",
+      "product": "GA-100、GA-400シリーズ、GX-200",
+      "evidence": "https://www.toli.co.jp/product/search/carpet_result",
+      "officialName": "東リ株式会社",
+      "note": "商品検索の区分「タイルカーペット」に GA シリーズを掲載(一覧はスクリプト表示のためブラウザで確認)。"
+    },
+    {
+      "name": "東リ",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "ロールカーペット",
+      "result": "kept",
+      "product": "ロールカーペット(会社概要の主要製品。商品検索に区分「ロールカーペット」)",
+      "evidence": "https://www.toli.co.jp/company/company_outline.html",
+      "officialName": "東リ株式会社",
+      "note": "会社概要の主要製品に「タイルカーペット、ロールカーペット」と記載。個別のロールカーペットの製品名までは読んでいない。"
+    },
+    {
+      "name": "スミノエ",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "ロールカーペット",
+      "result": "kept",
+      "product": "ウールツイスト、ガバナー TF、ピンキーエコ",
+      "evidence": "https://suminoe.jp/pages/series",
+      "officialName": "株式会社スミノエ インテリア プロダクツ",
+      "note": "ロールカーペット(カーペットコンシェルジュ、ピンキー/ニードルパンチ)を自社ブランドで掲載。"
+    },
+    {
+      "name": "アスワン",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "ロールカーペット",
+      "result": "kept",
+      "product": "Wall to Wall オーダーカーペット",
+      "evidence": "https://www.aswan.co.jp/productinformation/seriesintroduction/carpetseries/",
+      "officialName": "アスワン株式会社",
+      "note": "敷き込み用の「Wall to Wall オーダーカーペット」を自社シリーズとして掲載。ページに「ロールカーペット」の語そのものはない。"
+    },
+    {
+      "name": "シンコール",
+      "category": "内部床",
+      "page": "カーペット",
+      "group": "ロールカーペット",
+      "result": "kept",
+      "product": "ニューコスモ CM6001(スペイシーvol.15、ロール巾 364cm)",
+      "evidence": "https://www.sincol.co.jp/search/detail/CM6001",
+      "officialName": "シンコール株式会社",
+      "note": "製品詳細に「ロール巾 364cm・フリーカット可」のタフテッドカーペットと記載。"
+    },
+    {
+      "name": "淡陶社",
+      "category": "内部床",
+      "page": "内装タイル",
+      "result": "kept",
+      "product": "KINTSUGI［KTG］、オキシド［OXD］、ドライフロア［DYF］",
+      "evidence": "https://danto.jp/products/list?productplus_4=6",
+      "officialName": "株式会社淡陶社",
+      "note": "用途別分類「床 屋内」の一覧に自社品番のタイルを掲載。"
+    },
+    {
+      "name": "名古屋モザイク工業",
+      "category": "内部床",
+      "page": "内装タイル",
+      "result": "kept",
+      "product": "アルストリア、アルファドラ、エストンクリート",
+      "evidence": "https://www.nagoya-mosaic.com/products/search?cat=140",
+      "officialName": "名古屋モザイク工業株式会社",
+      "note": "商品カテゴリ「床&壁」(141 シリーズ)に自社名のタイルを掲載。絞り込みに屋内床・居室床がある。"
+    },
+    {
+      "name": "ニッタイ工業",
+      "category": "内部床",
+      "page": "内装タイル",
+      "result": "kept",
+      "product": "ソリックフロア、ルピア(床用)、カルドストーム",
+      "evidence": "https://www.nittai-kogyo.co.jp/products/search.html?p_series=&l_lineup_number=&category_name=&usecase%5B%5D=%E5%B1%8B%E5%86%85%E5%BA%8A&p_image=&price1=3000&price2=20000&width1=&width2=&height1=&height2=&depth1=&depth2=",
+      "officialName": "ニッタイ工業株式会社",
+      "note": "自社の床用タイルを掲載。ただし現行 URL の一覧は取得した限り屋内外・壁床が混在して表示された。"
+    },
+    {
+      "name": "アドヴァン",
+      "category": "内部床",
+      "page": "内装タイル",
+      "result": "kept",
+      "product": "内装タイル(木目調タイル、大理石調タイル、浴室床タイル、玄関タイル)",
+      "evidence": "https://www.advan.co.jp/eshop/category/K00001/indoortile/",
+      "officialName": "株式会社アドヴァングループ",
+      "note": "「床にも壁にも使用できるデザインタイル」として自社カタログで販売。カテゴリ頁では個別の製品名まで読み取れなかった。"
+    },
+    {
+      "name": "丸鹿セラミックス",
+      "category": "内部床",
+      "page": "内装タイル",
+      "result": "kept",
+      "product": "ニュータイルセレクション(コットデル 屋内用、モハブ、ベルクストーン)",
+      "evidence": "https://www.marushika.com/others/product/tile/",
+      "officialName": "丸鹿セラミックス株式会社",
+      "note": "輸入タイルを自社カタログのシリーズ名で販売。絞り込み条件に「屋内床」があり、コットデルに屋内用がある。自社製造ではない。"
+    },
+    {
+      "name": "ミラタップ",
+      "category": "内部床",
+      "page": "内装タイル",
+      "result": "kept",
+      "product": "ラックストーン、バレー、アーキテック",
+      "evidence": "https://www.miratap.co.jp/shop/c/C007_14/",
+      "officialName": "ミラタップ(開いたページの表記は「【公式】ミラタップ」。法人名の表記は確認できず)",
+      "note": "カテゴリ「屋内床タイル」に自社の商品名でタイルを掲載。自動取得は 403 だがブラウザでは開ける。"
+    },
+    {
+      "name": "オオムラ",
+      "category": "内部床",
+      "page": "内装タイル",
+      "result": "unsure",
+      "evidence": "https://www.ohmura-trading.co.jp/products/list?category_id=1",
+      "officialName": "株式会社オオムラ",
+      "note": "「輸入タイルなど総合建材の通信販売 卸専門」。ヨーロッパ・アジア等から集めたタイルを床・壁用に販売しているが、自社ブランドか他社品の卸かを公式サイトで確かめられなかった。"
+    },
+    {
+      "name": "セラコア",
+      "category": "内部床",
+      "page": "内装タイル",
+      "result": "unsure",
+      "evidence": "https://www.ceracore.net/view/category/ct69",
+      "officialName": "セラコアミッド店(開いたページの表記。運営会社名は確認できず)",
+      "note": "通販店の「床材 > タイル」に内床・外床のタイル(ミレトス 600角、ルッカ 300角 等)を掲載。自社ブランドか他社品の販売かと、運営会社名を確かめられなかった。"
+    },
+    {
+      "name": "LIXIL",
+      "category": "内部床",
+      "page": "内装タイル",
+      "result": "kept",
+      "product": "サーモタイル、水まわり床タイル、内装床・磨き床タイル",
+      "evidence": "https://www.lixil.co.jp/lineup/tile/floor/",
+      "officialName": "株式会社LIXIL(開いたページの表記は LIXIL / LIXIL Corporation)",
+      "note": "INAX ブランドの床タイルに内装床向けのシリーズがある。現行 URL は products.biz-lixil.com/tile へ転送され、一覧は 0 件表示だった。"
+    },
+    {
+      "name": "田島ルーフィング",
+      "category": "内部床",
+      "page": "内装タイル",
+      "result": "removed",
+      "evidence": "https://flooring.tajima.jp/product",
+      "officialName": "田島ルーフィング株式会社(開いたページの表記は 田島ルーフィング / TAJIMA ROOFING INC.)",
+      "note": "製品区分はカーペットタイル・タイル・シート・リノリウム・副資材だけで、「タイル」は Pタイル等のビニル床タイル。陶磁器質のタイルは扱っていない。"
+    },
+    {
+      "name": "関ケ原石材",
+      "category": "内部床",
+      "page": "内装床石レンガ",
+      "result": "kept",
+      "product": "大理石・御影石(石種カタログ 250 石種以上)、KISEKI〈Strad.〉",
+      "evidence": "https://www.sekistone.com/",
+      "officialName": "関ヶ原石材株式会社",
+      "note": "原石を仕入れて本社工場で加工し、施工まで行う総合石材業。ホテルや美術館のロビーの大理石などと記載。床用と明記した製品ページまでは確認していない。"
+    },
+    {
+      "name": "ABC商会",
+      "category": "内部床",
+      "page": "内装床石レンガ",
+      "result": "kept",
+      "product": "コンプレスドテラゾー(セメントテラゾー)",
+      "evidence": "https://www.abc-t.co.jp/products/category/ceramic-tile/",
+      "officialName": "ABC商会(開いたページの表記。法人名の表記は確認できず)",
+      "note": "カテゴリ「セラミックタイル・石」の掲載はセラミックタイルが中心で、石系は高圧プレスのセメントテラゾーだけ。天然石・レンガの製品は確認できなかった。現行 URL は開くと「該当する商品が見つかりませんでした」と表示された。"
+    },
+    {
+      "name": "オオムラ",
+      "category": "内部床",
+      "page": "内装床石レンガ",
+      "result": "unsure",
+      "evidence": "https://www.ohmura-trading.co.jp/products/list?category_id=2",
+      "officialName": "株式会社オオムラ",
+      "note": "カテゴリ「石材」に御影石・大理石・スレート等、別カテゴリに敷きレンガがある。輸入建材の卸専門の通販で、自社ブランドか他社品の卸か、床用かを確かめられなかった。"
+    },
+    {
+      "name": "セラコア",
+      "category": "内部床",
+      "page": "内装床石レンガ",
+      "result": "unsure",
+      "evidence": "https://www.ceracore.net/view/category/ct70",
+      "officialName": "セラコアミッド店(開いたページの表記。運営会社名は確認できず)",
+      "note": "「床材 > 天然石」152 件は乱形石・敷石など庭やアプローチ向けが中心。内装床用の石か、自社ブランドかを確かめられなかった。"
+    },
+    {
+      "name": "アドヴァン",
+      "category": "内部床",
+      "page": "内装床石レンガ",
+      "result": "kept",
+      "product": "オデッサ ベージュ(大理石、本磨き・水磨き)、ドラマチックホワイト",
+      "evidence": "https://www.advan.co.jp/eshop/category/K00002/marble/",
+      "officialName": "株式会社アドヴァングループ",
+      "note": "世界各地から採石した大理石・御影石・ライムストーン等を自社品番の規格品で販売。カテゴリ頁に床用の明記はない。"
+    },
+    {
+      "name": "大建工業",
+      "category": "内部床",
+      "page": "畳",
+      "result": "kept",
+      "product": "ここち和座(穂波、清流、彩園)、ダイケン畳 健やかくん",
+      "evidence": "https://www.daiken.jp/buildingmaterials/tatami/",
+      "officialName": "DAIKEN株式会社",
+      "note": "和紙畳(置き敷き・敷き込み)と畳おもて・畳床を自社ブランドで掲載。"
+    },
+    {
+      "name": "光洋産業",
+      "category": "内部床",
+      "page": "畳",
+      "result": "kept",
+      "product": "ReFace Tatami(置き畳、塩ビ織物シート張り)",
+      "evidence": "https://www.koyoweb.com/products/build-tatami/pd_build-tatami/reface-tatami/",
+      "officialName": "光洋産業株式会社",
+      "note": "自社製品の置き畳 ReFace Tatami がある。現行 URL は畳用ソフトボード・粘着テープ等の副資材のページで、畳本体ではない。"
+    },
+    {
+      "name": "ダイヤロン",
+      "category": "内部床",
+      "page": "畳",
+      "result": "kept",
+      "product": "ダイヤロン畳、modern tatami SUIVIE 翠美、畳ユニット(収納付き)",
+      "evidence": "https://www.diaron.co.jp/ja/products/",
+      "officialName": "ダイヤロン株式会社",
+      "note": "「ダイヤロン畳は、ダイヤロン株式会社だけで製造しているオリジナル製品名」と記載。"
+    },
+    {
+      "name": "ライフネット難波",
+      "category": "内部床",
+      "page": "畳",
+      "result": "kept",
+      "product": "柔道畳［柔王］、バリアフリー畳、床暖房対応畳、ウォッシャブル畳",
+      "evidence": "https://www.lifenet-namba.co.jp/tatami/function/",
+      "officialName": "株式会社ライフネット難波",
+      "note": "本格畳・ファッション畳・機能畳を自社の製品として掲載。会社ページに「生産から販売・納品まで」とあるが、各製品の製造元の明記はない。"
+    },
+    {
+      "name": "グッドグラス",
+      "category": "内部床",
+      "page": "畳",
+      "result": "unsure",
+      "evidence": "",
+      "note": "公式サイト(tatamo.jp)は証明書エラーで開けず、製品を確かめられなかった。"
+    },
+    {
+      "name": "山中産業",
+      "category": "内部床",
+      "page": "畳",
+      "result": "kept",
+      "product": "温泉乃畳、畳スピーカー、気分草快(自社オリジナルの樹脂製畳表)",
+      "evidence": "https://www.yamanaka-jp.com/catalog/?cat_filter=%25e7%2595%25b3%25e8%25b3%2587%25e6%259d%2590",
+      "officialName": "山中産業株式会社",
+      "note": "畳資材の卸で DAIKEN 製などの他社品も扱うが、「山中産業(株)オリジナル」の畳表と完成品の畳を掲載。"
+    },
+    {
+      "name": "積水成型工業",
+      "category": "内部床",
+      "page": "畳",
+      "result": "kept",
+      "product": "MIGUSA(畳表)、フロア畳、システム畳、床暖房用畳「小春」",
+      "evidence": "https://www.sekisuimigusa.jp/products.html",
+      "officialName": "積水成型工業株式会社",
+      "note": "樹脂製畳表 MIGUSA と置き畳・敷込畳を自社ブランドで掲載。"
+    },
+    {
+      "name": "村上産業",
+      "category": "内部床",
+      "page": "畳",
+      "result": "kept",
+      "product": "HIKARI-TATAMI(光畳)",
+      "evidence": "https://www.murakami-t.co.jp/product/",
+      "officialName": "村上産業株式会社",
+      "note": "LED を内蔵した畳を自社製品として掲載。「独自技術により製造した表面生地」、特許取得と記載。"
+    },
+    {
+      "name": "永大産業",
+      "category": "内部床",
+      "page": "巾木床見切",
+      "group": "巾木",
+      "result": "kept",
+      "product": "造作材(幅木、廻り縁等。スキスムカラー)、セーフケアプラスの幅木",
+      "evidence": "https://www.eidai.com/product/door/",
+      "officialName": "永大産業株式会社(開いたページの表記は EIDAI Co.,Ltd.)",
+      "note": "「幅木から廻り縁、笠木までスキスムカラーでご用意」と記載。現行 URL(フローリング)には玄関幅木を含む床造作材しか載っていない。"
+    },
+    {
+      "name": "朝日ウッドテック",
+      "category": "内部床",
+      "page": "巾木床見切",
+      "group": "巾木",
+      "result": "kept",
+      "product": "インターフィット(巾木、床見切り)",
+      "evidence": "https://www.woodtec.co.jp/products/lineup/fixtures/",
+      "officialName": "朝日ウッドテック株式会社",
+      "note": "玄関部材・造作材のページに巾木・床見切りの製品を掲載。"
+    },
+    {
+      "name": "ウッドワン",
+      "category": "内部床",
+      "page": "巾木床見切",
+      "group": "巾木",
+      "result": "kept",
+      "product": "ドレタスシリーズ(MDF巾木)、ピノアースシリーズ(パイン製巾木)",
+      "evidence": "https://www.woodone.co.jp/media/cat07/3089/",
+      "officialName": "株式会社ウッドワン(開いたページの表記は WOODONE)",
+      "note": "公式の解説記事に自社の巾木シリーズを記載。現行 URL(商品情報トップ)と室内ドア・内装建具のカテゴリ頁には巾木の記載が見当たらず、巾木の製品ページは見つけられなかった。"
+    },
+    {
+      "name": "ノダ",
+      "category": "内部床",
+      "page": "巾木床見切",
+      "group": "巾木",
+      "result": "kept",
+      "product": "巾木(幅 約32mm・51mm・78mm、9色。製品名の記載なし)",
+      "evidence": "https://www.noda-co.jp/torisetsu/clippinglife/detail/20250618165616.html",
+      "officialName": "株式会社ノダ",
+      "note": "公式の解説記事に自社の巾木 3 サイズ・9 色と記載(造作材カタログ掲載)。現行 URL(内壁材・造作材・カウンター)にはカウンター・ウォールデコ・シェルフデコしか載っておらず、巾木の製品ページは見つけられなかった。"
+    },
+    {
+      "name": "南海プライウッド",
+      "category": "内部床",
+      "page": "巾木床見切",
+      "group": "巾木",
+      "result": "unsure",
+      "evidence": "https://www.nankaiplywood.co.jp/product/category/interior.html",
+      "officialName": "南海プライウッド株式会社(開いたページの表記は 南海プライウッド)",
+      "note": "保留: 公式サイトの製品カテゴリに巾木は無いが、総合カタログの中は未確認。公式サイトの製品カテゴリ(収納、壁・インテリア造作材、天井、フローリング・床、階段、スライドドア)に巾木がない。造作材は化粧梁・間接照明用下地材・ラコア、床はアートフロア ロパだけ。現行 URL はショールーム案内。総合カタログの中までは確認していない。"
+    },
+    {
+      "name": "ハウテック",
+      "category": "内部床",
+      "page": "巾木床見切",
+      "group": "巾木",
+      "result": "kept",
+      "product": "造作材(巾木、窓額縁など。製品名の記載なし)",
+      "evidence": "https://www.hou-tech.jp/speciality/",
+      "officialName": "株式会社ハウテック",
+      "note": "「巾木や窓額縁など、造作材と呼ばれる周辺部材をご提案」と記載。邸別受注生産が基本の建具メーカーで、現行 URL の製品一覧(建具・収納)には巾木の製品ページがない。"
+    },
+    {
+      "name": "フクビ化学工業",
+      "category": "内部床",
+      "page": "巾木床見切",
+      "group": "床見切",
+      "result": "kept",
+      "product": "床見切、床見切スリム",
+      "evidence": "https://www.fukuvi.co.jp/product/11/01",
+      "officialName": "フクビ化学工業株式会社",
+      "note": "「見切」カテゴリに床仕上げ用の見切 2 製品を掲載。現行 URL は巾木(ミニ巾木スリム)のカテゴリで、床見切は載っていない。"
+    },
+    {
+      "name": "城東テクノ",
+      "category": "内部床",
+      "page": "巾木床見切",
+      "group": "床見切",
+      "result": "kept",
+      "product": "ゆか見切り(XFP-3512-L08)",
+      "evidence": "https://www.joto.com/product/naisou/mikiri/",
+      "officialName": "城東テクノ株式会社",
+      "note": "樹脂製の見切り材として、床材貼り分け用の「ゆか見切り」を掲載。"
+    },
+    {
+      "name": "フクビ化学工業",
+      "category": "内部床",
+      "page": "内装床機能性",
+      "group": "制振・遮音材",
+      "result": "kept",
+      "product": "制振マットFS、サイレントドロップ(床衝撃音低減粒材)、防振マット2型R",
+      "evidence": "https://www.fukuvi.co.jp/product/5/02",
+      "officialName": "フクビ化学工業株式会社",
+      "note": "「床・天井遮音システム」カテゴリに床用の制振・遮音材を掲載。"
+    },
+    {
+      "name": "積水化学工業",
+      "category": "内部床",
+      "page": "内装床機能性",
+      "group": "制振・遮音材",
+      "result": "kept",
+      "product": "ビブレスフロアシート(制振・遮音シート)",
+      "evidence": "https://www.sekisui.co.jp/search/detail-0511.html",
+      "officialName": "積水化学工業株式会社",
+      "note": "床に加わる衝撃や振動を減衰させる床用の制振・遮音材。取得した本文が文字化けしており、製品名は検索結果の表題「ビブレスフロアシート」による(本文からは「ビブレス…」までしか判読できない)。"
+    },
+    {
+      "name": "パナソニック",
+      "category": "内部床",
+      "page": "内装床機能性",
+      "group": "床暖房",
+      "result": "kept",
+      "product": "家庭用ヒートポンプ式温水床暖房システム",
+      "evidence": "https://sumai.panasonic.jp/water/hpyukadan/",
+      "officialName": "パナソニック ハウジングソリューションズ株式会社",
+      "note": "ヒートポンプ式の温水床暖房システムを掲載。"
+    },
+    {
+      "name": "リンナイ",
+      "category": "内部床",
+      "page": "内装床機能性",
+      "group": "床暖房",
+      "result": "kept",
+      "product": "ガス温水式床暖房",
+      "evidence": "https://rinnai.jp/products/living/floor_heater/flh_point",
+      "officialName": "リンナイ株式会社(開いたページの表記は Rinnai Corporation)",
+      "note": "温水式床暖房を自社製品として掲載。"
+    },
+    {
+      "name": "ノーリツ",
+      "category": "内部床",
+      "page": "内装床機能性",
+      "group": "床暖房",
+      "result": "kept",
+      "product": "高効率温水暖房マット MD-XE/MD-XDシリーズ、MDZ-Aシリーズ",
+      "evidence": "https://www.noritz.co.jp/product/living/yukadan/",
+      "officialName": "株式会社ノーリツ(開いたページの表記は NORITZ Corporation)",
+      "note": "温水式床暖房マットを掲載。現行 URL は「ページが存在しません」の表示だった。"
+    },
+    {
+      "name": "アイカ工業",
+      "category": "内部床",
+      "page": "内装床その他",
+      "group": "接着剤",
+      "result": "kept",
+      "product": "JW-400NF(床棟梁)、SE-770(爽床)",
+      "evidence": "https://www.aica.co.jp/products/adhesives/building-material/housing/wood-flooring/",
+      "officialName": "アイカ工業株式会社",
+      "note": "木質フローリング用のウレタン樹脂系・変成シリコーン樹脂系接着剤を掲載。"
+    },
+    {
+      "name": "東リ",
+      "category": "内部床",
+      "page": "内装床その他",
+      "group": "接着剤",
+      "result": "kept",
+      "product": "エコGAセメント、エコロイヤルセメント、USセメント、エコAR600",
+      "evidence": "https://www.toli.co.jp/product/search/adhesive_result",
+      "officialName": "東リ株式会社",
+      "note": "商品検索の区分「接着剤」に床材用接着剤を掲載(一覧はスクリプト表示のためブラウザで確認)。"
+    },
+    {
+      "name": "セメダイン",
+      "category": "内部床",
+      "page": "内装床その他",
+      "group": "接着剤",
+      "result": "kept",
+      "product": "フロアロック110L、床用EM341、UM600V、CL7N",
+      "evidence": "https://www.cemedine.co.jp/architecture/plafloor/index.html",
+      "officialName": "セメダイン株式会社",
+      "note": "ビニル床タイル・床シート・タイルカーペット用の床用接着剤を掲載。"
     }
   ],
   "notChecked": [
@@ -2895,6 +4726,196 @@
       "cad": "https://www.pla-part.com/service/%e8%a3%bd%e5%93%81%e4%b8%80%e8%a6%a7/",
       "removedFrom": "開口部",
       "reason": "プラシャッターは「軽量・屋内・家具」向けのプラスチック製シャッター(洗面所の収納、什器、キャンピングカーなど)で、会社は家具金物パーツメーカー。建物の開口部に付けるシャッターではない。"
+    },
+    {
+      "name": "三ツ星貿易",
+      "pages": [
+        "瓦"
+      ],
+      "group": "金属瓦",
+      "products": "https://superroof.jp/",
+      "catalog": "https://superroof.jp/wp-content/uploads/2021/09/roofcatalog9.3.pdf",
+      "office": "https://superroof.jp/company/",
+      "contact": "https://superroof.jp/contact/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "屋根",
+      "reason": "公式の仕様書で確認: スーパールーフ ラスティックシングルはアルミ(0.5mm)のシングル形。瓦の形に成型したという記載が無い"
+    },
+    {
+      "name": "佐渡島",
+      "pages": [
+        "折板"
+      ],
+      "group": "",
+      "products": "https://sadoshima.com/products/?e-filter-e0d4cad-products_cat=sadoshima-original",
+      "catalog": "",
+      "office": "",
+      "contact": "https://sadoshima.com/contact/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "屋根",
+      "reason": "「折板」と書かれているのはヨドコウの製品(ヨドルーフ)の取扱いだけ。自社の Z ルーフは嵌合式の屋根材(デッキ)で折板とは書かれておらず、自社製造の明記も無い。横葺(颯ルーフ)の行は残す"
+    },
+    {
+      "name": "睦屋",
+      "pages": [
+        "内装壁壁紙"
+      ],
+      "group": "",
+      "products": "https://www.mutsumi-ya.com/brand/cat4.html",
+      "catalog": "",
+      "office": "https://www.mutsumi-ya.com/showroom/",
+      "contact": "https://www.mutsumi-ya.com/contact/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内装壁材",
+      "reason": "壁紙は「取扱ブランド」(DESIGNERS GUILD、CASAMANCE、marimekko、Xorel、creation baumann)で他社ブランドの輸入販売。自社ブランドの壁紙は確認できない。"
+    },
+    {
+      "name": "リリカラ",
+      "pages": [
+        "内装壁化粧シート"
+      ],
+      "group": "",
+      "products": "https://www.lilycolor.co.jp/interior/search/?cat=wall",
+      "catalog": "https://www.lilycolor.co.jp/interior/catalog/",
+      "office": "https://www.lilycolor.co.jp/company/about/office.html",
+      "contact": "https://www.lilycolor.co.jp/company/ir/faq/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内装壁材",
+      "reason": "壁装材の検索区分は壁紙(ビニル・織物・紙・フリース等)だけで、粘着化粧フィルム・化粧シートの区分も製品も無い。トップ(http://www.lilycolor.co.jp/)でも壁紙・カーテン・床材のみ。"
+    },
+    {
+      "name": "トキワ産業",
+      "pages": [
+        "内装壁化粧シート"
+      ],
+      "group": "",
+      "products": "https://www.tokiwa.net/",
+      "catalog": "https://www.tokiwa.net/digicatalog/decorativefilm.php",
+      "office": "",
+      "contact": "https://www.tokiwa.net/contactlist/contact/?id=2",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内装壁材",
+      "reason": "製品は壁紙。フィルム事業部は PET フィルムのコーティング加工で、内装向けはインクジェット粘着クロスと書き消しフィルム「ペタット」だけ。化粧シート(化粧フィルム)は無い。"
+    },
+    {
+      "name": "長田通商",
+      "pages": [
+        "内装壁化粧パネル"
+      ],
+      "group": "金属パネル",
+      "products": "https://lb.d-nagata.co.jp/bandoxaldecor/",
+      "catalog": "",
+      "office": "https://lb.d-nagata.co.jp/about_us.html",
+      "contact": "https://lb.d-nagata.co.jp/contact.html",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内装壁材",
+      "reason": "バンドクサルデコールは内装用アルミ意匠建材だが、製造メーカーはアルメコ社と明記。他社品の販売で自社ブランド品ではない。"
+    },
+    {
+      "name": "ダイワ建材",
+      "pages": [
+        "内装壁石レンガ"
+      ],
+      "group": "人工大理石",
+      "products": "https://daiwakenzai.co.jp/lineup/",
+      "catalog": "",
+      "office": "https://daiwakenzai.co.jp/company/#base",
+      "contact": "https://daiwakenzai.co.jp/contact/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内装壁材",
+      "reason": "ラインアップはシーザーストーン、サイルストーン、ハイマックス、コーリアン、スタロン、デクトンなど他社ブランドの素材で、自社ブランドの人工大理石は無い(加工・販売)。"
+    },
+    {
+      "name": "イシカワ",
+      "pages": [
+        "フローリング"
+      ],
+      "group": "",
+      "products": "https://parador.jp/products",
+      "catalog": "",
+      "office": "https://parador.jp/showroom",
+      "contact": "https://parador.jp/contact",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内部床",
+      "reason": "parador.jp はドイツの床材ブランド Parador の紹介サイトで、運営は「インテリア内装資材の総合商社」株式会社イシカワ。他社ブランドの輸入販売で、自社ブランドの床材は確認できない。"
+    },
+    {
+      "name": "大日本印刷",
+      "pages": [
+        "ビニールシート"
+      ],
+      "group": "",
+      "products": "https://livingspace.dnp.co.jp/product/brand/brand05/",
+      "catalog": "https://sc.livingspace.dnp.co.jp/category/102_EBF/",
+      "office": "https://livingspace.dnp.co.jp/showroom/",
+      "contact": "https://livingspace.dnp.co.jp/contact/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内部床",
+      "reason": "サフマーレEB-F は「DNPフローリング用化粧シート」(オレフィン系)。フローリングの表面に貼る化粧シートで、ビニル床シートの本体ではない。"
+    },
+    {
+      "name": "TOPPAN",
+      "pages": [
+        "ビニールシート"
+      ],
+      "group": "",
+      "products": "https://forest.toppan.com/products/residential/101reprea/",
+      "catalog": "https://forest.toppan.com/catalog/",
+      "office": "https://forest.toppan.com/divison/office-list/",
+      "contact": "https://forest.toppan.com/form/contact_jp_privacy.html",
+      "sample": "https://forest.toppan.com/sample-search/",
+      "cad": "",
+      "removedFrom": "内部床",
+      "reason": "101レプリア は住宅用フローリング向けの「内装用床用化粧シート」。シートだけの供給で完成した床材ではなく、ビニル床シートの本体ではない。"
+    },
+    {
+      "name": "睦屋",
+      "pages": [
+        "カーペット"
+      ],
+      "group": "タイルカーペット",
+      "products": "https://www.mutsumi-ya.com/brand/cat3.html",
+      "catalog": "",
+      "office": "https://www.mutsumi-ya.com/showroom/",
+      "contact": "https://www.mutsumi-ya.com/contact/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内部床",
+      "reason": "掲載は DESIGNERS GUILD、TISCA、KASTHALL など海外他社ブランドの「取扱ブランド」。自社ブランドのタイルカーペットは確認できない。"
+    },
+    {
+      "name": "田島ルーフィング",
+      "pages": [
+        "内装タイル"
+      ],
+      "group": "",
+      "products": "https://flooring.tajima.jp/product",
+      "catalog": "https://flooring.tajima.jp/catalog",
+      "office": "https://tajima.jp/corporate/about/office/",
+      "contact": "https://find.tajima.jp/inquiry/company/contactus/",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内部床",
+      "reason": "製品区分はカーペットタイル・タイル・シート・リノリウム・副資材だけで、「タイル」は Pタイル等のビニル床タイル。陶磁器質のタイルは扱っていない。"
     }
-  ]
+  ],
+  "criteria": {
+    "_": "分類の基準(2026-12-15 に明文化)。行を載せる・外すの判断と、材質の見出しの付け方は、これに従う。",
+    "共通": "その小分類の建材の本体を、自社ブランドで製造・販売している会社を載せる。関連部材・取付金具・塗料・下地だけの会社、他社品の販売だけの会社、施工だけの会社は載せない。確認は「取扱い(その小分類の本体を扱う)」と「材質・工法(見出しや種類が公式の仕様と合う)」を別に記録する。リンク先が開けることは、分類の確認にならない。",
+    "外壁 / 金属パネル仕上げ(metal-panel)": "外壁の仕上げとして下地の上に張る金属の外装材(金属サイディング、角波・スパンドレル、アルミの外装パネル)。材質の見出しは基材で分ける: 「ガルバリウム鋼板」= 55% アルミニウム-亜鉛合金めっき鋼板(GL)と、それにマグネシウムを加えた SGL などの鋼板系 /「アルミ」= アルミニウム合金の板・押出材。「金属製」という情報だけで見出しを決めない。公式の仕様書・製品詳細・カタログで基材を確かめられないときは、どちらの見出しにも置かない。",
+    "外壁 / 金属パネル(金属パネル)": "外壁を構成する金属のパネル・板材そのもの(金属サイディング、金属断熱サンドイッチパネル、角波など)。材質の見出しは付けていない。仕上げ材としての掲載(金属パネル仕上げ)と両方に当たる製品を持つ会社は、両方に載ることがある。",
+    "屋根 / 折板": "折板屋根の本体。金属が基本。樹脂製の折板は、行に「樹脂製」と補足を付けて載せる。折板屋根用の金具・部材だけの会社、他社の折板の取扱いだけの会社は載せない。",
+    "屋根 / 瓦 / 金属瓦": "瓦の形に成型した金属屋根材。平らな縦葺・横葺、シングル形・シェーク形の金属屋根材は金属瓦に載せない。",
+    "屋根 / 瓦 / 瓦": "粘土瓦・セメント瓦など。粘土以外の素材の瓦は、行に素材の補足を付ける。",
+    "屋根 / スレート": "波形スレート・化粧スレート・天然スレート・厚形スレート。厚形スレート(プレスセメントがわら)は、行に補足を付ける。"
+  }
 }

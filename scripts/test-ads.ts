@@ -1,8 +1,8 @@
 // 広告の掲載期間・出し分け・視認表示・集計の仕様のテスト。
 //   node --import ./scripts/lib/register-ts.mjs scripts/test-ads.ts
-import { AD_SIDE_MIN_WIDTH, AD_SP_MAX_WIDTH, deviceOf, effectiveStatus, isLive, lintAds, matches, nextBoundary, pickAds, type Ad } from '../src/lib/ads.ts';
+import { AD_SIDE_MIN_WIDTH, AD_SP_MAX_WIDTH, adRenderKey, deviceOf, firstLoadable, effectiveStatus, isLive, lintAds, matches, nextBoundary, pickAds, type Ad } from '../src/lib/ads.ts';
 import { createImpression, createViewTimer, VIEWABLE_MS, type AdViewEvent } from '../src/lib/adView.ts';
-import { AD_ARRIVAL_MS, AD_REF_TTL_MS, NAV_VIA_TTL_MS, actionVia, addAdRef, arrivalTokenOf, resolveVia, withArrivalToken, withoutAd } from '../src/lib/adAttribution.ts';
+import { AD_ARRIVAL_MS, AD_REF_MAX, AD_REF_TTL_MS, NAV_VIA_TTL_MS, actionVia, addAdRef, arrivalTokenOf, markAdRefUsed, pickAdRef, resolveVia, withArrivalToken, withoutAd } from '../src/lib/adAttribution.ts';
 import { cleanParams, counterKey, isTrackEvent, isUntrackedPath, parseCounterKey, screenIdOf } from '../src/lib/trackSpec.ts';
 import { ADS } from '../src/data/ads.ts';
 import { SAMPLE_ADS } from '../src/data/adSamples.ts';
@@ -208,8 +208,45 @@ function clock() {
   const open = (p: string, arrival: string) => resolveVia({ ...b, product: p, path: `/products/${p}/`, adRef: refs.find((r) => r.product === p) ?? null, arrival, referrer: own });
   check('⑧ それぞれの製品ページが、それぞれの広告の成果になる', [open('p-1', 'tok1aaaa').ad, open('p-2', 'tok2bbbb').ad], ['ad-1', 'ad-2']);
   check('⑧ 合い札を取り違えたら(p-1 のページに p-2 の合い札)広告からにしない', [open('p-1', 'tok2bbbb').via, open('p-2', 'tok1aaaa').via], ['post-ad', 'post-ad']);
-  check('同じ製品の広告をもう一度押したら、印は 1 件のまま新しくなる', addAdRef(refs, { ad: 'ad-9', campaign: 'cp-1', product: 'p-1', t: T, used: false, n: 'tok9cccc' }, T).map((r) => `${r.product}:${r.ad}:${r.n}`), ['p-2:ad-2:tok2bbbb', 'p-1:ad-9:tok9cccc']);
-  check('期限切れの印は足すときに捨てる。最大 8 件', [addAdRef([{ ad: 'old', campaign: 'c', product: 'p-0', t: T - AD_REF_TTL_MS - 1 }], ref(0), T).length, Array.from({ length: 12 }, (_, i) => i).reduce((l, i) => addAdRef(l, { ad: 'a', campaign: 'c', product: `q-${i}`, t: T }, T), [] as ReturnType<typeof addAdRef>).length], [1, 8]);
+  check('同じ製品の広告をもう一度押したら、記録が 1 件増える(前のクリックの記録は残す)', addAdRef(refs, { ad: 'ad-9', campaign: 'cp-1', product: 'p-1', t: T, used: false, n: 'tok9cccc' }, T).map((r) => `${r.product}:${r.ad}:${r.n}`), ['p-1:ad-1:tok1aaaa', 'p-2:ad-2:tok2bbbb', 'p-1:ad-9:tok9cccc']);
+  check('期限切れの印は足すときに捨てる。最大 12 件', [addAdRef([{ ad: 'old', campaign: 'c', product: 'p-0', t: T - AD_REF_TTL_MS - 1 }], ref(0), T).length, Array.from({ length: 12 }, (_, i) => i).reduce((l, i) => addAdRef(l, { ad: 'a', campaign: 'c', product: `q-${i}`, t: T }, T), [] as ReturnType<typeof addAdRef>).length], [1, AD_REF_MAX]);
+
+  // 2026-12-15 (4) の再監査: 同じ製品の広告を続けて押す(記録はクリックごと)
+  {
+    const c1 = { ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - 3000, used: false, n: 'first111' };
+    const c2 = { ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - 2000, used: false, n: 'second22' };
+    let two = addAdRef(addAdRef([], c1, T), c2, T);
+    check('同じ製品を 2 回押すと、記録は 2 件(最初の記録を消さない)', two.map((r) => r.n), ['first111', 'second22']);
+    const arrive = (list: typeof two, arrival: string) => resolveVia({ ...b, adRef: pickAdRef(list, 'p-1', arrival), arrival, referrer: own }).via;
+    // 1 回目 → 2 回目の順に着く
+    check('1 回目の合い札で着く → 広告から', arrive(two, 'first111'), 'ad');
+    let after = markAdRefUsed(two, 'p-1', 'first111');
+    check('使用済みにするのは、合った 1 件だけ', after.map((r) => [r.n, r.used]), [['first111', true], ['second22', false]]);
+    check('続けて 2 回目の合い札で着く → これも広告から(クリック 2 回・閲覧 2 回)', arrive(after, 'second22'), 'ad');
+    // 逆の順
+    after = markAdRefUsed(two, 'p-1', 'second22');
+    check('逆順: 2 回目が先に着き、あとから 1 回目が着いても、どちらも広告から', [arrive(two, 'second22'), arrive(after, 'first111')], ['ad', 'ad']);
+    // 同じ合い札を 2 回
+    after = markAdRefUsed(two, 'p-1', 'first111');
+    check('同じ合い札を 2 回使っても、広告の成果は 1 回(同じ製品に未使用の別の記録があっても、それを流用しない)', [arrive(two, 'first111'), arrive(after, 'first111')], ['ad', 'post-ad']);
+    check('合い札の無い URL で来たとき、未使用の記録が残っていても広告からにしない', arrive(two, ''), 'post-ad');
+    // 別の広告・別の企画から同じ製品へ
+    const other = { ad: 'ad-7', campaign: 'cp-9', product: 'p-1', t: T - 1000, used: false, n: 'third333' };
+    const three = addAdRef(two, other, T);
+    check('同じ製品を別の広告・別の企画から開く → それぞれの広告・企画の成果になる', [resolveVia({ ...b, adRef: pickAdRef(three, 'p-1', 'first111'), arrival: 'first111' }), resolveVia({ ...b, adRef: pickAdRef(three, 'p-1', 'third333'), arrival: 'third333' })].map((x) => [x.via, x.ad, x.campaign].join('/')), ['ad/ad-1/cp-1', 'ad/ad-7/cp-9']);
+    // 同じリンクを続けて押した(合い札が同じ)→ 記録は 1 件
+    check('同じ合い札で 2 回記録しても 1 件(新しい時刻に置き換え)', addAdRef(two, { ...c2, t: T }, T).map((r) => [r.n, r.t === T]), [['first111', false], ['second22', true]]);
+    // 違う製品と混ざっても干渉しない
+    const mixed = addAdRef(three, { ad: 'ad-2', campaign: 'cp-2', product: 'p-2', t: T - 500, used: false, n: 'p2token1' }, T);
+    check('違う製品の記録と混ざっても、製品と合い札の両方が合うものだけを使う', [pickAdRef(mixed, 'p-2', 'first111')?.n, pickAdRef(mixed, 'p-1', 'p2token1')?.n, pickAdRef(mixed, 'p-2', 'p2token1')?.n], ['p2token1', 'third333', 'p2token1']);
+    check('違う製品の合い札では広告からにならない', resolveVia({ ...b, product: 'p-2', path: '/products/p-2/', adRef: pickAdRef(mixed, 'p-2', 'first111'), arrival: 'first111', referrer: own }).via, 'post-ad');
+    // 上限と期限
+    const many = Array.from({ length: 20 }, (_, i) => i).reduce((l, i) => addAdRef(l, { ad: 'a', campaign: 'c', product: 'p-1', t: T - i, n: 'tok' + String(i).padStart(5, '0') }, T), [] as ReturnType<typeof addAdRef>);
+    check('同じ製品を何度押しても、記録は上限まで(古いものから捨てる)', [many.length, many[many.length - 1].n], [AD_REF_MAX, 'tok00019']);
+    check('30 分を過ぎた記録は、足すときに捨てる', addAdRef([{ ...c1, t: T - AD_REF_TTL_MS - 1 }], c2, T).map((r) => r.n), ['second22']);
+    // 複数回押したあとに拒否 → 再同意: 記録は全部消えているので、どの合い札でも広告からにならない
+    check('拒否で記録を全部捨てたあとは、どの合い札で来ても広告の成果にならない', ['first111', 'second22', 'third333'].map((n) => resolveVia({ ...b, adRef: pickAdRef([], 'p-1', n), arrival: n, referrer: own }).via), ['internal', 'internal', 'internal']);
+  }
 
   // 9. 拒否 → 同じページのまま再同意: 拒否の前の広告の接触を引き継がない
   const fallback = resolveVia({ ...b, adRef: null, referrer: own }).via;
@@ -232,6 +269,16 @@ function clock() {
   check('スマートフォン限定の広告は、PC では選ばれない', ids('pc'), ['pc-only', 'both']);
   check('端末の境目: 767px までスマートフォン、768px から PC', [deviceOf(360), deviceOf(AD_SP_MAX_WIDTH), deviceOf(AD_SP_MAX_WIDTH + 1), deviceOf(1280), deviceOf(1920)], ['sp', 'sp', 'pc', 'pc', 'pc']);
   check('端末の区分と、協賛枠が表の横に出る幅(1366px)は別の値', [AD_SP_MAX_WIDTH, AD_SIDE_MIN_WIDTH, deviceOf(AD_SIDE_MIN_WIDTH - 1)], [767, 1366, 'pc']);
+
+  // 画像の読み込みに失敗した原稿(2026-12-15 (4) の再監査: 前の広告の「失敗」が、替わった広告に引き継がれていた)
+  const kPc = adRenderKey(pcOnly, 'sidebar');
+  check('原稿の単位は、広告 ID・枠・原稿 ID・画像', [kPc, adRenderKey({ ...pcOnly, image: '/y.jpg' }, 'sidebar') === kPc, adRenderKey({ ...pcOnly, creativeId: 'cr-2' }, 'sidebar') === kPc, adRenderKey(pcOnly, 'tool') === kPc, adRenderKey(spOnly, 'sidebar') === kPc], ['pc-only|sidebar|cr-1|/x.jpg', false, false, false, false]);
+  check('PC 用の画像が失敗 → スマートフォン用の広告は別の原稿なので出る', firstLoadable([spOnly, both], 'sidebar', new Set([kPc]))?.id, 'sp-only');
+  check('スマートフォン用が失敗 → PC 用は出る', firstLoadable([pcOnly, both], 'sidebar', new Set([adRenderKey(spOnly, 'sidebar')]))?.id, 'pc-only');
+  check('失敗した原稿は出さず、次の候補を出す', firstLoadable([pcOnly, both], 'sidebar', new Set([kPc]))?.id, 'both');
+  check('候補が全部失敗 → 何も出さない(枠は掲載の案内に替える)', firstLoadable([pcOnly], 'sidebar', new Set([kPc])), null);
+  check('画像を差し替えた原稿は、前の失敗を引き継がない', firstLoadable([{ ...pcOnly, image: '/new.jpg' }], 'sidebar', new Set([kPc]))?.id, 'pc-only');
+  check('別の枠での失敗は、この枠に持ち込まない', firstLoadable([pcOnly], 'sidebar', new Set([adRenderKey(pcOnly, 'tool')]))?.id, 'pc-only');
 
   // ページを開いたまま掲載期間をまたぐ
   const start = Date.parse('2027-01-10T00:00:00+09:00');

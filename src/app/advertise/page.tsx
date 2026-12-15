@@ -9,7 +9,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { AdvertiseForm } from '@/components/content/ContactForms';
 import { AD_SIDE_PLACEMENT, AD_SLOTS } from '@/lib/ads';
-import { FLOW, PLANS } from '@/data/advertisePlans';
+import { FIRST_TIME, MATERIALS, FLOW, PLANS } from '@/data/advertisePlans';
 import { AdvertiseExamples, AdvertiseViewTracker, HashScroll } from './AdvertiseClient';
 import './advertise.css';
 
@@ -101,6 +101,7 @@ export default function AdvertisePage() {
 
       {/* ── ページ内の目次(スマートフォン・タブレット。長いページなので、読みたい節へ直接行けるように) ── */}
       <div className="yy-adv-toc" role="navigation" aria-label="このページの目次">
+        <a href="#first">初めての方</a>
         <a href="#places">掲載位置</a>
         <a href="#examples">掲載例</a>
         <a href="#plans">料金</a>
@@ -152,6 +153,37 @@ export default function AdvertisePage() {
           </figcaption>
         </figure>
       </div>
+
+      {/* ── 初めての方へ(くわしい説明は各節に任せ、ここは要点と行き先だけ。同じ説明を重ねない)── */}
+      <section className="yy-adv-first" id="first" aria-labelledby="first-h">
+        <div className="yy-adv-first__head">
+          <p className="yy-adv-kicker">FIRST TIME</p>
+          <h2 id="first-h">初めて掲載をご検討のメーカー様へ</h2>
+        </div>
+        <ul className="yy-adv-first__list">
+          {FIRST_TIME.map((f) => (
+            <li key={f.title}>
+              <h3>{f.title}</h3>
+              <p>
+                {f.text} <a href={f.to}>{f.toLabel} ›</a>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className="yy-adv-first__need">
+          <h3>ご用意いただくもの</h3>
+          <dl>
+            {MATERIALS.map((m) => (
+              <div key={m.title}>
+                <dt>{m.title}</dt>
+                <dd>{m.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="yy-adv-note">写真・図・資料は、使用の許諾をお持ちのものをご提供ください。画像の大きさや形式は、掲載場所が決まった段階でご案内します。</p>
+        </div>
+        <MidCta text="まずは、製品と掲載のご希望をお聞かせください。" />
+      </section>
 
       {/* ── 特徴 ── */}
       <Sec no="01" en="ABOUT" title="yaneyuka の特徴" id="about">

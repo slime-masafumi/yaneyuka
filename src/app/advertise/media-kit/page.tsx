@@ -7,7 +7,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { AD_SIDE_PLACEMENT, AD_SLOTS } from '@/lib/ads';
-import { FLOW, PLANS } from '@/data/advertisePlans';
+import { FLOW, MATERIALS, PLANS } from '@/data/advertisePlans';
 import { REPORT_SAMPLE } from '@/data/reportSample';
 import shots from '@/data/mediaKitShots.json';
 import { screensInGroup } from '@/lib/siteScreens';
@@ -403,18 +403,12 @@ export default function MediaKitPage() {
         <h3>ご用意いただくもの</h3>
         <table className="yy-mkit__table yy-mkit__table--tight">
           <tbody>
-            <tr>
-              <th scope="row">協賛枠</th>
-              <td>製品写真 1 点、製品名、見出し、短い説明文、提供企業名(広告の表示に必ず出します)、リンク先</td>
-            </tr>
-            <tr>
-              <th scope="row">製品紹介ページ</th>
-              <td>製品の概要・用途、写真、仕様(材質・寸法など)、認定情報と根拠資料、公式カタログ・CAD・技術資料の URL、サンプル請求・技術相談の窓口の URL</td>
-            </tr>
-            <tr>
-              <th scope="row">掲載の条件</th>
-              <td>掲載したい建材の分類・小分類、関連させたい設計ツール・記事、掲載の開始日と終了日</td>
-            </tr>
+            {MATERIALS.map((m) => (
+              <tr key={m.title}>
+                <th scope="row">{m.title}</th>
+                <td>{m.text}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
         <p className="yy-adv-note">写真・図・資料は、使用の許諾をお持ちのものをご提供ください。画像の大きさや形式は、掲載場所が決まった段階でご案内します。</p>

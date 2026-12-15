@@ -8,3 +8,11 @@
  * 2026-12-15 時点: 本番には未反映。数え始めていないので空。
  */
 export const MEASUREMENT_START = '';
+
+/**
+ * 出来事ごとの計測開始日(全体の開始日より後に数え始めたものだけを書く。日本時間の YYYY-MM-DD)。
+ * 例: あとから足した出来事を { maker_office_click: '2027-02-01' } のように書くと、
+ *     利用実績レポートはその日より前のその数字を集計に入れず、注記を出す。
+ * 2026-12-15 時点: 全部の出来事を同じ日から数え始める予定なので空。
+ */
+export const MEASUREMENT_EVENT_START: Readonly<Record<string, string>> = {};
