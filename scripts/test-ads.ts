@@ -1,8 +1,8 @@
 // 広告の掲載期間・出し分け・視認表示・集計の仕様のテスト。
 //   node --import ./scripts/lib/register-ts.mjs scripts/test-ads.ts
-import { effectiveStatus, isLive, lintAds, matches, pickAds, type Ad } from '../src/lib/ads.ts';
+import { AD_SIDE_MIN_WIDTH, AD_SP_MAX_WIDTH, deviceOf, effectiveStatus, isLive, lintAds, matches, nextBoundary, pickAds, type Ad } from '../src/lib/ads.ts';
 import { createImpression, createViewTimer, VIEWABLE_MS, type AdViewEvent } from '../src/lib/adView.ts';
-import { AD_REF_TTL_MS, NAV_VIA_TTL_MS, actionVia, resolveVia } from '../src/lib/adAttribution.ts';
+import { AD_ARRIVAL_MS, AD_REF_TTL_MS, NAV_VIA_TTL_MS, actionVia, addAdRef, resolveVia, withoutAd } from '../src/lib/adAttribution.ts';
 import { cleanParams, counterKey, isTrackEvent, isUntrackedPath, parseCounterKey, screenIdOf } from '../src/lib/trackSpec.ts';
 import { ADS } from '../src/data/ads.ts';
 import { SAMPLE_ADS } from '../src/data/adSamples.ts';
@@ -185,6 +185,58 @@ function clock() {
   check('再訪のページでの資料は再訪', actionVia({ via: 'post-ad', ad: 'ad-1', campaign: 'cp-1', adAt: T }, T + 1000).via, 'post-ad');
   check('経路は決まった値だけが集計に通る', [cleanParams({ via: 'ad' }), cleanParams({ via: 'post-ad' }), cleanParams({ via: 'taro@example.jp' })], [{ via: 'ad' }, { via: 'post-ad' }, {}]);
   check('集計のキーに経路と企画が入る', counterKey('product_view', { product: 'p-1', via: 'ad', ad: 'ad-1', campaign: 'cp-1' }), 'product_view|ad=ad-1|campaign=cp-1|product=p-1|via=ad');
+}
+
+/* 2026-12-15 (2) の再監査: 移動の中断・再同意・複数の製品・端末別の配信・掲載期間またぎ */
+{
+  const T = 1_800_000_000_000;
+  const b = { product: 'p-1', path: '/products/p-1/', navRef: null, referrer: '', host: 'yaneyuka.com', now: T };
+  const own = 'https://yaneyuka.com/exterior-wall/alc/';
+  const unused = (ago: number) => ({ ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - ago, used: false });
+  // 広告を押したが、移動をやめた(印は未使用のまま残る)
+  check('広告を押して移動をやめ、Google から同じ製品を開いた → 検索エンジン(広告の成果にしない)', resolveVia({ ...b, adRef: unused(40_000), referrer: 'https://www.google.com/' }), { via: 'search' });
+  check('広告を押して移動をやめ、サイト内検索から開いた → サイト内検索', resolveVia({ ...b, adRef: unused(40_000), navRef: { path: '/products/p-1/', t: T - 3000 }, referrer: own }), { via: 'site-search' });
+  check('サイト内検索の結果のページに出ていた広告を押した(検索の印のほうが古い)→ 広告', resolveVia({ ...b, adRef: unused(2000), navRef: { path: '/products/p-1/', t: T - 60_000 }, referrer: own }).via, 'ad');
+  check('押してからちょうど 2 分で開いた → 広告 / 2 分 1 ミリ秒 → 広告に触れたあとの訪問', [resolveVia({ ...b, adRef: unused(AD_ARRIVAL_MS), referrer: own }).via, resolveVia({ ...b, adRef: unused(AD_ARRIVAL_MS + 1), referrer: own }).via], ['ad', 'post-ad']);
+  check('移動をやめて 10 分後に、サイト内のリンクから開いた → 広告の成果にしない', resolveVia({ ...b, adRef: unused(10 * 60_000), referrer: own }).via, 'post-ad');
+  check('別のタブで開いた(中クリック。参照元はサイト内)→ 広告', resolveVia({ ...b, adRef: unused(1500), referrer: own }), { via: 'ad', ad: 'ad-1', campaign: 'cp-1', adAt: T - 1500 });
+
+  // 複数のタブ・複数の製品: 印は製品ごとに持つ
+  let refs = addAdRef([], { ad: 'ad-1', campaign: 'cp-1', product: 'p-1', t: T - 5000, used: false }, T);
+  refs = addAdRef(refs, { ad: 'ad-2', campaign: 'cp-2', product: 'p-2', t: T - 2000, used: false }, T);
+  check('2 つの製品の広告を続けて押しても、先の印が消えない', refs.map((r) => r.product), ['p-1', 'p-2']);
+  check('それぞれの製品ページが、それぞれの広告の成果になる', ['p-1', 'p-2'].map((p) => resolveVia({ ...b, product: p, path: `/products/${p}/`, adRef: refs.find((r) => r.product === p) ?? null, referrer: own }).ad), ['ad-1', 'ad-2']);
+  check('同じ製品の広告をもう一度押したら、印は 1 件のまま新しくなる', addAdRef(refs, { ad: 'ad-9', campaign: 'cp-1', product: 'p-1', t: T, used: false }, T).map((r) => `${r.product}:${r.ad}`), ['p-2:ad-2', 'p-1:ad-9']);
+  check('期限切れの印は足すときに捨てる。最大 8 件', [addAdRef([{ ad: 'old', campaign: 'c', product: 'p-0', t: T - AD_REF_TTL_MS - 1 }], unused(0), T).length, Array.from({ length: 12 }, (_, i) => i).reduce((l, i) => addAdRef(l, { ad: 'a', campaign: 'c', product: `q-${i}`, t: T }, T), [] as ReturnType<typeof addAdRef>).length], [1, 8]);
+
+  // 拒否 → 同じページのまま再同意: 拒否の前の広告の接触を引き継がない
+  const view = resolveVia({ ...b, adRef: unused(3000), referrer: own });
+  const fallback = resolveVia({ ...b, adRef: null, referrer: own }).via;
+  const afterDeny = withoutAd(view, fallback);
+  check('拒否したら、開いたときの「広告から」の判定を外す', [view.via, afterDeny], ['ad', { via: 'internal' }]);
+  check('再同意のあとで開いた資料は、広告の成果にも再訪にもならない', actionVia(afterDeny, T + 60_000), { via: 'internal' });
+  check('再訪(post-ad)の判定も外す。検索から来た判定はそのまま', [withoutAd({ via: 'post-ad', ad: 'ad-1', campaign: 'cp-1', adAt: T }, 'direct'), withoutAd({ via: 'search' }, 'direct')], [{ via: 'direct' }, { via: 'search' }]);
+
+  // 端末別の配信
+  const pcOnly: Ad = { ...base, id: 'pc-only', devices: ['pc'] };
+  const spOnly: Ad = { ...base, id: 'sp-only', devices: ['sp'] };
+  const both: Ad = { ...base, id: 'both', devices: ['pc', 'sp'], priority: -1 };
+  const at = new Date(Date.parse(base.startAt) + 1000);
+  const ctx = { slot: base.slots[0], category: base.categories[0], subcategory: base.subcategories[0] };
+  const ids = (device: 'pc' | 'sp') => pickAds([pcOnly, spOnly, both], { ...ctx, device }, at, 5).map((a) => a.id);
+  check('PC 限定の広告は、スマートフォンでは選ばれない', ids('sp'), ['sp-only', 'both']);
+  check('スマートフォン限定の広告は、PC では選ばれない', ids('pc'), ['pc-only', 'both']);
+  check('端末の境目: 767px までスマートフォン、768px から PC', [deviceOf(360), deviceOf(AD_SP_MAX_WIDTH), deviceOf(AD_SP_MAX_WIDTH + 1), deviceOf(1280), deviceOf(1920)], ['sp', 'sp', 'pc', 'pc', 'pc']);
+  check('端末の区分と、協賛枠が表の横に出る幅(1366px)は別の値', [AD_SP_MAX_WIDTH, AD_SIDE_MIN_WIDTH, deviceOf(AD_SIDE_MIN_WIDTH - 1)], [767, 1366, 'pc']);
+
+  // ページを開いたまま掲載期間をまたぐ
+  const start = Date.parse('2027-01-10T00:00:00+09:00');
+  const end = Date.parse('2027-02-10T00:00:00+09:00');
+  const w: Ad = { ...base, id: 'window', startAt: new Date(start).toISOString(), endAt: new Date(end).toISOString() };
+  const live = (t: number) => pickAds([w], { ...ctx, device: 'pc' }, new Date(t), 1).length;
+  check('開始の 1 ミリ秒前は出ない・開始の時刻から出る・終了の 1 ミリ秒前まで出る・終了の時刻から出ない', [live(start - 1), live(start), live(end - 1), live(end)], [0, 1, 1, 0]);
+  check('次に状態が変わる時刻: 開始前 → 開始 / 掲載中 → 終了 / 終了後 → なし', [nextBoundary([w], new Date(start - 5000)), nextBoundary([w], new Date(start)), nextBoundary([w], new Date(end))], [start, end, null]);
+  check('停止中・掲載見本の広告の期間は、選び直しの時刻に使わない', [nextBoundary([{ ...w, status: 'paused' }], new Date(start - 1)), nextBoundary([{ ...w, sample: true }], new Date(start - 1))], [null, null]);
 }
 
 /* 集計に入れてよい値(個人情報・自由入力は通らない) */

@@ -3,12 +3,13 @@
 // ⚠️ 公開してよい情報だけを載せる。アクセス数・契約実績・料金の金額・広告の成果は載せない(決まっていない条件を書かない)。
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { AD_SLOTS } from '@/lib/ads';
+import { AD_SIDE_PLACEMENT, AD_SLOTS } from '@/lib/ads';
 import { FLOW, PLANS } from '@/data/advertisePlans';
 import { screensInGroup } from '@/lib/siteScreens';
 import { CATEGORY_SUBCATEGORIES } from '@/lib/materialCategories';
 import { totalMakerCount } from '@/lib/makerStats';
 import PrintButton from '../media-kit/PrintButton';
+import { MAIL, SITE, SheetFoot, Url } from '../media-kit/KitParts';
 import '../advertise.css';
 import '../media-kit/media-kit.css';
 
@@ -45,11 +46,15 @@ export default function SummaryPage() {
             <tbody>
               <tr>
                 <th scope="row">媒体</th>
-                <td>yaneyuka(ヤネユカ) https://yaneyuka.com/ — 建材検索・建築設計ツール・設計情報を提供する、建築実務のためのポータルサイト</td>
+                <td>
+                  yaneyuka(ヤネユカ) <Url href={`${SITE}/`} /> — 建材検索・建築設計ツール・設計情報を提供する、建築実務のためのポータルサイト
+                </td>
               </tr>
               <tr>
                 <th scope="row">運営</th>
-                <td>合同会社slime(連絡先 info@yaneyuka.com)</td>
+                <td>
+                  合同会社slime(連絡先 <Url href={`mailto:${MAIL}`} />)
+                </td>
               </tr>
               <tr>
                 <th scope="row">想定する読者</th>
@@ -64,7 +69,7 @@ export default function SummaryPage() {
               <tr>
                 <th scope="row">掲載位置</th>
                 <td>
-                  {AD_SLOTS.sidebar.label}(建材の小分類ページ、比較表の横)/ {AD_SLOTS.related.label}(比較表の下)/ {AD_SLOTS.product.label}(1 製品 1 ページ)/ {AD_SLOTS.tool.label} / {AD_SLOTS.article.label}
+                  {AD_SLOTS.sidebar.label}(建材の小分類ページ。{AD_SIDE_PLACEMENT})/ {AD_SLOTS.related.label}(比較表の下)/ {AD_SLOTS.product.label}(1 製品 1 ページ)/ {AD_SLOTS.tool.label} / {AD_SLOTS.article.label}
                 </td>
               </tr>
               <tr>
@@ -83,7 +88,7 @@ export default function SummaryPage() {
               </tr>
               <tr>
                 <th scope="row">効果測定</th>
-                <td>表示回数、視認表示(面積の 50% 以上が 1 秒以上)、クリックされた視認表示とクリック率、延べクリック、広告から来た製品ページの閲覧、カタログ・CAD・サンプル窓口・技術相談窓口への遷移を、月ごとにご報告します</td>
+                <td>表示回数、視認表示(面積の 50% 以上が 1 秒以上)、クリックされた視認表示とクリック率、延べクリック、広告から来た製品ページの閲覧、カタログ・CAD・サンプル窓口・技術相談窓口への遷移を、月ごとにご報告します。資料箱への保存・比較の回数はサイト全体の参考値で、広告ごとの成果には含めません</td>
               </tr>
               <tr>
                 <th scope="row">お伝えできないこと</th>
@@ -107,15 +112,14 @@ export default function SummaryPage() {
               </tr>
               <tr>
                 <th scope="row">詳しい資料</th>
-                <td>広告掲載のご案内 https://yaneyuka.com/advertise/ / 媒体資料(9 枚) https://yaneyuka.com/advertise/media-kit/ / 月次レポートの見本 https://yaneyuka.com/advertise/report-sample/</td>
+                <td>
+                  広告掲載のご案内 <Url href={`${SITE}/advertise/`} /> / 媒体資料(9 枚) <Url href={`${SITE}/advertise/media-kit/`} /> / 月次レポートの見本 <Url href={`${SITE}/advertise/report-sample/`} /> / ご相談 <Url href={`${SITE}/advertise/#contact`} />
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <footer>
-          <span>合同会社slime — info@yaneyuka.com</span>
-          <span>{EDITION} 版</span>
-        </footer>
+        <SheetFoot edition={EDITION} page={1} total={1} />
       </section>
     </div>
   );

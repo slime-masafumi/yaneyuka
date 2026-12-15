@@ -11,7 +11,7 @@ import { PICK_MAX, useMakerPick } from '@/components/MakerPick';
 import SaveRowToMakerBox from '@/components/materials/SaveRowToMakerBox';
 import MakerLinkLogger from '@/components/MakerLinkLogger';
 import { CATEGORY_SUBCATEGORIES, subcategoryLabel, subSlug } from '@/lib/materialCategories';
-import { categoryOfKey, isOpenable, makerIdOf, rowsOfPage, type MakerRow, type MakerSlot } from '@/lib/makerStats';
+import { categoryOfKey, currentMakerName, formerMakerName, isOpenable, makerIdOf, rowsOfPage, type MakerRow, type MakerSlot } from '@/lib/makerStats';
 import { linkState } from '@/lib/makerLinkState';
 import { correctionHref } from '@/lib/advertiseLink';
 import { track } from '@/lib/track';
@@ -170,7 +170,10 @@ const MakerRows: React.FC<MakerRowsProps> = ({ category, page, group = '', empty
                 </span>
               )}
               <span className="yy-mk__nametext">
-                <span className="yy-mk__name">{m.name}</span>
+                <span className="yy-mk__name">
+                  {currentMakerName(m.name)}
+                  {formerMakerName(m.name) && <span className="yy-mk__former">旧 {m.name}</span>}
+                </span>
                 {/* この表の分類は見出しで分かるので、ほかに扱っている分類だけ */}
                 {m.pages.some((p) => p !== page) && (
                   <span className="yy-mk__pages">

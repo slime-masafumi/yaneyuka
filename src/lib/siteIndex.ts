@@ -19,7 +19,7 @@ import { GENERAL_TOOL_MENU } from './generalToolsMenu';
 import { DESIGN_TOOL_MENU } from './designToolsMenu';
 import { MATERIAL_INFO_SECTIONS, designInfoHref, materialInfoHref } from './infoLinks';
 import { toolHref } from './designToolPages';
-import { MAKERS_KEY, categoryOfKey, isOpenable, makerIdOf, normalizeMakerName, rowInPage, rowsOfKey, subStats, type MakerRow } from './makerStats';
+import { MAKERS_KEY, categoryOfKey, companyKey, currentMakerName, formerMakerName, isOpenable, makerIdOf, normalizeMakerName, rowInPage, rowsOfKey, subStats, type MakerRow } from './makerStats';
 import { linkState } from './makerLinkState';
 import { designPosts } from '@/data/design-posts';
 import type { UserpageTarget } from './userpageUrl';
@@ -174,12 +174,14 @@ export function siteIndex(): SearchEntry[] {
   for (const s of ROUTED_SCREENS) if (s.group === 'material') materialLabel[s.id] = s.label;
 
   /* ── メーカー(同じ社は 1 件)── */
-  type Agg = { name: string; subs: { category: string; sub: string }[]; rows: MakerRow[] };
+  type Agg = { name: string; subs: { category: string; sub: string }[]; rows: MakerRow[]; former: Set<string> };
   const byMaker = new Map<string, Agg>();
   for (const [category, key] of Object.entries(MAKERS_KEY)) {
     for (const row of rowsOfKey(key)) {
-      const id = normalizeMakerName(row.name);
-      const agg = byMaker.get(id) ?? byMaker.set(id, { name: row.name, subs: [], rows: [] }).get(id)!;
+      // 社名が変わった社は現在の名前で 1 件にまとめ、旧名でも検索に当たるようにする(src/data/makerRenames.ts)
+      const id = companyKey(row.name);
+      const agg = byMaker.get(id) ?? byMaker.set(id, { name: row.name, subs: [], rows: [], former: new Set<string>() }).get(id)!;
+      if (formerMakerName(row.name)) agg.former.add(row.name);
       agg.rows.push(row);
       for (const sub of CATEGORY_SUBCATEGORIES[category] ?? []) {
         if (rowInPage(row, sub) && !agg.subs.some((s) => s.category === category && s.sub === sub)) agg.subs.push({ category, sub });
@@ -194,14 +196,14 @@ export function siteIndex(): SearchEntry[] {
     const chips = RESOURCE_CHIP.filter(([slot]) => openable(slot)).map(([, label]) => label);
     out.push(
       entry({
-        label: agg.name,
-        sub: cats.join('・'),
+        label: currentMakerName(agg.name),
+        sub: [...agg.former].length ? `旧 ${[...agg.former].join('・')} · ${cats.join('・')}` : cats.join('・'),
         group: 'メーカー',
         kind: 'maker',
         href: `${materialSubPath(agg.subs[0].category, agg.subs[0].sub)}${anchor}`,
         chips,
         links: agg.subs.slice(0, 5).map((s) => ({ label: subcategoryLabel(s.sub), href: `${materialSubPath(s.category, s.sub)}${anchor}` })),
-        words: `メーカー ${agg.subs.map((s) => subcategoryLabel(s.sub)).join(' ')}`,
+        words: `メーカー ${[...agg.former].join(' ')} ${agg.subs.map((s) => subcategoryLabel(s.sub)).join(' ')}`,
       }),
     );
     // メーカーの公式のカタログ・CAD(開けるリンクだけ。切れているもの・確認中は出さない)
@@ -210,7 +212,7 @@ export function siteIndex(): SearchEntry[] {
       ['cad', 'CAD', 'CAD BIM 図面 データ'],
     ] as const) {
       const url = openable(slot);
-      if (url) out.push(entry({ label: `${agg.name} の${label === 'CAD' ? ' CAD' : label}`, sub: 'メーカーの公式サイト', group: 'カタログ・CAD', kind: 'resource', href: url, external: true, words: `${words} ${cats.join(' ')}` }));
+      if (url) out.push(entry({ label: `${currentMakerName(agg.name)} の${label === 'CAD' ? ' CAD' : label}`, sub: 'メーカーの公式サイト', group: 'カタログ・CAD', kind: 'resource', href: url, external: true, words: `${words} ${[...agg.former].join(' ')} ${cats.join(' ')}` }));
     }
   }
 

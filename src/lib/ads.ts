@@ -13,7 +13,7 @@ export type AdStatus = 'draft' | 'preview' | 'scheduled' | 'active' | 'paused' |
 
 /** 広告枠。A〜F は /advertise/ の「掲載できる場所」と同じ並び */
 export const AD_SLOTS = {
-  sidebar: { label: '建材ページの協賛枠', note: '建材の分類・小分類ページ。メーカー比較表の横(スマホは表の下)' },
+  sidebar: { label: '建材ページの協賛枠', note: '建材の分類・小分類ページ。画面の幅が 1366px 以上ではメーカー比較表の横、1365px 以下(狭いノート PC・タブレット・スマートフォン)では表の下' },
   related: { label: '小分類ページの関連製品', note: 'メーカー比較表の下。その小分類に関係する製品' },
   product: { label: '製品紹介ページ', note: '1 製品 1 ページ。仕様・公式資料・問い合わせ先' },
   tool: { label: '設計ツールの関連資料', note: '計算結果とは別の欄「この後に確認する資料」の中' },
@@ -56,7 +56,7 @@ export type Ad = {
   endAt: string;
   status: AdStatus;
   priority: number;
-  devices: ('pc' | 'sp')[];
+  devices: AdDevice[];
   /** 掲載内容(リンク先・表記)を最後に確かめた日 */
   verifiedAt: string;
   /** true = 掲載見本(架空)。本番の枠には出さず、集計もしない */
@@ -69,8 +69,37 @@ export type AdContext = {
   subcategory?: string;
   tool?: string;
   post?: string;
-  device?: 'pc' | 'sp';
+  /** 端末の区分。渡さないと端末で絞らない(SponsorSlot は必ず渡す) */
+  device?: AdDevice;
 };
+
+/**
+ * 端末の区分(広告の devices: 'pc' / 'sp')。画面の幅で決める。
+ *   sp = 767px 以下(スマートフォン)/ pc = 768px 以上(タブレット・ノート PC・デスクトップ)
+ * 比較表のスマホ表示(1 社ずつの縦組み)と同じ境目。
+ * ⚠️ 協賛枠の置き場所の切り替え(AD_SIDE_MIN_WIDTH)とは別のもの。1280px のノート PC は「pc」で、枠は表の下に出る。
+ */
+export const AD_SP_MAX_WIDTH = 767;
+export type AdDevice = 'pc' | 'sp';
+export const deviceOf = (viewportWidth: number): AdDevice => (viewportWidth <= AD_SP_MAX_WIDTH ? 'sp' : 'pc');
+/** 協賛枠(sidebar)がメーカー比較表の横に出る、画面の幅の下限。これ未満は表の下(globals.css・ads.css の 1365px と同じ値) */
+export const AD_SIDE_MIN_WIDTH = 1366;
+/** 協賛枠の置き場所の説明(広告案内・媒体資料・媒体概要が同じ文を使う) */
+export const AD_SIDE_PLACEMENT = `画面の幅が ${AD_SIDE_MIN_WIDTH}px 以上ではメーカー比較表の横、${AD_SIDE_MIN_WIDTH - 1}px 以下(狭いノート PC・タブレット・スマートフォン)では表の下`;
+
+/**
+ * 次に公開の状態が変わる時刻(いまより後で、いちばん近い開始・終了)。無ければ null。
+ * ページを開いたまま掲載期間をまたいだときに、その時刻で広告を出し直す・下げるために使う。
+ */
+export function nextBoundary(ads: Ad[], now: Date): number | null {
+  const t = now.getTime();
+  let next: number | null = null;
+  for (const ad of ads) {
+    if (ad.status !== 'active' || ad.sample) continue;
+    for (const at of [Date.parse(ad.startAt), Date.parse(ad.endAt)]) if (Number.isFinite(at) && at > t && (next === null || at < next)) next = at;
+  }
+  return next;
+}
 
 /** いま公開してよいか(状態と期間) */
 export function isLive(ad: Ad, now: Date): boolean {

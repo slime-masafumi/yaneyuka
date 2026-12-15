@@ -5,6 +5,7 @@
  * 載せていない資料は「未確認」と出す(無い、とは書かない。当サイトが把握していないだけのことがある)。
  * 製品ごとの寸法・性能の比較は、製品紹介(src/data/products.ts)にデータがある製品が増えてから。推測では埋めない。
  */
+import { currentMakerName } from '@/lib/makerName';
 import React from 'react';
 import MakerLink from '@/components/MakerLink';
 import { MAKER_SLOTS, makerLinks, type MakerSlot } from '@/lib/makerStats';
@@ -33,7 +34,7 @@ export default function MakerCompare({ names, part, onClose }: { names: string[]
               <th scope="col">資料</th>
               {rows.map((r) => (
                 <th key={r.name} scope="col">
-                  {r.name}
+                  {currentMakerName(r.name)}
                 </th>
               ))}
             </tr>

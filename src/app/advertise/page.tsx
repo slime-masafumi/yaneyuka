@@ -8,7 +8,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { AdvertiseForm } from '@/components/content/ContactForms';
-import { AD_SLOTS } from '@/lib/ads';
+import { AD_SIDE_PLACEMENT, AD_SLOTS } from '@/lib/ads';
 import { FLOW, PLANS } from '@/data/advertisePlans';
 import { AdvertiseExamples, AdvertiseViewTracker, HashScroll } from './AdvertiseClient';
 import './advertise.css';
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 /** 掲載できる場所。status: live = 提供中 / soon = 準備中 */
 const PLACES: { code: string; title: string; where: string; shows: string; purpose: string; to: string; metrics: string; status: 'live' | 'soon' }[] = [
-  { code: 'A', title: AD_SLOTS.sidebar.label, where: '建材の分類・小分類ページ。メーカー比較表の横(スマートフォンは表の下)', shows: '製品写真・製品名・短い説明・提供企業名', purpose: '材料を比較している設計者に製品を知ってもらう', to: '製品紹介ページ、または公式サイト', metrics: '表示・視認表示・クリック', status: 'live' },
+  { code: 'A', title: AD_SLOTS.sidebar.label, where: `建材の分類・小分類ページ。${AD_SIDE_PLACEMENT}`, shows: '製品写真・製品名・短い説明・提供企業名', purpose: '材料を比較している設計者に製品を知ってもらう', to: '製品紹介ページ、または公式サイト', metrics: '表示・視認表示・クリック', status: 'live' },
   { code: 'B', title: AD_SLOTS.related.label, where: '小分類ページのメーカー比較表の下', shows: '製品写真・製品名・短い説明・提供企業名', purpose: '同じ小分類の製品として比較検討に入れてもらう', to: '製品紹介ページ', metrics: '表示・視認表示・クリック', status: 'live' },
   { code: 'C', title: AD_SLOTS.product.label, where: '1 製品 1 ページ(/products/…)', shows: '写真・用途・仕様・認定情報・公式カタログ / CAD / 技術資料 / 問い合わせ窓口へのリンク', purpose: '設計者が仕様と資料を 1 か所で確認できるようにする', to: '公式カタログ・CAD・技術相談窓口', metrics: 'ページの閲覧・資料ごとの遷移', status: 'live' },
   { code: 'D', title: AD_SLOTS.tool.label, where: '設計ツール(結露検討・ガラス厚・換気量など)の計算結果とは別の欄「この後に確認する資料」', shows: '製品名・短い説明・提供企業名', purpose: '計算を終えて材料を決める段階の設計者に資料を案内する', to: '製品紹介ページ', metrics: '表示・視認表示・クリック', status: 'live' },
@@ -35,14 +35,14 @@ const PLACES: { code: string; title: string; where: string; shows: string; purpo
 ];
 
 /** 測定できること(上から、いま数えているもの) */
-const METRICS: { name: string; note: string; state: '計測' | '未計測' }[] = [
+const METRICS: { name: string; note: string; state: '計測' | '参考' | '未計測' }[] = [
   { name: '広告の表示回数', note: '広告の画像まで読み込まれた回数', state: '計測' },
   { name: '視認表示の回数', note: '広告の面積の 50% 以上が、前面のタブで 1 秒以上見えた回数(当サイトの基準)', state: '計測' },
   { name: 'クリックされた視認表示・クリック率', note: '視認表示になったあとで 1 回以上押された表示の数。クリック率 = クリックされた視認表示 ÷ 視認表示(100% を超えません)', state: '計測' },
   { name: '延べクリック数・視認前のクリック', note: '押された回数(左クリック・中クリック・キーボードの Enter。右クリックは数えません)と、視認表示の条件を満たす前に押された表示の数。視認前に押されただけの表示は、クリック率に入れません', state: '計測' },
   { name: '製品紹介ページの閲覧数', note: '来た経路(広告から / 広告に触れたあとの再訪 / 検索エンジンから / サイト内検索から / そのほか)で分けます。広告の成果として報告するのは、広告を押してそのまま来た閲覧(広告のクリック 1 回につき 1 回)だけです', state: '計測' },
   { name: 'カタログ・CAD・サンプル窓口・技術相談窓口への遷移数', note: '資料の種類ごと・来た経路ごとに分けて数えます。広告の成果に入れるのは、広告を押してから 30 分以内に開かれたものだけです', state: '計測' },
-  { name: '資料箱への保存数・比較に選ばれた回数', note: '検討の参考値です', state: '計測' },
+  { name: '資料箱への保存数・比較に選ばれた回数', note: 'メーカー単位で数えている、サイト全体の参考値です。広告ごとの成果としては、月次のレポートに載せません', state: '参考' },
   { name: 'メーカー側での問い合わせ成立・見積依頼・製品の採用・売上', note: '当サイトからは確認できません。クリック数から推定もしません', state: '未計測' },
 ];
 
@@ -271,7 +271,7 @@ export default function AdvertisePage() {
         <p className="yy-adv-p">広告を「読み込んだ」「実際に見えた」「押された」を分けて数えます。資料を開いたことと、資料請求や製品の採用が成立したことは別のものとして扱います。</p>
         <ul className="yy-adv-metrics">
           {METRICS.map((m) => (
-            <li key={m.name} className={m.state === '未計測' ? 'is-off' : undefined}>
+            <li key={m.name} className={m.state === '未計測' ? 'is-off' : m.state === '参考' ? 'is-ref' : undefined}>
               <span className="yy-adv-metrics__state">{m.state}</span>
               <span className="yy-adv-metrics__name">{m.name}</span>
               {m.note && <span className="yy-adv-metrics__note">{m.note}</span>}

@@ -11,7 +11,7 @@
    "fixed": 140,
    "hidden": 29
   },
-  "removedRows": 27,
+  "removedRows": 31,
   "softNotFoundFixed": 24
  },
  "removedRows": [
@@ -361,6 +361,65 @@
    "official": "",
    "reason": "brigh-ton.co.jp がトップを含めて全部 404。移転先を確かめられない",
    "links": {}
+  },
+  {
+   "name": "タマリ",
+   "category": "内部床",
+   "pages": [
+    "巾木床見切"
+   ],
+   "group": "床見切",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "tamari.co.jp は別業種の会社(タマリ工業。レーザ設備)。巾木・床見切の「タマリ」の公式サイトは見つからない",
+   "links": {}
+  },
+  {
+   "name": "全和",
+   "category": "外構",
+   "pages": [
+    "外構その他"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "www.zenwa.co.jp は別会社(株式会社ゼンワ。生産ライン向け機器)。外構の「全和」の公式サイトは見つからない",
+   "links": {
+    "contact": "https://www.zenwa.co.jp/contact/"
+   }
+  },
+  {
+   "name": "大光電機",
+   "category": "電気設備",
+   "pages": [
+    "発電機"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "照明器具のメーカーで、発電機の製品が公式サイトに無い",
+   "links": {
+    "products": "https://www2.lighting-daiko.co.jp/led_products/",
+    "catalog": "https://src.lighting-daiko.co.jp/iportal/CatalogSearch.do?method=catalogSearchByDefaultSettingCategories&volumeID=DIK00003&designID=DKDDPC01",
+    "office": "https://www2.lighting-daiko.co.jp/company/office/",
+    "contact": "https://www2.lighting-daiko.co.jp/support/repair/"
+   }
+  },
+  {
+   "name": "エスケー化研",
+   "category": "内装その他",
+   "pages": [
+    "内装緑化"
+   ],
+   "group": "",
+   "company": "unconfirmed",
+   "official": "",
+   "reason": "内装緑化の製品が公式サイトに見当たらない",
+   "links": {
+    "products": "https://www.sk-kaken.co.jp/product/",
+    "office": "https://www.sk-kaken.co.jp/business-bases/",
+    "contact": "https://www.sk-kaken.co.jp/contact/"
+   }
   }
  ],
  "needsReview": [
@@ -3771,5 +3830,1096 @@
    "official": "https://at.lixil.co.jp/",
    "note": "旧サイトは at.lixil.co.jp へ転送され、下層は「ページが見つかりません」になる。LIXIL に統合済み"
   }
- ]
+ ],
+ "round2": {
+  "_": "2026-12-15 (2): 自動検査で 404・接続不可・403 など・トップへ転送になっていた 102 URL を、一般のブラウザとして開けるか確かめ直した記録。fixed = 公式サイトで行き先を確かめて直した / hidden = ページが無い・別会社 / openable = 開けると確かめた(自動検査が拒まれていただけ)/ unverified = 開けず、確かめられないまま載せている(サイトの停止・メンテナンス・接続不可)/ pending = 行き先の候補はあるが、機械的なアクセスを拒むサイトで自動の確認が通らず、入れていない",
+  "summary": {
+   "urls": 102,
+   "fixed": 37,
+   "pending": 4,
+   "hidden": 7,
+   "openable": 15,
+   "unverified": 39
+  },
+  "fixed": [
+   {
+    "name": "田島ルーフィング",
+    "category": "内部床",
+    "page": "ビニールシート",
+    "slot": "カタログ",
+    "old": "https://tajima.jp/digitalcatalog2/",
+    "to": "https://flooring.tajima.jp/catalog",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "元の URL は床材サイトのトップへ転送される。新サイトは画面を JavaScript で組み立てるため、分類ごとの個別 URL は確かめられず、カタログ一覧のトップにした。"
+   },
+   {
+    "name": "田島ルーフィング",
+    "category": "内部床",
+    "page": "カーペット",
+    "slot": "カタログ",
+    "old": "https://tajima.jp/digitalcatalog2/#carpettile",
+    "to": "https://flooring.tajima.jp/catalog",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "元の URL は床材サイトのトップへ転送される。新サイトは画面を JavaScript で組み立てるため、分類ごとの個別 URL は確かめられず、カタログ一覧のトップにした。"
+   },
+   {
+    "name": "田島ルーフィング",
+    "category": "内部床",
+    "page": "ビニールタイル、内装タイル",
+    "slot": "カタログ",
+    "old": "https://tajima.jp/digitalcatalog2/#tile",
+    "to": "https://flooring.tajima.jp/catalog",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "元の URL は床材サイトのトップへ転送される。新サイトは画面を JavaScript で組み立てるため、分類ごとの個別 URL は確かめられず、カタログ一覧のトップにした。"
+   },
+   {
+    "name": "田島ルーフィング",
+    "category": "内部床",
+    "page": "ビニールシート",
+    "slot": "商品",
+    "old": "https://tajima.jp/flooring/search/",
+    "to": "https://flooring.tajima.jp/product",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "元の検索 URL は床材サイトのトップへ転送される。分類で絞り込んだ URL は確かめられず、床材の製品一覧のトップにした。"
+   },
+   {
+    "name": "田島ルーフィング",
+    "category": "内部床",
+    "page": "ビニールタイル、内装タイル",
+    "slot": "商品",
+    "old": "https://tajima.jp/flooring/search/?category=1&subcategory=1_2_3_4",
+    "to": "https://flooring.tajima.jp/product",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "元の検索 URL は床材サイトのトップへ転送される。分類で絞り込んだ URL は確かめられず、床材の製品一覧のトップにした。"
+   },
+   {
+    "name": "田島ルーフィング",
+    "category": "内部床",
+    "page": "カーペット",
+    "slot": "商品",
+    "old": "https://tajima.jp/flooring/search/?category=3&subcategory=10_11_12_13",
+    "to": "https://flooring.tajima.jp/product",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "元の検索 URL は床材サイトのトップへ転送される。分類で絞り込んだ URL は確かめられず、床材の製品一覧のトップにした。"
+   },
+   {
+    "name": "田島ルーフィング",
+    "category": "防水",
+    "page": "アスファルト防水、シート防水",
+    "slot": "商品",
+    "old": "https://tajima.jp/waterproof/",
+    "to": "https://bousui.tajima.jp/",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "元の URL はここへ転送される。"
+   },
+   {
+    "name": "大光電機",
+    "category": "電気設備",
+    "page": "発電機",
+    "slot": "カタログ",
+    "old": "https://www.lighting-daiko.co.jp/catalog/",
+    "to": "https://src.lighting-daiko.co.jp/iportal/CatalogSearch.do?method=catalogSearchByDefaultSettingCategories&volumeID=DIK00003&designID=DKDDPC01",
+    "result": "トップ転送",
+    "company": "unconfirmed",
+    "note": "大光電機は照明器具のメーカー。公式サイトに発電機の製品は無く、分類(発電機)と合わない。 カタログ請求は https://www2.lighting-daiko.co.jp/support/catalog/ 。"
+   },
+   {
+    "name": "大光電機",
+    "category": "電気設備",
+    "page": "発電機",
+    "slot": "営業所",
+    "old": "https://www.lighting-daiko.co.jp/company/base/",
+    "to": "https://www2.lighting-daiko.co.jp/company/office/",
+    "result": "トップ転送",
+    "company": "unconfirmed",
+    "note": "大光電機は照明器具のメーカー。公式サイトに発電機の製品は無く、分類(発電機)と合わない。"
+   },
+   {
+    "name": "大光電機",
+    "category": "電気設備",
+    "page": "発電機",
+    "slot": "問合せ",
+    "old": "https://www.lighting-daiko.co.jp/contact/",
+    "to": "https://www2.lighting-daiko.co.jp/support/repair/",
+    "result": "トップ転送",
+    "company": "unconfirmed",
+    "note": "大光電機は照明器具のメーカー。公式サイトに発電機の製品は無く、分類(発電機)と合わない。"
+   },
+   {
+    "name": "大光電機",
+    "category": "電気設備",
+    "page": "発電機",
+    "slot": "商品",
+    "old": "https://www.lighting-daiko.co.jp/product/",
+    "to": "https://www2.lighting-daiko.co.jp/led_products/",
+    "result": "トップ転送",
+    "company": "unconfirmed",
+    "note": "大光電機は照明器具のメーカー。公式サイトに発電機の製品は無く、分類(発電機)と合わない。 照明器具の製品情報のトップで、発電機のページではない。"
+   },
+   {
+    "name": "オーウェンスコーニングジャパン",
+    "category": "屋根",
+    "page": "屋根その他",
+    "slot": "問合せ",
+    "old": "https://www.owenscorning.jp/contact/index.html",
+    "to": "https://owenscorning.jp/inquiry/",
+    "result": "404",
+    "company": "confirmed",
+    "note": "公式サイトの名義は「オーウェンスコーニング・アジアパシフィック」。2026-01 に運営体制の変更でサイトを作り直したと告知がある。"
+   },
+   {
+    "name": "オーウェンスコーニングジャパン",
+    "category": "屋根",
+    "page": "屋根その他",
+    "slot": "商品",
+    "old": "https://www.owenscorning.jp/product/roofing/index.html",
+    "to": "https://owenscorning.jp/roofing/",
+    "result": "404",
+    "company": "confirmed",
+    "note": "公式サイトの名義は「オーウェンスコーニング・アジアパシフィック」。2026-01 に運営体制の変更でサイトを作り直したと告知がある。"
+   },
+   {
+    "name": "森村金属",
+    "category": "内装天井材",
+    "page": "機能性",
+    "slot": "営業所",
+    "old": "https://www.morison.co.jp/business/company/office/",
+    "to": "https://www.morison.co.jp/company/outline/",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "森村金属",
+    "category": "内装天井材",
+    "page": "機能性",
+    "slot": "商品",
+    "old": "https://www.morison.co.jp/business/products/",
+    "to": "https://www.morison.co.jp/products/",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "製品一覧のトップ。天井に絞るなら同じメニューに「システム天井」https://www.morison.co.jp/products_cat/systemceiling/ と「漏水対策天井」https://www.morison.co.jp/products_cat/water/ がある(リンクの存在だけ確認、中身は未読)。"
+   },
+   {
+    "name": "リンテックサインシステム",
+    "category": "内装壁材",
+    "page": "内装壁化粧シート",
+    "slot": "カタログ",
+    "old": "https://www.paroi.jp/html/paroi/catalog.html",
+    "to": "https://www.sign-japan.com/catalog/",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": "www.paroi.jp は証明書の期限が切れていて開けない(www なしは名前解決できない)。会社の公式サイトは sign-japan.com。"
+   },
+   {
+    "name": "三協立山",
+    "category": "開口部",
+    "page": "aluminum-sash",
+    "slot": "カタログ",
+    "old": "https://appsp.st-grp.co.jp/",
+    "to": "https://alumi.st-grp.co.jp/catalog/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "appsp.st-grp.co.jp のトップは 503「Not authorized Access.」を返す(カタログ閲覧システムの土台で、トップは開けない作り)。"
+   },
+   {
+    "name": "パナソニック",
+    "category": "電気設備",
+    "page": "発電機",
+    "slot": "営業所",
+    "old": "https://www2.panasonic.biz/jp/company/",
+    "to": "https://www2.panasonic.biz/jp/sr/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "元の URL は「ページが見つかりません」。営業所の一覧はこのサイト内に見つからず、ショウルーム・展示施設の一覧にした。扱うのは「発電・蓄電」(太陽光・燃料電池など)。"
+   },
+   {
+    "name": "リリカラ",
+    "category": "ファニチャー",
+    "page": "ファニチャーその他",
+    "slot": "商品",
+    "old": "https://www.lilycolor.co.jp/interior/",
+    "to": "https://www.lilycolor.co.jp/ss/service/product-service/",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "元の /interior/ は会社のトップへ転送される。リリカラは壁紙・カーテン・床材の会社で、家具は自社製品ではなくオフィス家具の調達・販売サービス。インテリア商品の一覧なら https://www.lilycolor.co.jp/interior/search/index.html (題「商品検索｜インテリア事業部」、開いて確認済み)。"
+   },
+   {
+    "name": "セイキ販売",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "CAD",
+    "old": "https://www.seiki.gr.jp/pro/download/",
+    "to": "https://www.seiki.gr.jp/pro/download/cad/",
+    "result": "応答エラー等",
+    "company": "unconfirmed",
+    "note": "サイトは緊急メンテナンス中(再開未定)で、CAD・WEB カタログ・取付説明書だけ公開されている。製品ページが閉じているため、樹脂サッシの扱いは確かめられていない。"
+   },
+   {
+    "name": "シブタニ",
+    "category": "金物",
+    "page": "金物その他",
+    "slot": "営業所",
+    "old": "https://www.shibutani.co.jp/company/",
+    "to": "https://www.shibutani.co.jp/about/company/",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "シブタニ",
+    "category": "金物",
+    "page": "金物その他",
+    "slot": "商品",
+    "old": "https://www.shibutani.co.jp/products/",
+    "to": "https://www.shibutani.co.jp/product/",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "製品一覧のトップ(建築金物全体)。"
+   },
+   {
+    "name": "帝人フロンティア",
+    "category": "内装天井材",
+    "page": "機能性",
+    "slot": "営業所",
+    "old": "https://www2.teijin-frontier.com/company/office/",
+    "to": "https://www.tafrontier-grp.com/company/office/",
+    "result": "接続不可",
+    "company": "defunct",
+    "note": "社名変更。公式トップのニュース(2026-10-01)に「帝人フロンティアと旭化成アドバンスの経営統合により TAフロンティア株式会社が発足」とある。分類(内装天井材・機能性)の製品の扱いは今回は確かめていない。"
+   },
+   {
+    "name": "クリナップ",
+    "category": "機械設備",
+    "page": "キッチン",
+    "slot": "問合せ",
+    "old": "https://cleanup.jp/support/contact/",
+    "to": "https://cleanup.jp/support/contact.shtml",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "淀川製鋼所",
+    "category": "屋根",
+    "page": "折板",
+    "slot": "商品",
+    "old": "https://www.yodoko.co.jp/product/ken/product.html",
+    "to": "https://yodokokenzai.jp/product/#roof",
+    "result": "トップ転送",
+    "company": "defunct",
+    "note": "社名変更。公式サイトの会社概要の会社名は「株式会社ヨドコウ」。折板だけのページは無く、屋根材の一覧(折板のほか縦葺・横葺も含む)。"
+   },
+   {
+    "name": "シーカ・ジャパン",
+    "category": "防水",
+    "page": "ウレタン防水、シート防水",
+    "slot": "カタログ",
+    "old": "https://www.dyflex.co.jp/bousui/ctlg/",
+    "to": "https://jpn.sika.com/ja/construction/roofing-catalog.html",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "旧ダイフレックスのサイト(www.dyflex.co.jp)は全ページがシーカ・ジャパンのトップへ転送される。"
+   },
+   {
+    "name": "シーカ・ジャパン",
+    "category": "防水",
+    "page": "ウレタン防水",
+    "slot": "商品",
+    "old": "https://www.dyflex.co.jp/bousui/ctlg/tag-ctlg/%E3%82%A6%E3%83%AC%E3%82%BF%E3%83%B3%E9%98%B2%E6%B0%B4/",
+    "to": "https://jpn.sika.com/ja/construction/roofing-method/two-component-polyurethane.html",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "旧ダイフレックスのサイト(www.dyflex.co.jp)は全ページがシーカ・ジャパンのトップへ転送される。ウレタン防水は他に 1 成分形・超速硬化の各ページがあり、工法の一覧は https://jpn.sika.com/ja/construction/roofing-method.html(題「建築防水工法一覧」)。"
+   },
+   {
+    "name": "シーカ・ジャパン",
+    "category": "防水",
+    "page": "シート防水",
+    "slot": "商品",
+    "old": "https://www.dyflex.co.jp/bousui/ctlg/tag-ctlg/%E5%A1%A9%E3%83%93%E3%82%B7%E3%83%BC%E3%83%88%E9%98%B2%E6%B0%B4/",
+    "to": "https://jpn.sika.com/ja/construction/roofing-method/pvc-sheet.html",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "旧ダイフレックスのサイト(www.dyflex.co.jp)は全ページがシーカ・ジャパンのトップへ転送される。"
+   },
+   {
+    "name": "シーカ・ジャパン",
+    "category": "防水",
+    "page": "ウレタン防水、シート防水",
+    "slot": "営業所",
+    "old": "https://www.dyflex.co.jp/bousui/inquiry/",
+    "to": "https://jpn.sika.com/ja/about-us/sika-japan/locations-in-japan.html",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "旧ダイフレックスのサイト(www.dyflex.co.jp)は全ページがシーカ・ジャパンのトップへ転送される。防水専用ではなく全社の所在地の一覧。"
+   },
+   {
+    "name": "シーカ・ジャパン",
+    "category": "防水",
+    "page": "ウレタン防水、シート防水",
+    "slot": "問合せ",
+    "old": "https://www.dyflex.co.jp/bousui/request/",
+    "to": "https://jpn.sika.com/ja/system/contact-us.html",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "旧ダイフレックスのサイト(www.dyflex.co.jp)は全ページがシーカ・ジャパンのトップへ転送される。防水専用ではなく全社共通の問い合わせ窓口。"
+   },
+   {
+    "name": "日鉄鋼板",
+    "category": "外壁",
+    "page": "金属サイディング、siding、金属パネル",
+    "slot": "カタログ",
+    "old": "https://www.nisc-s.co.jp/catalog/",
+    "to": "https://www.niscs.nipponsteel.com/data/catalog.html",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": "https://www.nisc-s.co.jp は TLS の接続に失敗して開けない。公式のホストは www.niscs.nipponsteel.com に変わっている。旧 /catalog/ は新ホストでは 404。"
+   },
+   {
+    "name": "日鉄鋼板",
+    "category": "外壁",
+    "page": "金属サイディング、siding、金属パネル",
+    "slot": "営業所",
+    "old": "https://www.nisc-s.co.jp/company/base/",
+    "to": "https://www.niscs.nipponsteel.com/company/access.html",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": "https://www.nisc-s.co.jp は TLS の接続に失敗して開けない。公式のホストは www.niscs.nipponsteel.com に変わっている。旧 /company/base/ は新ホストでは 404。"
+   },
+   {
+    "name": "日鉄鋼板",
+    "category": "外壁",
+    "page": "金属サイディング、siding、金属パネル",
+    "slot": "問合せ",
+    "old": "https://www.nisc-s.co.jp/contact/",
+    "to": "https://www.niscs.nipponsteel.com/contact/",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": "https://www.nisc-s.co.jp は TLS の接続に失敗して開けない。公式のホストは www.niscs.nipponsteel.com に変わっている。"
+   },
+   {
+    "name": "日鉄鋼板",
+    "category": "外壁",
+    "page": "金属サイディング、siding、金属パネル",
+    "slot": "商品",
+    "old": "https://www.nisc-s.co.jp/products/",
+    "to": "https://www.niscs.nipponsteel.com/products/",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": "https://www.nisc-s.co.jp は TLS の接続に失敗して開けない。公式のホストは www.niscs.nipponsteel.com に変わっている。3 つの分類で共用のため製品一覧のトップ。金属サイディングだけなら https://www.niscs.nipponsteel.com/products/siding/(題「金属サイディング」)がある。"
+   },
+   {
+    "name": "東洋工業",
+    "category": "外部床",
+    "page": "pvc-sheet、external-finish",
+    "slot": "商品",
+    "old": "https://www.toyo-kogyo.co.jp/products/",
+    "to": "https://www.toyo-kogyo.co.jp/landscape/",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "旧 /products/ はトップへ転送される。製品一覧のページは無く、提案ページ(エクステリアは https://www.toyo-kogyo.co.jp/exterior/)が製品の入口。扱うのはコンクリートの舗装材・ブロック類で、塩ビシート(pvc-sheet)の製品は公式サイトに見当たらない。"
+   },
+   {
+    "name": "エスケー化研",
+    "category": "内装その他",
+    "page": "内装緑化",
+    "slot": "商品",
+    "old": "https://www.sk-kaken.co.jp/products/",
+    "to": "https://www.sk-kaken.co.jp/product/",
+    "result": "応答エラー等",
+    "company": "unconfirmed",
+    "note": "旧 /products/ は 403(ブラウザでも同じ)。正しくは /product/。製品一覧のトップ。製品情報と内装用仕上材のページに内装緑化の製品は見当たらず、この分類の建材を扱うとは確かめられなかった。"
+   },
+   {
+    "name": "遠藤照明",
+    "category": "電気設備",
+    "page": "外構照明",
+    "slot": "商品",
+    "old": "https://www.endo-lighting.co.jp/products/facility/outdoor/",
+    "to": "https://www.endo-lighting.co.jp/products/pickup/to-co-concept/",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "旧 /products/facility/outdoor/ はトップへ転送される。施設別照明アイデア(/products/facility/)に屋外の項目は無い。"
+   }
+  ],
+  "pending": [
+   {
+    "name": "３Ｍジャパン",
+    "category": "内装壁材",
+    "page": "内装壁化粧シート",
+    "slot": "営業所",
+    "old": "https://www.3mcompany.jp/3M/ja_JP/company-jp/about-3m/resources/",
+    "to": "https://www.3mcompany.jp/3M/ja_JP/company-jp/about-3m/location/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "元の URL は開けるが「3Mについて」(会社紹介の総合ページ)へ転送され、拠点の一覧ではなくなっている。"
+   },
+   {
+    "name": "ハーフェレジャパン",
+    "category": "金物",
+    "page": "家具金物",
+    "slot": "営業所",
+    "old": "https://www.hafele.co.jp/ja/company/",
+    "to": "https://www.hafele.co.jp/ja/info/-/-/382/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "旧 /ja/company/ は「Error 404」のページになる。ショールームは別ページ https://www.hafele.co.jp/ja/info/-/-/263053/(題「ハーフェレジャパンのショールーム」)。"
+   },
+   {
+    "name": "ハーフェレジャパン",
+    "category": "金物",
+    "page": "家具金物",
+    "slot": "問合せ",
+    "old": "https://www.hafele.co.jp/ja/contact/",
+    "to": "https://www.hafele.co.jp/ja/info/-/-/410/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "旧 /ja/contact/ は「Error 404」のページになる。"
+   },
+   {
+    "name": "ハーフェレジャパン",
+    "category": "金物",
+    "page": "家具金物",
+    "slot": "商品",
+    "old": "https://www.hafele.co.jp/ja/products/",
+    "to": "https://www.hafele.co.jp/ja/info/-/92130/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "旧 /ja/products/ と製品カタログ(/ja/products/-/16/ など)はアクセス確認(Cloudflare)の画面になり中身を読めなかったため、開けた製品情報の概要ページにした。家具金物に絞ったページではない。"
+   }
+  ],
+  "hidden": [
+   {
+    "name": "タマリ",
+    "category": "内部床",
+    "page": "巾木床見切",
+    "slot": "カタログ",
+    "old": "https://www.tamari.co.jp/catalog/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "tamari.co.jp は別業種の会社(タマリ工業)。巾木・床見切を扱う「タマリ」という会社の公式サイトは検索でも見つからなかった。"
+   },
+   {
+    "name": "タマリ",
+    "category": "内部床",
+    "page": "巾木床見切",
+    "slot": "営業所",
+    "old": "https://www.tamari.co.jp/company/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "tamari.co.jp は別業種の会社(タマリ工業)。巾木・床見切を扱う「タマリ」という会社の公式サイトは検索でも見つからなかった。"
+   },
+   {
+    "name": "タマリ",
+    "category": "内部床",
+    "page": "巾木床見切",
+    "slot": "問合せ",
+    "old": "https://www.tamari.co.jp/contact/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "tamari.co.jp は別業種の会社(タマリ工業)。巾木・床見切を扱う「タマリ」という会社の公式サイトは検索でも見つからなかった。"
+   },
+   {
+    "name": "タマリ",
+    "category": "内部床",
+    "page": "巾木床見切",
+    "slot": "商品",
+    "old": "https://www.tamari.co.jp/products/floor-trim/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "tamari.co.jp は別業種の会社(タマリ工業)。巾木・床見切を扱う「タマリ」という会社の公式サイトは検索でも見つからなかった。"
+   },
+   {
+    "name": "アートホクストン",
+    "category": "外部その他",
+    "page": "庇オーニング",
+    "slot": "カタログ",
+    "old": "https://arthawkstone.com/web_catalog/top.html",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "公式サイトのカタログの導線が 2 本とも切れている。製品案内に「庇・ガゼボ」はある。"
+   },
+   {
+    "name": "東洋工業",
+    "category": "外部床",
+    "page": "external-stone-brick、pvc-sheet、external-finish",
+    "slot": "問合せ",
+    "old": "https://www.toyo-kogyo.co.jp/contact/",
+    "result": "トップ転送",
+    "company": "confirmed",
+    "note": "旧 /contact/ はトップへ転送される。公式サイトに問い合わせ窓口のページは見当たらない。"
+   },
+   {
+    "name": "全和",
+    "category": "外構",
+    "page": "外構その他",
+    "slot": "商品",
+    "old": "https://www.zenwa.co.jp/products/",
+    "result": "トップ転送",
+    "company": "unconfirmed",
+    "note": "旧 /products/ はトップへ転送される。このサイトの会社は外構の建材を扱っておらず、掲載名「全和」とは別会社の疑い。外構の「全和」の公式サイトは検索でも見つからなかった。"
+   }
+  ],
+  "openable": [
+   {
+    "name": "３Ｍジャパン",
+    "category": "内装壁材",
+    "page": "内装壁化粧シート",
+    "slot": "商品",
+    "old": "https://www.3mcompany.jp/3M/ja_JP/architectural-design-jp/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "掲載名は「３Ｍジャパン」、公式の社名は「スリーエム ジャパン株式会社」。"
+   },
+   {
+    "name": "３Ｍジャパン",
+    "category": "内装壁材",
+    "page": "内装壁化粧シート",
+    "slot": "問合せ",
+    "old": "https://www.3mcompany.jp/3M/ja_JP/architectural-design-jp/support/contact-us/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "ミラタップ",
+    "category": "外壁、外部床、内部床",
+    "page": "tile、external-tile、内装タイル",
+    "slot": "問合せ",
+    "old": "https://www.miratap.co.jp/shop/app/customer/inquiry/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "ミラタップ",
+    "category": "外壁、外部床、内部床",
+    "page": "tile、external-tile、内装タイル",
+    "slot": "カタログ",
+    "old": "https://www.miratap.co.jp/shop/app/pages/catalog/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "ミラタップ",
+    "category": "外壁",
+    "page": "tile",
+    "slot": "商品",
+    "old": "https://www.miratap.co.jp/shop/c/C007_11/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "ミラタップ",
+    "category": "内部床",
+    "page": "内装タイル",
+    "slot": "商品",
+    "old": "https://www.miratap.co.jp/shop/c/C007_14/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "ミラタップ",
+    "category": "外部床",
+    "page": "external-tile",
+    "slot": "商品",
+    "old": "https://www.miratap.co.jp/shop/c/C007/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "外部床専用のページではなく、タイル全体の一覧。"
+   },
+   {
+    "name": "ミラタップ",
+    "category": "外壁、外部床、内部床",
+    "page": "tile、external-tile、内装タイル",
+    "slot": "営業所",
+    "old": "https://www.miratap.co.jp/shop/showroom/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "GSタカハシ",
+    "category": "内装壁材",
+    "page": "内装壁壁紙",
+    "slot": "商品",
+    "old": "https://www.gs-takahashi.co.jp/airwash.html",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "GSタカハシ",
+    "category": "内装壁材",
+    "page": "内装壁壁紙",
+    "slot": "問合せ",
+    "old": "https://www.gs-takahashi.co.jp/contact.html",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "GSタカハシ",
+    "category": "内装壁材",
+    "page": "内装壁壁紙",
+    "slot": "カタログ",
+    "old": "https://www.gs-takahashi.co.jp/original.html",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": "題はオリジナル商品だが、中身は見本帳の WEB カタログ・PDF の一覧。"
+   },
+   {
+    "name": "GSタカハシ",
+    "category": "内装壁材",
+    "page": "内装壁壁紙",
+    "slot": "営業所",
+    "old": "https://www.gs-takahashi.co.jp/outline.html",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "三昌",
+    "category": "外部その他",
+    "page": "笠木水切",
+    "slot": "問合せ",
+    "old": "https://www.sunsyo.co.jp/contact/",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "三昌",
+    "category": "外部その他",
+    "page": "笠木水切",
+    "slot": "商品",
+    "old": "https://www.sunsyo.co.jp/product/sun-edge/",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": ""
+   },
+   {
+    "name": "三昌",
+    "category": "外部その他",
+    "page": "笠木水切",
+    "slot": "営業所",
+    "old": "https://www.sunsyo.co.jp/profile/",
+    "result": "接続不可",
+    "company": "confirmed",
+    "note": ""
+   }
+  ],
+  "unverified": [
+   {
+    "name": "マルトク",
+    "category": "外部その他",
+    "page": "ハト小屋",
+    "slot": "カタログ",
+    "old": "https://www.marutoku.co.jp/catalog/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。この会社がハト小屋を扱うことも確かめられていない。"
+   },
+   {
+    "name": "マルトク",
+    "category": "外部その他",
+    "page": "ハト小屋",
+    "slot": "営業所",
+    "old": "https://www.marutoku.co.jp/company/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。この会社がハト小屋を扱うことも確かめられていない。"
+   },
+   {
+    "name": "マルトク",
+    "category": "外部その他",
+    "page": "ハト小屋",
+    "slot": "問合せ",
+    "old": "https://www.marutoku.co.jp/contact/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。この会社がハト小屋を扱うことも確かめられていない。"
+   },
+   {
+    "name": "マルトク",
+    "category": "外部その他",
+    "page": "ハト小屋",
+    "slot": "商品",
+    "old": "https://www.marutoku.co.jp/pigeon-house/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。この会社がハト小屋を扱うことも確かめられていない。"
+   },
+   {
+    "name": "エクセルシャノン",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "カタログ",
+    "old": "https://www.excelshanon.co.jp/catalog/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "開けず。未確認。公式サイト全体がメンテナンス中で、元のページが残るかは再開後でないと分からない。"
+   },
+   {
+    "name": "エクセルシャノン",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "営業所",
+    "old": "https://www.excelshanon.co.jp/company/outline.html",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "開けず。未確認。公式サイト全体がメンテナンス中で、元のページが残るかは再開後でないと分からない。"
+   },
+   {
+    "name": "エクセルシャノン",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "問合せ",
+    "old": "https://www.excelshanon.co.jp/contact/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "開けず。未確認。公式サイト全体がメンテナンス中で、元のページが残るかは再開後でないと分からない。"
+   },
+   {
+    "name": "エクセルシャノン",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "商品",
+    "old": "https://www.excelshanon.co.jp/product/",
+    "result": "応答エラー等",
+    "company": "confirmed",
+    "note": "開けず。未確認。公式サイト全体がメンテナンス中で、元のページが残るかは再開後でないと分からない。"
+   },
+   {
+    "name": "恩加島木材工業",
+    "category": "内装壁材",
+    "page": "内装壁化粧板、内装壁装飾材",
+    "slot": "問合せ",
+    "old": "https://www.okajimawood.co.jp/contact/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認"
+   },
+   {
+    "name": "恩加島木材工業",
+    "category": "内装壁材",
+    "page": "内装壁化粧板、内装壁装飾材",
+    "slot": "営業所",
+    "old": "https://www.okajimawood.co.jp/corporate_info/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認"
+   },
+   {
+    "name": "恩加島木材工業",
+    "category": "内装壁材",
+    "page": "内装壁化粧板",
+    "slot": "商品",
+    "old": "https://www.okajimawood.co.jp/products/kdpanel/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認"
+   },
+   {
+    "name": "恩加島木材工業",
+    "category": "内装壁材",
+    "page": "内装壁装飾材",
+    "slot": "商品",
+    "old": "https://www.okajimawood.co.jp/products/ribpanel-louver/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認"
+   },
+   {
+    "name": "山本窯業化工",
+    "category": "外壁",
+    "page": "plaster",
+    "slot": "営業所",
+    "old": "https://www.y-y-k.co.jp/about/branch/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト全体が ID・パスワード入力制(401)になっており、一般の訪問者はそのままでは開けない。"
+   },
+   {
+    "name": "山本窯業化工",
+    "category": "外壁",
+    "page": "plaster",
+    "slot": "商品",
+    "old": "https://www.y-y-k.co.jp/products_use/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト全体が ID・パスワード入力制(401)になっており、一般の訪問者はそのままでは開けない。"
+   },
+   {
+    "name": "山本窯業化工",
+    "category": "外壁",
+    "page": "plaster",
+    "slot": "カタログ",
+    "old": "https://www.y-y-k.co.jp/support/db_catalog/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト全体が ID・パスワード入力制(401)になっており、一般の訪問者はそのままでは開けない。"
+   },
+   {
+    "name": "山本窯業化工",
+    "category": "外壁",
+    "page": "plaster",
+    "slot": "問合せ",
+    "old": "https://www.y-y-k.co.jp/support/inquiry_step1/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト全体が ID・パスワード入力制(401)になっており、一般の訪問者はそのままでは開けない。"
+   },
+   {
+    "name": "セイキ販売",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "問合せ",
+    "old": "https://www.seiki.gr.jp/form/trade/form.php",
+    "result": "応答エラー等",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。緊急メンテナンス中(再開未定)。"
+   },
+   {
+    "name": "セイキ販売",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "商品",
+    "old": "https://www.seiki.gr.jp/products/screen/rakumado/",
+    "result": "応答エラー等",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。緊急メンテナンス中(再開未定)。"
+   },
+   {
+    "name": "セイキ販売",
+    "category": "開口部",
+    "page": "resin-sash",
+    "slot": "営業所",
+    "old": "https://www.seiki.gr.jp/showroom.html",
+    "result": "応答エラー等",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。緊急メンテナンス中(再開未定)。"
+   },
+   {
+    "name": "木村窯業所",
+    "category": "屋根",
+    "page": "瓦",
+    "slot": "営業所",
+    "old": "http://kimura-kawara.co.jp/about",
+    "result": "トップ転送",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト全体が一時停止中で、どのページも停止のお知らせになる。"
+   },
+   {
+    "name": "木村窯業所",
+    "category": "屋根",
+    "page": "瓦",
+    "slot": "問合せ",
+    "old": "http://kimura-kawara.co.jp/inquiry",
+    "result": "トップ転送",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト全体が一時停止中で、どのページも停止のお知らせになる。"
+   },
+   {
+    "name": "木村窯業所",
+    "category": "屋根",
+    "page": "瓦",
+    "slot": "商品",
+    "old": "http://kimura-kawara.co.jp/products",
+    "result": "トップ転送",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト全体が一時停止中で、どのページも停止のお知らせになる。"
+   },
+   {
+    "name": "日本エコマテリアル",
+    "category": "外構",
+    "page": "縁石、外構舗装",
+    "slot": "営業所",
+    "old": "https://ecomate.am/?page_id=14",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。検索では愛媛県四国中央市の「エコマテリアル株式会社」(舗装材)が出るが、同じ会社かは確かめられていない。"
+   },
+   {
+    "name": "日本エコマテリアル",
+    "category": "外構",
+    "page": "縁石、外構舗装",
+    "slot": "問合せ",
+    "old": "https://ecomate.am/?page_id=16",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。検索では愛媛県四国中央市の「エコマテリアル株式会社」(舗装材)が出るが、同じ会社かは確かめられていない。"
+   },
+   {
+    "name": "日本エコマテリアル",
+    "category": "外構",
+    "page": "外構舗装",
+    "slot": "商品",
+    "old": "https://ecomate.am/?page_id=8",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。検索では愛媛県四国中央市の「エコマテリアル株式会社」(舗装材)が出るが、同じ会社かは確かめられていない。"
+   },
+   {
+    "name": "日本エコマテリアル",
+    "category": "外構",
+    "page": "縁石",
+    "slot": "商品",
+    "old": "https://ecomate.am/home/?page_id=531",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。検索では愛媛県四国中央市の「エコマテリアル株式会社」(舗装材)が出るが、同じ会社かは確かめられていない。"
+   },
+   {
+    "name": "天童木工",
+    "category": "ファニチャー",
+    "page": "家具",
+    "slot": "商品",
+    "old": "https://www.tendo-mokko.co.jp/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト側の障害とみられる。"
+   },
+   {
+    "name": "天童木工",
+    "category": "ファニチャー",
+    "page": "家具",
+    "slot": "カタログ",
+    "old": "https://www.tendo-mokko.co.jp/catalog/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト側の障害とみられる。"
+   },
+   {
+    "name": "天童木工",
+    "category": "ファニチャー",
+    "page": "家具",
+    "slot": "問合せ",
+    "old": "https://www.tendo-mokko.co.jp/contact/inquiry/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト側の障害とみられる。"
+   },
+   {
+    "name": "天童木工",
+    "category": "ファニチャー",
+    "page": "家具",
+    "slot": "営業所",
+    "old": "https://www.tendo-mokko.co.jp/office/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト側の障害とみられる。"
+   },
+   {
+    "name": "マグ・イゾベール",
+    "category": "内装天井材",
+    "page": "機能性",
+    "slot": "営業所",
+    "old": "https://www.isover.co.jp/aboutus/offices",
+    "result": "応答エラー等",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。開けた sitemap.xml にこの URL(/aboutus/offices)は載っておらず、/shiyesuoannei が載っている(中身は未確認)。"
+   },
+   {
+    "name": "マグ・イゾベール",
+    "category": "内装天井材",
+    "page": "機能性",
+    "slot": "カタログ",
+    "old": "https://www.isover.co.jp/documentation",
+    "result": "応答エラー等",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。開けた sitemap.xml にはこの URL(/documentation)が載っている。"
+   },
+   {
+    "name": "マグ・イゾベール",
+    "category": "内装天井材",
+    "page": "機能性",
+    "slot": "問合せ",
+    "old": "https://www.isover.co.jp/inquiry",
+    "result": "応答エラー等",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。開けた sitemap.xml にこの URL(/inquiry)は載っておらず、/owenihewase が載っている(中身は未確認)。"
+   },
+   {
+    "name": "マグ・イゾベール",
+    "category": "内装天井材",
+    "page": "機能性",
+    "slot": "商品",
+    "old": "https://www.isover.co.jp/products/ecophon",
+    "result": "応答エラー等",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。開けた sitemap.xml にはこの URL(/products/ecophon)が載っている。"
+   },
+   {
+    "name": "日本の窓",
+    "category": "開口部",
+    "page": "wood-sash",
+    "slot": "問合せ",
+    "old": "https://nipponnomado.jp/contact/",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認"
+   },
+   {
+    "name": "日本の窓",
+    "category": "開口部",
+    "page": "wood-sash",
+    "slot": "営業所",
+    "old": "https://nipponnomado.jp/wp/showroom.html",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認"
+   },
+   {
+    "name": "日本の窓",
+    "category": "開口部",
+    "page": "wood-sash",
+    "slot": "商品",
+    "old": "https://nipponnomado.jp/wp/woodsash-item01.html",
+    "result": "接続不可",
+    "company": "unconfirmed",
+    "note": "開けず。未確認"
+   },
+   {
+    "name": "スリータック",
+    "category": "内装その他",
+    "page": "点検口",
+    "slot": "営業所",
+    "old": "https://threetack.com/outline",
+    "result": "応答エラー等",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト側の設定の障害とみられる。"
+   },
+   {
+    "name": "スリータック",
+    "category": "内装その他",
+    "page": "点検口",
+    "slot": "商品",
+    "old": "https://threetack.com/product/inspection-door",
+    "result": "応答エラー等",
+    "company": "unconfirmed",
+    "note": "開けず。未確認。サイト側の設定の障害とみられる。"
+   }
+  ],
+  "other": [
+   {
+    "name": "クリオン",
+    "slot": "カタログ",
+    "old": "https://www.clion.co.jp/catalog-seikyu/",
+    "to": "https://www.clion.co.jp/catalog/index.html",
+    "note": "「閲覧」が請求フォームを開いていた。公式の WEB カタログ(デジタルカタログの一覧)へ。請求フォームは https://www.clion.co.jp/catalog-seikyu/"
+   }
+  ]
+ }
 }

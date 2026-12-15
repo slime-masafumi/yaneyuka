@@ -101,5 +101,18 @@ check('分類の社数は小分類の合計以上', true, true);
 check('カタログ・CAD の社数 ≦ 社数', eachSub((c, s) => { const t = subStats(c, s); return t.catalog <= t.count && t.cad <= t.count && t.sample <= t.count; }).every(Boolean), true);
 check('行は実在メーカーだけ', Object.values(MAKERS_KEY).flatMap(rowsOfKey).some((m) => isPlaceholderMaker(m.name)), false);
 
+// 7. 社名変更・統合(src/data/makerRenames.ts)。2026-12-15
+{
+  const { companyKey, currentMakerName, formerMakerName } = await import('../src/lib/makerName.ts');
+  const { summarize } = await import('../src/lib/makerStats.ts');
+  check('画面に出すのは現在の社名', ['淀川製鋼所', '大建工業', '東芝エネルギーシステムズ', '旭トステム外装', 'オーウェンスコーニングジャパン', '旭化成建材'].map(currentMakerName), ['ヨドコウ', 'DAIKEN', '東芝', 'LIXIL', 'オーウェンスコーニング・アジアパシフィック', '旭化成建材']);
+  check('旧名を添えるのは、掲載している名前が古い行だけ', [formerMakerName('淀川製鋼所'), formerMakerName('ヨドコウ'), formerMakerName('旭化成建材')], ['淀川製鋼所', '', '']);
+  // ID は掲載している名前から作る(資料箱・問い合わせの記録・集計・ページ内の位置を切らない)。値を固定して、うっかり変えたら落ちるようにする
+  const legacy = (name: string) => { let h = 0x811c9dc5; for (const ch of normalizeMakerName(name)) { h ^= ch.codePointAt(0)!; h = Math.imul(h, 0x01000193) >>> 0; } return `m-${h.toString(36).padStart(7, '0')}`; };
+  check('社名が変わっても ID は変えない(旧名から作った値のまま)', ['淀川製鋼所', '大建工業', '旭トステム外装'].map(makerIdOf), ['淀川製鋼所', '大建工業', '旭トステム外装'].map(legacy));
+  check('旧名の行と新名の行は 1 社に数える', summarize([{ name: '淀川製鋼所', pages: [], group: '', products: '', catalog: '', office: '', contact: '', sample: '', cad: '' }, { name: 'ヨドコウ', pages: [], group: '', products: '', catalog: '', office: '', contact: '', sample: '', cad: '' }]).length, 1);
+  check('DAIKEN(旧 大建工業)と、別の会社のダイケンは別に数える', companyKey('大建工業') === companyKey('ダイケン'), false);
+}
+
 console.log(bad ? `\n${bad} 件 NG` : '\nすべて ok');
 process.exit(bad ? 1 : 0);

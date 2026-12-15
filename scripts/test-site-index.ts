@@ -60,5 +60,14 @@ check('空の入力', searchSite('  ').hits.length, 0);
 check('検索語の種類', [searchSite('旭化成建材').term, searchSite('zzzzqqqq').term], ['maker', 'none']);
 
 console.log(`   索引 ${siteIndex().length} 件(メーカー ${siteIndex().filter((e) => e.kind === 'maker').length})`);
+// 社名変更・統合: 旧名でも新名でも同じ 1 件に当たり、現在の名前で出る(src/data/makerRenames.ts)
+for (const [oldName, now] of [['大建工業', 'DAIKEN'], ['淀川製鋼所', 'ヨドコウ'], ['東芝エネルギーシステムズ', '東芝']]) {
+  const byOld = searchSite(oldName).hits.filter((h) => h.group === 'メーカー');
+  const byNew = searchSite(now).hits.filter((h) => h.group === 'メーカー' && h.label === now);
+  check(`旧名「${oldName}」で検索 → 「${now}」が出る`, byOld.some((h) => h.label === now), true);
+  check(`新名「${now}」で検索 → 1 件`, byNew.length, 1);
+}
+check('旧名のままの見出しは出さない', ['大建工業', '淀川製鋼所'].flatMap((n) => searchSite(n).hits.filter((h) => h.group === 'メーカー' && h.label === n)).length, 0);
+
 console.log(bad ? `\n${bad} 件 NG` : '\nすべて ok');
 process.exit(bad ? 1 : 0);

@@ -14,7 +14,7 @@
 import makers from '@/data/makers.json';
 import { CATEGORY_SUBCATEGORIES, subcategoryLabel } from './materialCategories';
 import { linkState, type LinkState } from './makerLinkState';
-import { isPlaceholderMaker, makerIdOf, normalizeMakerName } from './makerName';
+import { companyKey, isPlaceholderMaker, makerIdOf, normalizeMakerName } from './makerName';
 
 export type MakerRow = {
   name: string;
@@ -44,7 +44,7 @@ const KEY_TO_CATEGORY: Record<string, string> = Object.fromEntries(Object.entrie
 /** makers.json のキー(屋根)→ 画面の分類 ID(roof) */
 export const categoryOfKey = (key: string): string => KEY_TO_CATEGORY[key] ?? '';
 
-export { isPlaceholderMaker, makerIdOf, normalizeMakerName } from './makerName';
+export { companyKey, currentMakerName, formerMakerName, isPlaceholderMaker, makerIdOf, normalizeMakerName } from './makerName';
 
 const usable = (u?: string): u is string => Boolean(u && u !== '#' && u.trim() !== '');
 
@@ -76,7 +76,8 @@ const RANK: Record<LinkState, number> = { verified: 6, available: 5, login_requi
 export function summarize(rows: MakerRow[]): MakerSummary[] {
   const seen = new Map<string, MakerSummary>();
   for (const m of rows) {
-    const key = normalizeMakerName(m.name);
+    // 社名が変わった社は、現在の名前で 1 社にまとめる(淀川製鋼所の行とヨドコウの行で 2 社に数えない)
+    const key = companyKey(m.name);
     const prev = seen.get(key);
     const links = Object.fromEntries(
       MAKER_SLOTS.map((slot) => {
@@ -126,8 +127,8 @@ export function eachSub<T>(fn: (category: string, sub: string) => T): T[] {
  * page を渡すと、その小分類の行のリンクを先に使う(屋根のページで比べているのに外壁のカタログを出さない)。
  */
 export function makerLinks(name: string, page?: string): { name: string; pages: string[]; links: Record<MakerSlot, { url: string; state: LinkState }> } | null {
-  const key = normalizeMakerName(name);
-  const rows = Object.keys(DATA).flatMap(rowsOfKey).filter((m) => normalizeMakerName(m.name) === key);
+  const key = companyKey(name);
+  const rows = Object.keys(DATA).flatMap(rowsOfKey).filter((m) => companyKey(m.name) === key);
   if (!rows.length) return null;
   const ordered = page ? [...rows.filter((m) => rowInPage(m, page)), ...rows.filter((m) => !rowInPage(m, page))] : rows;
   const links = Object.fromEntries(

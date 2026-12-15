@@ -1,5 +1,5 @@
 {
-  "_": "メーカーを小分類に載せてよいかを確かめた記録(リンクの検査とは別)。kept = 公式ページの記載で、その小分類の製品本体を製造・販売していると確かめた / removed = 根拠が見つからず一覧から外した。画面・集計・検索はこのファイルを読まない(調査の記録)。",
+  "_": "メーカーを小分類に載せてよいかを確かめた記録(リンクの検査とは別)。kept = 公式ページの記載で、その小分類の製品本体を製造・販売していると確かめた / removed = 根拠が見つからない・周辺品だけ・重複のため一覧から外した / unsure = 判断できず、載せたまま。画面・集計・検索はこのファイルを読まない(調査の記録)。",
   "checked": "2026-12-15",
   "entries": [
     {
@@ -57,9 +57,398 @@
       "result": "not-checked",
       "evidence": "https://alc-a.or.jp/profile.html",
       "note": "証明書のホスト名不一致で取得できず。加盟の有無は判断に使っていない"
+    },
+    {
+      "name": "ノザワ",
+      "category": "外壁",
+      "page": "ecp",
+      "result": "kept",
+      "evidence": "https://www.asloc.co.jp/pd/index.html",
+      "product": "アスロック",
+      "note": "ページ表題が「押出成形セメント板「アスロック」」で、フラットパネル・デザインパネル等の本体を掲載。"
+    },
+    {
+      "name": "アイカテック建材",
+      "category": "外壁",
+      "page": "ecp",
+      "result": "kept",
+      "evidence": "https://www.aica-tech.co.jp/products/mace_index.html",
+      "product": "メース(MACE)",
+      "note": "押出成形セメント板メースのフラットパネル・デザインパネル・タイルパネル等の本体を掲載。社名は会社情報ページの表題で確認。"
+    },
+    {
+      "name": "神島化学工業",
+      "category": "外壁",
+      "page": "ecp",
+      "result": "kept",
+      "evidence": "https://www.konoshima.co.jp/lambda/index.html",
+      "product": "ラムダ",
+      "note": "ページ表題が「押出成形セメント板サイディング」で、ラムダ基板・ラムダ化粧パネルシリーズ等の本体を掲載。"
+    },
+    {
+      "name": "旭トステム外装",
+      "category": "外壁",
+      "page": "ecp",
+      "result": "removed",
+      "evidence": "https://at.lixil.co.jp/",
+      "note": "現在の外壁ラインアップは金属サイディング(Danサイディング)と樹脂(WALL-J)の 2 つだけで、押出成形セメント板は無い。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "外壁",
+      "page": "ecp",
+      "result": "removed",
+      "evidence": "https://www.ykkap.co.jp/business/exterior/",
+      "note": "エクステリア/外装・ビル商品・商品検索の各ページに押出成形セメント板は無い。外壁材として確認できたのはアルミ外装材アルカベールだけ。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "evidence": "https://www.ykkap.co.jp/business/products/exterior/alukaveil",
+      "product": "アルカベール",
+      "note": "「アルミ外装材」アルカベール(断熱材を芯材にした外壁用サイディング)を掲載。素材はアルミで、group のガルバリウム鋼板とは合わない。現行 URL のページには外壁材が載っていない。"
+    },
+    {
+      "name": "旭トステム外装",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "removed",
+      "evidence": "https://at.lixil.co.jp/dan/",
+      "product": "Danサイディング",
+      "note": "LIXIL の行と同じ製品・同じ URL(旧社名の行)なので外した。金属サイディング Danサイディング(スチール 深絞り・ニュースタンダード・スタンダード)を掲載。社名は旧社名で、同じ小分類の LIXIL の行と同じ製品・同じ URL の重複。ページ上の素材表記は「スチール」でガルバリウム鋼板とは書かれていない。"
+    },
+    {
+      "name": "LIXIL",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "evidence": "https://at.lixil.co.jp/dan/",
+      "product": "Danサイディング",
+      "note": "金属サイディング Danサイディング(スチール 深絞り・ニュースタンダード・スタンダード)を掲載。ページ上の素材表記は「スチール」でガルバリウム鋼板とは書かれていない。"
+    },
+    {
+      "name": "ニチハ",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "evidence": "https://www.nichiha.co.jp/products/center-siding-roof/",
+      "product": "センターサイディング",
+      "note": "「金属製外壁材 センターサイディング」(NS型ネオスパン、M型スマートフラット等)を掲載。"
+    },
+    {
+      "name": "アイジー工業",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "evidence": "https://www.igkogyo.co.jp/syohin/wand/",
+      "product": "アイジーヴァンド(耐火ヴァンドRZ・断熱ヴァンドNZ)",
+      "note": "「鉄骨造非住宅向け外壁材 金属サンドイッチパネル」と明記。金属サイディングは別製品のアイジーサイディングとして案内されている。"
+    },
+    {
+      "name": "JFE建材",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "removed",
+      "evidence": "https://jfe-kenzai.co.jp/products/exterior-board/",
+      "note": "製品一覧に建築の外壁用金属パネルは無い。唯一の「外装板」は防音区分で、道路・鉄道の遮音壁に付ける塗装鋼板の化粧板。"
+    },
+    {
+      "name": "月星商事",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "evidence": "https://www.tsukiboshi-shoji.co.jp/building_material/wall/square-d1/",
+      "product": "角波D-Ⅰ型・D-Ⅱ型、MSタフウォール780、MSタフスパン、スパンドレル ほか",
+      "note": "公式サイトの建材製品「外装材」に自社名の成形品 17 件(MS 冠の製品を含む)があり、素材はガルバリウム鋼板・GLカラー等と記載。製造元はページに書かれていない。現行 URL は鋼板の卸・加工のページで外装材は載っていない。"
+    },
+    {
+      "name": "カンペハピオ",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "removed",
+      "evidence": "https://www.kanpe.co.jp/products/",
+      "note": "製品は塗料と塗装関連品だけ(外壁用・屋根用もすべて塗料)。金属パネル本体は無い。"
+    },
+    {
+      "name": "フクビ化学工業",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "removed",
+      "evidence": "https://www.fukuvi.co.jp/product/14",
+      "note": "外装・エクステリアの製品は再生木デッキ、FRP・ウレタンの装飾部材、窯業系の破風板、サイディング用目地下地材で、外壁用の金属パネル本体は無い。"
+    },
+    {
+      "name": "三協立山",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "evidence": "https://buildingsash.net/products/decor/tenjo/",
+      "product": "外装・天井材スパンドレル",
+      "note": "ビル建材サイトの内外装建材に「外装・天井材スパンドレル」を掲載。ページに素材の記載は無く、group のガルバリウム鋼板は確かめられていない。現行 URL は 404 ページへ転送される。"
+    },
+    {
+      "name": "淀川製鋼所",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "ガルバリウム鋼板",
+      "result": "kept",
+      "evidence": "https://yodokokenzai.jp/product/roof_and_siding/rksiding/",
+      "product": "ヨドロッキーサイディング、ヨド角波サイディング、ヨドHyperパネルシリーズ",
+      "note": "壁材・パネルに金属サイディングと断熱・耐火パネルを掲載。ヨドロッキーサイディングの表面材は「カラーガルバリウム鋼板 0.27mm」。社名は現 株式会社ヨドコウ。"
+    },
+    {
+      "name": "三晃金属工業",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "アルミ",
+      "result": "kept",
+      "evidence": "https://www.sankometal.co.jp/products/list/detail.php?p=553",
+      "product": "サイディング(サイディングS・L・F ほか)",
+      "note": "「外壁｜サイディング」として生産・物流施設等の外壁の標準品を掲載。ページに素材の記載は無く、group のアルミは確かめられていない。"
+    },
+    {
+      "name": "アルミック",
+      "category": "外壁",
+      "page": "metal-panel",
+      "group": "アルミ",
+      "result": "kept",
+      "evidence": "https://www.almic.co.jp/item.html",
+      "product": "パッとパネル",
+      "note": "取扱品目のパネルに「外装パネル」として、アルミ型材フレームを用いたカットパネル「パッとパネル」を掲載。ほかは手すり・ルーバー・笠木。"
+    },
+    {
+      "name": "日鉄鋼板",
+      "category": "外壁",
+      "page": "金属サイディング",
+      "result": "kept",
+      "evidence": "https://www.niscs.nipponsteel.com/products/siding/",
+      "product": "SGLサイディング(NSスパンユナイト ほか)、セリオスサイディング、角波・スパンドレル",
+      "note": "製品情報に「金属サイディング」の区分があり 3 シリーズを掲載。現行 URL の www.nisc-s.co.jp は https で接続できず、http では www.niscs.nipponsteel.com へ 301 転送される。"
+    },
+    {
+      "name": "JFE鋼板",
+      "category": "外壁",
+      "page": "金属サイディング",
+      "result": "removed",
+      "evidence": "https://www.jfe-kouhan.co.jp/products/",
+      "note": "製品はめっき鋼板・カラー鋼板(素材)、住宅屋根、システム鉄骨で、金属サイディング本体は無い。断熱パネル JDN も屋根用。"
+    },
+    {
+      "name": "旭トステム外装",
+      "category": "外壁",
+      "page": "窯業サイディング",
+      "result": "removed",
+      "evidence": "https://at.lixil.co.jp/",
+      "note": "現在の外壁ラインアップは金属サイディング(Danサイディング)と樹脂(WALL-J)の 2 つだけで、窯業系サイディングは無い。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "外壁",
+      "page": "窯業サイディング",
+      "result": "removed",
+      "evidence": "https://www.ykkap.co.jp/business/products/exterior/alukaveil",
+      "note": "外壁材として確認できたのはアルミ外装材アルカベールだけで、窯業系サイディングは見当たらない。"
+    },
+    {
+      "name": "日鉄鋼板",
+      "category": "外壁",
+      "page": "siding",
+      "group": "金属サイディング",
+      "result": "kept",
+      "evidence": "https://www.niscs.nipponsteel.com/products/siding/",
+      "product": "SGLサイディング(NSスパンユナイト ほか)、セリオスサイディング、角波・スパンドレル",
+      "note": "製品情報に「金属サイディング」の区分があり 3 シリーズを掲載。現行 URL の www.nisc-s.co.jp は https で接続できず、http では www.niscs.nipponsteel.com へ 301 転送される。"
+    },
+    {
+      "name": "JFE鋼板",
+      "category": "外壁",
+      "page": "siding",
+      "group": "金属サイディング",
+      "result": "removed",
+      "evidence": "https://www.jfe-kouhan.co.jp/products/",
+      "note": "製品はめっき鋼板・カラー鋼板(素材)、住宅屋根、システム鉄骨で、金属サイディング本体は無い。断熱パネル JDN も屋根用。"
+    },
+    {
+      "name": "旭トステム外装",
+      "category": "外壁",
+      "page": "siding",
+      "group": "窯業系サイディング",
+      "result": "removed",
+      "evidence": "https://at.lixil.co.jp/",
+      "note": "現在の外壁ラインアップは金属サイディング(Danサイディング)と樹脂(WALL-J)の 2 つだけで、窯業系サイディングは無い。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "外壁",
+      "page": "siding",
+      "group": "窯業系サイディング",
+      "result": "removed",
+      "evidence": "https://www.ykkap.co.jp/business/products/exterior/alukaveil",
+      "note": "外壁材として確認できたのはアルミ外装材アルカベールだけで、窯業系サイディングは見当たらない。"
+    },
+    {
+      "name": "旭トステム外装",
+      "category": "外壁",
+      "page": "siding",
+      "group": "その他サイディング",
+      "result": "kept",
+      "evidence": "https://at.lixil.co.jp/",
+      "product": "WALL-J(樹脂)",
+      "note": "外壁商品ラインアップに樹脂の外壁材 WALL-J を掲載。社名は旧社名で、現在は LIXIL の商品。製品ページ /wallj/ は開いていない。"
+    },
+    {
+      "name": "YKK AP",
+      "category": "外壁",
+      "page": "siding",
+      "group": "その他サイディング",
+      "result": "removed",
+      "evidence": "https://www.ykkap.co.jp/business/products/exterior/alukaveil",
+      "note": "確認できたサイディングはアルミ外装材アルカベールだけで、これは金属サイディングに当たる。樹脂・木質など「その他」に当たる製品は見当たらない。"
+    },
+    {
+      "name": "ジャパン建材",
+      "category": "内部床",
+      "page": "内装床その他",
+      "result": "removed",
+      "evidence": "https://www.jkenzai.co.jp/corporate/ourbusiness/",
+      "note": "公式サイトの表記は「総合建材卸売の専門商社」。プライベートブランド Bulls と J-GREEN の名前は載っているが、公式サイトに床の自社ブランド製品のページは無く、製品名も確かめられなかった。"
+    },
+    {
+      "name": "東芝エネルギーシステムズ",
+      "category": "外部その他",
+      "page": "太陽光パネル",
+      "result": "kept",
+      "evidence": "https://www.global.toshiba/jp/products-solutions/renewable-energy/products-technical-services/solar-power/solar.html",
+      "product": "太陽電池モジュール TC72E550WA/H、TA60E310WB/E ほか(電力・産業用太陽光発電システム)",
+      "note": "東芝のサイトに電力・産業用太陽光発電システムのページがあり、太陽電池モジュールの型番が載っている(販売終了の型番も多い)。東芝エネルギーシステムズは 2026年4月1日付で株式会社東芝に統合済みで、社名は東芝になっている。"
+    },
+    {
+      "name": "太平洋プレコン工業",
+      "category": "外構",
+      "page": "縁石",
+      "result": "kept",
+      "evidence": "https://www.t-pc.co.jp/product-detail/landscape/roadway/index.html",
+      "product": "歩車道タイプ / 両面歩車道タイプ(洗い出し・擬石仕上げの歩車道境界ブロック)",
+      "note": "歩道と車道の境界をつくるコンクリート製品(基本・切り下げ・乗り入れ・コーナーなど)が載っている。ページ内に「縁石」という語は無いが、製品は縁石に当たる。"
+    },
+    {
+      "name": "竹村工業",
+      "category": "外壁",
+      "page": "wood-board、stone-brick",
+      "result": "removed",
+      "evidence": "https://takemura.co.jp/products/productslist/",
+      "note": "製品は木毛セメント板・TSボードなどの屋根下地、壁下地のカベボー、型枠兼用のスラボー、内装材、乾式遮音二重床で、外壁の仕上げ材は無い。wood-board・stone-brick のどちらにも当たる製品が無い(下地材だけ)。"
+    },
+    {
+      "name": "三菱電機",
+      "category": "外部その他",
+      "page": "太陽光パネル",
+      "result": "removed",
+      "evidence": "https://www.mitsubishielectric.co.jp/service/taiyo/support/pdf/discontinued.pdf",
+      "note": "2019年11月15日付の「当社ブランド太陽光発電システムの製造・販売終了について」が公式サイトに載っている。現在のページ( https://www.mitsubishielectric.co.jp/service/taiyo/ )は販売終了の告知とアフターサービスの案内だけ。"
+    },
+    {
+      "name": "ダイケン",
+      "category": "内装その他",
+      "page": "内装サッシ",
+      "result": "removed",
+      "evidence": "https://www.daiken.ne.jp/products/index.html",
+      "note": "製品分類は外装建材・内装建材(点検口など)・エントランス金物・建具金物・ハンガーレール・エクステリア・ロックで、サッシ・室内窓・間仕切りに当たる製品は無い。扉まわりは金物とレールだけ。"
+    },
+    {
+      "name": "ダントー",
+      "category": "外部床",
+      "page": "external-finish",
+      "result": "kept",
+      "evidence": "https://danto.jp/products/list?productplus_4=7",
+      "product": "エヴォストーン[EVS]、アウトウッド[OWD]、グラニオン[GC] ほか(「床 屋外」のタイル)",
+      "note": "タイルの製品サイトは danto.jp で、社名表記は株式会社淡陶社。「床 屋外」の製品一覧に屋外床用タイルが載っている。www.danto.co.jp は持株会社ダントーホールディングス株式会社のサイトで、事業会社の欄( https://www.danto.co.jp/about/%e4%ba%8b%e6%a5%ad%e4%bc%9a%e7%a4%be/ )に淡陶社とダントータイル株式会社が danto.jp つきで載っている。"
+    },
+    {
+      "name": "日軽エンジニアリング",
+      "category": "外部その他",
+      "page": "庇オーニング",
+      "result": "kept",
+      "evidence": "https://sne.co.jp/products/category2_01/item_c_101/",
+      "product": "庇・キャノピー、ライトシェルフ(太陽光反射庇)、アルミハニカムパネルの庇・屋根",
+      "note": "建築施設製品のページに庇・キャノピーとライトシェルフが載っている。アルミ製の庇の本体を扱っている。"
+    },
+    {
+      "name": "イケヒコ・コーポレーション",
+      "category": "内部床",
+      "page": "畳",
+      "result": "unsure",
+      "evidence": "https://ikehiko.net/product/",
+      "note": "公式サイトの製品分類に「畳表」はあるが、畳(置き畳・ユニット畳を含む)本体の製品ページは無く、畳表は仕入れの記述。事業紹介( https://ikehiko.net/business/ )では置き畳はグループの通販店の取扱いとして出るだけで、畳本体の製造・販売を公式サイトでは確かめられなかった。"
+    },
+    {
+      "name": "アルミック",
+      "category": "外壁",
+      "page": "decorative",
+      "result": "kept",
+      "evidence": "https://www.almic.co.jp/item.html",
+      "product": "ミックルーバー(押出形材ルーバー)、ミックライン Cパネルルーバー、パネル、パッとパネル",
+      "note": "外壁まわりのアルミ製ルーバーと外装パネルを自社で製作している(Cパネルルーバーは自社で受注生産と記載)。ほかに手摺・ベランダ間仕切り・ビル用笠木。"
+    },
+    {
+      "name": "城東テクノ",
+      "category": "内部床",
+      "page": "内装床その他",
+      "result": "kept",
+      "evidence": "https://www.joto.com/product/naisou/spf/",
+      "product": "高気密型床下点検口、フチなし高気密型床下点検口 FUCHINE、体組成計付き NORNE、床下収納庫",
+      "note": "内装建材に床下点検口・収納庫の製品ページがあり、点検口の本体を扱っている。内装建材の一覧( https://www.joto.com/product/naisou/ )には防音対策・見切りもある。"
+    },
+    {
+      "name": "大建工業",
+      "category": "内部床",
+      "page": "巾木床見切",
+      "result": "kept",
+      "evidence": "https://www.daiken.jp/buildingmaterials/skirting/",
+      "product": "巾木・回り縁(ムク集成造作部材)",
+      "note": "造作部材のページに巾木・回り縁が載っている。床見切りはこのページには出ていない。社名は 2025年に DAIKEN株式会社へ変更されている。"
+    },
+    {
+      "name": "大建工業",
+      "category": "内部床",
+      "page": "内装床機能性",
+      "result": "kept",
+      "evidence": "https://www.daiken.jp/buildingmaterials/flooring/",
+      "product": "イエリア防音45、オトユカフロア45Ⅱ、コミュニケーションタフ、ワンラブフロアⅤ",
+      "note": "フローリング・床材のページに防音・土足対応・ペット対応の床材が載っている。現行リンクの「床コンビボード」( https://www.daiken.jp/buildingmaterials/underlayment/lineup/floorunderlayment.html )は床下地材なので、機能性の床材としては床材のページのほうが合う。"
+    },
+    {
+      "name": "三和シヤッター工業、三和シャッター工業",
+      "category": "開口部",
+      "page": "light-shutter、heavy-shutter",
+      "result": "kept",
+      "evidence": "https://www.sanwa-ss.co.jp/professional/",
+      "product": "重量シャッター / 軽量シャッター(法人向けページの「商品別から探す」。製品名は耐風ガードLS、ファイヤードV など)",
+      "note": "法人向けページに重量シャッター・軽量シャッターの分類が載っている。ただし商品検索のページは公開停止中( https://www.sanwa-ss.co.jp/info/001362.html 、2026-10-23 付)で、現行の 2 つの URL も商品一覧ではなくお知らせ( /info/001363.html )へ転送される。再開まで個別の製品ページは開けない。正式な表記は「シヤッター」。"
+    },
+    {
+      "name": "アルミス",
+      "category": "内装その他",
+      "page": "内装シャッター",
+      "result": "removed",
+      "evidence": "https://alumis.jp/",
+      "note": "見つかった「株式会社アルミス」(佐賀県鳥栖市)はアルミ形材・板材、仮設資材、物流機材、植物工場、電動車両の会社で、公式サイトにシャッターの記載は無い。内装シャッターを扱う「アルミス」という会社は検索でも見つからず、確かめられなかった。"
     }
   ],
   "notChecked": [
-    "旭トステム外装・YKK AP は、外壁の ecp(押出成形セメント板)・窯業サイディング・その他仕上げ などにも載っている。今回の確認は ALC だけで、これらの小分類は未確認(旭トステム外装の転送先には金属サイディングと樹脂サイディングしか無い)"
+    "外壁の alc・ecp・metal-panel・金属サイディング・窯業サイディング・siding と、見直し候補に挙がった行だけを確かめた。ほかの小分類(約 110)は未確認",
+    "旭トステム外装(現 LIXIL)の other-finish・exterior-wall-other の行は未確認"
   ]
 }

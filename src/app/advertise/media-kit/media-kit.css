@@ -11,7 +11,6 @@
 .yy-mkit__body h3 { margin: 16px 0 4px; font-size: 14.5px; font-weight: 700; }
 .yy-mkit__body p { margin: 0 0 10px; }
 .yy-mkit__body ul { margin: 0 0 10px; padding-left: 1.2em; list-style: disc; }
-.yy-mkit__sheet > footer { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid #d9ded9; font-family: var(--font-mono), ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.06em; color: #46504b; }
 .yy-mkit__table { width: 100%; border-collapse: collapse; margin: 0 0 10px; font-size: 13px; line-height: 1.7; }
 .yy-mkit__table th, .yy-mkit__table td { padding: 7px 10px 7px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #d9ded9; }
 .yy-mkit__table thead th { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.08em; color: #46504b; border-bottom-color: #161a18; }
@@ -55,3 +54,54 @@
   .yy-mkit__table { font-size: 9.5pt; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ── 2026-12-15 (2): 画面の写真・引き出しの番号・QR・下の帯 ── */
+/* 紙の下の帯。<footer> は globals.css の印刷用の指定で消えるので div にしている */
+.yy-mkit__foot { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 8px; border-top: 1px solid #d9ded9; font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; letter-spacing: 0.04em; color: #46504b; }
+.yy-mkit__foot a, .yy-mkit__body a, .yy-mkit__cover dd a { color: inherit; text-decoration: underline; text-decoration-color: #9aa39d; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.yy-mkit__shot { margin: 0 0 12px; }
+.yy-mkit__shotimg { position: relative; border: 1px solid #161a18; line-height: 0; }
+.yy-mkit__shotimg img { display: block; width: 100%; height: auto; }
+.yy-mkit__mark { position: absolute; box-sizing: border-box; border: 1.5px solid #c2410c; }
+.yy-mkit__mark b, .yy-mkit__shot figcaption b { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; background: #c2410c; color: #fff; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 700; line-height: 1; }
+.yy-mkit__mark b { position: absolute; left: -1.5px; top: -17px; }
+.yy-mkit__shot figcaption { display: flex; flex-wrap: wrap; gap: 2px 14px; padding-top: 6px; font-size: 11.5px; line-height: 1.6; color: #161a18; }
+.yy-mkit__shot figcaption span { display: inline-flex; align-items: center; gap: 5px; }
+.yy-mkit__shot figcaption em { margin-left: auto; font-style: normal; font-family: var(--font-mono), ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.06em; color: #46504b; }
+.yy-mkit__shots { width: 86%; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 18px; align-items: start; }
+.yy-mkit__split { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); gap: 0 22px; align-items: start; }
+.yy-mkit__split h3:first-of-type { margin-top: 10px; }
+.yy-mkit__concept { margin: 4% 0 0; font-family: var(--yy-serif); font-size: 15.5px; line-height: 1.9; }
+.yy-mkit__cover > .yy-mkit__foot { margin-top: 4%; }
+.yy-mkit__journey { margin: 0 0 12px; padding: 0; list-style: none; border-top: 1px solid #161a18; }
+.yy-mkit__journey li { display: grid; grid-template-columns: 2.4em 9.5em minmax(0, 1fr) minmax(0, 0.8fr); gap: 0 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid #d9ded9; }
+.yy-mkit__journey li > span { font-family: var(--yy-serif); font-size: 17px; color: #216a58; }
+.yy-mkit__journey li p { margin: 0; }
+.yy-mkit__journey li em { font-style: normal; font-size: 12px; color: #17362e; padding-left: 10px; border-left: 2px solid #216a58; }
+.yy-mkit__plans th em { display: inline-block; margin-left: 8px; padding: 0 6px; border: 1px solid #46504b; font-style: normal; font-size: 10.5px; font-weight: 400; color: #46504b; }
+.yy-mkit__plans tbody th { width: 22%; }
+.yy-mkit__plans td ul { margin: 4px 0 0; }
+.yy-mkit__plans td.yy-mkit__price, .yy-mkit__plans thead th:last-child { width: 9.5em; white-space: nowrap; font-weight: 700; }
+.yy-mkit__contact { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 0 28px; align-items: start; margin-bottom: 8px; }
+.yy-mkit__contactlead { font-family: var(--yy-serif); font-size: 15.5px; line-height: 1.9; }
+.yy-mkit__qr { margin: 0; text-align: center; }
+.yy-mkit__qr img { display: block; width: 100%; height: auto; border: 1px solid #d9ded9; }
+.yy-mkit__qr figcaption { padding-top: 6px; font-size: 11px; line-height: 1.6; color: #46504b; }
+@media (max-width: 700px) {
+  .yy-mkit__shots, .yy-mkit__split, .yy-mkit__contact { grid-template-columns: minmax(0, 1fr); }
+  .yy-mkit__shot--sp { max-width: 260px; }
+  .yy-mkit__journey li { grid-template-columns: 2.4em minmax(0, 1fr); }
+  .yy-mkit__journey li p, .yy-mkit__journey li em { grid-column: 2; }
+  .yy-mkit__qr { max-width: 200px; margin-top: 12px; }
+  .yy-mkit__foot { flex-direction: column; gap: 2px; }
+  .yy-mkit__plans td.yy-mkit__price { white-space: normal; }
+}
+@media print {
+  .yy-mkit__foot { font-size: 7.5pt; }
+  .yy-mkit__shot figcaption { font-size: 8.5pt; }
+}
+.yy-mkit__nowrap { white-space: nowrap; }
+.yy-mkit__shots .yy-mkit__shot { margin-bottom: 8px; }
+/* 1 枚の媒体概要は項目が多いので、行を詰める */
+.yy-mkit__one .yy-mkit__table--tight th, .yy-mkit__one .yy-mkit__table--tight td { padding-top: 4px; padding-bottom: 4px; line-height: 1.6; }
+@media (max-width: 700px) { .yy-mkit__shots { width: 100%; } }

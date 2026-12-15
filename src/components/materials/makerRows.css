@@ -121,3 +121,6 @@ a.yy-mklink:focus-visible, .yy-mk__fix:focus-visible, .yy-mk__pick:focus-visible
   .yy-mkpick__names { flex-basis: 100%; order: 5; }
   .yy-mkcmp { bottom: 120px; }
 }
+
+/* 社名が変わった社の旧名(小さく添える) */
+.yy-mk__former { margin-left: 8px; font-family: var(--font-sans, inherit); font-size: 11px; font-weight: 400; color: var(--yy-t2, #5b645f); white-space: nowrap; }

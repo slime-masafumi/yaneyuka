@@ -16,6 +16,7 @@
  *   - 選ぶ前(案内が出ているあいだ)は数える。拒否を選んだ時点で、その後は数えない(プライバシーポリシー 6 と同じ説明)
  * 2026-12-14 まで: 拒否する前にためた広告の表示が、拒否したあとの送信に残っていた。
  */
+import { forgetAttribution } from './adAttribution';
 import { cleanParams, isTrackEvent, isUntrackedPath, screenIdOf, type TrackEvent, type TrackParams } from './trackSpec';
 
 type Item = { e: TrackEvent; p: TrackParams };
@@ -66,15 +67,8 @@ if (typeof window !== 'undefined') {
   const onChoice = () => {
     if (enabled()) return;
     dropQueue();
-    // 拒否したら、広告を押した印・サイト内検索の印も消す(src/lib/adAttribution.ts。あとで同意に戻しても、前の接触を広告の成果にしない)
-    try {
-      if (JSON.parse(localStorage.getItem('consent:v1') || 'null')?.status === 'deny') {
-        localStorage.removeItem('yy-ad-ref');
-        sessionStorage.removeItem('yy-nav-via');
-      }
-    } catch {
-      /* 消せなくても、拒否のあいだは使わない */
-    }
+    // 拒否したら、広告を押した印・サイト内検索の印と、メモリに持っている経路の判定も消す(src/lib/adAttribution.ts)
+    forgetAttribution();
   };
   window.addEventListener('yy-consent', onChoice);
   window.addEventListener('storage', (e) => {

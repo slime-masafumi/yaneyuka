@@ -54,7 +54,13 @@ const check = (label, got, want) => {
 };
 const FLUSH = 6500; // 送信は 5 秒ごと
 
+// ONLY=9,11 のように渡すと、その番目の場面だけを走らせる(直したところだけ確かめ直すとき)
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean).map(Number);
+let sessionNo = 0;
 async function session(fn) {
+  sessionNo++;
+  if (ONLY.length && !ONLY.includes(sessionNo)) return;
+  console.log(`── 場面 ${sessionNo} ──`);
   const b = await launch();
   try {
     await fn(b);
@@ -224,7 +230,7 @@ await session(async (b) => {
 });
 
 /* ── 9. サーバーに残った集計(Firestore エミュレーター)。この実行で増えた分 ── */
-{
+if (!ONLY.length) {
   await new Promise((r) => setTimeout(r, 1500));
   const after = await stored();
   const delta = (match) => Object.entries(after).filter(([k]) => match(k)).reduce((n, [k, v]) => n + v - (before[k] || 0), 0);
@@ -236,6 +242,151 @@ await session(async (b) => {
   check("集計: クリックされた視認表示 ≦ 視認表示 ≦ 表示(クリック率は 100% を超えない)", n.viewedClick >= 1 && n.viewedClick <= n.viewable && n.viewable <= n.impression, true);
   check("集計: 延べクリックは 1(右クリックは入らない)、視認前クリックは 0", [n.click, n.early], [1, 0]);
 }
+
+/* ═════ 2026-12-15 (2) の再監査で足した確認(ここから下は、上の集計の増分には入れない) ═════ */
+const consent = (page, status) => page.eval(`(() => { localStorage.setItem('consent:v1', JSON.stringify({ status: ${JSON.stringify(status)}, timestamp: Date.now() })); window.dispatchEvent(new Event('yy-consent')); return true; })()`);
+const stopLinks = (page, selector) => page.eval(`(() => { for (const t of ['click', 'auxclick']) document.addEventListener(t, (e) => { if (e.target.closest && e.target.closest(${JSON.stringify(selector)})) e.preventDefault(); }, false); document.addEventListener('contextmenu', (e) => e.preventDefault(), false); return true; })()`);
+const viaOf = (list, e) => list.filter((x) => x.e === e).map((x) => x.p.via);
+
+/* ── 10. 広告 → 製品ページ → 拒否 → 同じページのまま再同意 → カタログ ── */
+await session(async (b) => {
+  const page = await open(b);
+  await page.goto(ALC, { width: 1440, height: 900, settle: 500 });
+  await page.waitFor(`!!document.querySelector('.yy-ad a.yy-ad__link')`);
+  await page.choose('同意する');
+  await page.sleep(2200);
+  await page.click('.yy-ad a.yy-ad__link', 'left');
+  await page.waitFor(`location.pathname === '/products/emu-test-product/' && document.querySelectorAll('a.yy-prod__doc').length > 0`);
+  await page.sleep(FLUSH);
+  check('再同意の確認の前提: この閲覧は「広告から」', viaOf(await page.sent(), 'product_view'), ['ad']);
+  await consent(page, 'deny');
+  await page.sleep(400);
+  check('拒否で、端末の印が消える', await page.eval(`localStorage.getItem('yy-ad-ref')`), null);
+  await consent(page, 'all');
+  await page.sleep(400);
+  await stopLinks(page, 'a.yy-prod__doc');
+  await page.clearSent();
+  await page.click('a.yy-prod__doc[href*="catalog"]', 'left');
+  await page.sleep(FLUSH);
+  const sent = await page.sent();
+  check('同じページのまま再同意したあとのカタログは送られるが、広告の成果(ad)にも再訪(post-ad)にもならない', [count(sent, 'maker_catalog_click'), viaOf(sent, 'maker_catalog_click').filter((v) => v === 'ad' || v === 'post-ad').length, sent.filter((x) => x.e === 'maker_catalog_click' && x.p.ad).length], [1, 0, 0]);
+});
+
+/* ── 11. 別のタブで拒否 → 元のタブ(製品ページに居たまま)で再同意 → カタログ ── */
+await session(async (b) => {
+  const page = await open(b);
+  await page.goto(ALC, { width: 1440, height: 900, settle: 500 });
+  await page.waitFor(`!!document.querySelector('.yy-ad a.yy-ad__link')`);
+  await page.choose('同意する');
+  await page.sleep(2200);
+  await page.click('.yy-ad a.yy-ad__link', 'left');
+  await page.waitFor(`location.pathname === '/products/emu-test-product/' && document.querySelectorAll('a.yy-prod__doc').length > 0`);
+  await page.sleep(FLUSH);
+  const other = await open(b);
+  await other.goto(`${BASE}/about/`, { width: 1280, height: 800, settle: 1200 });
+  await consent(other, 'deny');
+  await page.sleep(800);
+  await consent(other, 'all');
+  await page.sleep(800);
+  await stopLinks(page, 'a.yy-prod__doc');
+  await page.clearSent();
+  await page.click('a.yy-prod__doc[href*="catalog"]', 'left');
+  await page.sleep(FLUSH);
+  const sent = (await page.sent()).filter((x) => x.e === 'maker_catalog_click');
+  check('別のタブで拒否 → 再同意。元のタブのカタログも、広告の成果にならない', [sent.length, sent.filter((x) => x.p.via === 'ad' || x.p.via === 'post-ad' || x.p.ad).length], [1, 0]);
+});
+
+/* ── 12. サイト内の製品ページへの広告: 右クリック 0・中クリック 1・Enter 1。別のタブで開いた閲覧は「広告から」 ── */
+await session(async (b) => {
+  const page = await open(b);
+  await page.goto(ALC, { width: 1440, height: 900, settle: 500 });
+  await page.waitFor(`!!document.querySelector('.yy-ad a.yy-ad__link')`);
+  await page.choose('同意する');
+  await page.eval(`(() => { document.addEventListener('contextmenu', (e) => e.preventDefault(), false); return true; })()`);
+  await page.sleep(2500);
+  await page.click('.yy-ad a.yy-ad__link', 'right');
+  await page.sleep(FLUSH);
+  check('サイト内広告: 右クリックだけ → 0', count(await page.sent(), 'ad_click'), 0);
+  await page.click('.yy-ad a.yy-ad__link', 'middle');
+  await page.sleep(FLUSH);
+  check('サイト内広告: 中クリック 1 回 → 1(元のページは動かない)', [count(await page.sent(), 'ad_click'), await page.eval('location.pathname')], [1, '/exterior-wall/alc/']);
+  // 中クリックでブラウザが開いた新しいタブが、製品ページを読み込む。その閲覧が「広告から」と判定されると、印が「使用済み」になる
+  // (使用済みにするのは「広告から」と決めたときだけ。src/lib/adAttribution.ts)
+  await page.waitFor(`(JSON.parse(localStorage.getItem('yy-ad-ref') || '[]')[0] || {}).used === true`, 15000);
+  const ref = JSON.parse((await page.eval(`localStorage.getItem('yy-ad-ref')`)) || '[]');
+  check('中クリックで開いた別のタブの製品ページが「広告から」と判定される(印が使用済みになる)', ref.map((r) => [r.product, r.used]), [['emu-test-product', true]]);
+  // そのあとで、もう 1 つタブを開いて同じ製品を見ても、広告からの閲覧は増えない(広告のクリック 1 回につき 1 回)
+  const tab = await open(b);
+  await tab.goto(PRODUCT, { width: 1440, height: 900, settle: 500 });
+  await tab.waitFor(`document.querySelectorAll('a.yy-prod__doc').length > 0`);
+  await tab.sleep(FLUSH);
+  check('さらに別のタブで開いた閲覧は「広告に触れたあとの再訪」', viaOf(await tab.sent(), 'product_view'), ['post-ad']);
+  // Enter(元のタブ。押すと製品ページへ移る)
+  await page.clearSent();
+  await page.enter('.yy-ad a.yy-ad__link');
+  await page.waitFor(`location.pathname === '/products/emu-test-product/'`);
+  await page.sleep(FLUSH);
+  const sent = await page.sent();
+  check('サイト内広告: キーボードの Enter → 1。移った先の閲覧は「広告から」', [count(sent, 'ad_click'), viaOf(sent, 'product_view')], [1, ['ad']]);
+});
+
+/* ── 13. 外部サイトへの広告(ECP の確認用広告): 左 1・中 1・Enter 1・右 0 ── */
+await session(async (b) => {
+  const page = await open(b);
+  await page.goto(`${BASE}/exterior-wall/ecp/`, { width: 1440, height: 900, settle: 500 });
+  await page.waitFor(`!!document.querySelector('.yy-ad[data-ad="emu-test-pc"] a.yy-ad__link')`);
+  await page.choose('同意する');
+  await stopLinks(page, 'a.yy-ad__link');
+  await page.sleep(2500);
+  const A = '.yy-ad[data-ad="emu-test-pc"] a.yy-ad__link';
+  const n = async () => count(await page.sent(), 'ad_click');
+  await page.click(A, 'right');
+  await page.sleep(FLUSH);
+  check('外部広告: 右クリックだけ → 0', await n(), 0);
+  await page.click(A, 'left');
+  await page.sleep(FLUSH);
+  check('外部広告: 左クリック → 1', await n(), 1);
+  await page.click(A, 'middle');
+  await page.sleep(FLUSH);
+  check('外部広告: 中クリック → 1(計 2)', await n(), 2);
+  await page.enter(A);
+  await page.sleep(FLUSH);
+  check('外部広告: Enter → 1(計 3)', await n(), 3);
+});
+
+/* ── 14. 端末別の配信: PC 限定はスマートフォンに出ない・スマートフォン限定は PC に出ない ── */
+await session(async (b) => {
+  const page = await open(b);
+  const shown = async (w, h) => {
+    await page.goto(`${BASE}/exterior-wall/ecp/`, { width: w, height: h, settle: 800 });
+    await page.waitFor(`!!document.querySelector('.yy-adslot--sidebar .yy-ad')`);
+    await page.sleep(600);
+    return page.eval(`(() => { const ad = document.querySelector('.yy-adslot--sidebar .yy-ad'); const tb = document.querySelector('.yy-mk'); const a = ad.getBoundingClientRect(); const t = tb.getBoundingClientRect(); return { ids: [...document.querySelectorAll('.yy-ad[data-ad]')].map((e) => e.dataset.ad), where: a.top >= t.bottom - 1 ? '表の下' : a.right <= t.left + 1 || a.left >= t.right - 1 ? '表の横' : '?' }; })()`);
+  };
+  check('1440px(PC): PC 限定の広告だけ・表の横', await shown(1440, 900), { ids: ['emu-test-pc'], where: '表の横' });
+  check('1280px(狭いノート PC): PC 限定の広告・表の下', await shown(1280, 800), { ids: ['emu-test-pc'], where: '表の下' });
+  check('768px(タブレット): PC の区分・表の下', await shown(768, 1024), { ids: ['emu-test-pc'], where: '表の下' });
+  check('390px(スマートフォン): スマートフォン限定の広告だけ・表の下', await shown(390, 844), { ids: ['emu-test-sp'], where: '表の下' });
+  check('767px: スマートフォンの区分', (await shown(767, 1024)).ids, ['emu-test-sp']);
+});
+
+/* ── 15. ページを開いたまま、掲載の開始・終了の時刻をまたぐ(金属パネル仕上げの確認用広告: 6 秒後に開始・14 秒後に終了) ── */
+await session(async (b) => {
+  const page = await open(b);
+  const t0 = Date.now();
+  await page.goto(`${BASE}/exterior-wall/metal-panel/`, { width: 1440, height: 900, settle: 300 });
+  const has = () => page.eval(`!!document.querySelector('.yy-ad[data-ad="emu-test-window"]')`);
+  const loaded = await page.eval('performance.timeOrigin');
+  const until = async (ms) => { const wait = loaded + ms - Date.now(); if (wait > 0) await page.sleep(wait); };
+  await page.waitFor(`!!document.querySelector('.yy-adslot--sidebar')`, 5000);
+  await until(4000);
+  check('開始の前: 広告は出ず、掲載の案内が出る', [await has(), await page.eval(`!!document.querySelector('.yy-adslot--sidebar.is-empty')`)], [false, true]);
+  await until(9500);
+  check('開始の時刻を過ぎた: 読み込み直さなくても広告が出る', await has(), true);
+  await until(17500);
+  check('終了の時刻を過ぎた: 読み込み直さなくても広告が下がる', [await has(), await page.eval(`!!document.querySelector('.yy-adslot--sidebar.is-empty')`)], [false, true]);
+  void t0;
+});
 
 console.log(bad ? `\n${bad} 件 NG` : '\nすべて ok');
 process.exit(bad ? 1 : 0);

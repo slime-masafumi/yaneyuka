@@ -4,6 +4,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import PrintButton from '../media-kit/PrintButton';
+import { SITE, SheetFoot, Url } from '../media-kit/KitParts';
+import { REPORT_SAMPLE as R } from '@/data/reportSample';
 import '../advertise.css';
 import '../media-kit/media-kit.css';
 
@@ -15,16 +17,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
+const EDITION = '2026-12-15';
 const Sample = () => <p className="yy-mkit__sample">見本 — 数値はすべて架空です</p>;
-
-/** 経路ごとの行(架空)。[閲覧, カタログ, CAD, サンプル窓口, 技術相談窓口] */
-const ROUTES: { label: string; kind: string; main?: boolean; n: [number, number, number, number, number] }[] = [
-  { label: 'この広告から', kind: '広告の成果', main: true, n: [25, 6, 3, 1, 1] },
-  { label: '広告に触れたあとの再訪・30 分を過ぎた操作', kind: '参考', n: [7, 2, 1, 0, 0] },
-  { label: '検索エンジンから', kind: '参考', n: [41, 5, 2, 0, 1] },
-  { label: 'サイト内検索から', kind: '参考', n: [12, 3, 1, 0, 0] },
-  { label: 'そのほか', kind: '参考', n: [18, 2, 0, 0, 0] },
-];
 
 function Sheet({ no, title, children }: { no: string; title: string; children: React.ReactNode }) {
   return (
@@ -35,10 +29,7 @@ function Sheet({ no, title, children }: { no: string; title: string; children: R
         <em>広告掲載レポート(見本)</em>
       </div>
       <div className="yy-mkit__body">{children}</div>
-      <footer>
-        <span>合同会社slime — info@yaneyuka.com</span>
-        <span>見本 — 数値はすべて架空</span>
-      </footer>
+      <SheetFoot edition={EDITION} page={Number(no)} total={2} note="見本 — 数値はすべて架空" />
     </section>
   );
 }
@@ -60,15 +51,15 @@ export default function ReportSamplePage() {
           <tbody>
             <tr>
               <th scope="row">掲載企業</th>
-              <td>見本建材株式会社(架空の企業です)</td>
+              <td>{R.advertiser}</td>
             </tr>
             <tr>
               <th scope="row">対象期間</th>
-              <td>20XX 年 ○ 月 1 日 〜 末日(日本時間)</td>
+              <td>{R.period}</td>
             </tr>
             <tr>
               <th scope="row">掲載内容</th>
-              <td>建材ページの協賛枠(外壁材 / ALC)1 枠 + 製品紹介ページ 1 製品</td>
+              <td>{R.content}</td>
             </tr>
             <tr>
               <th scope="row">集計の開始日</th>
@@ -92,19 +83,19 @@ export default function ReportSamplePage() {
           </thead>
           <tbody>
             <tr>
-              <th scope="row">建材ページの協賛枠(ALC)</th>
-              <td className="num">1,240</td>
-              <td className="num">820</td>
-              <td className="num">23</td>
-              <td className="num">2.8%</td>
-              <td className="num">31</td>
-              <td className="num">4</td>
+              <th scope="row">{R.ad.place}</th>
+              <td className="num">{R.ad.impression.toLocaleString('ja-JP')}</td>
+              <td className="num">{R.ad.viewable}</td>
+              <td className="num">{R.ad.viewedClick}</td>
+              <td className="num">{R.ad.rate}</td>
+              <td className="num">{R.ad.click}</td>
+              <td className="num">{R.ad.early}</td>
             </tr>
           </tbody>
         </table>
         <ul>
           <li>表示 = 広告の画像まで読み込まれた回数。視認表示 = 面積の 50% 以上が前面のタブで連続 1 秒以上見えた回数(当サイトの基準)</li>
-          <li>クリック率 = クリックされた視認表示 ÷ 視認表示(23 ÷ 820)。同じ表示を何度押しても 1 と数えるので、100% を超えません</li>
+          <li>クリック率 = クリックされた視認表示 ÷ 視認表示({R.ad.viewedClick} ÷ {R.ad.viewable})。同じ表示を何度押しても 1 と数えるので、100% を超えません</li>
           <li>延べクリックは押された回数(左クリック・中クリック・キーボードの Enter)。右クリックは数えません</li>
           <li>視認前クリック = 視認表示の条件を満たす前に押された表示の数。クリック率には入れません</li>
         </ul>
@@ -122,7 +113,7 @@ export default function ReportSamplePage() {
             </tr>
           </thead>
           <tbody>
-            {ROUTES.map((r) => (
+            {R.routes.map((r) => (
               <tr key={r.label} className={r.main ? 'is-main' : undefined}>
                 <th scope="row">
                   {r.label}({r.kind})
@@ -146,15 +137,15 @@ export default function ReportSamplePage() {
           <tbody>
             <tr>
               <th scope="row">この広告から</th>
-              <td>閲覧 = 広告を押して、そのまま製品紹介ページへ来たもの(広告のクリック 1 回につき 1 回)。資料への遷移 = そのページで、広告を押してから 30 分以内に開かれたもの</td>
+              <td>閲覧 = 広告を押して、そのまま製品紹介ページへ来たもの(押してから 2 分以内。別のタブで開いた場合を含む。広告のクリック 1 回につき 1 回)。資料への遷移 = そのページで、広告を押してから 30 分以内に開かれたもの</td>
             </tr>
             <tr>
               <th scope="row">広告に触れたあとの再訪・30 分を過ぎた操作</th>
-              <td>広告を押したあと 30 分以内に、再読み込み・戻る / 進む・別のタブ・URL の直接入力で開き直した閲覧と、30 分を過ぎてから開かれた資料。広告の成果には入れません</td>
+              <td>広告を押したあと 30 分以内に、再読み込み・戻る / 進む・URL の直接入力で開き直した閲覧、押してから 2 分を過ぎて開いた閲覧、30 分を過ぎてから開かれた資料。広告の成果には入れません</td>
             </tr>
             <tr>
               <th scope="row">検索エンジン・サイト内検索</th>
-              <td>広告に触れたあとでも、検索から来た閲覧はこちらに入れます(新しい入口を優先)</td>
+              <td>広告を押したあとでも、検索から来た閲覧はこちらに入れます(新しい入口を優先)</td>
             </tr>
           </tbody>
         </table>
@@ -188,9 +179,12 @@ export default function ReportSamplePage() {
         <ul>
           <li>「0」は、数えていて 0 回だったこと。「未計測」は、数えていない・数えられないこと。両者を混ぜません</li>
           <li>集計は日ごとの合計だけを保存します。個人を識別する情報、検索に入力された語、物件や顧客の情報は含みません</li>
+          <li>資料箱への保存・比較に選ばれた回数は、メーカー単位のサイト全体の参考値です。広告ごとの成果としては、このレポートに載せません</li>
           <li>表示回数・クリック数・問い合わせ件数の保証はしていません</li>
         </ul>
-        <p className="yy-adv-note">この紙面は項目と数え方をご確認いただくための見本です。企業名・期間・数値はすべて架空で、実際の掲載実績ではありません。</p>
+        <p className="yy-adv-note">
+          この紙面は項目と数え方をご確認いただくための見本です。企業名・期間・数値はすべて架空で、実際の掲載実績ではありません。広告掲載のご案内: <Url href={`${SITE}/advertise/`} />
+        </p>
       </Sheet>
     </div>
   );

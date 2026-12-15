@@ -8,6 +8,11 @@ import type { Product } from './products';
 
 export const EMULATOR_ONLY = process.env.NEXT_PUBLIC_USE_EMULATORS === '1';
 
+/** 掲載期間の確認用広告の期間(このファイルがブラウザで読み込まれてから 6 秒後に始まり、14 秒後に終わる) */
+const LOADED_AT = Date.now();
+export const WINDOW_START_MS = 6000;
+export const WINDOW_END_MS = 14000;
+
 export const FIXTURE_ADS: Ad[] = [
   {
     id: 'emu-test-alc',
@@ -36,6 +41,64 @@ export const FIXTURE_ADS: Ad[] = [
     priority: 0,
     devices: ['pc', 'sp'],
     verifiedAt: '2026-12-14',
+  },
+  // 端末別の配信の確認(ECP のページ)。PC では emu-test-pc だけ、スマートフォンでは emu-test-sp だけが出る
+  ...(['pc', 'sp'] as const).map((device): Ad => ({
+    id: `emu-test-${device}`,
+    advertiserId: 'emu-test-advertiser',
+    campaignId: 'emu-test-device',
+    productId: '',
+    creativeId: `emu-test-creative-${device}`,
+    slots: ['sidebar'],
+    company: '確認用メーカー(架空)',
+    productName: device === 'pc' ? 'PC 限定の確認用広告' : 'スマートフォン限定の確認用広告',
+    title: '端末別の配信の確認用です',
+    description: '本番には出ません。',
+    image: '/image/mat/exterior-wall.jpg',
+    imageAlt: '外壁材の写真(確認用)',
+    imageWidth: 1200,
+    imageHeight: 800,
+    href: 'https://example.com/device',
+    linkKind: 'site',
+    categories: ['exterior-wall'],
+    subcategories: ['ecp'],
+    tools: [],
+    posts: [],
+    startAt: '2026-01-01T00:00:00+09:00',
+    endAt: '2099-01-01T00:00:00+09:00',
+    status: 'active',
+    priority: 0,
+    devices: [device],
+    verifiedAt: '2026-12-15',
+  })),
+  // 掲載期間をまたぐ確認(金属パネル仕上げのページ)。読み込んでから START 秒後に始まり、END 秒後に終わる
+  {
+    id: 'emu-test-window',
+    advertiserId: 'emu-test-advertiser',
+    campaignId: 'emu-test-window',
+    productId: '',
+    creativeId: 'emu-test-creative-window',
+    slots: ['sidebar'],
+    company: '確認用メーカー(架空)',
+    productName: '掲載期間の確認用広告',
+    title: '掲載期間をまたぐ確認用です',
+    description: '本番には出ません。',
+    image: '/image/mat/exterior-wall.jpg',
+    imageAlt: '外壁材の写真(確認用)',
+    imageWidth: 1200,
+    imageHeight: 800,
+    href: 'https://example.com/window',
+    linkKind: 'site',
+    categories: ['exterior-wall'],
+    subcategories: ['metal-panel'],
+    tools: [],
+    posts: [],
+    startAt: new Date(LOADED_AT + WINDOW_START_MS).toISOString(),
+    endAt: new Date(LOADED_AT + WINDOW_END_MS).toISOString(),
+    status: 'active',
+    priority: 0,
+    devices: ['pc', 'sp'],
+    verifiedAt: '2026-12-15',
   },
 ];
 

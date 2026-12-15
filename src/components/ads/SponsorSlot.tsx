@@ -10,7 +10,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ADS } from '@/data/ads';
-import { pickAds, type Ad, type AdSlotId } from '@/lib/ads';
+import { SAMPLE_ADS } from '@/data/adSamples';
+import { AD_SP_MAX_WIDTH, deviceOf, matches, nextBoundary, pickAds, type Ad, type AdDevice, type AdSlotId } from '@/lib/ads';
 import { createImpression, createViewTimer } from '@/lib/adView';
 import { rememberAdClick } from '@/lib/adAttribution';
 import { track } from '@/lib/track';
@@ -78,7 +79,8 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
 
   // 画像が取れない広告は枠ごと出さない(空白を残さない・数えない)
   if (failed) return null;
-  // 数えるのは、左クリック・キーボードの Enter(どちらも click)と中クリック(新しいタブで開く)。
+  // 数えるのは、左クリック・キーボードの Enter(どちらも click)と中クリック(新しいタブで開く)。サイト内の製品ページへの広告も同じ
+  // (2026-12-15 (2) まで、サイト内へのリンクには中クリックの処理が無く、別のタブで開いた閲覧が広告の成果に入らなかった)。
   // 右クリック(メニューを出しただけ)は数えない。2026-12-15 までは onAuxClick をそのまま渡していて、右クリックでも 1 回になっていた
   const onClick = () => {
     if (ad.sample) return;
@@ -112,7 +114,7 @@ export function SponsoredProduct({ ad, slot, layout = 'card' }: { ad: Ad; slot: 
           {body}
         </a>
       ) : (
-        <Link className="yy-ad__link" href={ad.href} onClick={onClick}>
+        <Link className="yy-ad__link" href={ad.href} onClick={onClick} onAuxClick={(e) => e.button === 1 && onClick()}>
           {body}
         </Link>
       )}
@@ -162,11 +164,46 @@ type Props = {
 export default function SponsorSlot({ slot, category, subcategory, tool, post, layout, empty }: Props) {
   // 期間の判定は「いま」を使う。サーバーで組んだ HTML とブラウザで時刻がずれると食い違うので、マウント後に決める
   const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => setNow(new Date()), []);
+  // 端末の区分(pc / sp)。広告の devices と照らす。決まるまでは何も出さない(PC 限定の広告をスマートフォンに一瞬でも出さない)
+  const [device, setDevice] = useState<AdDevice | null>(null);
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${AD_SP_MAX_WIDTH}px)`);
+    const sync = () => setDevice(deviceOf(mq.matches ? AD_SP_MAX_WIDTH : AD_SP_MAX_WIDTH + 1));
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+  // ページを開いたまま掲載の開始・終了の時刻をまたいだら、その時刻で選び直す(終了した広告を出し続けない)。
+  // タブが背面にあるあいだはタイマーが遅れるので、前面に戻ったときにも確かめる
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const arm = () => {
+      if (timer) clearTimeout(timer);
+      const t = new Date();
+      setNow(t);
+      const next = nextBoundary(ADS, t);
+      // setTimeout は約 24.8 日を超える待ち時間を扱えないので、1 日で区切って掛け直す
+      if (next !== null) timer = setTimeout(arm, Math.min(next - t.getTime() + 50, 86_400_000));
+    };
+    arm();
+    const onVisible = () => document.visibilityState === 'visible' && arm();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      if (timer) clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, []);
   const sub = category && subcategory && CATEGORY_SUBCATEGORIES[category]?.includes(subcategory) ? subcategory : undefined;
   // 関連製品(表の下)には、同じページの協賛枠(表の横)にも出る広告を重ねて出さない(1 ページに同じ広告を 2 つ並べない)
   const pool = slot === 'related' ? ADS.filter((a) => !a.slots.includes('sidebar')) : ADS;
-  const ads = now ? pickAds(pool, { slot, category, subcategory: sub, tool, post }, now, 1) : [];
+  // URL に ?adsample=1 が付いているときは、掲載見本(架空の会社・製品。src/data/adSamples.ts)をこの枠に出す。
+  // メーカーの方に「実際のページのどこに、どう出るか」を見ていただくためのもの(媒体資料の画面写真もこれで撮る)。
+  // 「掲載例」「架空の製品です」と表示され、集計はされない。useSearchParams は使わない(ページ全体がブラウザ描画に落ちる)
+  const [demo, setDemo] = useState(false);
+  useEffect(() => setDemo(new URLSearchParams(window.location.search).has('adsample')), []);
+  const ctx = { slot, category, subcategory: sub, tool, post };
+  const live = now && device ? pickAds(pool, { ...ctx, device }, now, 1) : [];
+  const ads = live.length || !demo || !device ? live : SAMPLE_ADS.filter((a) => matches(a, { ...ctx, device })).slice(0, slot === 'related' ? 0 : 1);
   const sidebar = slot === 'sidebar';
   if (ads.length) {
     return (

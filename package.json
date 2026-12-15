@@ -49,6 +49,7 @@
     "test:maker-table": "node scripts/test-maker-table.mjs",
     "test:advertise-scroll": "node scripts/test-advertise-scroll.mjs",
     "test:media-kit-pdf": "node scripts/test-media-kit-pdf.mjs",
+    "media-kit:assets": "node scripts/make-media-kit-assets.mjs",
     "test:ad-browser": "node scripts/test-ad-browser.mjs",
     "test:search": "node --import ./scripts/lib/register-ts.mjs scripts/test-site-search.ts",
     "test:chat-storage-rules": "firebase emulators:exec --only firestore,auth,storage \"node scripts/chat-storage-rules-test.mjs\"",

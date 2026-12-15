@@ -79,19 +79,6 @@
       "cad": "https://cad.ykkap.co.jp/"
     },
     {
-      "name": "ダイケン",
-      "pages": [
-        "内装サッシ"
-      ],
-      "group": "",
-      "products": "https://www.daiken.ne.jp/products/fittings.html",
-      "catalog": "https://www.daiken.ne.jp/catalog/",
-      "office": "https://www.daiken.ne.jp/profile/officelist.html",
-      "contact": "https://www.daiken.ne.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "三協立山",
       "pages": [
         "内装サッシ"
@@ -194,19 +181,6 @@
       "contact": "https://www.naka-kogyo.co.jp/support/qr_ad/",
       "sample": "",
       "cad": "https://cad.naka-kogyo.co.jp/index.php"
-    },
-    {
-      "name": "アルミス",
-      "pages": [
-        "内装シャッター"
-      ],
-      "group": "",
-      "products": "",
-      "catalog": "",
-      "office": "",
-      "contact": "",
-      "sample": "",
-      "cad": ""
     },
     {
       "name": "タキステップ(タキロン)",
@@ -729,19 +703,6 @@
       "cad": "https://www.fukuvi.co.jp/contact/cad"
     },
     {
-      "name": "エスケー化研",
-      "pages": [
-        "内装緑化"
-      ],
-      "group": "",
-      "products": "https://www.sk-kaken.co.jp/products/",
-      "catalog": "",
-      "office": "https://www.sk-kaken.co.jp/business-bases/",
-      "contact": "https://www.sk-kaken.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "コンドーテック",
       "pages": [
         "内装緑化"
@@ -905,10 +866,10 @@
         "ウレタン防水"
       ],
       "group": "",
-      "products": "https://www.dyflex.co.jp/bousui/ctlg/tag-ctlg/%E3%82%A6%E3%83%AC%E3%82%BF%E3%83%B3%E9%98%B2%E6%B0%B4/",
-      "catalog": "https://www.dyflex.co.jp/bousui/ctlg/",
-      "office": "https://www.dyflex.co.jp/bousui/inquiry/",
-      "contact": "https://www.dyflex.co.jp/bousui/request/",
+      "products": "https://jpn.sika.com/ja/construction/roofing-method/two-component-polyurethane.html",
+      "catalog": "https://jpn.sika.com/ja/construction/roofing-catalog.html",
+      "office": "https://jpn.sika.com/ja/about-us/sika-japan/locations-in-japan.html",
+      "contact": "https://jpn.sika.com/ja/system/contact-us.html",
       "sample": "",
       "cad": ""
     },
@@ -996,7 +957,7 @@
         "アスファルト防水"
       ],
       "group": "",
-      "products": "https://tajima.jp/waterproof/",
+      "products": "https://bousui.tajima.jp/",
       "catalog": "https://tajima.actibookone.com/category/list?param=eyJjYXRlZ29yeV9udW0iOjUxODEzfQ==",
       "office": "https://tajima.jp/corporate/about/office/",
       "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1u4b081*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
@@ -1074,10 +1035,10 @@
         "シート防水"
       ],
       "group": "",
-      "products": "https://www.dyflex.co.jp/bousui/ctlg/tag-ctlg/%E5%A1%A9%E3%83%93%E3%82%B7%E3%83%BC%E3%83%88%E9%98%B2%E6%B0%B4/",
-      "catalog": "https://www.dyflex.co.jp/bousui/ctlg/",
-      "office": "https://www.dyflex.co.jp/bousui/inquiry/",
-      "contact": "https://www.dyflex.co.jp/bousui/request/",
+      "products": "https://jpn.sika.com/ja/construction/roofing-method/pvc-sheet.html",
+      "catalog": "https://jpn.sika.com/ja/construction/roofing-catalog.html",
+      "office": "https://jpn.sika.com/ja/about-us/sika-japan/locations-in-japan.html",
+      "contact": "https://jpn.sika.com/ja/system/contact-us.html",
       "sample": "",
       "cad": ""
     },
@@ -1139,7 +1100,7 @@
         "シート防水"
       ],
       "group": "",
-      "products": "https://tajima.jp/waterproof/",
+      "products": "https://bousui.tajima.jp/",
       "catalog": "https://tajima.actibookone.com/category/list?param=eyJjYXRlZ29yeV9udW0iOjUxODEzfQ==",
       "office": "https://tajima.jp/corporate/about/office/",
       "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1u4b081*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
@@ -2129,9 +2090,9 @@
         "金物その他"
       ],
       "group": "",
-      "products": "https://www.shibutani.co.jp/products/",
+      "products": "https://www.shibutani.co.jp/product/",
       "catalog": "",
-      "office": "https://www.shibutani.co.jp/company/",
+      "office": "https://www.shibutani.co.jp/about/company/",
       "contact": "https://www.shibutani.co.jp/contact/",
       "sample": "",
       "cad": ""
@@ -2430,7 +2391,7 @@
         "ファニチャーその他"
       ],
       "group": "",
-      "products": "https://www.lilycolor.co.jp/interior/",
+      "products": "https://www.lilycolor.co.jp/ss/service/product-service/",
       "catalog": "https://www.lilycolor.co.jp/interior/catalog/",
       "office": "https://www.lilycolor.co.jp/interior/showroom/",
       "contact": "https://www.lilycolor.co.jp/interior/contact/index.php",
@@ -2705,7 +2666,7 @@
         "外構照明"
       ],
       "group": "",
-      "products": "https://www.endo-lighting.co.jp/products/facility/outdoor/",
+      "products": "https://www.endo-lighting.co.jp/products/pickup/to-co-concept/",
       "catalog": "https://www.endo-lighting.co.jp/products/catalog/#catalog",
       "office": "https://www.endo-lighting.co.jp/showroom/",
       "contact": "https://www.endo-lighting.co.jp/support/",
@@ -2955,7 +2916,7 @@
       "group": "",
       "products": "https://www2.panasonic.biz/jp/lighting/",
       "catalog": "https://www2.panasonic.biz/jp/catalog/",
-      "office": "https://www2.panasonic.biz/jp/company/",
+      "office": "https://www2.panasonic.biz/jp/sr/",
       "contact": "https://www2.panasonic.biz/jp/support/call/",
       "sample": "",
       "cad": "https://www2.panasonic.biz/jp/ai/cad/download/"
@@ -2970,19 +2931,6 @@
       "catalog": "https://www.koizumi-lt.co.jp/product/webcatalog/",
       "office": "https://www.koizumi-lt.co.jp/company/",
       "contact": "https://faq.koizumi-lt.co.jp/kb/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "大光電機",
-      "pages": [
-        "発電機"
-      ],
-      "group": "",
-      "products": "https://www.lighting-daiko.co.jp/product/",
-      "catalog": "https://www.lighting-daiko.co.jp/catalog/",
-      "office": "https://www.lighting-daiko.co.jp/company/base/",
-      "contact": "https://www.lighting-daiko.co.jp/contact/",
       "sample": "",
       "cad": ""
     },
@@ -3244,7 +3192,7 @@
       "products": "https://cleanup.jp/kitchen/",
       "catalog": "https://cleanup.jp/catalogue/user/catalogue/",
       "office": "https://cleanup.jp/showroom/",
-      "contact": "https://cleanup.jp/support/contact/",
+      "contact": "https://cleanup.jp/support/contact.shtml",
       "sample": "",
       "cad": ""
     },
@@ -3704,19 +3652,6 @@
       "catalog": "",
       "office": "https://www.daidore.co.jp/company/network/",
       "contact": "https://www.daidore.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "全和",
-      "pages": [
-        "外構その他"
-      ],
-      "group": "",
-      "products": "https://www.zenwa.co.jp/products/",
-      "catalog": "",
-      "office": "",
-      "contact": "https://www.zenwa.co.jp/contact/",
       "sample": "",
       "cad": ""
     },
@@ -4378,7 +4313,7 @@
         "折板"
       ],
       "group": "",
-      "products": "https://www.yodoko.co.jp/product/ken/product.html",
+      "products": "https://yodokokenzai.jp/product/#roof",
       "catalog": "https://www.yodoko.co.jp/app/Catalog/builder/",
       "office": "https://www.yodoko.co.jp/company/branch/",
       "contact": "https://www.yodoko.co.jp/app/Enquete/contacts/",
@@ -5054,10 +4989,10 @@
         "屋根その他"
       ],
       "group": "アスファルトシングル",
-      "products": "https://www.owenscorning.jp/product/roofing/index.html",
+      "products": "https://owenscorning.jp/roofing/",
       "catalog": "",
       "office": "https://owenscorning.jp/company/",
-      "contact": "https://www.owenscorning.jp/contact/index.html",
+      "contact": "https://owenscorning.jp/inquiry/",
       "sample": "",
       "cad": ""
     },
@@ -5161,7 +5096,7 @@
       ],
       "group": "",
       "products": "https://www.clion.co.jp/alc/",
-      "catalog": "https://www.clion.co.jp/catalog-seikyu/",
+      "catalog": "https://www.clion.co.jp/catalog/index.html",
       "office": "https://www.clion.co.jp/company/office/",
       "contact": "https://www.clion.co.jp/inquiry/",
       "sample": "",
@@ -5220,56 +5155,17 @@
       "cad": ""
     },
     {
-      "name": "旭トステム外装",
-      "pages": [
-        "ecp"
-      ],
-      "group": "",
-      "products": "https://at.lixil.co.jp/",
-      "catalog": "https://www.lixil.co.jp/catalog/",
-      "office": "",
-      "contact": "https://at.lixil.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "YKK AP",
-      "pages": [
-        "ecp"
-      ],
-      "group": "",
-      "products": "https://www.ykkap.co.jp/business/exterior/",
-      "catalog": "https://webcatalog.ykkap.co.jp/",
-      "office": "https://www.ykkap.co.jp/business/showroom/",
-      "contact": "https://www.ykkap.co.jp/business/support/",
-      "sample": "",
-      "cad": "https://cad.ykkap.co.jp/"
-    },
-    {
       "name": "YKK AP",
       "pages": [
         "metal-panel"
       ],
       "group": "ガルバリウム鋼板",
-      "products": "https://www.ykkap.co.jp/business/exterior/",
+      "products": "https://www.ykkap.co.jp/business/products/exterior/alukaveil",
       "catalog": "https://webcatalog.ykkap.co.jp/",
       "office": "https://www.ykkap.co.jp/business/showroom/",
       "contact": "https://www.ykkap.co.jp/business/support/",
       "sample": "",
       "cad": "https://cad.ykkap.co.jp/"
-    },
-    {
-      "name": "旭トステム外装",
-      "pages": [
-        "metal-panel"
-      ],
-      "group": "ガルバリウム鋼板",
-      "products": "https://at.lixil.co.jp/dan/",
-      "catalog": "https://www.lixil.co.jp/catalog/",
-      "office": "",
-      "contact": "https://at.lixil.co.jp/contact/",
-      "sample": "",
-      "cad": ""
     },
     {
       "name": "LIXIL",
@@ -5311,25 +5207,12 @@
       "cad": ""
     },
     {
-      "name": "JFE建材",
-      "pages": [
-        "metal-panel"
-      ],
-      "group": "ガルバリウム鋼板",
-      "products": "https://jfe-kenzai.co.jp/product/category/",
-      "catalog": "https://jfe-kenzai.co.jp/downloads/",
-      "office": "https://jfe-kenzai.co.jp/corporate-insight/business-sites/",
-      "contact": "https://www.jfe-kenzai.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "月星商事",
       "pages": [
         "metal-panel"
       ],
       "group": "ガルバリウム鋼板",
-      "products": "https://www.tsukiboshi-shoji.co.jp/steel/",
+      "products": "https://www.tsukiboshi-shoji.co.jp/building_material/wall/",
       "catalog": "https://www.tsukiboshi-shoji.co.jp/document/",
       "office": "https://www.tsukiboshi-shoji.co.jp/company/office/",
       "contact": "https://www.tsukiboshi-shoji.co.jp/contact/",
@@ -5337,38 +5220,12 @@
       "cad": ""
     },
     {
-      "name": "カンペハピオ",
-      "pages": [
-        "metal-panel"
-      ],
-      "group": "ガルバリウム鋼板",
-      "products": "https://www.kanpe.co.jp/products/",
-      "catalog": "",
-      "office": "https://www.kanpe.co.jp/company/",
-      "contact": "https://www.kanpe.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "フクビ化学工業",
-      "pages": [
-        "metal-panel"
-      ],
-      "group": "ガルバリウム鋼板",
-      "products": "https://www.fukuvi.co.jp/product/14",
-      "catalog": "https://www.fukuvi.co.jp/data",
-      "office": "https://www.fukuvi.co.jp/company/office",
-      "contact": "https://www.fukuvi.co.jp/contact",
-      "sample": "",
-      "cad": "https://www.fukuvi.co.jp/contact/cad"
-    },
-    {
       "name": "三協立山",
       "pages": [
         "metal-panel"
       ],
       "group": "ガルバリウム鋼板",
-      "products": "https://alumi.st-grp.co.jp/products/business/exterior/wall/",
+      "products": "https://buildingsash.net/products/decor/tenjo/",
       "catalog": "https://alumi.st-grp.co.jp/catalog/",
       "office": "https://www.st-grp.co.jp/company/network.html",
       "contact": "https://alumi.st-grp.co.jp/inquiry/",
@@ -5413,19 +5270,6 @@
       "contact": "https://www.almic.co.jp/form.php",
       "sample": "",
       "cad": "https://www.almic.co.jp/cad.html"
-    },
-    {
-      "name": "竹村工業",
-      "pages": [
-        "wood-board"
-      ],
-      "group": "",
-      "products": "https://takemura.co.jp/products/productslist/",
-      "catalog": "",
-      "office": "https://takemura.co.jp/companyprofile/",
-      "contact": "https://takemura.co.jp/ctc_t/smy_ctc/",
-      "sample": "",
-      "cad": ""
     },
     {
       "name": "ニチハ（破風/幕板）",
@@ -5563,51 +5407,12 @@
         "金属サイディング"
       ],
       "group": "",
-      "products": "https://www.nisc-s.co.jp/products/",
-      "catalog": "https://www.nisc-s.co.jp/catalog/",
-      "office": "https://www.nisc-s.co.jp/company/base/",
-      "contact": "https://www.nisc-s.co.jp/contact/",
+      "products": "https://www.niscs.nipponsteel.com/products/siding/",
+      "catalog": "https://www.niscs.nipponsteel.com/data/catalog.html",
+      "office": "https://www.niscs.nipponsteel.com/company/access.html",
+      "contact": "https://www.niscs.nipponsteel.com/contact/",
       "sample": "",
       "cad": ""
-    },
-    {
-      "name": "JFE鋼板",
-      "pages": [
-        "金属サイディング"
-      ],
-      "group": "",
-      "products": "https://www.jfe-kouhan.co.jp/products/",
-      "catalog": "",
-      "office": "https://www.jfe-kouhan.co.jp/company/base.html",
-      "contact": "https://cpjb.f.msgs.jp/webapp/form/24052_cpjb_1/index.do",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "旭トステム外装",
-      "pages": [
-        "窯業サイディング"
-      ],
-      "group": "",
-      "products": "https://at.lixil.co.jp/",
-      "catalog": "https://www.lixil.co.jp/catalog/",
-      "office": "",
-      "contact": "https://at.lixil.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "YKK AP",
-      "pages": [
-        "窯業サイディング"
-      ],
-      "group": "",
-      "products": "https://www.ykkap.co.jp/business/exterior/",
-      "catalog": "https://webcatalog.ykkap.co.jp/",
-      "office": "https://www.ykkap.co.jp/business/showroom/",
-      "contact": "https://www.ykkap.co.jp/business/support/",
-      "sample": "",
-      "cad": "https://cad.ykkap.co.jp/"
     },
     {
       "name": "日鉄鋼板",
@@ -5615,51 +5420,12 @@
         "siding"
       ],
       "group": "金属サイディング",
-      "products": "https://www.nisc-s.co.jp/products/",
-      "catalog": "https://www.nisc-s.co.jp/catalog/",
-      "office": "https://www.nisc-s.co.jp/company/base/",
-      "contact": "https://www.nisc-s.co.jp/contact/",
+      "products": "https://www.niscs.nipponsteel.com/products/siding/",
+      "catalog": "https://www.niscs.nipponsteel.com/data/catalog.html",
+      "office": "https://www.niscs.nipponsteel.com/company/access.html",
+      "contact": "https://www.niscs.nipponsteel.com/contact/",
       "sample": "",
       "cad": ""
-    },
-    {
-      "name": "JFE鋼板",
-      "pages": [
-        "siding"
-      ],
-      "group": "金属サイディング",
-      "products": "https://www.jfe-kouhan.co.jp/products/",
-      "catalog": "",
-      "office": "https://www.jfe-kouhan.co.jp/company/base.html",
-      "contact": "https://cpjb.f.msgs.jp/webapp/form/24052_cpjb_1/index.do",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "旭トステム外装",
-      "pages": [
-        "siding"
-      ],
-      "group": "窯業系サイディング",
-      "products": "https://at.lixil.co.jp/",
-      "catalog": "https://www.lixil.co.jp/catalog/",
-      "office": "",
-      "contact": "https://at.lixil.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "YKK AP",
-      "pages": [
-        "siding"
-      ],
-      "group": "窯業系サイディング",
-      "products": "https://www.ykkap.co.jp/business/exterior/",
-      "catalog": "https://webcatalog.ykkap.co.jp/",
-      "office": "https://www.ykkap.co.jp/business/showroom/",
-      "contact": "https://www.ykkap.co.jp/business/support/",
-      "sample": "",
-      "cad": "https://cad.ykkap.co.jp/"
     },
     {
       "name": "旭トステム外装",
@@ -5673,19 +5439,6 @@
       "contact": "https://at.lixil.co.jp/contact/",
       "sample": "",
       "cad": ""
-    },
-    {
-      "name": "YKK AP",
-      "pages": [
-        "siding"
-      ],
-      "group": "その他サイディング",
-      "products": "https://www.ykkap.co.jp/business/exterior/",
-      "catalog": "https://webcatalog.ykkap.co.jp/",
-      "office": "https://www.ykkap.co.jp/business/showroom/",
-      "contact": "https://www.ykkap.co.jp/business/support/",
-      "sample": "",
-      "cad": "https://cad.ykkap.co.jp/"
     },
     {
       "name": "日鉄鋼板",
@@ -5693,10 +5446,10 @@
         "金属パネル"
       ],
       "group": "",
-      "products": "https://www.nisc-s.co.jp/products/",
-      "catalog": "https://www.nisc-s.co.jp/catalog/",
-      "office": "https://www.nisc-s.co.jp/company/base/",
-      "contact": "https://www.nisc-s.co.jp/contact/",
+      "products": "https://www.niscs.nipponsteel.com/products/",
+      "catalog": "https://www.niscs.nipponsteel.com/data/catalog.html",
+      "office": "https://www.niscs.nipponsteel.com/company/access.html",
+      "contact": "https://www.niscs.nipponsteel.com/contact/",
       "sample": "",
       "cad": ""
     },
@@ -5985,19 +5738,6 @@
       "contact": "https://yabuhara-ind.co.jp/araidashi_yabuhara/welcome/",
       "sample": "",
       "cad": ""
-    },
-    {
-      "name": "竹村工業",
-      "pages": [
-        "stone-brick"
-      ],
-      "group": "",
-      "products": "https://takemura.co.jp/products/productslist/",
-      "catalog": "",
-      "office": "https://takemura.co.jp/companyprofile/",
-      "contact": "https://takemura.co.jp/ctc_t/smy_ctc/",
-      "sample": "",
-      "cad": ""
     }
   ],
   "開口部": [
@@ -6034,7 +5774,7 @@
       ],
       "group": "",
       "products": "https://alumi.st-grp.co.jp/products/window/index.html",
-      "catalog": "https://appsp.st-grp.co.jp/",
+      "catalog": "https://alumi.st-grp.co.jp/catalog/",
       "office": "https://alumi.st-grp.co.jp/shr/",
       "contact": "https://alumi.st-grp.co.jp/inquiry/",
       "sample": "",
@@ -6207,7 +5947,7 @@
       "office": "https://www.seiki.gr.jp/showroom.html",
       "contact": "https://www.seiki.gr.jp/form/trade/form.php",
       "sample": "",
-      "cad": "https://www.seiki.gr.jp/pro/download/"
+      "cad": "https://www.seiki.gr.jp/pro/download/cad/"
     },
     {
       "name": "YKK AP",
@@ -6345,7 +6085,7 @@
         "light-shutter"
       ],
       "group": "",
-      "products": "https://www.sanwa-ss.co.jp/professional/products/?product[]=light_garage",
+      "products": "https://www.sanwa-ss.co.jp/professional/",
       "catalog": "https://dcs4.icata.net/iportal/CatalogSearch.do?method=catalogSearchByCategory&volumeID=SSY00001&categoryID=246670000&designID=SSYD001&searchObject=carrentCategory",
       "office": "https://www.sanwa-ss.co.jp/company/list/",
       "contact": "https://www.sanwa-ss.co.jp/ask/",
@@ -6436,7 +6176,7 @@
         "heavy-shutter"
       ],
       "group": "重量シャッター",
-      "products": "https://www.sanwa-ss.co.jp/professional/products/?product[]=weight_shutter",
+      "products": "https://www.sanwa-ss.co.jp/professional/",
       "catalog": "https://dcs4.icata.net/iportal/CatalogSearch.do?method=catalogSearchByCategory&volumeID=SSY00001&categoryID=246650000&designID=SSYD001&searchObject=carrentCategory",
       "office": "https://www.sanwa-ss.co.jp/company/list/",
       "contact": "https://www.sanwa-ss.co.jp/ask/",
@@ -6805,7 +6545,7 @@
       "products": "https://www.toyo-kogyo.co.jp/exterior/product-selection.html",
       "catalog": "https://www.toyo-kogyo.co.jp/webcatalog/",
       "office": "https://www.toyo-kogyo.co.jp/company/branch.html",
-      "contact": "https://www.toyo-kogyo.co.jp/contact/",
+      "contact": "",
       "sample": "",
       "cad": ""
     },
@@ -6919,10 +6659,10 @@
         "pvc-sheet"
       ],
       "group": "",
-      "products": "https://www.toyo-kogyo.co.jp/products/",
+      "products": "https://www.toyo-kogyo.co.jp/landscape/",
       "catalog": "https://www.toyo-kogyo.co.jp/catalog/",
       "office": "https://www.toyo-kogyo.co.jp/company/",
-      "contact": "https://www.toyo-kogyo.co.jp/contact/",
+      "contact": "",
       "sample": "",
       "cad": ""
     },
@@ -6971,7 +6711,7 @@
         "external-finish"
       ],
       "group": "",
-      "products": "https://www.danto.co.jp/products/",
+      "products": "https://danto.jp/products/list?productplus_4=7",
       "catalog": "",
       "office": "https://danto.jp/companyinfo/office/",
       "contact": "https://www.danto.co.jp/contact/",
@@ -6984,10 +6724,10 @@
         "external-finish"
       ],
       "group": "",
-      "products": "https://www.toyo-kogyo.co.jp/products/",
+      "products": "https://www.toyo-kogyo.co.jp/landscape/",
       "catalog": "https://www.toyo-kogyo.co.jp/catalog/",
       "office": "https://www.toyo-kogyo.co.jp/company/",
-      "contact": "https://www.toyo-kogyo.co.jp/contact/",
+      "contact": "",
       "sample": "",
       "cad": ""
     }
@@ -7455,7 +7195,7 @@
       ],
       "group": "庇（ガラス）",
       "products": "https://arthawkstone.com/products_category/wia_eaves/",
-      "catalog": "https://arthawkstone.com/web_catalog/top.html",
+      "catalog": "",
       "office": "https://arthawkstone.com/office/",
       "contact": "https://arthawkstone.com/contact/",
       "sample": "",
@@ -7692,19 +7432,6 @@
       "catalog": "https://www.kyocera.co.jp/solar/catalog/",
       "office": "https://www.kyocera.co.jp/company/location_jp/index.html",
       "contact": "https://www.kyocera.co.jp/solar/inquiry/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "三菱電機",
-      "pages": [
-        "太陽光パネル"
-      ],
-      "group": "",
-      "products": "",
-      "catalog": "",
-      "office": "https://www.mitsubishielectric.co.jp/ja/about/locations/",
-      "contact": "https://www.mitsubishielectric.co.jp/service/taiyo/support/inquiry/index.html",
       "sample": "",
       "cad": ""
     },
@@ -8015,8 +7742,8 @@
         "ビニールタイル"
       ],
       "group": "",
-      "products": "https://tajima.jp/flooring/search/?category=1&subcategory=1_2_3_4",
-      "catalog": "https://tajima.jp/digitalcatalog2/#tile",
+      "products": "https://flooring.tajima.jp/product",
+      "catalog": "https://flooring.tajima.jp/catalog",
       "office": "https://tajima.jp/corporate/about/office/",
       "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1vq7oii*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
       "sample": "",
@@ -8106,8 +7833,8 @@
         "ビニールシート"
       ],
       "group": "",
-      "products": "https://tajima.jp/flooring/search/",
-      "catalog": "https://tajima.jp/digitalcatalog2/",
+      "products": "https://flooring.tajima.jp/product",
+      "catalog": "https://flooring.tajima.jp/catalog",
       "office": "https://tajima.jp/corporate/about/office/",
       "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*1vq7oii*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
       "sample": "",
@@ -8223,8 +7950,8 @@
         "カーペット"
       ],
       "group": "タイルカーペット",
-      "products": "https://tajima.jp/flooring/search/?category=3&subcategory=10_11_12_13",
-      "catalog": "https://tajima.jp/digitalcatalog2/#carpettile",
+      "products": "https://flooring.tajima.jp/product",
+      "catalog": "https://flooring.tajima.jp/catalog",
       "office": "https://tajima.jp/corporate/about/office/",
       "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*gyzyx3*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
       "sample": "",
@@ -8457,8 +8184,8 @@
         "内装タイル"
       ],
       "group": "",
-      "products": "https://tajima.jp/flooring/search/?category=1&subcategory=1_2_3_4",
-      "catalog": "https://tajima.jp/digitalcatalog2/#tile",
+      "products": "https://flooring.tajima.jp/product",
+      "catalog": "https://flooring.tajima.jp/catalog",
       "office": "https://tajima.jp/corporate/about/office/",
       "contact": "https://find.tajima.jp/inquiry/company/contactus/?_gl=1*gyzyx3*_gcl_au*MTI2MzcyMTM3OC4xNzQyOTc2NzU5",
       "sample": "",
@@ -8751,19 +8478,6 @@
       "cad": "https://www.fukuvi.co.jp/contact/cad"
     },
     {
-      "name": "タマリ",
-      "pages": [
-        "巾木床見切"
-      ],
-      "group": "床見切",
-      "products": "https://www.tamari.co.jp/products/floor-trim/",
-      "catalog": "https://www.tamari.co.jp/catalog/",
-      "office": "https://www.tamari.co.jp/company/",
-      "contact": "https://www.tamari.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "城東テクノ",
       "pages": [
         "巾木床見切"
@@ -8782,7 +8496,7 @@
         "内装床機能性"
       ],
       "group": "制振・遮音材",
-      "products": "https://www.daiken.jp/buildingmaterials/underlayment/lineup/floorunderlayment.html",
+      "products": "https://www.daiken.jp/buildingmaterials/flooring/",
       "catalog": "https://www.daiken.jp/catalog/",
       "office": "https://www.daiken.jp/showroom/",
       "contact": "https://faq.daiken.jp/faq/show/948?site_domain=user",
@@ -8860,23 +8574,10 @@
         "内装床その他"
       ],
       "group": "床下地材",
-      "products": "https://www.joto.com/product/naisou/",
+      "products": "https://www.joto.com/product/naisou/spf/",
       "catalog": "https://www.joto.com/support/catalog/",
       "office": "https://www.joto.com/company/office_locations/",
       "contact": "https://www.joto.com/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "ジャパン建材",
-      "pages": [
-        "内装床その他"
-      ],
-      "group": "床下地材",
-      "products": "",
-      "catalog": "",
-      "office": "https://www.jkenzai.co.jp/corporate/office-search/",
-      "contact": "https://www.jkenzai.co.jp/contact/",
       "sample": "",
       "cad": ""
     },
@@ -9292,7 +8993,7 @@
       ],
       "group": "",
       "products": "https://www.sign-japan.com/products/paroi/",
-      "catalog": "https://www.paroi.jp/html/paroi/catalog.html",
+      "catalog": "https://www.sign-japan.com/catalog/",
       "office": "https://www.sign-japan.com/company/branch/",
       "contact": "https://www.sign-japan.com/index.html",
       "sample": "",
@@ -10377,7 +10078,7 @@
       "group": "システム天井",
       "products": "https://www.kal-ten.jp/products.php",
       "catalog": "",
-      "office": "https://www2.teijin-frontier.com/company/office/",
+      "office": "https://www.tafrontier-grp.com/company/office/",
       "contact": "https://inquiry.teijin.co.jp/form/contact_kr_jp.html",
       "sample": "",
       "cad": ""
@@ -10388,9 +10089,9 @@
         "機能性"
       ],
       "group": "システム天井",
-      "products": "https://www.morison.co.jp/business/products/",
+      "products": "https://www.morison.co.jp/products/",
       "catalog": "",
-      "office": "https://www.morison.co.jp/business/company/office/",
+      "office": "https://www.morison.co.jp/company/outline/",
       "contact": "https://www.morison.co.jp/business/contact/",
       "sample": "",
       "cad": ""

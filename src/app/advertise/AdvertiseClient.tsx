@@ -1,5 +1,6 @@
 'use client';
 /** /advertise/ の、ブラウザで動く部分(掲載見本の表示と閲覧の集計)。本文はサーバーで組む(page.tsx) */
+import { AD_SIDE_MIN_WIDTH } from '@/lib/ads';
 import React, { useEffect, useRef } from 'react';
 import { SponsoredProduct, AdvertiseCTA } from '@/components/ads/SponsorSlot';
 import { SAMPLE_ADS } from '@/data/adSamples';
@@ -36,7 +37,7 @@ export function AdvertiseExamples() {
     <div className="yy-adv-ex" ref={ref}>
       <figure className="yy-adv-ex__pc">
         <figcaption>
-          <span>PC</span>建材ページの協賛枠(メーカー比較表の横)
+          <span>PC(幅 {AD_SIDE_MIN_WIDTH}px 以上)</span>建材ページの協賛枠(メーカー比較表の横)
         </figcaption>
         <div className="yy-adv-ex__frame">
           <div className="yy-adv-ex__col">
@@ -58,7 +59,7 @@ export function AdvertiseExamples() {
       </figure>
       <figure className="yy-adv-ex__sp">
         <figcaption>
-          <span>スマートフォン</span>比較表・解説・計算結果の後ろ
+          <span>狭いノート PC・タブレット・スマートフォン(幅 {AD_SIDE_MIN_WIDTH - 1}px 以下)</span>比較表・解説・計算結果の後ろ
         </figcaption>
         <div className="yy-adv-ex__phone">
           <SponsoredProduct ad={ad} slot="tool" layout="row" />

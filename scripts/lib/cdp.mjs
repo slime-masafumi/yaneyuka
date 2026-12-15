@@ -97,12 +97,12 @@ export async function launch() {
           for (const type of ['rawKeyDown', 'char', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: type === 'char' ? '\r' : undefined });
         },
         /** 画面の大きさを決める。mobile: true でスマホとして振る舞う */
-        async size(width, height, mobile = width < 768) {
-          await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+        async size(width, height, mobile = width < 768, scale = 1) {
+          await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile });
         },
         /** 開いて、読み込みと組み立てが落ち着くまで待つ */
-        async goto(url, { width, height, settle = 1500 } = {}) {
-          if (width) await page.size(width, height || 900);
+        async goto(url, { width, height, settle = 1500, scale = 1 } = {}) {
+          if (width) await page.size(width, height || 900, width < 768, scale);
           const loaded = once('Page.loadEventFired');
           await send('Page.navigate', { url });
           await loaded;
@@ -124,8 +124,8 @@ export async function launch() {
           if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
           return r.result.value;
         },
-        async screenshot(file, { fullPage = false } = {}) {
-          const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: fullPage });
+        async screenshot(file, { fullPage = false, format = 'png', quality, clip } = {}) {
+          const r = await send('Page.captureScreenshot', { format, ...(quality ? { quality } : {}), ...(clip ? { clip: { ...clip, scale: clip.scale || 1 } } : {}), captureBeyondViewport: fullPage || Boolean(clip) });
           fs.writeFileSync(file, Buffer.from(r.data, 'base64'));
         },
         /** 印刷(A4)の PDF。@page の指定を使う */
