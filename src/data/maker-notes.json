@@ -1,9 +1,29 @@
 {
  "generatedAt": "2026-12-15",
  "feeds": 156,
- "read": 142,
+ "read": 136,
  "maxAgeDays": 60,
  "items": [
+  {
+   "maker": "トーシンコーポレーション",
+   "categories": [
+    "電気設備"
+   ],
+   "title": "プラスウォーター 水量ゲージ（浮き）仕様変更のお知らせ",
+   "link": "https://www.toshin-grc.co.jp/news/%e3%83%97%e3%83%a9%e3%82%b9%e3%82%a6%e3%82%a9%e3%83%bc%e3%82%bf%e3%83%bc-%e6%b0%b4%e9%87%8f%e3%82%b2%e3%83%bc%e3%82%b8%ef%bc%88%e6%b5%ae%e3%81%8d%ef%bc%89%e4%bb%95%e6%a7%98%e5%a4%89%e6%9b%b4%e3%81%ae/",
+   "date": "2026-12-15",
+   "kind": "新色・仕様"
+  },
+  {
+   "maker": "平田タイル",
+   "categories": [
+    "外部床"
+   ],
+   "title": "Sunclay 2027-2028 新カタログ発刊のお知らせ",
+   "link": "https://tiles.hiratatile.co.jp/topics/33296",
+   "date": "2026-12-14",
+   "kind": "カタログ"
+  },
   {
    "maker": "プレイリーホームズ",
    "categories": [
@@ -181,16 +201,6 @@
    "kind": "新色・仕様"
   },
   {
-   "maker": "平田タイル",
-   "categories": [
-    "外部床"
-   ],
-   "title": "ビスケット2027 カタログ 訂正のお知らせ",
-   "link": "https://tiles.hiratatile.co.jp/topics/32982",
-   "date": "2026-11-19",
-   "kind": "カタログ"
-  },
-  {
    "maker": "ロイヤル",
    "categories": [
     "金物"
@@ -271,16 +281,6 @@
    "kind": "新色・仕様"
   },
   {
-   "maker": "佐渡島",
-   "categories": [
-    "屋根"
-   ],
-   "title": "ホームページをリニューアルしました",
-   "link": "https://sadoshima.com/%e3%83%9b%e3%83%bc%e3%83%a0%e3%83%9a%e3%83%bc%e3%82%b8%e3%82%92%e3%83%aa%e3%83%8b%e3%83%a5%e3%83%bc%e3%82%a2%e3%83%ab%e3%81%97%e3%81%be%e3%81%97%e3%81%9f/",
-   "date": "2026-11-02",
-   "kind": "新色・仕様"
-  },
-  {
    "maker": "ダイケン",
    "categories": [
     "内装その他",
@@ -354,16 +354,6 @@
    "kind": "カタログ"
   },
   {
-   "maker": "川上板金工業所",
-   "categories": [
-    "屋根"
-   ],
-   "title": "KAWAKAMI（屋根屋）総合カタログ Variation12",
-   "link": "https://www.kawakamibankin.co.jp/infomation/catalog-variation12/",
-   "date": "2026-10-23",
-   "kind": "カタログ"
-  },
-  {
    "maker": "柏木工",
    "categories": [
     "ファニチャー"
@@ -375,6 +365,11 @@
   }
  ],
  "stopped": [
+  {
+   "name": "アコステック",
+   "feed": "https://www.acosstec.co.jp/news/feed/",
+   "reason": "unreachable"
+  },
   {
    "name": "イシカワ",
    "feed": "https://parador.jp/feed",
@@ -416,24 +411,39 @@
    "reason": "HTTP 404"
   },
   {
-   "name": "恩加島木材工業",
-   "feed": "https://www.okajimawood.co.jp/feed/",
+   "name": "三和シヤッター工業",
+   "feed": "https://www.sanwa-ss.co.jp/atom.xml",
    "reason": "unreachable"
   },
   {
-   "name": "三昌",
-   "feed": "https://www.sunsyo.co.jp/feed",
-   "reason": "unreachable"
+   "name": "佐渡島",
+   "feed": "https://sadoshima.com/feed",
+   "reason": "HTTP 403"
   },
   {
-   "name": "森田アルミ工業",
-   "feed": "https://moritaalumi.co.jp/atom.xml",
-   "reason": "no-items"
+   "name": "双和化学産業",
+   "feed": "https://www.sowa-chem.co.jp/feed/",
+   "reason": "unreachable"
   },
   {
    "name": "天童木工",
    "feed": "https://www.tendo-mokko.co.jp/info/feed/",
    "reason": "timeout"
+  },
+  {
+   "name": "山中産業",
+   "feed": "https://www.yamanaka-jp.com/feed",
+   "reason": "unreachable"
+  },
+  {
+   "name": "川上板金工業所",
+   "feed": "https://www.kawakamibankin.co.jp/feed/",
+   "reason": "unreachable"
+  },
+  {
+   "name": "恩加島木材工業",
+   "feed": "https://www.okajimawood.co.jp/feed/",
+   "reason": "unreachable"
   },
   {
    "name": "日本の窓",
@@ -443,7 +453,17 @@
   {
    "name": "木村窯業所",
    "feed": "http://kimura-kawara.co.jp/feed",
+   "reason": "unreachable"
+  },
+  {
+   "name": "森田アルミ工業",
+   "feed": "https://moritaalumi.co.jp/atom.xml",
    "reason": "no-items"
+  },
+  {
+   "name": "関西ペイント",
+   "feed": "https://www.kansai.co.jp/news/feed/",
+   "reason": "HTTP 403"
   }
  ]
 }
