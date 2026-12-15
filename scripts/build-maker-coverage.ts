@@ -28,6 +28,8 @@ const ORDER = ['roof', 'exterior-wall', 'waterproof', 'opening', 'internal-wall'
 const cats = Object.keys(MAKERS_KEY).sort((a, b) => (ORDER.indexOf(a) + 100) % 100 - (ORDER.indexOf(b) + 100) % 100);
 
 const rows = [];
+/** 材質の見出しがあるのに、材質をまだ確かめていない行(調査の対象)*/
+const materialPending: { category: string; sub: string; group: string; name: string; products: string }[] = [];
 for (const cat of cats) {
   const key = MAKERS_KEY[cat];
   for (const sub of CATEGORY_SUBCATEGORIES[cat] ?? []) {
@@ -43,6 +45,7 @@ for (const cat of cats) {
     // 材質の見出し(group)のある行は、材質の確認が要る。確認の記録(materialChecked)があるものを数える
     const needMaterial = list.filter((m) => m.group).length;
     const materialChecked = list.filter((m, i) => m.group && state[i]?.materialChecked).length;
+    list.forEach((m, i) => { if (m.group && !state[i]?.materialChecked) materialPending.push({ category: key, sub: label, group: m.group, name: m.name, products: m.products || '' }); });
     const removedHere = review.entries.filter((e) => e.category === key && e.page.split('、').some((p) => p === sub || p === label) && e.result === 'removed').length;
     const evidence = [...new Set(state.map((e) => e?.evidence).filter(Boolean))].slice(0, 6) as string[];
     rows.push({
@@ -80,6 +83,7 @@ const out = {
     caveats: sum((r) => r.caveats),
     materialNeeded: sum((r) => r.materialNeeded),
     materialChecked: sum((r) => r.materialChecked),
+    materialPending: materialPending.length,
     unsure: sum((r) => r.unsure),
     unchecked: sum((r) => r.unchecked),
     removed: sum((r) => r.removed),
@@ -89,6 +93,8 @@ const out = {
     makers1: rows.filter((r) => r.makers === 1).map((r) => `${r.category} / ${r.label}`),
   },
   rows,
+  // 材質の見出しのある行のうち、材質・種類を公式の仕様で確かめていないもの(基準は maker-classification-review.json の criteria「材質の確認」)
+  materialPending,
 };
 fs.writeFileSync('src/data/maker-coverage.json', JSON.stringify(out, null, 1) + '\n');
 console.log(JSON.stringify(out.summary, null, 1));

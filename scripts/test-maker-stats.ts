@@ -62,7 +62,7 @@ check('瓦(行 13 → 13 社)', n('roof', '瓦'), 13);
 check('重量シャッター(行 16 → 14 社)', n('opening', 'heavy-shutter'), 14);
 check('庇オーニング(行 31 → 26 社)', n('exterior-other', '庇オーニング'), 26);
 check('カーペット(行 11 → 9 社)', n('internal-floor', 'カーペット'), 9);
-check('内装天井ボード(索引に出ていなかった → 6 社)', n('internal-ceiling', '内装天井ボード'), 6);
+check('内装天井ボード(索引に出ていなかった。2026-12-15 (5) の分類確認で、石膏ボードを自社で作っていない 2 社を外して 4 社)', n('internal-ceiling', '内装天井ボード'), 4);
 // 2026-12-15: ALC パネル本体の製造・販売を公式ページで確かめられた 3 社だけ(src/data/maker-classification-review.json)
 check('ALC は 3 社', n('exterior-wall', 'alc'), 3);
 

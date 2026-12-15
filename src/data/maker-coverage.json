@@ -3,21 +3,22 @@
  "generatedAt": "2026-12-15",
  "summary": {
   "subcategories": 122,
-  "rows": 776,
-  "classificationChecked": 303,
-  "caveats": 12,
-  "materialNeeded": 213,
-  "materialChecked": 10,
-  "unsure": 52,
-  "unchecked": 421,
-  "removed": 52,
-  "productUrlVerified": 145,
+  "rows": 766,
+  "classificationChecked": 391,
+  "caveats": 16,
+  "materialNeeded": 206,
+  "materialChecked": 15,
+  "materialPending": 191,
+  "unsure": 55,
+  "unchecked": 320,
+  "removed": 62,
+  "productUrlVerified": 144,
   "status": {
-   "all": 20,
-   "allWithCaveat": 3,
-   "allWithUnsure": 27,
+   "all": 27,
+   "allWithCaveat": 5,
+   "allWithUnsure": 32,
    "partial": 5,
-   "none": 66,
+   "none": 52,
    "empty": 1
   },
   "makers0": [
@@ -1000,26 +1001,26 @@
    "sub": "内装壁石レンガ",
    "label": "石レンガ",
    "makers": 8,
-   "rows": 11,
+   "rows": 10,
    "productUrlVerified": 2,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 3,
+   "classificationChecked": 5,
    "caveats": 0,
-   "materialNeeded": 11,
-   "materialChecked": 0,
-   "unsure": 8,
+   "materialNeeded": 10,
+   "materialChecked": 3,
+   "unsure": 5,
    "unchecked": 0,
-   "removed": 1,
+   "removed": 2,
    "status": "all-with-unsure",
    "checkedAt": "2026-12-15",
    "evidence": [
     "https://www.abc-t.co.jp/products/material/insideWall/ceramicTile/",
-    "https://www.can-net.co.jp/product/canstone",
+    "https://www.can-net.co.jp/products/canstone/ledge/",
     "https://www.ceracore.net/view/category/ct114",
-    "https://www.marushika.com/others/product/besamebrick_stone/",
+    "https://www.marushika.com/others/product/naturalstone/",
     "https://www.prairie.co.jp/product-interior-wall/natural-stone/",
-    "https://www.can-net.co.jp/products/canbrick/standard"
+    "https://www.ceracore.net/view/category/ct113"
    ]
   },
   {
@@ -1057,11 +1058,11 @@
    "productUrlVerified": 0,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
+   "classificationChecked": 1,
    "caveats": 0,
    "materialNeeded": 2,
-   "materialChecked": 0,
-   "unsure": 2,
+   "materialChecked": 1,
+   "unsure": 1,
    "unchecked": 0,
    "removed": 0,
    "status": "all-with-unsure",
@@ -1399,105 +1400,135 @@
    "categoryLabel": "内装天井材",
    "sub": "内装天井ボード",
    "label": "ボード",
-   "makers": 6,
-   "rows": 10,
+   "makers": 4,
+   "rows": 7,
    "productUrlVerified": 0,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
+   "classificationChecked": 5,
    "caveats": 0,
-   "materialNeeded": 10,
+   "materialNeeded": 7,
    "materialChecked": 0,
-   "unsure": 0,
-   "unchecked": 10,
-   "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "unsure": 2,
+   "unchecked": 0,
+   "removed": 3,
+   "status": "all-with-unsure",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://yoshino-gypsum.com/prdt/result?category=%E3%81%9B%E3%81%A3%E3%81%93%E3%81%86%E3%83%9C%E3%83%BC%E3%83%89%E8%A3%BD%E5%93%81/JIS%E8%A6%8F%E6%A0%BC&purpose=%E5%A4%A9%E4%BA%95&function=",
+    "https://www.chiyoda-ute.co.jp/product/gypsumboard/gypstarcff.html",
+    "https://www.aa-material.co.jp/products/bm/fkb.html",
+    "https://yoshino-gypsum.com/prdt/result?category=%E3%81%9B%E3%81%A3%E3%81%93%E3%81%86%E7%B3%BB%E3%81%AE%E3%83%9C%E3%83%BC%E3%83%89%E8%A3%BD%E5%93%81&purpose=%E5%A4%A9%E4%BA%95&function=",
+    "https://yoshino-gypsum.com/prdt/result?category=%E3%83%AD%E3%83%83%E3%82%AF%E3%82%A6%E3%83%BC%E3%83%AB%E5%8C%96%E7%B2%A7%E5%90%B8%E9%9F%B3%E6%9D%BF&purpose=%E5%A4%A9%E4%BA%95&function=",
+    "https://www.chiyoda-ute.co.jp/product/rockwool/dairo.html"
+   ]
   },
   {
    "category": "内装天井材",
    "categoryLabel": "内装天井材",
    "sub": "内装天井化粧材",
    "label": "化粧材",
-   "makers": 7,
-   "rows": 8,
+   "makers": 6,
+   "rows": 7,
    "productUrlVerified": 1,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
+   "classificationChecked": 7,
    "caveats": 0,
-   "materialNeeded": 8,
+   "materialNeeded": 7,
    "materialChecked": 0,
    "unsure": 0,
-   "unchecked": 8,
-   "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "unchecked": 0,
+   "removed": 1,
+   "status": "all",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://www.fukuvi.co.jp/product/8/01/74",
+    "https://www.rikenkeikinzoku.co.jp/building/spandrel/",
+    "http://www.naniwa-kinzoku.co.jp/products/spandrel/",
+    "https://www.nankaiplywood.co.jp/product/cieloceiling/",
+    "https://www.woodtec.co.jp/thewall/",
+    "https://www.board.co.jp/product/wall-ceiling"
+   ]
   },
   {
    "category": "内装天井材",
    "categoryLabel": "内装天井材",
    "sub": "内装天井装飾材",
    "label": "装飾材",
-   "makers": 6,
-   "rows": 7,
+   "makers": 7,
+   "rows": 8,
    "productUrlVerified": 1,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
+   "classificationChecked": 7,
    "caveats": 0,
-   "materialNeeded": 7,
-   "materialChecked": 0,
-   "unsure": 0,
-   "unchecked": 7,
+   "materialNeeded": 8,
+   "materialChecked": 1,
+   "unsure": 1,
+   "unchecked": 0,
    "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "status": "all-with-unsure",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://sumai.panasonic.jp/housing-biz/public/airylight/airylightlouver/",
+    "https://www.daiken.jp/buildingmaterials/interiorlouver/graviolouverwhypublic/",
+    "https://www.abc-t.co.jp/products/category/louver/",
+    "https://www.rikenkeikinzoku.co.jp/building/louver/index.html",
+    "http://www.naniwa-kinzoku.co.jp/products/louver/",
+    "https://www.nf-m.co.jp/fancylouver/"
+   ]
   },
   {
    "category": "内装天井材",
    "categoryLabel": "内装天井材",
    "sub": "内装天井機能性",
    "label": "機能性",
-   "makers": 8,
-   "rows": 8,
-   "productUrlVerified": 1,
+   "makers": 5,
+   "rows": 5,
+   "productUrlVerified": 0,
    "productUrlMissing": 0,
    "linkWarnings": 1,
-   "classificationChecked": 0,
+   "classificationChecked": 3,
    "caveats": 0,
-   "materialNeeded": 8,
+   "materialNeeded": 5,
    "materialChecked": 0,
-   "unsure": 0,
-   "unchecked": 8,
-   "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "unsure": 2,
+   "unchecked": 0,
+   "removed": 2,
+   "status": "all-with-unsure",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://www.tkbs.co.jp/cnav08/",
+    "https://www.kal-ten.jp/lineup/",
+    "https://www.morison.co.jp/products_cat/systemceiling/",
+    "https://www.kirii.co.jp/products/ceiling/system-ceiling/taishin-egrid"
+   ]
   },
   {
    "category": "内装天井材",
    "categoryLabel": "内装天井材",
    "sub": "内装天井その他",
    "label": "その他",
-   "makers": 5,
-   "rows": 5,
+   "makers": 3,
+   "rows": 3,
    "productUrlVerified": 0,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
+   "classificationChecked": 2,
    "caveats": 0,
    "materialNeeded": 0,
    "materialChecked": 0,
-   "unsure": 0,
-   "unchecked": 5,
-   "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "unsure": 1,
+   "unchecked": 0,
+   "removed": 2,
+   "status": "all-with-unsure",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://www.nankaiplywood.co.jp/product/j_ceiling/",
+    "https://www.nichias.co.jp/products/list/pc/dec_calcium_silicate",
+    "https://www.kirii.co.jp/products/ceiling/771-ceiling/moku-louver"
+   ]
   },
   {
    "category": "外部床",
@@ -1998,16 +2029,23 @@
    "productUrlVerified": 2,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
-   "caveats": 0,
+   "classificationChecked": 20,
+   "caveats": 2,
    "materialNeeded": 0,
    "materialChecked": 0,
    "unsure": 0,
-   "unchecked": 20,
+   "unchecked": 0,
    "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "status": "all-with-caveat",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://www.naka-kogyo.co.jp/products/dho-34.html",
+    "https://search.sugatsune.co.jp/product/arch/c/c2001/",
+    "https://www.kawaguchigiken.co.jp/products/lever-handle",
+    "https://www.artunion.co.jp/products/search.php?cid=5",
+    "https://www3.best-x.co.jp/webcatalog.html",
+    "https://www.nagasawa-mfg.co.jp/products/"
+   ]
   },
   {
    "category": "金物",
@@ -2019,37 +2057,48 @@
    "productUrlVerified": 1,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
-   "caveats": 0,
+   "classificationChecked": 6,
+   "caveats": 1,
    "materialNeeded": 0,
    "materialChecked": 0,
-   "unsure": 0,
-   "unchecked": 7,
+   "unsure": 1,
+   "unchecked": 0,
    "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "status": "all-with-unsure",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://www.artunion.co.jp/products/search.php?cid=4",
+    "https://www.kawajun.jp/hw/product_cat/doorhandle",
+    "https://www.jo-zu-works.com/view/item/000000001831",
+    "https://www.kawaki-sowa.co.jp/product_search/category03",
+    "https://www.shirokuma.co.jp/company/",
+    "https://www.atomlt.com/product/knobs/"
+   ]
   },
   {
    "category": "金物",
    "categoryLabel": "金物",
    "sub": "建具金物",
    "label": "建具金物",
-   "makers": 4,
-   "rows": 4,
+   "makers": 3,
+   "rows": 3,
    "productUrlVerified": 1,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
+   "classificationChecked": 3,
    "caveats": 0,
    "materialNeeded": 0,
    "materialChecked": 0,
    "unsure": 0,
-   "unchecked": 4,
-   "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "unchecked": 0,
+   "removed": 1,
+   "status": "all",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://search.sugatsune.co.jp/product/arch/c/c2005/",
+    "https://www.atomlt.com/products/",
+    "https://www.kuriki-ss.co.jp/products/index.html"
+   ]
   },
   {
    "category": "金物",
@@ -2061,16 +2110,20 @@
    "productUrlVerified": 1,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
+   "classificationChecked": 3,
    "caveats": 0,
    "materialNeeded": 0,
    "materialChecked": 0,
    "unsure": 0,
-   "unchecked": 3,
+   "unchecked": 0,
    "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "status": "all",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://www.royal-co.net/products/",
+    "https://search.sugatsune.co.jp/product/arch/c/c20/",
+    "https://www.kawajun.jp/hw/product_cat/hook"
+   ]
   },
   {
    "category": "金物",
@@ -2082,16 +2135,20 @@
    "productUrlVerified": 1,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
+   "classificationChecked": 3,
    "caveats": 0,
    "materialNeeded": 0,
    "materialChecked": 0,
    "unsure": 0,
-   "unchecked": 3,
+   "unchecked": 0,
    "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "status": "all",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://jp.toto.com/products/accessory/",
+    "https://www.lixil.co.jp/lineup/accessory/",
+    "https://www.kawajun.jp/hw/product_cat/paperholder"
+   ]
   },
   {
    "category": "金物",
@@ -2103,16 +2160,20 @@
    "productUrlVerified": 2,
    "productUrlMissing": 0,
    "linkWarnings": 1,
-   "classificationChecked": 0,
+   "classificationChecked": 3,
    "caveats": 0,
    "materialNeeded": 0,
    "materialChecked": 0,
    "unsure": 0,
-   "unchecked": 3,
+   "unchecked": 0,
    "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "status": "all",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://search.sugatsune.co.jp/product/arch/c/c20/",
+    "https://www.hafele.co.jp/ja/info/-/92130/",
+    "https://www.kawajun.jp/hw/product_cat/handle"
+   ]
   },
   {
    "category": "金物",
@@ -2124,16 +2185,23 @@
    "productUrlVerified": 1,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
+   "classificationChecked": 7,
    "caveats": 0,
    "materialNeeded": 0,
    "materialChecked": 0,
    "unsure": 0,
-   "unchecked": 7,
+   "unchecked": 0,
    "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "status": "all",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://search.sugatsune.co.jp/product/arch/c/c2011/",
+    "https://www.atomlt.com/product/adl2527_04/",
+    "https://www.kk-alpha.com/lock/",
+    "https://www.miwa-lock.co.jp/tec/products/",
+    "https://www.goal-lock.com/product/info/index.html",
+    "https://www.hinaka.co.jp/new_hp/item/list.php"
+   ]
   },
   {
    "category": "金物",
@@ -2145,16 +2213,23 @@
    "productUrlVerified": 0,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
-   "caveats": 0,
+   "classificationChecked": 13,
+   "caveats": 1,
    "materialNeeded": 13,
    "materialChecked": 0,
    "unsure": 0,
-   "unchecked": 13,
+   "unchecked": 0,
    "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "status": "all-with-caveat",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "http://www.shinkenzai.com/html/product.htm",
+    "https://www.niitaka-ss.jp/expansion-joint/",
+    "https://www.naka-kogyo.co.jp/products/category-products/metal-products",
+    "https://www.inoue-s.co.jp/products/cat/al_sus_expjc02/",
+    "https://www.kaneso.co.jp/seihin/product_03-1_mx.htm",
+    "https://www.wadasoubi.com/cont6/15.html"
+   ]
   },
   {
    "category": "金物",
@@ -2166,16 +2241,20 @@
    "productUrlVerified": 3,
    "productUrlMissing": 0,
    "linkWarnings": 0,
-   "classificationChecked": 0,
+   "classificationChecked": 3,
    "caveats": 0,
    "materialNeeded": 0,
    "materialChecked": 0,
    "unsure": 0,
-   "unchecked": 3,
+   "unchecked": 0,
    "removed": 0,
-   "status": "none",
-   "checkedAt": "",
-   "evidence": []
+   "status": "all",
+   "checkedAt": "2026-12-15",
+   "evidence": [
+    "https://search.sugatsune.co.jp/product/arch/c/c20/",
+    "https://www.shibutani.co.jp/product/",
+    "https://www3.best-x.co.jp/products.html"
+   ]
   },
   {
    "category": "機械設備",
@@ -2896,6 +2975,1345 @@
    "status": "none",
    "checkedAt": "",
    "evidence": []
+  }
+ ],
+ "materialPending": [
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "立平葺",
+   "name": "元旦ビューティ工業",
+   "products": "https://www.gantan.co.jp/products/buildings/pitched-roof/"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "立平葺",
+   "name": "三晃金属工業",
+   "products": "https://www.sankometal.co.jp/products/list/"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "元旦ビューティ工業",
+   "products": "https://www.gantan.co.jp/products/buildings/shingled-roof/"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "三晃金属工業",
+   "products": "https://www.sankometal.co.jp/products/list/"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "アイジー工業",
+   "products": "https://www.igkogyo.co.jp/syohin/roof/lineup/"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "セキノ興産",
+   "products": "https://www.sekino.co.jp/product/roof/yokobuki/"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "JFE日建板",
+   "products": "https://www.jfe-nikkenban.com/product/index.html#product02"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "月星商事",
+   "products": "https://www.tsukiboshi-shoji.co.jp/building_material/roof/#roof06"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "ケイミュー",
+   "products": "https://www.kmew.co.jp/shouhin/roof/k-metal/"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "NST奥平",
+   "products": "https://www.nsos.co.jp/products/#products-horizontal"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "カナメ",
+   "products": "https://www.caname-roof.jp/products/#horizontal"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "オリエンタルメタル",
+   "products": "https://orimeta.co.jp/products"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "佐渡島",
+   "products": "https://sadoshima.com/products/hayateroof/"
+  },
+  {
+   "category": "屋根",
+   "sub": "金属屋根",
+   "group": "横葺",
+   "name": "銅市金属工業",
+   "products": "https://www.douichi.co.jp/products/#anchor03"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "瓦",
+   "name": "鶴弥",
+   "products": "https://www.try110.com/product/"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "瓦",
+   "name": "マルスギ",
+   "products": "https://www.marusugi.co.jp/index.html"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "瓦",
+   "name": "岩福セラミックス",
+   "products": "https://www.iwafuku.co.jp/crestuu40.html"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "瓦",
+   "name": "丸鹿セラミックス",
+   "products": "https://www.marushika.com/roof/product/"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "瓦",
+   "name": "野安",
+   "products": "https://www.noyasu.co.jp/"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "瓦",
+   "name": "木村窯業所",
+   "products": "http://kimura-kawara.co.jp/products"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "金属瓦",
+   "name": "セキノ興産",
+   "products": "https://www.sekino.co.jp/product/roof/metal-tile/"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "金属瓦",
+   "name": "カナメ",
+   "products": "https://www.caname-roof.jp/products/#metal"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "金属瓦",
+   "name": "JFE鋼板",
+   "products": "https://www.jfe-kouhan.co.jp/products/metal_roof/pregel.html"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "金属瓦",
+   "name": "メタル建材",
+   "products": "https://www.metalkenzai.co.jp/prod_list/yanezai-s/metal_roof/index.html"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "金属瓦",
+   "name": "日鉄鋼板",
+   "products": "https://www.niscs.nipponsteel.com/products/yane/kinzokugawara/"
+  },
+  {
+   "category": "屋根",
+   "sub": "瓦",
+   "group": "金属瓦",
+   "name": "中山化成",
+   "products": "http://www.nakayama-kasei.co.jp/p_roof.htm"
+  },
+  {
+   "category": "屋根",
+   "sub": "その他",
+   "group": "アスファルトシングル",
+   "name": "田島ルーフィング",
+   "products": "https://bousui.tajima.jp/category/pitched_roof/shingle/"
+  },
+  {
+   "category": "屋根",
+   "sub": "その他",
+   "group": "アスファルトシングル",
+   "name": "ニチハ",
+   "products": "https://www.nichiha.co.jp/products/loof/armor/"
+  },
+  {
+   "category": "屋根",
+   "sub": "その他",
+   "group": "アスファルトシングル",
+   "name": "オーウェンスコーニングジャパン",
+   "products": "https://owenscorning.jp/roofing/"
+  },
+  {
+   "category": "屋根",
+   "sub": "その他",
+   "group": "ガルバリウム鋼板",
+   "name": "タニタハウジングウェア",
+   "products": "https://www.tanita-hw.co.jp/productcategory/pc03_01/"
+  },
+  {
+   "category": "屋根",
+   "sub": "その他",
+   "group": "ガルバリウム鋼板",
+   "name": "LIXIL",
+   "products": "https://www.lixil.co.jp/lineup/solar_roof_outerwall/t-roof/"
+  },
+  {
+   "category": "屋根",
+   "sub": "その他",
+   "group": "ガルバリウム鋼板",
+   "name": "JFE鋼板",
+   "products": "https://www.jfe-kouhan.co.jp/products/metal_roof/"
+  },
+  {
+   "category": "屋根",
+   "sub": "その他",
+   "group": "ガルバリウム鋼板",
+   "name": "ナガイ",
+   "products": "https://www.nagai.co.jp/main/product/woodpiece/"
+  },
+  {
+   "category": "屋根",
+   "sub": "その他",
+   "group": "ガルバリウム鋼板",
+   "name": "メタル建材",
+   "products": "https://www.metalkenzai.co.jp/prod_list/yanezai-h/refarna/index.html"
+  },
+  {
+   "category": "屋根",
+   "sub": "その他",
+   "group": "ガルバリウム鋼板",
+   "name": "太平産業",
+   "products": "https://www.taiheisangyo.jp/caresse/"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "重量シャッター",
+   "name": "三和シャッター工業",
+   "products": "https://www.sanwa-ss.co.jp/professional/"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "重量シャッター",
+   "name": "文化シャッター",
+   "products": "https://bunka-s-pro.jp/product_category/shutter/z-shutter/"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "重量シャッター",
+   "name": "東洋シャッター",
+   "products": "https://www.toyo-shutter.co.jp/product/cat-s/zyuuryou/"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "重量シャッター",
+   "name": "小俣シャッター工業",
+   "products": "https://www.omata-s.co.jp/products/#p2"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "重量シャッター",
+   "name": "大和シャッター",
+   "products": "https://www.daiwa-sh.co.jp/products/index/1"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "重量シャッター",
+   "name": "鈴木シャッター",
+   "products": "https://suzuki-sh.co.jp/shutter/jyuryo/#"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "重量シャッター",
+   "name": "安中製作所",
+   "products": "https://www.annaka-ss.co.jp/noiless-shutter/heavy_weight/index.html"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "その他シャッター",
+   "name": "文化シャッター",
+   "products": "https://bunka-s-pro.jp/product_category/shutter/"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "その他シャッター",
+   "name": "東洋シャッター",
+   "products": "https://www.toyo-shutter.co.jp/product/"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "その他シャッター",
+   "name": "LIXIL",
+   "products": "https://www.lixil.co.jp/lineup/window/shutter/"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "その他シャッター",
+   "name": "横引シャッター",
+   "products": "https://www.yokobiki.com/products"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "その他シャッター",
+   "name": "横引SR",
+   "products": "https://www.yokobiki-sr.co.jp/product.html"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "その他シャッター",
+   "name": "日本ドアコーポレーション",
+   "products": "https://www.nidoco.co.jp/products/"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "その他シャッター",
+   "name": "ユニテック",
+   "products": "https://unitek.jp/product/shutter"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "その他シャッター",
+   "name": "アルラックス",
+   "products": "http://www.alracs.co.jp/index.html"
+  },
+  {
+   "category": "開口部",
+   "sub": "重量シャッター",
+   "group": "その他シャッター",
+   "name": "日本シャッター製作所",
+   "products": "https://nihon-shutter.co.jp/service/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "化粧パネル",
+   "group": "金属パネル",
+   "name": "ダイト工業",
+   "products": "https://www.daito-kogyo.co.jp/design-coat/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "化粧パネル",
+   "group": "金属パネル",
+   "name": "日創プロニティ",
+   "products": "https://www.kakou-nisso.co.jp/product/timber-wall"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "化粧パネル",
+   "group": "金属パネル",
+   "name": "フロント",
+   "products": "https://arc-front.co.jp/?page_id=8649"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "化粧パネル",
+   "group": "金属パネル",
+   "name": "トップライズ",
+   "products": "https://www.toprise.co.jp/products/01panel.html"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "化粧パネル",
+   "group": "金属パネル",
+   "name": "菊川工業",
+   "products": "https://www.kikukawa.com/citytexture-top/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "化粧パネル",
+   "group": "金属パネル",
+   "name": "エヌ・エス・ケー ニシダ工業",
+   "products": "https://www.nsk24.com/product"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "化粧パネル",
+   "group": "金属パネル",
+   "name": "日鉄ステンレスアート",
+   "products": "https://www.ms-art.co.jp/products/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "化粧パネル",
+   "group": "木質パネル",
+   "name": "朝日ウッドテック",
+   "products": "https://www.woodtec.co.jp/thewall/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "化粧パネル",
+   "group": "木質パネル",
+   "name": "プレイリーホームズ",
+   "products": "https://www.prairie.co.jp/archives/product_cat/cat05"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "化粧パネル",
+   "group": "木質パネル",
+   "name": "ボード",
+   "products": "https://www.board.co.jp/product/wall-ceiling"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "金属板",
+   "group": "金属パネル",
+   "name": "トップライズ",
+   "products": "https://www.toprise.co.jp/products/01panel.html"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "金属板",
+   "group": "金属パネル",
+   "name": "菊川工業",
+   "products": "https://www.kikukawa.com/citytexture-top/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "金属板",
+   "group": "金属パネル",
+   "name": "日鉄ステンレスアート",
+   "products": "https://www.ms-art.co.jp/products/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "石レンガ",
+   "group": "石",
+   "name": "エービーシー商会",
+   "products": "https://www.abc-t.co.jp/products/material/insideWall/ceramicTile/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "石レンガ",
+   "group": "石",
+   "name": "セラコア",
+   "products": "https://www.ceracore.net/view/category/ct114"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "石レンガ",
+   "group": "石",
+   "name": "プレイリーホームズ",
+   "products": "https://www.prairie.co.jp/product-interior-wall/natural-stone/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "石レンガ",
+   "group": "レンガ",
+   "name": "セラコア",
+   "products": "https://www.ceracore.net/view/category/ct113"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "石レンガ",
+   "group": "人工大理石",
+   "name": "デュポン・MCC",
+   "products": "https://dupont-mcc.co.jp/about/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "石レンガ",
+   "group": "人工大理石",
+   "name": "ロッテケミカルジャパン",
+   "products": "https://staron.jp/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "石レンガ",
+   "group": "人工大理石",
+   "name": "日本デコラックス",
+   "products": "https://www.decoluxe.co.jp/product/product_category/marble/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "装飾材",
+   "group": "ルーバー",
+   "name": "大建工業",
+   "products": "https://www.daiken.jp/buildingmaterials/interiorlouver/lineup/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "装飾材",
+   "group": "ルーバー",
+   "name": "エービーシー商会",
+   "products": "https://www.abc-t.co.jp/products/material/fitting/louverPanel/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "装飾材",
+   "group": "ルーバー",
+   "name": "理研軽金属工業",
+   "products": "https://www.rikenkeikinzoku.co.jp/building/louver/index.html"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "装飾材",
+   "group": "ルーバー",
+   "name": "恩加島木材工業",
+   "products": "https://www.okajimawood.co.jp/products/ribpanel-louver/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "装飾材",
+   "group": "ルーバー",
+   "name": "ウッドワン",
+   "products": "https://www.woodone.co.jp/product/wall/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "機能性",
+   "group": "GW吸音板",
+   "name": "エービーシー商会",
+   "products": "https://www.abc-t.co.jp/products/material/insideWall/kyuon/"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "壁見切",
+   "group": "出入隅",
+   "name": "名古屋モザイク工業",
+   "products": "https://www.nagoya-mosaic.com/products/detail/999900129400"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "壁見切",
+   "group": "出入隅",
+   "name": "フクビ化学工業",
+   "products": "https://www.fukuvi.co.jp/product/12/07?place=house"
+  },
+  {
+   "category": "内装壁材",
+   "sub": "壁見切",
+   "group": "笠木",
+   "name": "ie-mon",
+   "products": "https://www.ie-mon-asia.net/online-shop_category/kasagi/"
+  },
+  {
+   "category": "内部床",
+   "sub": "カーペット",
+   "group": "タイルカーペット",
+   "name": "ロンシール工業",
+   "products": "https://www.lonseal.co.jp/products/floor/"
+  },
+  {
+   "category": "内部床",
+   "sub": "カーペット",
+   "group": "タイルカーペット",
+   "name": "スミノエ",
+   "products": "https://suminoe.jp/pages/series"
+  },
+  {
+   "category": "内部床",
+   "sub": "カーペット",
+   "group": "タイルカーペット",
+   "name": "田島ルーフィング",
+   "products": "https://flooring.tajima.jp/product"
+  },
+  {
+   "category": "内部床",
+   "sub": "カーペット",
+   "group": "タイルカーペット",
+   "name": "TUNTEX",
+   "products": "https://www.tuntex-carpet.com/ja/product"
+  },
+  {
+   "category": "内部床",
+   "sub": "カーペット",
+   "group": "タイルカーペット",
+   "name": "サンゲツ",
+   "products": "https://www.sangetsu.co.jp/product/list/search_common"
+  },
+  {
+   "category": "内部床",
+   "sub": "カーペット",
+   "group": "タイルカーペット",
+   "name": "リリカラ",
+   "products": "https://www.lilycolor.co.jp/interior/search/search.php?cmd=search&db_select=floorcoverings&srch_floor_item_id%5B%5D=5"
+  },
+  {
+   "category": "内部床",
+   "sub": "カーペット",
+   "group": "タイルカーペット",
+   "name": "東リ",
+   "products": "https://www.toli.co.jp/product/search/carpet_result"
+  },
+  {
+   "category": "内部床",
+   "sub": "カーペット",
+   "group": "ロールカーペット",
+   "name": "東リ",
+   "products": "https://www.toli.co.jp/product/search/carpet_result"
+  },
+  {
+   "category": "内部床",
+   "sub": "カーペット",
+   "group": "ロールカーペット",
+   "name": "スミノエ",
+   "products": "https://suminoe.jp/pages/series"
+  },
+  {
+   "category": "内部床",
+   "sub": "カーペット",
+   "group": "ロールカーペット",
+   "name": "アスワン",
+   "products": "https://www.aswan.co.jp/productinformation/seriesintroduction/carpetseries/"
+  },
+  {
+   "category": "内部床",
+   "sub": "カーペット",
+   "group": "ロールカーペット",
+   "name": "シンコール",
+   "products": "https://www.sincol.co.jp/search/list?item_type=carpet&comkey[]=%E3%82%AB%E3%83%BC%E3%83%9A%E3%83%83%E3%83%88"
+  },
+  {
+   "category": "内部床",
+   "sub": "巾木床見切",
+   "group": "巾木",
+   "name": "大建工業",
+   "products": "https://www.daiken.jp/buildingmaterials/skirting/"
+  },
+  {
+   "category": "内部床",
+   "sub": "巾木床見切",
+   "group": "巾木",
+   "name": "永大産業",
+   "products": "https://www.eidai.com/product/door/"
+  },
+  {
+   "category": "内部床",
+   "sub": "巾木床見切",
+   "group": "巾木",
+   "name": "朝日ウッドテック",
+   "products": "https://www.woodtec.co.jp/products/lineup/fixtures/"
+  },
+  {
+   "category": "内部床",
+   "sub": "巾木床見切",
+   "group": "巾木",
+   "name": "ウッドワン",
+   "products": "https://www.woodone.co.jp/product/item/"
+  },
+  {
+   "category": "内部床",
+   "sub": "巾木床見切",
+   "group": "巾木",
+   "name": "ノダ",
+   "products": "https://www.noda-co.jp/products/inner_wall_material/"
+  },
+  {
+   "category": "内部床",
+   "sub": "巾木床見切",
+   "group": "巾木",
+   "name": "南海プライウッド",
+   "products": "https://www.nankaiplywood.co.jp/product/showroom/"
+  },
+  {
+   "category": "内部床",
+   "sub": "巾木床見切",
+   "group": "巾木",
+   "name": "ハウテック",
+   "products": "https://www.hou-tech.jp/speciality/"
+  },
+  {
+   "category": "内部床",
+   "sub": "巾木床見切",
+   "group": "床見切",
+   "name": "フクビ化学工業",
+   "products": "https://www.fukuvi.co.jp/product/11/01"
+  },
+  {
+   "category": "内部床",
+   "sub": "巾木床見切",
+   "group": "床見切",
+   "name": "城東テクノ",
+   "products": "https://www.joto.com/product/naisou/mikiri/"
+  },
+  {
+   "category": "内部床",
+   "sub": "機能性",
+   "group": "制振・遮音材",
+   "name": "大建工業",
+   "products": "https://www.daiken.jp/buildingmaterials/flooring/"
+  },
+  {
+   "category": "内部床",
+   "sub": "機能性",
+   "group": "制振・遮音材",
+   "name": "フクビ化学工業",
+   "products": "https://www.fukuvi.co.jp/product/5/02"
+  },
+  {
+   "category": "内部床",
+   "sub": "機能性",
+   "group": "制振・遮音材",
+   "name": "積水化学工業",
+   "products": "https://www.sekisui.co.jp/search/detail-0511.html"
+  },
+  {
+   "category": "内部床",
+   "sub": "機能性",
+   "group": "床暖房",
+   "name": "パナソニック",
+   "products": "https://sumai.panasonic.jp/water/hpyukadan/"
+  },
+  {
+   "category": "内部床",
+   "sub": "機能性",
+   "group": "床暖房",
+   "name": "リンナイ",
+   "products": "https://rinnai.jp/products/living/floor_heater/flh_point"
+  },
+  {
+   "category": "内部床",
+   "sub": "機能性",
+   "group": "床暖房",
+   "name": "ノーリツ",
+   "products": "https://www.noritz.co.jp/product/living/yukadan/"
+  },
+  {
+   "category": "内部床",
+   "sub": "その他",
+   "group": "床下地材",
+   "name": "城東テクノ",
+   "products": "https://www.joto.com/product/naisou/spf/"
+  },
+  {
+   "category": "内部床",
+   "sub": "その他",
+   "group": "接着剤",
+   "name": "アイカ工業",
+   "products": "https://www.aica.co.jp/products/adhesives/building-material/"
+  },
+  {
+   "category": "内部床",
+   "sub": "その他",
+   "group": "接着剤",
+   "name": "東リ",
+   "products": "https://www.toli.co.jp/product/search/adhesive_result"
+  },
+  {
+   "category": "内部床",
+   "sub": "その他",
+   "group": "接着剤",
+   "name": "セメダイン",
+   "products": "https://www.cemedine.co.jp/architecture/plafloor/index.html"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "ボード",
+   "group": "化粧石膏ボード",
+   "name": "吉野石膏",
+   "products": "https://yoshino-gypsum.com/prdt/result?category=%E3%81%9B%E3%81%A3%E3%81%93%E3%81%86%E3%83%9C%E3%83%BC%E3%83%89%E8%A3%BD%E5%93%81/JIS%E8%A6%8F%E6%A0%BC&purpose=%E5%A4%A9%E4%BA%95&function="
+  },
+  {
+   "category": "内装天井材",
+   "sub": "ボード",
+   "group": "化粧石膏ボード",
+   "name": "チヨダウーテ",
+   "products": "https://www.chiyoda-ute.co.jp/product/gypsumboard/gypstarcff.html"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "ボード",
+   "group": "化粧石膏ボード",
+   "name": "エーアンドエーマテリアル",
+   "products": "https://www.aa-material.co.jp/products/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "ボード",
+   "group": "吸音石膏ボード",
+   "name": "吉野石膏",
+   "products": "https://yoshino-gypsum.com/prdt/result?category=%E3%81%9B%E3%81%A3%E3%81%93%E3%81%86%E7%B3%BB%E3%81%AE%E3%83%9C%E3%83%BC%E3%83%89%E8%A3%BD%E5%93%81&purpose=%E5%A4%A9%E4%BA%95&function="
+  },
+  {
+   "category": "内装天井材",
+   "sub": "ボード",
+   "group": "ロックウール吸音板",
+   "name": "吉野石膏",
+   "products": "https://yoshino-gypsum.com/prdt/result?category=%E3%83%AD%E3%83%83%E3%82%AF%E3%82%A6%E3%83%BC%E3%83%AB%E5%8C%96%E7%B2%A7%E5%90%B8%E9%9F%B3%E6%9D%BF&purpose=%E5%A4%A9%E4%BA%95&function="
+  },
+  {
+   "category": "内装天井材",
+   "sub": "ボード",
+   "group": "ロックウール吸音板",
+   "name": "チヨダウーテ",
+   "products": "https://www.chiyoda-ute.co.jp/product/cement/#sec-02"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "ボード",
+   "group": "ロックウール吸音板",
+   "name": "大建工業",
+   "products": "https://www.daiken.jp/buildingmaterials/ceiling/lineup/dailotone.html"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "化粧材",
+   "group": "スパンドレル",
+   "name": "フクビ化学工業",
+   "products": "https://www.fukuvi.co.jp/product/8/01?place=facility"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "化粧材",
+   "group": "スパンドレル",
+   "name": "理研軽金属工業",
+   "products": "https://www.rikenkeikinzoku.co.jp/building/spandrel/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "化粧材",
+   "group": "スパンドレル",
+   "name": "難波金属",
+   "products": "https://www.naniwa-kinzoku.co.jp/products/spandrel"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "化粧材",
+   "group": "スパンドレル",
+   "name": "理研軽金属工業",
+   "products": "https://www.rikenkeikinzoku.co.jp/building/spandrel/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "化粧材",
+   "group": "木質パネル",
+   "name": "南海プライウッド",
+   "products": "https://www.nankaiplywood.co.jp/product/cieloceiling/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "化粧材",
+   "group": "木質パネル",
+   "name": "朝日ウッドテック",
+   "products": "https://www.woodtec.co.jp/thewall/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "化粧材",
+   "group": "木質パネル",
+   "name": "ボード",
+   "products": "https://www.board.co.jp/product/wall-ceiling"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "装飾材",
+   "group": "ルーバー",
+   "name": "パナソニックハウジングソリューションズ",
+   "products": "https://sumai.panasonic.jp/housing-biz/public/airylight/airylightlouver/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "装飾材",
+   "group": "ルーバー",
+   "name": "大建工業",
+   "products": "https://www.daiken.jp/buildingmaterials/interiorlouver/graviolouverwhypublic/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "装飾材",
+   "group": "ルーバー",
+   "name": "エービーシー商会",
+   "products": "https://www.abc-t.co.jp/products/category/louver/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "装飾材",
+   "group": "ルーバー",
+   "name": "理研軽金属工業",
+   "products": "https://www.rikenkeikinzoku.co.jp/building/louver/index.html"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "装飾材",
+   "group": "ルーバー",
+   "name": "難波金属",
+   "products": "https://www.naniwa-kinzoku.co.jp/products/louver"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "装飾材",
+   "group": "ルーバー",
+   "name": "ニチモクファンシーマテリアル",
+   "products": "https://www.nf-m.co.jp/fancylouver/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "装飾材",
+   "group": "格子",
+   "name": "エービーシー商会",
+   "products": "https://www.abc-t.co.jp/products/category/lattice-louver/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "機能性",
+   "group": "システム天井",
+   "name": "東京興業貿易商会",
+   "products": "https://www.tkbs.co.jp/cnav08/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "機能性",
+   "group": "システム天井",
+   "name": "マグ・イゾベール",
+   "products": "https://www.isover.co.jp/products/ecophon"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "機能性",
+   "group": "システム天井",
+   "name": "帝人フロンティア",
+   "products": "https://www.kal-ten.jp/products.php"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "機能性",
+   "group": "システム天井",
+   "name": "森村金属",
+   "products": "https://www.morison.co.jp/products_cat/systemceiling/"
+  },
+  {
+   "category": "内装天井材",
+   "sub": "機能性",
+   "group": "システム天井",
+   "name": "桐井製作所",
+   "products": "https://www.kirii.co.jp/products/ceiling/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "YKK AP",
+   "products": "https://www.ykkap.co.jp/business/ext/search/?t=housing&c=13"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "ダイケン",
+   "products": "https://www.daiken.ne.jp/products/exterior.html/#products01"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "理研軽金属工業",
+   "products": "https://www.rikenkeikinzoku.co.jp/building/aluminum-eaves/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "井上商事",
+   "products": "https://www.inoue-s.co.jp/products/cat/al_hisasi/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "アルフィン",
+   "products": "https://www.alfin.co.jp/products/index_series.html"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "ツヅキ",
+   "products": "https://tuzuki.co.jp/products/#gd"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "ヒガノ",
+   "products": "https://higano.co.jp/products/eaves/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "有限会社岩井工業所",
+   "products": "https://www.iwaikougyousyo.com/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "ダイケン",
+   "products": "https://www.daiken.ne.jp/products/exterior.html"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "フジカケ",
+   "products": "https://www.fjp-ahp.jp/products/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "丸豊建硝",
+   "products": "http://www.maruhou-k.com/product06.html"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "ユニエース",
+   "products": "https://yuniace.com/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "アート技研工業",
+   "products": "https://www.artgiken.co.jp/index.php"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "日軽エンジニアリング",
+   "products": "https://sne.co.jp/products/category2_01/item_c_101/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（アルミ）",
+   "name": "田中金属",
+   "products": "https://www.tanakametal.co.jp/products/visorrail/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（ガラス）",
+   "name": "アルフィン",
+   "products": "https://www.alfin.co.jp/products/index_series.html"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（ガラス）",
+   "name": "デバイス",
+   "products": "https://www.device-inc.com/about/product/kitorra/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（ガラス）",
+   "name": "白水興産",
+   "products": "https://hakusui-k.co.jp/products/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（ガラス）",
+   "name": "丸豊建硝",
+   "products": "http://www.maruhou-k.com/product06.html"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（ガラス）",
+   "name": "アート技研工業",
+   "products": "https://www.artgiken.co.jp/index.php"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "庇（ガラス）",
+   "name": "アートホクストン",
+   "products": "https://arthawkstone.com/products_category/wia_eaves/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "オーニング",
+   "name": "タカノ",
+   "products": "https://www.takano-net.co.jp/portal/field/exterior/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "オーニング",
+   "name": "YKK AP",
+   "products": "https://www.ykkap.co.jp/consumer/products/exterior/parasorea"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "オーニング",
+   "name": "協和興業",
+   "products": "http://www.kyowa-kkk.co.jp/product/awning/index.htm"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "オーニング",
+   "name": "ナビオ",
+   "products": "https://www.e-navio.com/awning.html"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "オーニング",
+   "name": "有限会社小沢テント",
+   "products": "http://www.ozawatent.co.jp/product.html#awning"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "オーニング",
+   "name": "サラシナ",
+   "products": "https://sarashina.co.jp/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "オーニング",
+   "name": "笑和",
+   "products": "http://www.awningkyushu.co.jp/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "オーニング",
+   "name": "大一帆布",
+   "products": "https://www.dihp.co.jp/products/tent"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "オーニング",
+   "name": "丸八テント商会",
+   "products": "https://08tent.co.jp/products/hiyoke/awning/"
+  },
+  {
+   "category": "外部その他",
+   "sub": "庇オーニング",
+   "group": "オーニング",
+   "name": "BXテンパル",
+   "products": "https://www.tenpal.co.jp/awning.html"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "免震用",
+   "name": "新建材開発",
+   "products": "http://www.shinkenzai.com/html/product.htm"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "免震用",
+   "name": "新高製作所",
+   "products": "https://www.niitaka-ss.jp/expansion-joint/"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "免震用",
+   "name": "ナカ工業",
+   "products": "https://www.naka-kogyo.co.jp/products/category-products/metal-products"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "免震用",
+   "name": "井上商事",
+   "products": "https://www.inoue-s.co.jp/products/cat/al_sus_expjc02/"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "免震用",
+   "name": "カネソウ",
+   "products": "https://www.kaneso.co.jp/seihin/product_03-1_mx.htm"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "免震用",
+   "name": "和田装備",
+   "products": "https://www.wadasoubi.com/cont6/15.html"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "免震用",
+   "name": "平野",
+   "products": "http://www.e-hirano.co.jp/expansion-joint.php"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "免震用",
+   "name": "第一機材",
+   "products": "https://www.dkc.jp/product/search?category=18"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "耐震用",
+   "name": "井上商事",
+   "products": "https://www.inoue-s.co.jp/products/cat/al_sus_expjc/"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "耐震用",
+   "name": "理研軽金属工業",
+   "products": "https://www.rikenkeikinzoku.co.jp/building/expjc/index.html"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "非免震用",
+   "name": "ツヅキ",
+   "products": "https://tuzuki.co.jp/products/#jt"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "非免震用",
+   "name": "パラキャップ社",
+   "products": "https://www.palacap.co.jp/search/"
+  },
+  {
+   "category": "金物",
+   "sub": "EXP,J",
+   "group": "非免震用",
+   "name": "UACJ金属加工",
+   "products": "https://umc.uacj-group.com/products/building_exp/"
+  },
+  {
+   "category": "ファニチャー",
+   "sub": "家具",
+   "group": "家具（屋内）",
+   "name": "カリモク家具",
+   "products": "https://products.karimoku.co.jp/"
+  },
+  {
+   "category": "ファニチャー",
+   "sub": "家具",
+   "group": "家具（屋内）",
+   "name": "オカムラ",
+   "products": "https://www.okamura.co.jp/product//office/"
+  },
+  {
+   "category": "ファニチャー",
+   "sub": "家具",
+   "group": "家具（屋内）",
+   "name": "イトーキ",
+   "products": "https://www.itoki.jp/product/"
+  },
+  {
+   "category": "ファニチャー",
+   "sub": "家具",
+   "group": "家具（屋内）",
+   "name": "天童木工",
+   "products": "https://www.tendo-mokko.co.jp/"
+  },
+  {
+   "category": "ファニチャー",
+   "sub": "家具",
+   "group": "家具（屋内）",
+   "name": "飛騨産業",
+   "products": "https://hidasangyo.com/products/"
+  },
+  {
+   "category": "ファニチャー",
+   "sub": "家具",
+   "group": "家具（屋内）",
+   "name": "柏木工",
+   "products": "https://www.kashiwa.gr.jp/furniture/"
+  },
+  {
+   "category": "ファニチャー",
+   "sub": "家具",
+   "group": "家具（屋内）",
+   "name": "マルニ木工",
+   "products": "https://www.maruni.com/jp/products"
+  },
+  {
+   "category": "ファニチャー",
+   "sub": "家具",
+   "group": "家具（屋内）",
+   "name": "上手工作所",
+   "products": "https://www.jo-zu-works.com/view/category/ct3"
+  },
+  {
+   "category": "ファニチャー",
+   "sub": "家具",
+   "group": "家具（屋外）",
+   "name": "松尾貿易商会",
+   "products": "https://www.matsuo-e-pot.com/"
+  },
+  {
+   "category": "ファニチャー",
+   "sub": "家具",
+   "group": "家具（屋外）",
+   "name": "マチダコーポレーション",
+   "products": "http://www.machidacorp.co.jp/product_i/c09/"
+  },
+  {
+   "category": "ファニチャー",
+   "sub": "家具",
+   "group": "家具（屋外）",
+   "name": "ニチエス",
+   "products": "https://www.nichiesu.com/brand/"
   }
  ]
 }

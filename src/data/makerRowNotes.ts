@@ -20,6 +20,10 @@ export const MAKER_ROW_NOTES: MakerRowNote[] = [
   { category: "屋根", page: "折板", group: "", name: "住友ベークライト", note: "樹脂製(ポリカーボネート)の折板", evidence: "https://www.sumibe.co.jp/product/plate/polycarbonate/policanami-seppan/index.html" },
   { category: "屋根", page: "スレート", group: "", name: "井桁スレート", note: "厚形スレート(プレスセメントがわら・JIS A 5402)。化粧スレートではありません", evidence: "https://www.igetaslate.com/" },
   { category: "屋根", page: "瓦", group: "瓦", name: "ケイミュー", note: "ROOGA: 樹脂繊維混入軽量セメント瓦(粘土瓦ではありません)", evidence: "https://www.kmew.co.jp/shouhin/roof/pdf/rg_spec_tobihi.pdf" },
+  { category: "内装壁材", page: "内装壁石レンガ", group: "擬石・ブリックタイル(セメント系)", name: "キャンエンタープライゼズ", note: "CAN'STONE(擬石)・CAN'BRICK(ブリックタイル): セメント二次製品。天然石・焼成レンガではありません", evidence: "https://www.can-net.co.jp/products/canstone/ledge/" },
+  { category: "内装壁材", page: "内装壁石レンガ", group: "石", name: "丸鹿セラミックス", note: "ナチュラルストーン: 天然石(輸入品)", evidence: "https://www.marushika.com/others/product/naturalstone/" },
+  { category: "内装壁材", page: "内装壁石レンガ", group: "ブロック", name: "キャンエンタープライゼズ", note: "ブロックフェイス: モルタル製のブロック調タイル(張って使う)", evidence: "https://www.can-net.co.jp/products/canstyle/block-face" },
+  { category: "内装壁材", page: "内装壁機能性", group: "木質吸音壁", name: "三洋工業", note: "カベックス: 合板基材・突板張りの有孔壁面材とスリット目地で吸音する内壁システム", evidence: "https://www.sanyo-industries.co.jp/products/floorsystem/kabex.html" },
   { category: "電気設備", page: "スイッチコンセント", group: "", name: "スガツネ工業", note: "スイッチ・コンセントのカバー(プレート)。スイッチ・コンセント本体ではありません", evidence: "https://search.sugatsune.co.jp/product/arch/c/c2016/" },
 ];
 

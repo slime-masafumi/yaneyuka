@@ -245,6 +245,14 @@ const InternalWallContent: React.FC<InternalWallContentProps> = ({ subcategory }
             <div className="text-[13px]">
               <MakerRows category="内装壁材" page="内装壁石レンガ" group="人工大理石" />
             </div>
+            <div className="yy-mk2-group">
+              <h3 className="yy-mk2-group__title">擬石・ブリックタイル(セメント系)</h3>
+              <span className="yy-mk2-group__rule" />
+              <MakerCount category="内装壁材" page="内装壁石レンガ" group="擬石・ブリックタイル(セメント系)" />
+            </div>
+            <div className="text-[13px]">
+              <MakerRows category="内装壁材" page="内装壁石レンガ" group="擬石・ブリックタイル(セメント系)" />
+            </div>
 
             <div className="yy-mk2-group">
               <h3 className="yy-mk2-group__title">ブロック</h3>
@@ -315,6 +323,14 @@ const InternalWallContent: React.FC<InternalWallContentProps> = ({ subcategory }
             </div>
             <div className="text-[13px]">
               <MakerRows category="内装壁材" page="内装壁機能性" group="GW吸音板" />
+            </div>
+            <div className="yy-mk2-group">
+              <h3 className="yy-mk2-group__title">木質吸音壁</h3>
+              <span className="yy-mk2-group__rule" />
+              <MakerCount category="内装壁材" page="内装壁機能性" group="木質吸音壁" />
+            </div>
+            <div className="text-[13px]">
+              <MakerRows category="内装壁材" page="内装壁機能性" group="木質吸音壁" />
             </div>
           </div>
         );

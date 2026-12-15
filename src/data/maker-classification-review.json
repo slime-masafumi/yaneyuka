@@ -3352,12 +3352,14 @@
       "name": "キャンエンタープライゼズ",
       "category": "内装壁材",
       "page": "内装壁石レンガ",
-      "group": "石",
-      "result": "unsure",
+      "group": "擬石・ブリックタイル(セメント系)",
+      "result": "kept",
       "product": "CAN'STONE",
-      "evidence": "https://www.can-net.co.jp/product/canstone",
+      "evidence": "https://www.can-net.co.jp/products/canstone/ledge/",
       "officialName": "キャン'エンタープライゼズ株式会社",
-      "note": "材質が group と違う: 実際は自然石の風合いを再現した擬石タイル(自社工場製の人造品。天然石ではない)。屋内外の壁材として自社で製造販売している。"
+      "note": "2026-12-15 (5): 見出しを「石」から「擬石・ブリックタイル(セメント系)」へ移した。CAN'STONE は「石積調の擬石・壁材(セメント二次製品)」と公式に記載。天然石の内装壁材は同社の全商品一覧に見当たらない。CAN'BRICK(セメント二次製品のブリックタイル)もこの行にまとめた。",
+      "materialChecked": true,
+      "material": "セメント二次製品(擬石)"
     },
     {
       "name": "セラコア",
@@ -3374,11 +3376,13 @@
       "category": "内装壁材",
       "page": "内装壁石レンガ",
       "group": "石",
-      "result": "unsure",
-      "product": "ベサメブリック & ストーン(スタックストーンXP、カントリーラブル)",
-      "evidence": "https://www.marushika.com/others/product/besamebrick_stone/",
+      "result": "kept",
+      "product": "ナチュラルストーン(レッジストーンパネルズ、ピエトラプロヴァンスストーン、スプリットマーブル)",
+      "evidence": "https://www.marushika.com/others/product/naturalstone/",
       "officialName": "丸鹿セラミックス株式会社",
-      "note": "材質が group と違う: 実際はセメント系の擬石(ストーン)とブリックタイル・スライスレンガで、天然石ではない。屋内外の壁に対応。"
+      "note": "2026-12-15 (5): 商品のリンクを、擬石(セメント系)のベサメブリック & ストーンから、天然石の「ナチュラルストーン」へ差し替えた。レッジストーンパネルズは「天然石」で用途に屋内壁あり(https://www.marushika.com/others/product/naturalstone/post_97.html)。輸入品を自社のシリーズ名で販売。",
+      "materialChecked": true,
+      "material": "天然石"
     },
     {
       "name": "プレイリーホームズ",
@@ -3396,11 +3400,11 @@
       "category": "内装壁材",
       "page": "内装壁石レンガ",
       "group": "レンガ",
-      "result": "unsure",
+      "result": "removed",
       "product": "CAN'BRICK",
       "evidence": "https://www.can-net.co.jp/products/canbrick/standard",
       "officialName": "キャン'エンタープライゼズ株式会社",
-      "note": "材質が group と違う: 実際はセメント製品(「CAN'BRICKはセメント製品です」)のブリックタイルで、焼成レンガではない。自社工場で製造、屋内壁は使用可。"
+      "note": "2026-12-15 (5): セメント二次製品のため「レンガ」の見出しから外し、「擬石・ブリックタイル(セメント系)」の同社の行にまとめた。"
     },
     {
       "name": "セラコア",
@@ -3460,11 +3464,13 @@
       "category": "内装壁材",
       "page": "内装壁石レンガ",
       "group": "ブロック",
-      "result": "kept",
+      "result": "kept-with-note",
       "product": "CAN'STYLE BLOCK FACE(ブロックフェイス)",
       "evidence": "https://www.can-net.co.jp/products/canstyle/block-face",
       "officialName": "キャン'エンタープライゼズ株式会社",
-      "note": "顔料入りモルタルの自社工場製で、屋内壁は使用可。コンクリートブロックそのものではなく、張って使うブロック調タイル。"
+      "note": "顔料入りモルタルの自社工場製で、屋内壁は使用可。コンクリートブロックそのものではなく、張って使うブロック調タイル。",
+      "materialChecked": true,
+      "material": "顔料入りモルタル(ブロック調のタイル)"
     },
     {
       "name": "大建工業",
@@ -3528,12 +3534,14 @@
       "name": "三洋工業",
       "category": "内装壁材",
       "page": "内装壁機能性",
-      "group": "GW吸音板",
-      "result": "unsure",
+      "group": "木質吸音壁",
+      "result": "kept",
       "product": "カベックス",
       "evidence": "https://www.sanyo-industries.co.jp/products/floorsystem/kabex.html",
       "officialName": "三洋工業株式会社",
-      "note": "材質が group と違う: 実際は合板基材に天然木突板貼りの緩衝・吸音型内壁システム(スリット目地・有孔で吸音。不燃仕様は火山性ガラス質複層板)。グラスウール吸音板ではない。"
+      "note": "2026-12-15 (5): 見出しを「GW吸音板」から「木質吸音壁」へ移した。カベックスの壁面材は「合板基材 突板張り」で、グラスウールの製品ではない。同社の製品一覧にグラスウール吸音板は無い。",
+      "materialChecked": true,
+      "material": "合板基材・突板張り(不燃仕様は火山性ガラス質複層板)"
     },
     {
       "name": "名古屋モザイク工業",
@@ -4390,6 +4398,1049 @@
       "evidence": "https://www.cemedine.co.jp/architecture/plafloor/index.html",
       "officialName": "セメダイン株式会社",
       "note": "ビニル床タイル・床シート・タイルカーペット用の床用接着剤を掲載。"
+    },
+    {
+      "name": "吉野石膏",
+      "category": "内装天井材",
+      "page": "ボード",
+      "group": "化粧石膏ボード",
+      "result": "kept",
+      "product": "タイガージプトーン・ライト",
+      "evidence": "https://yoshino-gypsum.com/prdt/result?category=%E3%81%9B%E3%81%A3%E3%81%93%E3%81%86%E3%83%9C%E3%83%BC%E3%83%89%E8%A3%BD%E5%93%81/JIS%E8%A6%8F%E6%A0%BC&purpose=%E5%A4%A9%E4%BA%95&function=",
+      "officialName": "吉野石膏株式会社",
+      "note": "材質確認: 化粧石膏ボード(タイガージプトーン・ライト)。「せっこうボード製品/JIS規格・天井」の一覧に直張り化粧天井ボード 7 件(ジプトーン・ライト、マーブルトーン・ライト、スクエアート ほか)が自社製品として載っている。"
+    },
+    {
+      "name": "チヨダウーテ",
+      "category": "内装天井材",
+      "page": "ボード",
+      "group": "化粧石膏ボード",
+      "result": "kept",
+      "product": "フネンジプスター/フネンコスモトーン",
+      "evidence": "https://www.chiyoda-ute.co.jp/product/gypsumboard/gypstarcff.html",
+      "officialName": "チヨダウーテ株式会社",
+      "note": "材質確認: 化粧石膏ボード(フネンジプスター/フネンコスモトーン)。「表面に型押し塗装を施した天井用化粧せっこうボード」と記載。現行リンク(チヨダサーキュラーせっこうボード)は化粧なしの一般せっこうボードのページ。"
+    },
+    {
+      "name": "エーアンドエーマテリアル",
+      "category": "内装天井材",
+      "page": "ボード",
+      "group": "化粧石膏ボード",
+      "result": "unsure",
+      "evidence": "https://www.aa-material.co.jp/products/bm/fkb.html",
+      "officialName": "株式会社エーアンドエーマテリアル",
+      "note": "自社の不燃化粧ボード(ステンド#300 ほか、アデック木目 ほか)は確かめたが、公式ページに基材が石膏ボードであるとの記述も内装天井用との記述もなく(「各種不燃ボード」とだけ記載)、化粧石膏ボードの天井材とは確かめられなかった。"
+    },
+    {
+      "name": "理研軽金属工業",
+      "category": "内装天井材",
+      "page": "ボード",
+      "group": "化粧石膏ボード",
+      "result": "removed",
+      "evidence": "https://www.rikenkeikinzoku.co.jp/products/",
+      "officialName": "理研軽金属工業株式会社",
+      "note": "製品はアルミのルーバー・スパンドレル・ひさし・笠木・エキスパンションジョイントカバー・点検口などで、石膏ボードやボード系天井材は製品一覧にない。"
+    },
+    {
+      "name": "桐井製作所",
+      "category": "内装天井材",
+      "page": "ボード",
+      "group": "化粧石膏ボード",
+      "result": "removed",
+      "evidence": "https://www.kirii.co.jp/products/merchandise/plasterboard",
+      "officialName": "株式会社桐井製作所",
+      "note": "石膏ボードは「関連商品(仕入商品)」で、仕入れ先としてチヨダウーテ・吉野石膏が挙げられている。自社製品は天井・壁・床の鋼製下地材で、化粧石膏ボードの記載もない。"
+    },
+    {
+      "name": "吉野石膏",
+      "category": "内装天井材",
+      "page": "ボード",
+      "group": "吸音石膏ボード",
+      "result": "kept",
+      "product": "不燃タイガートーン",
+      "evidence": "https://yoshino-gypsum.com/prdt/result?category=%E3%81%9B%E3%81%A3%E3%81%93%E3%81%86%E7%B3%BB%E3%81%AE%E3%83%9C%E3%83%BC%E3%83%89%E8%A3%BD%E5%93%81&purpose=%E5%A4%A9%E4%BA%95&function=",
+      "officialName": "吉野石膏株式会社",
+      "note": "材質確認: 吸音石膏ボード(不燃タイガートーン)。「せっこう系のボード製品・天井」の一覧に吸音天井ボードとして不燃タイガートーン、不燃ニュータイガートーン、不燃特殊タイガートーン、タイガースクエアトーンが載っている。現行リンクはロックウール化粧吸音板(ソーラトン)の一覧で、石膏系ではない。"
+    },
+    {
+      "name": "大建工業",
+      "category": "内装天井材",
+      "page": "ボード",
+      "group": "吸音石膏ボード",
+      "result": "removed",
+      "evidence": "https://www.daiken.jp/buildingmaterials/ceiling/",
+      "officialName": "DAIKEN株式会社",
+      "note": "2026-12-15 (5): 実際の製品はロックウール吸音板(ダイロートン)で、石膏ボード系の吸音板は天井材の一覧に無い。同社は「ロックウール吸音板」の見出しに載っている。 / 材質が group と違う: 実際はロックウール吸音板(ダイロートン: トラバーチン、ファインブレス、ギンガ4、クリアトーン)。天井材の一覧に石膏ボード系の吸音板は載っていない。社名は公式サイトで DAIKEN株式会社 と表記。"
+    },
+    {
+      "name": "吉野石膏",
+      "category": "内装天井材",
+      "page": "ボード",
+      "group": "ロックウール吸音板",
+      "result": "kept",
+      "product": "ソーラトン平板",
+      "evidence": "https://yoshino-gypsum.com/prdt/result?category=%E3%83%AD%E3%83%83%E3%82%AF%E3%82%A6%E3%83%BC%E3%83%AB%E5%8C%96%E7%B2%A7%E5%90%B8%E9%9F%B3%E6%9D%BF&purpose=%E5%A4%A9%E4%BA%95&function=",
+      "officialName": "吉野石膏株式会社",
+      "note": "材質確認: ロックウール吸音板(ソーラトン平板)。「ロックウール化粧吸音板・天井」の一覧に不燃吸音天井材としてソーラトン 10 件(平板、キューブ、ライト・ワイド、グリッドUL7、ライン天井ソーラトン ほか、JIS A 6301 DR)が載っている。"
+    },
+    {
+      "name": "チヨダウーテ",
+      "category": "内装天井材",
+      "page": "ボード",
+      "group": "ロックウール吸音板",
+      "result": "unsure",
+      "evidence": "https://www.chiyoda-ute.co.jp/product/rockwool/dairo.html",
+      "officialName": "チヨダウーテ株式会社",
+      "note": "(判断を保留に変更: 他社品とみた根拠が、製品名が DAIKEN のブランドと同じという点だけのため)材質確認: ロックウール吸音板(ダイロートン(トラバーチン))。ただし掲載は「ダイロートン(トラバーチン)」1 品だけで、ダイロートンは DAIKEN のロックウール吸音板のブランド(daiken.jp の天井材一覧で確認)。自社ブランドのロックウール吸音板は確かめられず、他社品の販売とみられる(チヨダ側のページに製造元の記載はない)。"
+    },
+    {
+      "name": "大建工業",
+      "category": "内装天井材",
+      "page": "ボード",
+      "group": "ロックウール吸音板",
+      "result": "kept",
+      "product": "ダイロートン トラバーチン",
+      "evidence": "https://www.daiken.jp/buildingmaterials/ceiling/",
+      "officialName": "DAIKEN株式会社",
+      "note": "材質確認: ロックウール吸音板(ダイロートン トラバーチン)。天井材一覧の「ビル・店舗用(ロックウール吸音板)」にトラバーチン、ファインブレス、ギンガ4 が載っている。社名は公式サイトで DAIKEN株式会社 と表記。"
+    },
+    {
+      "name": "フクビ化学工業",
+      "category": "内装天井材",
+      "page": "化粧材",
+      "group": "スパンドレル",
+      "result": "kept",
+      "product": "マルチスパン",
+      "evidence": "https://www.fukuvi.co.jp/product/8/01/74",
+      "officialName": "フクビ化学工業株式会社",
+      "note": "材質確認: スパンドレル(マルチスパン)。「不燃スパンドレル 天井・壁装材」で、断熱材付きのアルミ製品。同カテゴリにウッドマルチスパン、シズクリア不燃(耐食アルミの天井材)もある。"
+    },
+    {
+      "name": "理研軽金属工業",
+      "category": "内装天井材",
+      "page": "化粧材",
+      "group": "スパンドレル",
+      "result": "kept",
+      "product": "アルミスパンドレル(平型、角波型、有孔スパンドレル、クロノリム ほか)",
+      "evidence": "https://www.rikenkeikinzoku.co.jp/building/spandrel/",
+      "officialName": "理研軽金属工業株式会社",
+      "note": "材質確認: スパンドレル(アルミスパンドレル 平型・角波型・有孔スパンドレル・クロノリム)。Aluminum Spandrel として内装・外装の形状別製品が載り、天井仕上材の記載もある。"
+    },
+    {
+      "name": "難波金属",
+      "category": "内装天井材",
+      "page": "化粧材",
+      "group": "スパンドレル",
+      "result": "kept",
+      "product": "アルミスパンドレル",
+      "evidence": "http://www.naniwa-kinzoku.co.jp/products/spandrel/",
+      "officialName": "難波金属株式会社",
+      "note": "材質確認: スパンドレル(アルミスパンドレル)。ロール成形のアルミスパンドレルが天井材(エントランス、駅舎・地下街の通路)として載っている。会社概要に「建築内外装材及び製作金物の製造販売」、スパンドレルのロール成形ライン保有の記載。現行リンクは https から http の末尾スラッシュ付き URL へ 301 で転送される。"
+    },
+    {
+      "name": "理研軽金属工業",
+      "category": "内装天井材",
+      "page": "化粧材",
+      "group": "スパンドレル",
+      "result": "kept",
+      "product": "アルミスパンドレル(平型、角波型、有孔スパンドレル、クロノリム ほか)",
+      "evidence": "https://www.rikenkeikinzoku.co.jp/building/spandrel/",
+      "officialName": "理研軽金属工業株式会社",
+      "note": "材質確認: スパンドレル(アルミスパンドレル 平型・角波型・有孔スパンドレル・クロノリム)。同じ小分類・同じ group に同社の行が 2 つあり、こちらは製品総合ページへのリンク。スパンドレルのページのほうが適切。"
+    },
+    {
+      "name": "桐井製作所",
+      "category": "内装天井材",
+      "page": "化粧材",
+      "group": "スパンドレル",
+      "result": "removed",
+      "evidence": "https://www.kirii.co.jp/products/merchandise/spandrel",
+      "officialName": "株式会社桐井製作所",
+      "note": "スパンドレル(金属化粧板)は「関連商品(仕入商品)」で、仕入れ先としてアサヒ金属・森村金属・理研軽金属工業が挙げられている。自社ブランドのスパンドレルはなく、他社品の販売。"
+    },
+    {
+      "name": "南海プライウッド",
+      "category": "内装天井材",
+      "page": "化粧材",
+      "group": "木質パネル",
+      "result": "kept",
+      "product": "洋室天井 シエロシーリング",
+      "evidence": "https://www.nankaiplywood.co.jp/product/cieloceiling/",
+      "officialName": "南海プライウッド",
+      "note": "材質確認: 木質パネル(シエロシーリング)。基材は MDF、表面は化粧紙にウレタン樹脂プレコートの洋室天井材。公式トップに原料調達から企画・設計・製造・販売まで自社で行う旨の記載。開いたページでは社名は「南海プライウッド」の表記だけで、株式会社の付く商号は読めなかった。"
+    },
+    {
+      "name": "朝日ウッドテック",
+      "category": "内装天井材",
+      "page": "化粧材",
+      "group": "木質パネル",
+      "result": "kept",
+      "product": "the wall",
+      "evidence": "https://www.woodtec.co.jp/thewall/",
+      "officialName": "朝日ウッドテック株式会社",
+      "note": "材質確認: 木質パネル(the wall)。天然木 12 樹種の無垢/挽き板・突き板の「壁・天井材」で、レッドシダーに突き板の不燃タイプがある。ページは製品区分を「壁・天井材」としているが、天井への施工方法そのものの説明は開いたページにはなかった。"
+    },
+    {
+      "name": "ボード",
+      "category": "内装天井材",
+      "page": "化粧材",
+      "group": "木質パネル",
+      "result": "kept",
+      "product": "ウッドペッカー不燃天井パネル",
+      "evidence": "https://www.board.co.jp/product/wall-ceiling",
+      "officialName": "ボード株式会社",
+      "note": "材質確認: 木質パネル(ウッドペッカー不燃天井パネル)。天然木突板の不燃天井材で、ほかにウッドペッカー不燃天井NEO、ウッドペッカー天井あじろが自社ブランドで載っている。製造が自社かどうかはページに記載がない。"
+    },
+    {
+      "name": "パナソニックハウジングソリューションズ",
+      "category": "内装天井材",
+      "page": "装飾材",
+      "group": "ルーバー",
+      "result": "kept",
+      "product": "不燃軽量造作材 エアリライトルーバー",
+      "evidence": "https://sumai.panasonic.jp/housing-biz/public/airylight/airylightlouver/",
+      "officialName": "パナソニック ハウジングソリューションズ株式会社",
+      "note": "材質確認: ルーバー(エアリライトルーバー)。天井用・屋内専用の不燃軽量造作材で、無機系不燃紙製(不燃認定 NM-5745(1))。"
+    },
+    {
+      "name": "大建工業",
+      "category": "内装天井材",
+      "page": "装飾材",
+      "group": "ルーバー",
+      "result": "kept",
+      "product": "グラビオルーバーUS / グラビオルーバーUB",
+      "evidence": "https://www.daiken.jp/buildingmaterials/interiorlouver/graviolouverwhypublic/",
+      "officialName": "DAIKEN株式会社",
+      "note": "材質確認: ルーバー(グラビオルーバーUS / UB)。ダイライト基材の公共・商業施設向け内装ルーバーで、直付式(天井・壁)、ボルト固定式・クリップ固定式(天井施工専用)がある。現行リンクは施設向け不燃壁材(グラビオ)のページで、ルーバーの記載がない。"
+    },
+    {
+      "name": "エービーシー商会",
+      "category": "内装天井材",
+      "page": "装飾材",
+      "group": "ルーバー",
+      "result": "kept",
+      "product": "インターライン",
+      "evidence": "https://www.abc-t.co.jp/products/category/louver/",
+      "officialName": "ABC商会(開いたページの表記。株式会社の付く商号は読めなかった)",
+      "note": "材質確認: ルーバー(インターライン)。屋内・軒天用のアルミ製押出形材ルーバーで、天井用としてインターラインシリーズ、リグナム直付け嵌合、フレクシアが自社商品として載っている。現行リンクは内外装ルーバーのカテゴリ(/products/category/louver/)へ転送される。"
+    },
+    {
+      "name": "理研軽金属工業",
+      "category": "内装天井材",
+      "page": "装飾材",
+      "group": "ルーバー",
+      "result": "kept",
+      "product": "アルミルーバー 天井タイプ",
+      "evidence": "https://www.rikenkeikinzoku.co.jp/building/louver/index.html",
+      "officialName": "理研軽金属工業株式会社",
+      "note": "材質確認: ルーバー(アルミルーバー 天井タイプ)。内外装ルーバーのボルト固定式に天井タイプ・懸垂タイプがあり、「RIKENのアルミルーバー」と記載。"
+    },
+    {
+      "name": "難波金属",
+      "category": "内装天井材",
+      "page": "装飾材",
+      "group": "ルーバー",
+      "result": "kept",
+      "product": "エスパシオン NES-60 / NES-80",
+      "evidence": "http://www.naniwa-kinzoku.co.jp/products/louver/",
+      "officialName": "難波金属株式会社",
+      "note": "材質確認: ルーバー(エスパシオン NES-60 / NES-80)。アルミの天井ルーバーで、ほかにサイレント・ルーバー C-55 / C-155 がある。会社概要に建築内外装材の製造販売と記載。現行リンクは https から http の末尾スラッシュ付き URL へ 301 で転送される。"
+    },
+    {
+      "name": "ニチモクファンシーマテリアル",
+      "category": "内装天井材",
+      "page": "装飾材",
+      "group": "ルーバー",
+      "result": "unsure",
+      "product": "ファンシールーバー",
+      "evidence": "https://www.nf-m.co.jp/fancylouver/",
+      "officialName": "株式会社ニチモクファンシ－マテリアル",
+      "note": "材質確認: ルーバー(ファンシールーバー)。アルミ基材に天然木突板・塩ビシート・オレフィンシートをラッピングした不燃内装ルーバー(不燃認定 NM-3174)で、自社で製造する旨の記載がある。ただし公式ページに天井用との記載がなく、天井材とは確かめられなかった。"
+    },
+    {
+      "name": "エービーシー商会",
+      "category": "内装天井材",
+      "page": "装飾材",
+      "group": "格子",
+      "result": "kept",
+      "product": "マグナグリッド",
+      "evidence": "https://www.abc-t.co.jp/products/category/lattice-louver/",
+      "officialName": "ABC商会(開いたページの表記。株式会社の付く商号は読めなかった)",
+      "note": "材質確認: 格子(マグナグリッド)。天井格子ルーバーとしてマグナグリッド、マグナグリッドM、パラグリル、スクエアグリッド、シリウス、アルミナス、ハイライトDF25 が自社商品として載っている。現行リンクは格子ルーバーのカテゴリ(/products/category/lattice-louver/)へ転送される。"
+    },
+    {
+      "name": "エービーシー商会",
+      "category": "内装天井材",
+      "page": "機能性",
+      "group": "システム天井",
+      "result": "removed",
+      "evidence": "https://www.abc-t.co.jp/products/category/pool-ceiling/",
+      "officialName": "ABC商会(開いたページの表記。株式会社の付く商号は読めなかった)",
+      "note": "2026-12-15 (5): リンク先はプール用の吸音天井材(リプルサウンド)1 品だけで、システム天井(下地のバーと天井板を組み合わせる工法)ではない。 / 材質が group と違う: 実際はプール用の吸音天井材(リプルサウンド/リプルサウンドK)。現行リンクは「プール天井材」カテゴリへ転送され、載っているのはこの 1 品だけ。システム天井としての記載はない。"
+    },
+    {
+      "name": "日幸産業",
+      "category": "内装天井材",
+      "page": "装飾材",
+      "group": "ルーバー",
+      "result": "kept",
+      "evidence": "https://www.nikko-ind.co.jp/product/interior.html",
+      "officialName": "日幸産業株式会社",
+      "note": "2026-12-15 (5): 見出しを「システム天井」から「ルーバー」へ移した。 / 実際は天井ルーバー・格子ルーバー(パララインNL、ルミ格子、パラグリッド、グランドセル、スクエアメッシュ、ハイライト ほか)。ページは「天井ルーバーシステム」としての紹介で、システム天井という分類の記載はない。製造が自社かどうかも記載がない。",
+      "materialChecked": true,
+      "material": "天井ルーバー・格子ルーバー"
+    },
+    {
+      "name": "東京興業貿易商会",
+      "category": "内装天井材",
+      "page": "機能性",
+      "group": "システム天井",
+      "result": "unsure",
+      "product": "ダンパ10/100/200/300",
+      "evidence": "https://www.tkbs.co.jp/cnav08/",
+      "officialName": "株式会社東京興業貿易商会",
+      "note": "材質確認: システム天井(ダンパ10/100/200/300。アルミの「総合システム天井材」)。ただし会社は売買・輸出入が主の商社で、沿革にデンマーク ダンパ社との金属天井材の技術導入契約(1984 年)、製品ページに「納期は船便のため3ヶ月程」とあり、自社ブランドの製造品か他社ブランドの輸入販売かを公式ページで確かめられなかった。"
+    },
+    {
+      "name": "マグ・イゾベール",
+      "category": "内装天井材",
+      "page": "機能性",
+      "group": "システム天井",
+      "result": "unsure",
+      "evidence": "",
+      "note": "公式サイト(isover.co.jp)が 403(ブラウザー確認の画面)で開けず、製品(Ecophon)も社名も確かめられなかった。"
+    },
+    {
+      "name": "パナソニック内装建材",
+      "category": "内装天井材",
+      "page": "機能性",
+      "group": "システム天井",
+      "result": "removed",
+      "evidence": "https://sumai.panasonic.jp/housing-biz/public/airylight/",
+      "officialName": "パナソニック ハウジングソリューションズ株式会社",
+      "note": "2026-12-15 (5): 実際の製品は在来工法の不燃軽量天井材(エアリライト)で、システム天井ではない。 / 材質が group と違う: 実際は不燃軽量天井材(エアリライト スクエアタイプ / 設備ラインタイプ)で、在来工法(鋼製下地)との組み合わせとして載っている。システム天井としての記載はない。リンク先の掲載元はパナソニック ハウジングソリューションズ株式会社で、「パナソニック内装建材」の社名はページにない。"
+    },
+    {
+      "name": "帝人フロンティア",
+      "category": "内装天井材",
+      "page": "機能性",
+      "group": "システム天井",
+      "result": "kept",
+      "product": "かるてん(かるてんTB工法)",
+      "evidence": "https://www.kal-ten.jp/lineup/",
+      "officialName": "TAフロンティア株式会社",
+      "note": "材質確認: システム天井(かるてんTB工法 = システム天井タイプ向けの軽量天井工法)。本体はポリエステル不織布の両面をガラスクロスで挟んだ超軽量天井材「かるてん」(厚さ 4.5mm、0.7kg/m2、不燃認定 NM-3966 ほか)。サイトの運営会社表記は TAフロンティア株式会社(帝人フロンティアと旭化成アドバンスの経営統合で発足と tafrontier-grp.com に記載)。"
+    },
+    {
+      "name": "森村金属",
+      "category": "内装天井材",
+      "page": "機能性",
+      "group": "システム天井",
+      "result": "kept",
+      "product": "UBシステム天井パネル",
+      "evidence": "https://www.morison.co.jp/products_cat/systemceiling/",
+      "officialName": "森村金属株式会社",
+      "note": "材質確認: システム天井(UBシステム天井パネル)。システム天井のカテゴリに UBシステム天井パネル、Tシステム天井パネル、ビルエッジパネル、UBシステム天井パネル 水鏡(ステンレス鏡面)が載っている。製造が自社かどうかはこのページに記載がない。"
+    },
+    {
+      "name": "桐井製作所",
+      "category": "内装天井材",
+      "page": "機能性",
+      "group": "システム天井",
+      "result": "kept",
+      "product": "耐震Power eグリッド",
+      "evidence": "https://www.kirii.co.jp/products/ceiling/system-ceiling/taishin-egrid",
+      "officialName": "株式会社桐井製作所",
+      "note": "材質確認: システム天井(耐震Power eグリッド)。「e CEILING(システム天井)」として耐震Power eグリッド、耐震Power eクロス、コリッド天井工法、ボルトレス・ラインが自社の工法として載り、eTバー・eYバーが構成部材。自社の範囲はバー類を含むシステム天井工法で、天井板(岩綿吸音板など)が自社製かどうかは記載がない。"
+    },
+    {
+      "name": "ロックウール工業会",
+      "category": "内装天井材",
+      "page": "その他",
+      "result": "removed",
+      "evidence": "https://www.rwa.gr.jp/outline.html",
+      "officialName": "ロックウール工業会",
+      "note": "ロックウール製品の製造・販売・施工業者で組織する業界団体で、事業は調査研究・標準化・広報など。自ら天井材を製造・販売していない。"
+    },
+    {
+      "name": "南海プライウッド",
+      "category": "内装天井材",
+      "page": "その他",
+      "result": "kept",
+      "product": "和室天井(目透かし天井・イナゴ天井)",
+      "evidence": "https://www.nankaiplywood.co.jp/product/j_ceiling/",
+      "officialName": "南海プライウッド",
+      "note": "天然杢を化粧紙で再現しウレタン樹脂プレコートを施した和室天井材(目透かし天井: 陽光・山水 ほか、イナゴ天井: あさま・ありた)が自社製品として載っている。洋室天井シエロシーリングは「化粧材」側に載っている。開いたページでは社名は「南海プライウッド」の表記だけだった。"
+    },
+    {
+      "name": "ニチアス",
+      "category": "内装天井材",
+      "page": "その他",
+      "result": "kept",
+      "product": "アスラックス 200R",
+      "evidence": "https://www.nichias.co.jp/products/list/pc/dec_calcium_silicate",
+      "officialName": "ニチアス株式会社",
+      "note": "化粧けいカル板のアスラックス 200R(TOMBO No.6462-200R)が「水廻りから工場、病院、クリーンルームなどの壁、天井まで」使えると記載。製品カテゴリの建材には内装天井専用の仕上げ材(ロックウール吸音天井板など)は載っておらず、天井に当たるのはこの化粧けいカル板と、のき天材。"
+    },
+    {
+      "name": "理研軽金属工業",
+      "category": "内装天井材",
+      "page": "その他",
+      "result": "removed",
+      "evidence": "https://www.rikenkeikinzoku.co.jp/products/",
+      "officialName": "理研軽金属工業株式会社",
+      "note": "天井材の本体はアルミのスパンドレルとルーバーだけで、どちらも「化粧材」「装飾材」に載っている。それ以外で天井に関わるのは点検口・カーテンボックスといった周辺品で、「その他」に当たる天井材の本体は製品一覧にない。"
+    },
+    {
+      "name": "桐井製作所",
+      "category": "内装天井材",
+      "page": "その他",
+      "result": "unsure",
+      "product": "MOKUルーバー",
+      "evidence": "https://www.kirii.co.jp/products/ceiling/771-ceiling/moku-louver",
+      "officialName": "株式会社桐井製作所",
+      "note": "自社製品の中心は天井下地材(鋼製下地・耐震天井)で、岩綿吸音板・繊維製軽量天井板・不燃化粧板などの仕上げ材は「関連商品(仕入商品)」。仕上げ材を含む自社名の製品は不燃木ルーバー工法の MOKUルーバー(木材は加賀木材の登録商標「もえんげん」すぎ不燃集成材)だが、ルーバー本体を自社で製造・販売しているかは記載がなく、判断できない。"
+    },
+    {
+      "name": "ナカ工業",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "ドアハンドル DHO-34／DHT-533",
+      "evidence": "https://www.naka-kogyo.co.jp/products/dho-34.html",
+      "officialName": "ナカ工業株式会社",
+      "note": "自社製品としてスライドドア向けのドアハンドル DHO-34／DHT-533 を掲載。握り部は同社手すりと同仕様。"
+    },
+    {
+      "name": "スガツネ工業",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "LAMP印 ハンドル・つまみ・ドアハンドル(ドアハンドル/レバーハンドル)",
+      "evidence": "https://search.sugatsune.co.jp/product/arch/c/c2001/",
+      "officialName": "スガツネ工業株式会社",
+      "note": "LAMP印の家具・建築金物メーカー。カテゴリ「ハンドル・つまみ・ドアハンドル」にドアハンドル・レバーハンドルの区分がある。"
+    },
+    {
+      "name": "川口技研",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "レバーハンドルシリーズ",
+      "evidence": "https://www.kawaguchigiken.co.jp/products/lever-handle",
+      "officialName": "株式会社川口技研",
+      "note": "「ドアノブ(レバーハンドル)・錠」として自社のレバーハンドルシリーズを掲載。"
+    },
+    {
+      "name": "ユニオン",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "アーキズム レバーハンドル UL1018-001 ほか",
+      "evidence": "https://www.artunion.co.jp/products/search.php?cid=5",
+      "officialName": "株式会社ユニオン",
+      "note": "建築用金物アーキズムのレバーハンドル(689件)。会社概要の事業内容は「建設環境金属製品の製造・販売」。"
+    },
+    {
+      "name": "ベスト",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "レバーハンドル「マーレ」MRA・「パロス」PHF・「IRODORI」",
+      "evidence": "https://www3.best-x.co.jp/webcatalog.html",
+      "officialName": "株式会社ベスト",
+      "note": "ウェブカタログに自社のレバーハンドル(マーレ、パロス、IRODORI)を掲載。現行リンクはマグネットスリムケース錠のページでハンドルではない。"
+    },
+    {
+      "name": "長沢製作所",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "レバーハンドル(室内用ドアハンドル)",
+      "evidence": "https://www.nagasawa-mfg.co.jp/products/",
+      "officialName": "株式会社長沢製作所",
+      "note": "製品カテゴリにキーレックス・古代と並んで「レバーハンドル:室内用ドアハンドル」を自社製品として掲載。"
+    },
+    {
+      "name": "久力製作所",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "01型レバーハンドル、02型レバーハンドル、AP4・BP4型レバーハンドル",
+      "evidence": "https://www.kuriki-ss.co.jp/search/ctg01000.html",
+      "officialName": "株式会社久力製作所",
+      "note": "自社製品カテゴリ「レバーハンドル」に型番付きの製品を掲載。"
+    },
+    {
+      "name": "カワジュン",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "レバーハンドル HM(1-HMC-057-LJ-2)、YY、QF ほか",
+      "evidence": "https://www.kawajun.jp/hw/product_cat/leverhandle",
+      "officialName": "河淳株式会社",
+      "note": "公式オンラインショップに自社品番のレバーハンドルを多数掲載(WebFetch は 403 だがブラウザ UA の取得で 200、本文を確認)。"
+    },
+    {
+      "name": "上手工作所",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "木製レバーハンドル(真鍮)、木製ドアハンドル ラウンド",
+      "evidence": "https://www.jo-zu-works.com/view/category/ct6",
+      "officialName": "有限会社上手工作所",
+      "note": "「オリジナル家具・金物」の自社製ドアハンドル・レバーハンドルを掲載。"
+    },
+    {
+      "name": "ナガイ",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "室内ドアハンドル クルーナ(レバーハンドル/ノブハンドル)",
+      "evidence": "https://www.nagai.co.jp/main/product/culuna/",
+      "officialName": "株式会社ナガイ",
+      "note": "建築資材の輸入販売会社。ボールドウィン・クイックセットは他社(米国)ブランドだが、「クルーナ」は他社メーカー名の記載がなく自社の商品名として掲載されている。製造元の記載は無い。"
+    },
+    {
+      "name": "神栄ホームクリエイト",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "ドアハンドル(ロートアイアン、フィンハンドル、角パイプハンドル、スマートキーパー)",
+      "evidence": "https://www.shinyei-shc.co.jp/product/doorhandle/doorhandle.html",
+      "officialName": "神栄ホームクリエイト株式会社",
+      "note": "建築金物メーカーとして自社のドアハンドルを掲載。スマートキーパーは「当社独自構造」と明記。"
+    },
+    {
+      "name": "シブタニ",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "レバーハンドル ILS43C、ILS51C、プルハンドル IH-33",
+      "evidence": "https://www.shibutani.co.jp/product/search/index.php?category_no=12&category_no2=70",
+      "officialName": "株式会社シブタニ",
+      "note": "インテリアドアパーツに自社品番のレバーハンドルを掲載。現行リンクの #prod06(ドアハンドル)は外部の Apro(ジュケン)サイトへ飛ぶだけ。"
+    },
+    {
+      "name": "川喜金物",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "レバーハンドル MB103(真鍮)、MA106(アルミ)、MZ311(亜鉛合金)",
+      "evidence": "https://www.kawaki-sowa.co.jp/product_search/category03",
+      "officialName": "川喜金物株式会社",
+      "note": "「家具金物・建築金物のメーカー・商社」。自社の製品検索に自社品番のレバーハンドルを掲載(他社品は別ページ「取り扱いメーカー」)。"
+    },
+    {
+      "name": "シロクマ",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "レバーハンドル(白熊印)",
+      "evidence": "https://www.shirokuma.co.jp/company/",
+      "officialName": "株式会社シロクマ",
+      "note": "会社概要の商標「白熊印」、取扱商品に「ドアー取手、レバーハンドル」を明記。個別の品番はデジタルカタログ(No.24K 建築金物・家具金物)内で、そこまでは読めていない。"
+    },
+    {
+      "name": "大洋金物",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "TFPLUS(ティーエフプラス)レバーハンドル&ノブ(錠付)",
+      "evidence": "https://www.tform.ne.jp/products/select_intro.php?c=3&tab=2&m=73",
+      "officialName": "大洋金物株式会社",
+      "note": "Tform の金物は FSB・FORMANI・FROST・RANDI など輸入ブランドが中心だが、自社ブランド TFPLUS に「レバーハンドル&ノブ(錠付)」「家具用ハンドル」の区分がある。レバーハンドルの個別品番までは確認できていない。"
+    },
+    {
+      "name": "ジュケン",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "Apro ドアハンドル LH1、C001 ほか",
+      "evidence": "https://apro1965.jp/search-doorhandle/",
+      "officialName": "株式会社ジュケン",
+      "note": "ドアハンドル専門ブランド Apro を運営(本社・工場は名古屋)。販売はシブタニと連携。"
+    },
+    {
+      "name": "すがたかたち",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "ドアハンドル DH-IL700 Fingertip、DH-JL700 Arch",
+      "evidence": "https://www.sugatakatachi.com/",
+      "officialName": "すがたかたち株式会社",
+      "note": "「一木づくりの高級ドアハンドルを開発・製造・輸出」と明記。"
+    },
+    {
+      "name": "オプナス",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "パレットラインL(BP10、BP11)、パレットラインW",
+      "evidence": "https://www.opnus.co.jp/business/paletteline_l/index.html",
+      "officialName": "株式会社オプナス",
+      "note": "鍵メーカー。玄関用ドアハンドル「パレットライン」シリーズを自社製品として掲載。レバーハンドルではなく玄関ドアのプレート型ハンドル。"
+    },
+    {
+      "name": "クマモト",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "ステンレスパイプハンドル D-530／D-531、ウッドハンドル D-520",
+      "evidence": "http://k-kumamoto.ticcata.jp/products/series/info/id/K10-004/?filter=category&code=38200000",
+      "officialName": "株式会社クマモト",
+      "note": "金物の卸(取り扱いメーカー一覧あり)だが、自社品番 D-530 等のドアハンドルを自社カタログ品として掲載。製品はパイプ型のドアハンドル(押し引き用)でレバーハンドルではない。サイトは http のみ(https は接続拒否)。現行リンクは区分一覧だけで製品が出ない。"
+    },
+    {
+      "name": "ジャパンモドリック",
+      "category": "金物",
+      "page": "ハンドル",
+      "result": "kept",
+      "product": "KOSH／modric レバーハンドル(lever handles)、ドアノブ",
+      "evidence": "https://www.kosh.jp/main/product/p_dh00.html",
+      "officialName": "株式会社ジャパンモドリック",
+      "note": "自社ブランド KOSH・modric の製品カテゴリにレバーハンドル(p_lh00.html)がある。現行リンク p_dh00 はプルハンドルのページ。p_lh00 はメニュー上のリンクで確認したのみで、本文は開いていない。"
+    },
+    {
+      "name": "ユニオン",
+      "category": "金物",
+      "page": "引棒",
+      "result": "kept",
+      "product": "アーキズム ドアハンドル(押し棒、プッシュプル)G1205-01-999 ほか",
+      "evidence": "https://www.artunion.co.jp/products/search.php?cid=4",
+      "officialName": "株式会社ユニオン",
+      "note": "アーキズムの「ドアハンドル」区分に押し棒・プッシュプル・ケアハンドルを自社品番で掲載。"
+    },
+    {
+      "name": "カワジュン",
+      "category": "金物",
+      "page": "引棒",
+      "result": "kept",
+      "product": "引戸ハンドル DH-786、DH-700、DH-752",
+      "evidence": "https://www.kawajun.jp/hw/product_cat/doorhandle",
+      "officialName": "河淳株式会社",
+      "note": "リンク先は「引戸ハンドル」(引戸用のバー型ハンドル)で、開き戸用の押し棒・引棒という名称の製品ではない。自社品番の製品であることは確認。"
+    },
+    {
+      "name": "上手工作所",
+      "category": "金物",
+      "page": "引棒",
+      "result": "kept",
+      "product": "真鍮 U字ドアハンドル DH079-BR(片面/両面)",
+      "evidence": "https://www.jo-zu-works.com/view/item/000000001831",
+      "officialName": "有限会社上手工作所",
+      "note": "自社オリジナルの U 字型ドアハンドル(片面・両面、扉厚指定)を掲載。「引棒」という名称ではない。"
+    },
+    {
+      "name": "川喜金物",
+      "category": "金物",
+      "page": "引棒",
+      "result": "kept",
+      "product": "丸棒ハンドル(両面用)、ドアハンドル(両面用)(BRASS)、パイプハンドル",
+      "evidence": "https://www.kawaki-sowa.co.jp/product_search/category03",
+      "officialName": "川喜金物株式会社",
+      "note": "自社の製品検索に両面用の丸棒ハンドル・ドアハンドル・パイプハンドルを掲載。"
+    },
+    {
+      "name": "シロクマ",
+      "category": "金物",
+      "page": "引棒",
+      "result": "kept",
+      "product": "ドアー取手(白熊印)",
+      "evidence": "https://www.shirokuma.co.jp/company/",
+      "officialName": "株式会社シロクマ",
+      "note": "会社概要の取扱商品に「ドアー取手」を明記(商標 白熊印)。個別の品番はデジタルカタログ内で、そこまでは読めていない。"
+    },
+    {
+      "name": "アトムリビンテック",
+      "category": "金物",
+      "page": "引棒",
+      "result": "unsure",
+      "evidence": "https://www.atomlt.com/product/knobs/",
+      "officialName": "アトムリビンテック株式会社",
+      "note": "「取手・引手」に小分類「大型取手」があり「大型取手以外の取手は家具用です」とあるが、大型取手の製品名・品番は電子カタログ内で読めず、ドア用の引棒かを確かめられなかった。"
+    },
+    {
+      "name": "ジャパンモドリック",
+      "category": "金物",
+      "page": "引棒",
+      "result": "kept",
+      "product": "Machining pull handles、HD316R pull handles、Slimline pull handles",
+      "evidence": "https://www.kosh.jp/main/product/p_dh00.html",
+      "officialName": "株式会社ジャパンモドリック",
+      "note": "自社ブランド KOSH・modric の「ドアハンドル」にプルハンドル各種を掲載。"
+    },
+    {
+      "name": "スガツネ工業",
+      "category": "金物",
+      "page": "建具金物",
+      "result": "kept",
+      "product": "LAMP印 建具・建築用ドア金物／間仕切り(上吊式引戸金物 FDシリーズ、フラット移動間仕切り金物 FDPN40)",
+      "evidence": "https://search.sugatsune.co.jp/product/arch/c/c2005/",
+      "officialName": "スガツネ工業株式会社",
+      "note": "建具用引戸・折戸・ドアダンパー・戸当りなどを自社ブランドで掲載。"
+    },
+    {
+      "name": "アトムリビンテック",
+      "category": "金物",
+      "page": "建具金物",
+      "result": "kept",
+      "product": "開き戸金具、引戸金具(EM-A／EM-H ソフトクローズ吊り車)、折戸金具 SDシステム",
+      "evidence": "https://www.atomlt.com/products/",
+      "officialName": "アトムリビンテック株式会社",
+      "note": "開き戸・引戸・上吊式引戸・折戸の金具を自社製品として掲載。"
+    },
+    {
+      "name": "久力製作所",
+      "category": "金物",
+      "page": "建具金物",
+      "result": "kept",
+      "product": "ドア金物(ピボットヒンジ、丁番、戸当り)、引戸金物(鎌錠、ソフトクローザー)",
+      "evidence": "https://www.kuriki-ss.co.jp/products/index.html",
+      "officialName": "株式会社久力製作所",
+      "note": "製品情報にドア金物・引戸金物の区分があり自社製品を掲載。"
+    },
+    {
+      "name": "ハウディー",
+      "category": "金物",
+      "page": "建具金物",
+      "result": "removed",
+      "evidence": "https://www.howdy-inc.com/lineup/door_hardware",
+      "officialName": "HOWDY(ページ上の表記。法人格を含む正式名称は確認できず)",
+      "note": "ドア金物はクイックセット、シュラーゲなど米国メーカー品を「取り扱いメーカー」として販売しているだけで、自社ブランドの建具金物は見当たらない。"
+    },
+    {
+      "name": "ロイヤル",
+      "category": "金物",
+      "page": "棚フック",
+      "result": "kept",
+      "product": "AAシステム(陳列可動棚、ハンガー掛け、ポイントフック)、SSシステム",
+      "evidence": "https://www.royal-co.net/products/",
+      "officialName": "株式会社ロイヤル",
+      "note": "店舗内装用陳列金物 AAシステム(可動棚・フック類)と住宅収納 SSシステムを自社製品として掲載。"
+    },
+    {
+      "name": "スガツネ工業",
+      "category": "金物",
+      "page": "棚フック",
+      "result": "kept",
+      "product": "LAMP印 フック・タオル掛け・吊金物、棚柱・棚受",
+      "evidence": "https://search.sugatsune.co.jp/product/arch/c/c20/",
+      "officialName": "スガツネ工業株式会社",
+      "note": "家具金物・建築金物トップに「フック・タオル掛け・吊金物」「棚柱・棚受」のカテゴリがある。カテゴリ個別ページの URL は開いていないため現行のまま。"
+    },
+    {
+      "name": "カワジュン",
+      "category": "金物",
+      "page": "棚フック",
+      "result": "kept",
+      "product": "フック SE-435、フックレール AC-896、シェルフ SE-504",
+      "evidence": "https://www.kawajun.jp/hw/product_cat/hook",
+      "officialName": "河淳株式会社",
+      "note": "自社品番のフック・シェルフを掲載。現行リンク /products/ は「コンテンツの取得に失敗しました」と出て製品が表示されない。"
+    },
+    {
+      "name": "TOTO",
+      "category": "金物",
+      "page": "サニタリー",
+      "result": "kept",
+      "product": "二連紙巻器、一連紙巻器、タオルリング、タオル掛け",
+      "evidence": "https://jp.toto.com/products/accessory/",
+      "officialName": "TOTO株式会社",
+      "note": "「アクセサリー」として紙巻器・タオル掛けなどを自社製品として掲載。"
+    },
+    {
+      "name": "LIXIL",
+      "category": "金物",
+      "page": "サニタリー",
+      "result": "kept",
+      "product": "紙巻器・タオルリング・タオル掛・フック・スペアペーパーホルダー、アクセサリーバー",
+      "evidence": "https://www.lixil.co.jp/lineup/accessory/",
+      "officialName": "株式会社LIXIL",
+      "note": "水まわりアクセサリーのページに紙巻器・タオル掛などを掲載。現行リンクはトイレ全体のページ。正式社名はこのページにはロゴ表記のみ。"
+    },
+    {
+      "name": "カワジュン",
+      "category": "金物",
+      "page": "サニタリー",
+      "result": "kept",
+      "product": "ペーパーホルダー SE-683、SC-097、ダブルペーパーホルダー SC-09E",
+      "evidence": "https://www.kawajun.jp/hw/product_cat/paperholder",
+      "officialName": "河淳株式会社",
+      "note": "自社品番のペーパーホルダー・タオル掛けを掲載。現行リンク /products/ は製品が表示されない。"
+    },
+    {
+      "name": "スガツネ工業",
+      "category": "金物",
+      "page": "家具金物",
+      "result": "kept",
+      "product": "LAMP印 丁番・ヒンジ、ステー、スライドレール、家具用ドア金物",
+      "evidence": "https://search.sugatsune.co.jp/product/arch/c/c20/",
+      "officialName": "スガツネ工業株式会社",
+      "note": "LAMP印の家具金物メーカー。丁番・ステー・スライドレール・ラッチ等を掲載。"
+    },
+    {
+      "name": "ハーフェレジャパン",
+      "category": "金物",
+      "page": "家具金物",
+      "result": "kept",
+      "product": "家具用ヒンジ、フラップ金具・ステー、引き出しシステム・引き出しレール",
+      "evidence": "https://www.hafele.co.jp/ja/info/-/92130/",
+      "officialName": "ハーフェレジャパン(公式サイト上の表記。法人格付きの表記はこのページでは確認できず)",
+      "note": "独 Häfele の日本法人。製品メニューに家具用ヒンジ・引き出しレール等、会社概要に「ハーフェレオリジナルブランド」の項目がある(WebFetch は 403、ブラウザ UA の取得で本文確認)。"
+    },
+    {
+      "name": "カワジュン",
+      "category": "金物",
+      "page": "家具金物",
+      "result": "kept",
+      "product": "プルノブ PC-467-S、PS-081、扉用タオルレール兼用プルノブ KC-167",
+      "evidence": "https://www.kawajun.jp/hw/product_cat/handle",
+      "officialName": "河淳株式会社",
+      "note": "「つまみ・取っ手」に自社品番の家具用プルノブを掲載。現行リンク /products/ は製品が表示されない。"
+    },
+    {
+      "name": "スガツネ工業",
+      "category": "金物",
+      "page": "鍵関係",
+      "result": "kept",
+      "product": "LAMP印 カギ・カマ錠・セキュリティ(シリンダー錠、電子錠・電気錠、ラッチ錠・カマ錠、トータルロック)",
+      "evidence": "https://search.sugatsune.co.jp/product/arch/c/c2011/",
+      "officialName": "スガツネ工業株式会社",
+      "note": "自社ブランドでシリンダー錠・カマ錠・電子錠などを掲載。"
+    },
+    {
+      "name": "アトムリビンテック",
+      "category": "金物",
+      "page": "鍵関係",
+      "result": "kept",
+      "product": "チューブラ鎌錠 TKS、ケース鎌錠 KLD、アウトセット引戸鎌錠 FK4560",
+      "evidence": "https://www.atomlt.com/product/adl2527_04/",
+      "officialName": "アトムリビンテック株式会社",
+      "note": "「引戸錠」区分に自社品番の鎌錠を掲載。錠は引戸用のみで、開き戸用の錠の区分は無い。"
+    },
+    {
+      "name": "アルファ",
+      "category": "金物",
+      "page": "鍵関係",
+      "result": "kept",
+      "product": "FBロック、edロックPLUS、Wロック・Aロック",
+      "evidence": "https://www.kk-alpha.com/lock/",
+      "officialName": "株式会社アルファ",
+      "note": "住宅・産業用ロックとして住宅用錠・電気錠を自社製品で掲載。"
+    },
+    {
+      "name": "美和ロック",
+      "category": "金物",
+      "page": "鍵関係",
+      "result": "kept",
+      "product": "スマート電気錠 iEL smart、面付本締錠 ND3F/ND3R、プッシュプル空錠 POMR",
+      "evidence": "https://www.miwa-lock.co.jp/tec/products/",
+      "officialName": "美和ロック株式会社",
+      "note": "錠前メーカー。製品情報に電気錠・本締錠などを掲載。"
+    },
+    {
+      "name": "ゴール",
+      "category": "金物",
+      "page": "鍵関係",
+      "result": "kept",
+      "product": "プッシュプル・レバーハンドル錠、電気錠、LaresIA",
+      "evidence": "https://www.goal-lock.com/product/info/index.html",
+      "officialName": "株式会社ゴール",
+      "note": "錠前メーカー。防犯建物部品、一般錠、電気錠を自社製品として掲載。"
+    },
+    {
+      "name": "ヒナカ",
+      "category": "金物",
+      "page": "鍵関係",
+      "result": "kept",
+      "product": "GIA鎌錠、デジタルロック、取替シリンダー／取替錠、円筒錠",
+      "evidence": "https://www.hinaka.co.jp/new_hp/item/list.php",
+      "officialName": "株式会社ヒナカ",
+      "note": "「建築資材 製造販売メーカー」。ロック区分に引戸錠・デジタルロック・取替錠などを掲載。"
+    },
+    {
+      "name": "川喜金物",
+      "category": "金物",
+      "page": "鍵関係",
+      "result": "kept",
+      "product": "507型 面付シリンダー錠、NS718型 面付シリンダー錠、キー・オ・メイト",
+      "evidence": "https://www.kawaki-sowa.co.jp/product_search/category05",
+      "officialName": "川喜金物株式会社",
+      "note": "自社の製品検索「シリンダー錠・家具用鍵」に型番付きの錠を掲載。家具用の錠が中心で、各製品が自社製か他社製かの記載はページに無い。"
+    },
+    {
+      "name": "新建材開発",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "免震用",
+      "result": "kept",
+      "product": "免震エキスパンション、免震エレベーター用エキスパンション(MJブーム)",
+      "evidence": "http://www.shinkenzai.com/html/product.htm",
+      "officialName": "新建材開発株式会社",
+      "note": "製品案内に免震エキスパンション(床・壁・天井)を自社製品として掲載。https は証明書のホスト名不一致で開けず、現行リンクどおり http で読んだ。"
+    },
+    {
+      "name": "新高製作所",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "免震用",
+      "result": "kept",
+      "product": "免震エキスパンションジョイント(床・屋根・壁・天井・手すりタイプ)",
+      "evidence": "https://www.niitaka-ss.jp/expansion-joint/",
+      "officialName": "株式会社新高製作所",
+      "note": "免震エキスパンションジョイントを部位別 5 タイプで掲載。"
+    },
+    {
+      "name": "ナカ工業",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "免震用",
+      "result": "kept",
+      "product": "NSF床ジョイント・NSF床ブロック(免震エキスパンションジョイントカバー)",
+      "evidence": "https://www.naka-kogyo.co.jp/products/category-products/metal-products",
+      "officialName": "ナカ工業株式会社",
+      "note": "金属建材の区分に免震 EXP.J.C. を自社製品として掲載。"
+    },
+    {
+      "name": "井上商事",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "免震用",
+      "result": "kept",
+      "product": "免震構造用エキスパンションジョイント Mシリーズ、手すりシリーズ",
+      "evidence": "https://www.inoue-s.co.jp/products/cat/al_sus_expjc02/",
+      "officialName": "井上商事株式会社",
+      "note": "免震構造用 EXP.J として 3 次元振動台試験済みの M シリーズを掲載。"
+    },
+    {
+      "name": "カネソウ",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "免震用",
+      "result": "kept",
+      "product": "EXジョイント 免震構造建築用",
+      "evidence": "https://www.kaneso.co.jp/seihin/product_03-1_mx.htm",
+      "officialName": "カネソウ株式会社",
+      "note": "防災関連製品に「EXジョイント免震構造建築用」を自社製品として掲載。"
+    },
+    {
+      "name": "和田装備",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "免震用",
+      "result": "kept",
+      "product": "免震エキスパンションジョイント(内部床 可動量±700mm ほか)",
+      "evidence": "https://www.wadasoubi.com/cont6/15.html",
+      "officialName": "和田装備株式会社",
+      "note": "免震エキスパンションジョイントを掲載。「営業、設計、加工から取付まで一貫体制」と記載。"
+    },
+    {
+      "name": "平野",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "免震用",
+      "result": "kept",
+      "product": "免震用エキスパンション(ステンレス製タイル充填タイプ ほか)",
+      "evidence": "http://www.e-hirano.co.jp/expansion-joint.php",
+      "officialName": "株式会社平野",
+      "note": "「免震用エキスパンションのスペシャリスト」「取扱・製造・施工・管理を自社管理施工体制」と記載。製品は固有の型番ではなく製作金物。https は証明書の期限切れで開けず、現行リンクどおり http で読んだ。"
+    },
+    {
+      "name": "第一機材",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "免震用",
+      "result": "kept",
+      "product": "免震ジョイントカバー XMJT-2-600、XMLT-2-600",
+      "evidence": "https://www.dkc.jp/product/search?category=18",
+      "officialName": "第一機材株式会社",
+      "note": "建築用のエキスパンション・ジョイントカバーと免震ジョイントカバーを自社品番で掲載(配管用ではない)。"
+    },
+    {
+      "name": "井上商事",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "耐震用",
+      "result": "kept",
+      "product": "耐震構造用エキスパンションジョイントカバー Rシリーズ、Sシリーズ、Hシリーズ",
+      "evidence": "https://www.inoue-s.co.jp/products/cat/al_sus_expjc/",
+      "officialName": "井上商事株式会社",
+      "note": "耐震構造用 EXP.J.C として R・S・H・手すりシリーズを掲載。"
+    },
+    {
+      "name": "理研軽金属工業",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "耐震用",
+      "result": "kept",
+      "product": "耐震構造用Exp.J.C. ビルジョン Eシリーズ、Hシリーズ、Mシリーズ",
+      "evidence": "https://www.rikenkeikinzoku.co.jp/building/expjc/index.html",
+      "officialName": "理研軽金属工業株式会社",
+      "note": "エキスパンションジョイントカバー「ビルジョン」を耐震構造用として掲載。"
+    },
+    {
+      "name": "ツヅキ",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "非免震用",
+      "result": "kept",
+      "product": "ジョイントトップ Eシリーズ、Hシリーズ",
+      "evidence": "https://tuzuki.co.jp/products/",
+      "officialName": "株式会社ツヅキ",
+      "note": "エキスパンションジョイントカバー「ジョイントトップ」を自社製品として掲載。"
+    },
+    {
+      "name": "パラキャップ社",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "非免震用",
+      "result": "kept",
+      "product": "パラEX-Uシリーズ(UROタイプ)",
+      "evidence": "https://www.palacap.co.jp/search_cat/ex-u/",
+      "officialName": "株式会社パラキャップ社",
+      "note": "「エキスパンションジョイントの専門メーカー」。標準仕様のパラEX-Uシリーズを掲載。免震ピット・免震接続向けの区分もあり、免震用も扱う。"
+    },
+    {
+      "name": "UACJ金属加工",
+      "category": "金物",
+      "page": "EXP,J",
+      "group": "非免震用",
+      "result": "kept",
+      "product": "エキスパンションジョイントカバー Vシリーズ、E・Jシリーズ、Kシリーズ、タフライト",
+      "evidence": "https://umc.uacj-group.com/products/building_exp/",
+      "officialName": "株式会社UACJ金属加工",
+      "note": "建材としてエキスパンションジョイントカバーを掲載。「免震・中間免震」対応品もある。"
+    },
+    {
+      "name": "スガツネ工業",
+      "category": "金物",
+      "page": "金物その他",
+      "result": "kept",
+      "product": "LAMP印 キャスター・アジャスター、配線孔・空気孔、ガラス用金物 ほか",
+      "evidence": "https://search.sugatsune.co.jp/product/arch/c/c20/",
+      "officialName": "スガツネ工業株式会社",
+      "note": "家具金物・建築金物の総合メーカーで、他の小分類に入らない金物も自社ブランドで掲載。"
+    },
+    {
+      "name": "シブタニ",
+      "category": "金物",
+      "page": "金物その他",
+      "result": "kept",
+      "product": "エアータイトシステム(サイクロンタイト、グレモン)、ラバトリー(スライドラッチ)、ハードウェア(クレセント、フランス落し、戸車)",
+      "evidence": "https://www.shibutani.co.jp/product/",
+      "officialName": "株式会社シブタニ",
+      "note": "自社開発の気密金物・トイレブース金物・建具金物を掲載。"
+    },
+    {
+      "name": "ベスト",
+      "category": "金物",
+      "page": "金物その他",
+      "result": "kept",
+      "product": "マグネットスリムケース錠、ラバトリーカタログ(トイレブース金物)、LED個室表示灯 7000、ハンズフリー ドアシステム",
+      "evidence": "https://www3.best-x.co.jp/products.html",
+      "officialName": "株式会社ベスト",
+      "note": "「建築金物の総合メーカー」。トイレブース金物・ドアシステム・ケース錠などを自社製品として掲載。"
     }
   ],
   "notChecked": [
@@ -4906,6 +5957,156 @@
       "cad": "",
       "removedFrom": "内部床",
       "reason": "製品区分はカーペットタイル・タイル・シート・リノリウム・副資材だけで、「タイル」は Pタイル等のビニル床タイル。陶磁器質のタイルは扱っていない。"
+    },
+    {
+      "name": "理研軽金属工業",
+      "pages": [
+        "ボード"
+      ],
+      "group": "化粧石膏ボード",
+      "products": "https://www.rikenkeikinzoku.co.jp/products/",
+      "catalog": "",
+      "office": "https://www.rikenkeikinzoku.co.jp/company/",
+      "contact": "https://www.rikenkeikinzoku.co.jp/company/inquiry/index.html",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内装天井材",
+      "reason": "製品はアルミのルーバー・スパンドレル・ひさし・笠木・エキスパンションジョイントカバー・点検口などで、石膏ボードやボード系天井材は製品一覧にない。"
+    },
+    {
+      "name": "桐井製作所",
+      "pages": [
+        "ボード"
+      ],
+      "group": "化粧石膏ボード",
+      "products": "https://www.kirii.co.jp/products/",
+      "catalog": "https://www.kirii.co.jp/download/",
+      "office": "https://www.kirii.co.jp/company/location/",
+      "contact": "https://www.kirii.co.jp/contact/",
+      "sample": "",
+      "cad": "https://www.kirii.co.jp/download/cad/?category_id=2",
+      "removedFrom": "内装天井材",
+      "reason": "石膏ボードは「関連商品(仕入商品)」で、仕入れ先としてチヨダウーテ・吉野石膏が挙げられている。自社製品は天井・壁・床の鋼製下地材で、化粧石膏ボードの記載もない。"
+    },
+    {
+      "name": "桐井製作所",
+      "pages": [
+        "化粧材"
+      ],
+      "group": "スパンドレル",
+      "products": "https://www.kirii.co.jp/products/",
+      "catalog": "https://www.kirii.co.jp/download/",
+      "office": "https://www.kirii.co.jp/company/location/",
+      "contact": "https://www.kirii.co.jp/contact/",
+      "sample": "",
+      "cad": "https://www.kirii.co.jp/download/cad/?category_id=2",
+      "removedFrom": "内装天井材",
+      "reason": "スパンドレル(金属化粧板)は「関連商品(仕入商品)」で、仕入れ先としてアサヒ金属・森村金属・理研軽金属工業が挙げられている。自社ブランドのスパンドレルはなく、他社品の販売。"
+    },
+    {
+      "name": "ロックウール工業会",
+      "pages": [
+        "その他"
+      ],
+      "group": "",
+      "products": "https://www.rwa.gr.jp/",
+      "catalog": "",
+      "office": "",
+      "contact": "",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内装天井材",
+      "reason": "ロックウール製品の製造・販売・施工業者で組織する業界団体で、事業は調査研究・標準化・広報など。自ら天井材を製造・販売していない。"
+    },
+    {
+      "name": "理研軽金属工業",
+      "pages": [
+        "その他"
+      ],
+      "group": "",
+      "products": "https://www.rikenkeikinzoku.co.jp/products/",
+      "catalog": "",
+      "office": "https://www.rikenkeikinzoku.co.jp/company/",
+      "contact": "https://www.rikenkeikinzoku.co.jp/company/inquiry/index.html",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内装天井材",
+      "reason": "天井材の本体はアルミのスパンドレルとルーバーだけで、どちらも「化粧材」「装飾材」に載っている。それ以外で天井に関わるのは点検口・カーテンボックスといった周辺品で、「その他」に当たる天井材の本体は製品一覧にない。"
+    },
+    {
+      "name": "ハウディー",
+      "pages": [
+        "建具金物"
+      ],
+      "group": "",
+      "products": "https://www.howdy-inc.com/lineup/door_hardware",
+      "catalog": "https://www.howdy-inc.com/catalog#shouhin",
+      "office": "https://www.howdy-inc.com/room",
+      "contact": "https://www.howdy-inc.com/contact",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "金物",
+      "reason": "ドア金物はクイックセット、シュラーゲなど米国メーカー品を「取り扱いメーカー」として販売しているだけで、自社ブランドの建具金物は見当たらない。"
+    },
+    {
+      "name": "キャンエンタープライゼズ",
+      "pages": [
+        "内装壁石レンガ"
+      ],
+      "group": "レンガ",
+      "products": "https://www.can-net.co.jp/product/canbrick",
+      "catalog": "https://www.can-net.co.jp/catalog/",
+      "office": "https://www.can-net.co.jp/company",
+      "contact": "https://www.can-net.co.jp/contact",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内装壁材",
+      "reason": "CAN'BRICK は公式に「セメント製品」「セメント二次製品のブリックタイル」とあり、焼成レンガではない。同じ小分類の「擬石・ブリックタイル(セメント系)」の同社の行にまとめた(会社の掲載は続く)。同シリーズに輸入レンガをスライスした製品(G.G.Kentlands / G.G.Brooklyn)はあるが、他社(Glen-Gery 社)のレンガで、自社で製造する製品ではない。"
+    },
+    {
+      "name": "大建工業",
+      "pages": [
+        "ボード"
+      ],
+      "group": "吸音石膏ボード",
+      "products": "https://www.daiken.jp/buildingmaterials/ceiling/lineup/dailotone.html",
+      "catalog": "https://www.daiken.jp/catalog/",
+      "office": "https://www.daiken.jp/about/base/japan.html",
+      "contact": "https://faq.daiken.jp/faq/show/948?site_domain=user",
+      "sample": "",
+      "cad": "https://www.daiken.jp/product/DispCate.do?volumeName=00001&pageType=dataSearch&para=cad",
+      "removedFrom": "内装天井材",
+      "reason": "実際の製品はロックウール吸音板(ダイロートン)で、石膏ボード系の吸音板は天井材の一覧に無い。同社は「ロックウール吸音板」の見出しに載っている。"
+    },
+    {
+      "name": "エービーシー商会",
+      "pages": [
+        "機能性"
+      ],
+      "group": "システム天井",
+      "products": "https://www.abc-t.co.jp/products/material/ceiling/systemCeiling/",
+      "catalog": "https://www.abc-t.co.jp/apps/contact/catalog_list",
+      "office": "https://www.abc-t.co.jp/company/establishments.html",
+      "contact": "https://www.abc-t.co.jp/apps/contact/select",
+      "sample": "",
+      "cad": "https://www.abc-t.co.jp/download/bim/",
+      "removedFrom": "内装天井材",
+      "reason": "リンク先はプール用の吸音天井材(リプルサウンド)1 品だけで、システム天井(下地のバーと天井板を組み合わせる工法)ではない。"
+    },
+    {
+      "name": "パナソニック内装建材",
+      "pages": [
+        "機能性"
+      ],
+      "group": "システム天井",
+      "products": "https://sumai.panasonic.jp/housing-biz/public/airylight/",
+      "catalog": "",
+      "office": "https://panasonic.co.jp/phs/pibp/company_summary.html",
+      "contact": "https://panasonic.co.jp/phs/pibp/contactus.html",
+      "sample": "",
+      "cad": "",
+      "removedFrom": "内装天井材",
+      "reason": "実際の製品は在来工法の不燃軽量天井材(エアリライト)で、システム天井ではない。"
     }
   ],
   "criteria": {
@@ -4916,6 +6117,32 @@
     "屋根 / 折板": "折板屋根の本体。金属が基本。樹脂製の折板は、行に「樹脂製」と補足を付けて載せる。折板屋根用の金具・部材だけの会社、他社の折板の取扱いだけの会社は載せない。",
     "屋根 / 瓦 / 金属瓦": "瓦の形に成型した金属屋根材。平らな縦葺・横葺、シングル形・シェーク形の金属屋根材は金属瓦に載せない。",
     "屋根 / 瓦 / 瓦": "粘土瓦・セメント瓦など。粘土以外の素材の瓦は、行に素材の補足を付ける。",
-    "屋根 / スレート": "波形スレート・化粧スレート・天然スレート・厚形スレート。厚形スレート(プレスセメントがわら)は、行に補足を付ける。"
-  }
+    "屋根 / スレート": "波形スレート・化粧スレート・天然スレート・厚形スレート。厚形スレート(プレスセメントがわら)は、行に補足を付ける。",
+    "材質の確認(materialChecked)": "材質の見出し(group)のある行について、その見出しの材質・種類が、メーカー公式の仕様書・製品詳細・カタログの記載と合うことを確かめたもの。製品名・ページの題・「石調」「レンガ調」といった見た目の呼び方だけでは確認済みにしない。合わないときは、合う見出しへ移す・合う製品のページへリンクを替える・補足を付ける・行を外すのいずれかにし、合わないまま残さない。取扱いの確認(その小分類の本体を扱う)とは別に記録する。確認していない行は maker-coverage.json の materialPending に並ぶ(調査の対象)。",
+    "内装壁材 / 石・レンガ(内装壁石レンガ)": "「石」= 天然石 /「レンガ」= 焼成したレンガ(スライスしたものを含む)/「人工大理石」= 樹脂系などの人工大理石 /「擬石・ブリックタイル(セメント系)」= セメント二次製品の擬石・ブリックタイル /「ブロック」= ブロックと、ブロック調の張り材(張り材は行に補足を付ける)。",
+    "内装壁材 / 機能性(内装壁機能性)": "「GW吸音板」= グラスウールを基材にした吸音板 /「木質吸音壁」= 合板などの木質の有孔板・スリットで吸音する壁のシステム。",
+    "内装天井材 / 機能性(システム天井)": "下地のバー(T バーなど)と天井板・設備を組み合わせて構成する天井の工法・製品。吸音板・軽量天井材・ルーバーだけの製品は、それぞれの見出しに載せる。"
+  },
+  "linkNotes": [
+    {
+      "name": "中本造林",
+      "slot": "contact",
+      "removed": "https://www.nakamotozourin.co.jp/contact/",
+      "checked": "2026-12-15",
+      "note": "開いたページはカタログ請求の案内で、問い合わせのフォームではなかった(前回「問い合わせ」として確認済みにしたのは誤り)。公式サイトに問い合わせ専用のページ・フォームは無く、各ページの案内は電話番号だけ。問い合わせの欄は空にし、所在地の欄に会社案内(本社・営業所の営業窓口の電話番号の一覧)を入れた。"
+    },
+    {
+      "name": "越井木材工業",
+      "slot": "catalog",
+      "url": "https://www.koshii.co.jp/products/download/index.html",
+      "checked": "2026-12-15",
+      "note": "ページに「各種資料のダウンロードには、ログインするユーザーアカウントが必要になります」とある。「要登録」の表示にした。ログインせずに見られるカタログ PDF は、商品のページ(コシイ・スーパーサーモ)の下部にある。"
+    },
+    {
+      "name": "ケイミューシポレックス",
+      "slot": "products・catalog・cad・office・contact",
+      "checked": "2026-12-15",
+      "note": "スマートフォンの幅(390px)で開くと、どのページも横にはみ出さずに収まった(画面幅 390 = ページ幅 390。幅を超える表・画像 0)。HTML に viewport の指定は無いが、スマートフォンのときだけスクリプトが足す作り。「PC 専用」という前回の判断は誤りで、補足は付けない。"
+    }
+  ]
 }

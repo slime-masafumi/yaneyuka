@@ -2642,3 +2642,11 @@ a:hover + .yy-pic img, .yy-pic:hover img { opacity: 0.85; }
 .yy-np-scope button:focus-visible { outline: 2px solid var(--yy-acc-ink); outline-offset: 2px; }
 .yy-np-scope > span { flex: 1 1 260px; min-width: 0; line-height: 1.6; }
 .yy-bc__kind { color: #8a5a00; }
+
+/* クッキーの案内(src/components/layout/CookieConsent.tsx)。2026-12-15
+   - lg 未満では画面の下にバー(UserpageBottomBar・高さ 32px)が固定されるので、その上に置く(以前は 24px 重なっていた)
+   - 案内が出ているあいだ、本文の最後に案内の高さぶんの余白を足す(選ぶ前でも最後まで読める) */
+.yy-consent { bottom: 8px; }
+@media (max-width: 1023px) { .yy-consent { bottom: 40px; } }
+#yy-main-scroll::after { content: ''; display: block; height: var(--yy-consent-space, 0px); flex: none; }
+@media print { .yy-consent { display: none !important; } #yy-main-scroll::after { display: none; } }

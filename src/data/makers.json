@@ -1310,7 +1310,7 @@
         "ハンドル"
       ],
       "group": "",
-      "products": "https://www3.best-x.co.jp/products/case232/index.html",
+      "products": "https://www3.best-x.co.jp/webcatalog.html",
       "catalog": "https://www3.best-x.co.jp/webcatalog.html",
       "office": "https://www3.best-x.co.jp/company/index.html#work",
       "contact": "https://www3.best-x.co.jp/form.html",
@@ -1401,7 +1401,7 @@
         "ハンドル"
       ],
       "group": "",
-      "products": "https://www.shibutani.co.jp/product/#prod06",
+      "products": "https://www.shibutani.co.jp/product/search/index.php?category_no=12&category_no2=70",
       "catalog": "https://www.shibutani.co.jp/catalogue/",
       "office": "https://www.shibutani.co.jp/about/company/",
       "contact": "https://www.shibutani.co.jp/contact/",
@@ -1427,7 +1427,7 @@
         "ハンドル"
       ],
       "group": "",
-      "products": "https://www.shirokuma.co.jp/",
+      "products": "https://www.shirokuma.co.jp/product/",
       "catalog": "https://www.shirokuma.co.jp/product/",
       "office": "https://www.shirokuma.co.jp/company/",
       "contact": "https://www.shirokuma.co.jp/contact/",
@@ -1440,7 +1440,7 @@
         "ハンドル"
       ],
       "group": "",
-      "products": "https://www.tform.ne.jp/home/top.php?c=3",
+      "products": "https://www.tform.ne.jp/products/select.php?c=3&tab=1",
       "catalog": "https://www.tform.ne.jp/catalogue/online_list.php?c=3",
       "office": "https://www.tform.ne.jp/showroom/tokyo.php?",
       "contact": "https://www.tform.ne.jp/contact/list.php?c=3",
@@ -1466,7 +1466,7 @@
         "ハンドル"
       ],
       "group": "",
-      "products": "https://www.sugatakatachi.com/",
+      "products": "https://www.sugatakatachi.com/webshop/",
       "catalog": "https://www.sugatakatachi.com/index.html#catalog",
       "office": "https://www.sugatakatachi.com/form-and-shape.html",
       "contact": "https://www.sugatakatachi.com/order-flow.html",
@@ -1479,7 +1479,7 @@
         "ハンドル"
       ],
       "group": "",
-      "products": "https://www.opnus.co.jp/business/",
+      "products": "https://www.opnus.co.jp/business/paletteline_l/index.html",
       "catalog": "https://www.opnus.co.jp/catalog/",
       "office": "https://www.opnus.co.jp/access/",
       "contact": "https://www.opnus.co.jp/contact/",
@@ -1492,7 +1492,7 @@
         "ハンドル"
       ],
       "group": "",
-      "products": "http://k-kumamoto.ticcata.jp/products/category/list/code/38190000/",
+      "products": "http://k-kumamoto.ticcata.jp/products/series/list-category/code/38200000/",
       "catalog": "http://k-kumamoto.ticcata.jp/iportal/CatalogViewInterfaceStartUpAction.do?method=startUp&mode=PAGE&volumeID=KMT00001&catalogId=339980000&designID=KMTD02&catalogCategoryId=&designConfirmFlg=&keyword=",
       "office": "http://www.k-kumamoto.com/corporate/office.html",
       "contact": "http://www.k-kumamoto.com/contact/",
@@ -1505,7 +1505,7 @@
         "ハンドル"
       ],
       "group": "",
-      "products": "https://www.kosh.jp/main/product/p_dh00.html",
+      "products": "https://www.kosh.jp/main/product/p_lh00.html",
       "catalog": "",
       "office": "",
       "contact": "https://www.modric.co.jp/main/contact.html",
@@ -1570,7 +1570,7 @@
         "引棒"
       ],
       "group": "",
-      "products": "https://www.shirokuma.co.jp/",
+      "products": "https://www.shirokuma.co.jp/product/",
       "catalog": "https://www.shirokuma.co.jp/product/",
       "office": "https://www.shirokuma.co.jp/company/",
       "contact": "https://www.shirokuma.co.jp/contact/",
@@ -1643,19 +1643,6 @@
       "cad": ""
     },
     {
-      "name": "ハウディー",
-      "pages": [
-        "建具金物"
-      ],
-      "group": "",
-      "products": "https://www.howdy-inc.com/lineup/door_hardware",
-      "catalog": "https://www.howdy-inc.com/catalog#shouhin",
-      "office": "https://www.howdy-inc.com/room",
-      "contact": "https://www.howdy-inc.com/contact",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "ロイヤル",
       "pages": [
         "棚フック"
@@ -1687,7 +1674,7 @@
         "棚フック"
       ],
       "group": "",
-      "products": "https://www.kawajun.jp/products/",
+      "products": "https://www.kawajun.jp/hw/product_cat/hook",
       "catalog": "",
       "office": "https://www.kawajun.jp/company/",
       "contact": "https://www.kawajun.jp/contact/",
@@ -1713,7 +1700,7 @@
         "サニタリー"
       ],
       "group": "",
-      "products": "https://www.lixil.co.jp/lineup/toiletroom/",
+      "products": "https://www.lixil.co.jp/lineup/accessory/",
       "catalog": "https://www.lixil.co.jp/catalog/",
       "office": "https://www.lixil.co.jp/showroom/",
       "contact": "https://www.lixil.co.jp/support/",
@@ -1726,7 +1713,7 @@
         "サニタリー"
       ],
       "group": "",
-      "products": "https://www.kawajun.jp/products/",
+      "products": "https://www.kawajun.jp/hw/product_cat/paperholder",
       "catalog": "",
       "office": "https://www.kawajun.jp/company/",
       "contact": "https://www.kawajun.jp/contact/",
@@ -1765,7 +1752,7 @@
         "家具金物"
       ],
       "group": "",
-      "products": "https://www.kawajun.jp/products/",
+      "products": "https://www.kawajun.jp/hw/product_cat/handle",
       "catalog": "",
       "office": "https://www.kawajun.jp/company/",
       "contact": "https://www.kawajun.jp/contact/",
@@ -1791,7 +1778,7 @@
         "鍵関係"
       ],
       "group": "",
-      "products": "https://www.atomlt.com/products/",
+      "products": "https://www.atomlt.com/product/adl2527_04/",
       "catalog": "https://www.atomlt.com/catalog/",
       "office": "https://www.atomlt.com/showroom/",
       "contact": "https://www.atomlt.com/contact/",
@@ -5682,8 +5669,8 @@
       "group": "",
       "products": "https://www.nakamotozourin.co.jp/products/?anchor-id=pdt-exterior",
       "catalog": "https://www.nakamotozourin.co.jp/download/",
-      "office": "",
-      "contact": "https://www.nakamotozourin.co.jp/contact/",
+      "office": "https://www.nakamotozourin.co.jp/company/",
+      "contact": "",
       "sample": "",
       "cad": ""
     },
@@ -9215,7 +9202,7 @@
       "pages": [
         "内装壁石レンガ"
       ],
-      "group": "石",
+      "group": "擬石・ブリックタイル(セメント系)",
       "products": "https://www.can-net.co.jp/product/canstone",
       "catalog": "https://www.can-net.co.jp/catalog/",
       "office": "https://www.can-net.co.jp/company",
@@ -9242,7 +9229,7 @@
         "内装壁石レンガ"
       ],
       "group": "石",
-      "products": "https://www.marushika.com/others/product/besamebrick_stone/",
+      "products": "https://www.marushika.com/others/product/naturalstone/",
       "catalog": "https://www.marushika.com/catalog/",
       "office": "https://www.marushika.com/about/",
       "contact": "http://www.marushika.com/contact/",
@@ -9259,19 +9246,6 @@
       "catalog": "https://www.prairie.co.jp/catalog",
       "office": "https://www.prairie.co.jp/showroom",
       "contact": "https://www.prairie.co.jp/contact",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "キャンエンタープライゼズ",
-      "pages": [
-        "内装壁石レンガ"
-      ],
-      "group": "レンガ",
-      "products": "https://www.can-net.co.jp/product/canbrick",
-      "catalog": "https://www.can-net.co.jp/catalog/",
-      "office": "https://www.can-net.co.jp/company",
-      "contact": "https://www.can-net.co.jp/contact",
       "sample": "",
       "cad": ""
     },
@@ -9423,7 +9397,7 @@
       "pages": [
         "内装壁機能性"
       ],
-      "group": "GW吸音板",
+      "group": "木質吸音壁",
       "products": "https://www.sanyo-industries.co.jp/products/floorsystem/kabex.html",
       "catalog": "https://www.catalabo.org/catalog/search/maker/off/17489940000",
       "office": "https://www.sanyo-industries.co.jp/company/location.html#office",
@@ -9530,7 +9504,7 @@
         "ボード"
       ],
       "group": "化粧石膏ボード",
-      "products": "https://www.chiyoda-ute.co.jp/product/circular/gb.html",
+      "products": "https://www.chiyoda-ute.co.jp/product/gypsumboard/gypstarcff.html",
       "catalog": "https://www.chiyoda-ute.co.jp/form_download/",
       "office": "https://www.chiyoda-ute.co.jp/corporate/branch.html",
       "contact": "https://www.chiyoda-ute.co.jp/contact/",
@@ -9551,56 +9525,17 @@
       "cad": ""
     },
     {
-      "name": "理研軽金属工業",
-      "pages": [
-        "ボード"
-      ],
-      "group": "化粧石膏ボード",
-      "products": "https://www.rikenkeikinzoku.co.jp/products/",
-      "catalog": "",
-      "office": "https://www.rikenkeikinzoku.co.jp/company/",
-      "contact": "https://www.rikenkeikinzoku.co.jp/company/inquiry/index.html",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "桐井製作所",
-      "pages": [
-        "ボード"
-      ],
-      "group": "化粧石膏ボード",
-      "products": "https://www.kirii.co.jp/products/",
-      "catalog": "https://www.kirii.co.jp/download/",
-      "office": "https://www.kirii.co.jp/company/location/",
-      "contact": "https://www.kirii.co.jp/contact/",
-      "sample": "",
-      "cad": "https://www.kirii.co.jp/download/cad/?category_id=2"
-    },
-    {
       "name": "吉野石膏",
       "pages": [
         "ボード"
       ],
       "group": "吸音石膏ボード",
-      "products": "https://yoshino-gypsum.com/prdt/result?category=%E3%83%AD%E3%83%83%E3%82%AF%E3%82%A6%E3%83%BC%E3%83%AB%E5%8C%96%E7%B2%A7%E5%90%B8%E9%9F%B3%E6%9D%BF",
+      "products": "https://yoshino-gypsum.com/prdt/result?category=%E3%81%9B%E3%81%A3%E3%81%93%E3%81%86%E7%B3%BB%E3%81%AE%E3%83%9C%E3%83%BC%E3%83%89%E8%A3%BD%E5%93%81&purpose=%E5%A4%A9%E4%BA%95&function=",
       "catalog": "https://yoshino-gypsum.com/support/list_catalog#c4",
       "office": "https://yoshino-gypsum.com/cprt/office",
       "contact": "https://yoshino-gypsum.com/support/contact",
       "sample": "",
       "cad": ""
-    },
-    {
-      "name": "大建工業",
-      "pages": [
-        "ボード"
-      ],
-      "group": "吸音石膏ボード",
-      "products": "https://www.daiken.jp/buildingmaterials/ceiling/lineup/dailotone.html",
-      "catalog": "https://www.daiken.jp/catalog/",
-      "office": "https://www.daiken.jp/about/base/japan.html",
-      "contact": "https://faq.daiken.jp/faq/show/948?site_domain=user",
-      "sample": "",
-      "cad": "https://www.daiken.jp/product/DispCate.do?volumeName=00001&pageType=dataSearch&para=cad"
     },
     {
       "name": "吉野石膏",
@@ -9686,25 +9621,12 @@
         "化粧材"
       ],
       "group": "スパンドレル",
-      "products": "https://www.rikenkeikinzoku.co.jp/products/",
+      "products": "https://www.rikenkeikinzoku.co.jp/building/spandrel/",
       "catalog": "",
       "office": "https://www.rikenkeikinzoku.co.jp/company/",
       "contact": "https://www.rikenkeikinzoku.co.jp/company/inquiry/index.html",
       "sample": "",
       "cad": ""
-    },
-    {
-      "name": "桐井製作所",
-      "pages": [
-        "化粧材"
-      ],
-      "group": "スパンドレル",
-      "products": "https://www.kirii.co.jp/products/",
-      "catalog": "https://www.kirii.co.jp/download/",
-      "office": "https://www.kirii.co.jp/company/location/",
-      "contact": "https://www.kirii.co.jp/contact/",
-      "sample": "",
-      "cad": "https://www.kirii.co.jp/download/cad/?category_id=2"
     },
     {
       "name": "南海プライウッド",
@@ -9764,7 +9686,7 @@
         "装飾材"
       ],
       "group": "ルーバー",
-      "products": "https://www.daiken.jp/buildingmaterials/wall/lineup/hunenwallforpublic.html",
+      "products": "https://www.daiken.jp/buildingmaterials/interiorlouver/graviolouverwhypublic/",
       "catalog": "https://www.daiken.jp/img/iportal/CatalogViewInterfaceStartUpAction.do?method=startUp&mode=PAGE&volumeID=DKK00001&catalogId=74478830000&pageGroupId=1&designID=PUBLIC&catalogCategoryId=",
       "office": "https://www.daiken.jp/showroom/",
       "contact": "https://faq.daiken.jp/faq/show/948?site_domain=user",
@@ -9777,7 +9699,7 @@
         "装飾材"
       ],
       "group": "ルーバー",
-      "products": "https://www.abc-t.co.jp/products/material/ceiling/side/",
+      "products": "https://www.abc-t.co.jp/products/category/louver/",
       "catalog": "https://www.abc-t.co.jp/apps/contact/catalog_list",
       "office": "https://www.abc-t.co.jp/company/establishments.html",
       "contact": "https://www.abc-t.co.jp/apps/contact/select",
@@ -9829,20 +9751,7 @@
         "装飾材"
       ],
       "group": "格子",
-      "products": "https://www.abc-t.co.jp/products/material/ceiling/big/",
-      "catalog": "https://www.abc-t.co.jp/apps/contact/catalog_list",
-      "office": "https://www.abc-t.co.jp/company/establishments.html",
-      "contact": "https://www.abc-t.co.jp/apps/contact/select",
-      "sample": "",
-      "cad": "https://www.abc-t.co.jp/download/bim/"
-    },
-    {
-      "name": "エービーシー商会",
-      "pages": [
-        "機能性"
-      ],
-      "group": "システム天井",
-      "products": "https://www.abc-t.co.jp/products/material/ceiling/systemCeiling/",
+      "products": "https://www.abc-t.co.jp/products/category/lattice-louver/",
       "catalog": "https://www.abc-t.co.jp/apps/contact/catalog_list",
       "office": "https://www.abc-t.co.jp/company/establishments.html",
       "contact": "https://www.abc-t.co.jp/apps/contact/select",
@@ -9852,9 +9761,9 @@
     {
       "name": "日幸産業",
       "pages": [
-        "機能性"
+        "装飾材"
       ],
-      "group": "システム天井",
+      "group": "ルーバー",
       "products": "https://www.nikko-ind.co.jp/product/interior.html",
       "catalog": "https://www.nikko-ind.co.jp/catalog/",
       "office": "https://www.nikko-ind.co.jp/about/",
@@ -9889,19 +9798,6 @@
       "cad": ""
     },
     {
-      "name": "パナソニック内装建材",
-      "pages": [
-        "機能性"
-      ],
-      "group": "システム天井",
-      "products": "https://sumai.panasonic.jp/housing-biz/public/airylight/",
-      "catalog": "",
-      "office": "https://panasonic.co.jp/phs/pibp/company_summary.html",
-      "contact": "https://panasonic.co.jp/phs/pibp/contactus.html",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "帝人フロンティア",
       "pages": [
         "機能性"
@@ -9920,7 +9816,7 @@
         "機能性"
       ],
       "group": "システム天井",
-      "products": "https://www.morison.co.jp/products/",
+      "products": "https://www.morison.co.jp/products_cat/systemceiling/",
       "catalog": "",
       "office": "https://www.morison.co.jp/company/outline/",
       "contact": "https://www.morison.co.jp/business/contact/",
@@ -9941,25 +9837,12 @@
       "cad": "https://www.kirii.co.jp/download/cad/?category_id=2"
     },
     {
-      "name": "ロックウール工業会",
-      "pages": [
-        "その他"
-      ],
-      "group": "",
-      "products": "https://www.rwa.gr.jp/",
-      "catalog": "",
-      "office": "",
-      "contact": "",
-      "sample": "",
-      "cad": ""
-    },
-    {
       "name": "南海プライウッド",
       "pages": [
         "その他"
       ],
       "group": "",
-      "products": "https://www.nankaiplywood.co.jp/product/",
+      "products": "https://www.nankaiplywood.co.jp/product/j_ceiling/",
       "catalog": "https://www.nankaiplywood.co.jp/catalog/",
       "office": "https://www.nankaiplywood.co.jp/product/showroom/",
       "contact": "https://www.nankaiplywood.co.jp/support/contact.html",
@@ -9972,23 +9855,10 @@
         "その他"
       ],
       "group": "",
-      "products": "https://www.nichias.co.jp/products/",
+      "products": "https://www.nichias.co.jp/products/list/pc/dec_calcium_silicate",
       "catalog": "",
       "office": "https://www.nichias.co.jp/company/network/",
       "contact": "https://www.nichias.co.jp/contact/",
-      "sample": "",
-      "cad": ""
-    },
-    {
-      "name": "理研軽金属工業",
-      "pages": [
-        "その他"
-      ],
-      "group": "",
-      "products": "https://www.rikenkeikinzoku.co.jp/products/",
-      "catalog": "",
-      "office": "https://www.rikenkeikinzoku.co.jp/company/",
-      "contact": "https://www.rikenkeikinzoku.co.jp/company/inquiry/index.html",
       "sample": "",
       "cad": ""
     },

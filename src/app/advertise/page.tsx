@@ -9,7 +9,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { AdvertiseForm } from '@/components/content/ContactForms';
 import { AD_SIDE_PLACEMENT, AD_SLOTS } from '@/lib/ads';
-import { FIRST_TIME, MATERIALS, FLOW, PLANS } from '@/data/advertisePlans';
+import { FIRST_TIME, MATERIALS, QUOTE_FACTORS, FLOW, PLANS } from '@/data/advertisePlans';
 import { AdvertiseExamples, AdvertiseViewTracker, HashScroll } from './AdvertiseClient';
 import './advertise.css';
 
@@ -55,7 +55,7 @@ const FAQ: { q: string; a: React.ReactNode; text: string }[] = [
   { q: '新製品の情報を掲載できますか。', text: '新製品の情報提供は、フォームの「新製品の情報提供」から受け付けています。新製品の一覧に載せるかどうかは編集の判断で、費用はいただきません。有料の新製品紹介枠は準備中です。', a: <>新製品の情報提供は、フォームの「新製品の情報提供」から受け付けています。新製品の一覧に載せるかどうかは編集の判断で、費用はいただきません。有料の新製品紹介枠は準備中です。</> },
   { q: '設計ツールに関連した広告を掲載できますか。', text: 'できます。計算結果とは別の欄「この後に確認する資料」に表示します。計算の結果や判定が、広告によって変わることはありません。計算結果が特定の製品を推奨・保証するような表現も使いません。', a: <>できます。計算結果とは別の欄「この後に確認する資料」に表示します。計算の結果や判定が、広告によって変わることはありません。計算結果が特定の製品を推奨・保証するような表現も使いません。</> },
   { q: '掲載期間はどのように決まりますか。', text: '開始日と終了日をご相談のうえ決めます。終了日を過ぎると自動で掲載を終えます。', a: <>開始日と終了日をご相談のうえ決めます。終了日を過ぎると自動で掲載を終えます。</> },
-  { q: '掲載料金はどの程度ですか。', text: '掲載場所・期間・制作の範囲によって変わるため、個別にお見積りします。通常掲載と掲載情報の訂正は無料です。', a: <>掲載場所・期間・制作の範囲によって変わるため、個別にお見積りします。通常掲載と掲載情報の訂正は無料です。</> },
+  { q: '掲載料金はどの程度ですか。', text: '掲載場所・期間・製品の数・制作の範囲によって変わるため、個別にお見積りします。通常掲載と掲載情報の訂正は無料です。', a: <>掲載場所・期間・制作の範囲によって変わるため、個別にお見積りします。通常掲載と掲載情報の訂正は無料です。</> },
   { q: '掲載後の内容変更は可能ですか。', text: 'リンク切れや誤りの訂正は随時行います。写真や文面の差し替えの条件は、お見積りの際に取り決めます。', a: <>リンク切れや誤りの訂正は随時行います。写真や文面の差し替えの条件は、お見積りの際に取り決めます。</> },
   { q: '掲載効果はどのように確認できますか。', text: '表示回数、視認表示の回数、クリックされた視認表示の数とクリック率、延べクリック数、広告から来た製品ページの閲覧と資料ごとの遷移数を、月ごとにご報告します。数え方と除外しているアクセスも併せてお伝えします。', a: <>表示回数、視認表示の回数、クリックされた視認表示の数とクリック率、延べクリック数、広告から来た製品ページの閲覧と資料ごとの遷移数を、月ごとにご報告します。数え方と除外しているアクセスも併せてお伝えします(<a href="#measure">広告効果の確認</a>)。</> },
   { q: '製品採用や問い合わせ件数は保証されますか。', text: '保証しません。表示回数やクリック数の保証もしていません。', a: <>保証しません。表示回数やクリック数の保証もしていません。</> },
@@ -117,13 +117,14 @@ export default function AdvertisePage() {
           <p className="yy-adv-kicker">FOR MAKERS — 広告掲載のご案内</p>
           {/* 文節ごとに折り返す(狭い幅で「に。」だけが次の行に落ちないように) */}
           <h1>
-            <span>図面を描く人が、</span>
+            <span>建材を選ぶ設計者に、</span>
             <br />
-            <span>御社の製品に</span>
-            <span>たどり着けるように。</span>
+            <span>御社の製品を。</span>
           </h1>
           <p className="yy-adv-hero__lede">
-            yaneyuka は、建材検索・建築設計ツール・設計情報を提供する建築実務のためのポータルサイトです。建材や設備を検討する場面から、御社の製品情報、カタログ、CAD データ、技術相談窓口へ案内します。
+            建材の比較から、カタログ・CAD・技術相談まで。
+            <br className="yy-adv-br" />
+            設計実務で製品が検討される場面に、御社の情報を掲載できます。
           </p>
           <p className="yy-adv-hero__cta">
             <a className="yy-adv-btn yy-adv-btn--main" href="#contact">
@@ -153,6 +154,21 @@ export default function AdvertisePage() {
           </figcaption>
         </figure>
       </div>
+
+      {/* ── 掲載イメージ(どこに、どう出るかを先に見せる。2026-12-15 に「掲載できる場所」の中から前へ出した)── */}
+      <section className="yy-adv-look" id="examples" aria-labelledby="examples-h">
+        <div className="yy-adv-first__head">
+          <p className="yy-adv-kicker">PLACEMENT IMAGE</p>
+          <h2 id="examples-h">掲載イメージ</h2>
+        </div>
+        <p className="yy-adv-note">下は表示の見本です。実在の企業・製品の広告ではありません。有料の掲載には必ず「広告｜提供 企業名」を付け、通常のメーカー一覧と見分けられるようにします。</p>
+        <AdvertiseExamples />
+        <p className="yy-adv-links">
+          <Link href="/products/sample-alc-panel/">製品紹介ページの見本を開く</Link>
+          <Link href="/exterior-wall/alc/?adsample=1">実際の建材ページで見る(掲載見本を表示)</Link>
+          <a href="#places">掲載できる場所の一覧</a>
+        </p>
+      </section>
 
       {/* ── 初めての方へ(くわしい説明は各節に任せ、ここは要点と行き先だけ。同じ説明を重ねない)── */}
       <section className="yy-adv-first" id="first" aria-labelledby="first-h">
@@ -251,12 +267,8 @@ export default function AdvertisePage() {
           </table>
         </div>
 
-        <h3 className="yy-adv-h3" id="examples">
-          掲載イメージ
-        </h3>
-        <p className="yy-adv-note">下は表示の見本です。実在の企業・製品の広告ではありません。有料の掲載には必ず「広告｜提供 企業名」を付け、通常のメーカー一覧と見分けられるようにします。</p>
-        <AdvertiseExamples />
         <p className="yy-adv-links">
+          <a href="#examples">掲載イメージを見る(このページの上)</a>
           <Link href="/products/sample-alc-panel/">製品紹介ページの見本を開く</Link>
         </p>
         <MidCta text="掲載したい場所や分類が決まっていなくても、ご相談いただけます。" />
@@ -282,7 +294,19 @@ export default function AdvertisePage() {
             </li>
           ))}
         </ul>
-        <p className="yy-adv-note">料金は、掲載場所・期間・制作の範囲を伺ったうえで個別にお見積りします。表示回数・クリック数・問い合わせ件数の保証は付けていません。</p>
+        <h3 className="yy-adv-h3" id="quote">
+          お見積りで伺うこと
+        </h3>
+        <p className="yy-adv-p">料金は個別にお見積りします。お見積りは、次の内容を伺って決めます。決まっていない項目があっても、ご相談いただけます。</p>
+        <dl className="yy-adv-quote">
+          {QUOTE_FACTORS.map((q) => (
+            <div key={q.title}>
+              <dt>{q.title}</dt>
+              <dd>{q.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="yy-adv-note">表示回数・クリック数・問い合わせ件数の保証は付けていません。通常掲載と掲載情報の訂正は無料です。</p>
       </Sec>
 
       {/* ── 流れ ── */}

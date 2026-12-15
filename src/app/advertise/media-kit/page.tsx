@@ -282,7 +282,7 @@ export default function MediaKitPage() {
           <tbody>
             <tr>
               <th scope="row">料金</th>
-              <td>掲載場所・期間・制作の範囲を伺ったうえで、個別にお見積りします。通常掲載と掲載情報の訂正は無料です</td>
+              <td>掲載場所・期間・製品の数・制作の範囲を伺ったうえで、個別にお見積りします。通常掲載と掲載情報の訂正は無料です</td>
             </tr>
             <tr>
               <th scope="row">掲載期間</th>
