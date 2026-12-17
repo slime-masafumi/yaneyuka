@@ -1,6 +1,7 @@
 // 利用実績の通しテスト(エミュレーター専用): 実際の /api/track → Firestore エミュレーターへの保存 → usage-report の出力 までをつなげて確かめる。
 //   先に: firebase-emulators と yaneyuka-emu(npm run emulators → npm run dev:emu)
-//   node scripts/test-usage-e2e.mjs            (http://localhost:3200)
+//   npm run test:usage-e2e                     (http://localhost:3200)
+//   直接動かすとき: node --import ./scripts/lib/register-ts.mjs scripts/test-usage-e2e.mjs(--import が無いと、場面 5 で @/data を読めずに止まる)
 //
 // 2026-12-15: 集計の関数だけのテスト(手で書いた記録)は通っていたのに、実際の記録では広告案内の数字が全部 0 だった。
 // ここでは、API が保存した文書を読み、入力の件数・保存された件数・レポートの数字が一致することを確かめる。
@@ -29,15 +30,22 @@ const check = (label, got, want) => {
   console.log(`${ok ? 'ok ' : 'NG '} ${label}${ok ? '' : ` -> ${JSON.stringify(got)} (want ${JSON.stringify(want)})`}`);
 };
 
+/**
+ * このテストの通信は、1 回ごとに接続を閉じる(使い回さない)。
+ * report() は spawnSync で約 4 秒このプロセスを止める。その間に開発サーバーが接続を閉じる(keep-alive 5 秒)と、止まっていたこちらは気づかず、
+ * 次の送信が閉じた接続を使って ECONNRESET になる(2026-12-17 に再現して確認)。再試行や失敗の無視はしない。
+ */
+const CLOSE = { connection: 'close' };
+
 /** エミュレーターに保存された、きょうの文書({ ev, by })*/
 async function saved() {
-  const r = await fetch(`http://${EMU}/v1/projects/${PROJECT}/databases/(default)/documents/site_events_daily/${TODAY}`, { headers: { Authorization: 'Bearer owner' } });
+  const r = await fetch(`http://${EMU}/v1/projects/${PROJECT}/databases/(default)/documents/site_events_daily/${TODAY}`, { headers: { ...CLOSE, Authorization: 'Bearer owner' } });
   if (!r.ok) return { ev: {}, by: {} };
   const f = (await r.json()).fields || {};
   const map = (m) => Object.fromEntries(Object.entries(m?.mapValue?.fields || {}).map(([k, v]) => [k, Number(v.integerValue || 0)]));
   return { ev: map(f.ev), by: map(f.by) };
 }
-const post = (events, ua = UA) => fetch(`${BASE}/api/track`, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': ua }, body: JSON.stringify({ events }) }).then((r) => r.json());
+const post = (events, ua = UA) => fetch(`${BASE}/api/track`, { method: 'POST', headers: { ...CLOSE, 'content-type': 'application/json', 'user-agent': ua }, body: JSON.stringify({ events }) }).then((r) => r.json());
 const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([x], [y]) => (x < y ? -1 : 1)));
 const cells = (line) => [...line.matchAll(/"((?:[^"]|"")*)"/g)].map((m) => m[1]);
 const delta = (a, b) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].sort().map((k) => [k, (b[k] || 0) - (a[k] || 0)]).filter(([, n]) => n !== 0));

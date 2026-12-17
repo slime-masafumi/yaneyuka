@@ -96,7 +96,10 @@ const out = {
   // 材質の見出しのある行のうち、材質・種類を公式の仕様で確かめていないもの(基準は maker-classification-review.json の criteria「材質の確認」)
   materialPending,
 };
-fs.writeFileSync('src/data/maker-coverage.json', JSON.stringify(out, null, 1) + '\n');
+// 中身が同じなら、作った日だけを書き換えない(データのコミット番号で版を追えるように)
+const FILE = 'src/data/maker-coverage.json';
+const old = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : null;
+if (!old || JSON.stringify({ ...old, generatedAt: '' }) !== JSON.stringify({ ...out, generatedAt: '' })) fs.writeFileSync(FILE, JSON.stringify(out, null, 1) + '\n');
 console.log(JSON.stringify(out.summary, null, 1));
 for (const cat of new Set(rows.map((r) => r.category))) {
   const rs = rows.filter((r) => r.category === cat);
