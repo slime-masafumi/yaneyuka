@@ -1,9 +1,20 @@
 {
- "generatedAt": "2026-12-16",
+ "generatedAt": "2026-12-17",
  "feeds": 156,
- "read": 123,
+ "read": 136,
  "maxAgeDays": 60,
  "items": [
+  {
+   "maker": "ダイケン",
+   "categories": [
+    "内装その他",
+    "外部その他"
+   ],
+   "title": "【新製品】幅1000㎜×奥行900㎜ コンパクトゴミ収集庫 新発売",
+   "link": "https://www.daiken.ne.jp/news/%e3%80%90%e6%96%b0%e8%a3%bd%e5%93%81%e3%80%91%e5%b9%851000%e3%8e%9cx%e5%a5%a5%e8%a1%8c900%e3%8e%9c-%e3%82%b3%e3%83%b3%e3%83%91%e3%82%af%e3%83%88%e3%82%b4%e3%83%9f%e5%8f%8e%e9%9b%86%e5%ba%ab",
+   "date": "2026-12-17",
+   "kind": "発売"
+  },
   {
    "maker": "トーシンコーポレーション",
    "categories": [
@@ -141,6 +152,17 @@
    "kind": "展示会"
   },
   {
+   "maker": "ダイケン",
+   "categories": [
+    "内装その他",
+    "外部その他"
+   ],
+   "title": "【新製品】屋外用天井点検口ブラックカラー「CDZZN型」 新発売",
+   "link": "https://www.daiken.ne.jp/news/%e3%80%90%e6%96%b0%e8%a3%bd%e5%93%81%e3%80%91%e5%b1%8b%e5%a4%96%e7%94%a8%e5%a4%a9%e4%ba%95%e7%82%b9%e6%a4%9c%e5%8f%a3%e3%83%96%e3%83%a9%e3%83%83%e3%82%af%e3%82%ab%e3%83%a9%e3%83%bc%e3%80%8ccdzzn",
+   "date": "2026-11-25",
+   "kind": "発売"
+  },
+  {
    "maker": "ダイナワン",
    "categories": [
     "外壁",
@@ -160,6 +182,34 @@
    "link": "https://www.kubota-c.com/news/42177/",
    "date": "2026-11-25",
    "kind": "カタログ"
+  },
+  {
+   "maker": "マチダコーポレーション",
+   "categories": [
+    "ファニチャー",
+    "電気設備",
+    "外構",
+    "外壁",
+    "外部床"
+   ],
+   "title": "価格改定のご案内",
+   "link": "https://www.machidacorp.co.jp/news/price_revision2027/",
+   "date": "2026-11-19",
+   "kind": "価格改定"
+  },
+  {
+   "maker": "マチダコーポレーション",
+   "categories": [
+    "ファニチャー",
+    "電気設備",
+    "外構",
+    "外壁",
+    "外部床"
+   ],
+   "title": "廃盤・リニューアル商品のご案内",
+   "link": "https://www.machidacorp.co.jp/news/news_discontinue/price_revision2026-2027/",
+   "date": "2026-11-19",
+   "kind": "新色・仕様"
   },
   {
    "maker": "ロイヤル",
@@ -200,16 +250,6 @@
    "link": "https://www.yabuhara-ind.co.jp/news/post-7854/",
    "date": "2026-11-17",
    "kind": "新色・仕様"
-  },
-  {
-   "maker": "ヤマギワ",
-   "categories": [
-    "電気設備"
-   ],
-   "title": "スペインインテリア展示会「encounter – between things」にVIBIA日本総代理店として参加",
-   "link": "https://www.yamagiwa.co.jp/news/80552/",
-   "date": "2026-11-16",
-   "kind": "展示会"
   },
   {
    "maker": "美建工業",
@@ -294,12 +334,12 @@
    "kind": "発売"
   },
   {
-   "maker": "川上板金工業所",
+   "maker": "上野住宅建材",
    "categories": [
-    "屋根"
+    "開口部"
    ],
-   "title": "KAWAKAMI（屋根屋）総合カタログ Variation12",
-   "link": "https://www.kawakamibankin.co.jp/infomation/catalog-variation12/",
+   "title": "総合カタログ2026-2027発行のお知らせ",
+   "link": "https://uenojyuken.co.jp/2026/10/23/%e7%b7%8f%e5%90%88%e3%82%ab%e3%82%bf%e3%83%ad%e3%82%b02026-2027%e7%99%ba%e8%a1%8c%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
    "date": "2026-10-23",
    "kind": "カタログ"
   }
@@ -316,54 +356,19 @@
    "reason": "HTTP 404"
   },
   {
-   "name": "イワタ",
-   "feed": "https://www.iwata-kk.co.jp/feed",
-   "reason": "HTTP 415"
-  },
-  {
    "name": "エクセルシャノン",
    "feed": "https://www.excelshanon.co.jp/news/feed/",
-   "reason": "unreachable"
-  },
-  {
-   "name": "オーイケ",
-   "feed": "https://www.ooike.net/feed/",
-   "reason": "unreachable"
-  },
-  {
-   "name": "シバサキ",
-   "feed": "https://led.shibasaki-inc.jp/feed",
-   "reason": "HTTP 415"
+   "reason": "HTTP 503"
   },
   {
    "name": "シンドウ工業",
    "feed": "https://www.shindo-kogyo.co.jp/feed",
-   "reason": "unreachable"
+   "reason": "no-items"
   },
   {
    "name": "スリータック",
    "feed": "https://threetack.com/feed",
    "reason": "HTTP 403"
-  },
-  {
-   "name": "ダイクレ",
-   "feed": "https://www.daikure.co.jp/news/feed/",
-   "reason": "HTTP 415"
-  },
-  {
-   "name": "ダイケン",
-   "feed": "https://www.daiken.ne.jp/news/feed/",
-   "reason": "unreachable"
-  },
-  {
-   "name": "ナカ工業",
-   "feed": "https://www.naka-kogyo.co.jp/news/feed/",
-   "reason": "timeout"
-  },
-  {
-   "name": "ニチモクファンシーマテリアル",
-   "feed": "https://www.nf-m.co.jp/feed/",
-   "reason": "HTTP 415"
   },
   {
    "name": "ビニフレーム工業",
@@ -376,33 +381,13 @@
    "reason": "HTTP 404"
   },
   {
-   "name": "フロント",
-   "feed": "https://nagomi-artsteel.com/feed/",
-   "reason": "unreachable"
-  },
-  {
    "name": "ベスト",
    "feed": "https://www3.best-x.co.jp/news/feed/",
    "reason": "HTTP 500"
   },
   {
-   "name": "マチダコーポレーション",
-   "feed": "http://www.machidacorp.co.jp/feed",
-   "reason": "HTTP 415"
-  },
-  {
    "name": "三和シヤッター工業",
    "feed": "https://www.sanwa-ss.co.jp/atom.xml",
-   "reason": "unreachable"
-  },
-  {
-   "name": "三昌",
-   "feed": "https://www.sunsyo.co.jp/feed",
-   "reason": "unreachable"
-  },
-  {
-   "name": "上野住宅建材",
-   "feed": "https://uenojyuken.co.jp/feed",
    "reason": "unreachable"
   },
   {
@@ -411,19 +396,9 @@
    "reason": "HTTP 403"
   },
   {
-   "name": "前澤化成工業",
-   "feed": "https://www.maezawa-k.co.jp/atom.xml",
-   "reason": "unreachable"
-  },
-  {
    "name": "双和化学産業",
    "feed": "https://www.sowa-chem.co.jp/feed/",
    "reason": "unreachable"
-  },
-  {
-   "name": "大和スレート",
-   "feed": "https://www.yamatoslate.co.jp/feed",
-   "reason": "HTTP 415"
   },
   {
    "name": "天童木工",
@@ -431,8 +406,13 @@
    "reason": "timeout"
   },
   {
-   "name": "宝機材",
-   "feed": "https://www.takara-kizai.com/feed",
+   "name": "山中産業",
+   "feed": "https://www.yamanaka-jp.com/feed",
+   "reason": "unreachable"
+  },
+  {
+   "name": "川上板金工業所",
+   "feed": "https://www.kawakamibankin.co.jp/feed/",
    "reason": "unreachable"
   },
   {
@@ -441,18 +421,8 @@
    "reason": "unreachable"
   },
   {
-   "name": "日中製作所",
-   "feed": "https://www.hinaka.co.jp/feed/atom/",
-   "reason": "unreachable"
-  },
-  {
    "name": "日本の窓",
    "feed": "https://nipponnomado.jp/feed/",
-   "reason": "unreachable"
-  },
-  {
-   "name": "日軽エンジニアリング",
-   "feed": "https://sne.co.jp/feed/",
    "reason": "unreachable"
   },
   {
@@ -461,14 +431,19 @@
    "reason": "no-items"
   },
   {
-   "name": "柏木工",
-   "feed": "https://www.kashiwa.gr.jp/feed",
-   "reason": "unreachable"
-  },
-  {
    "name": "森田アルミ工業",
    "feed": "https://moritaalumi.co.jp/atom.xml",
    "reason": "no-items"
+  },
+  {
+   "name": "淡陶社",
+   "feed": "https://danto.jp/feed",
+   "reason": "timeout"
+  },
+  {
+   "name": "関西ペイント",
+   "feed": "https://www.kansai.co.jp/news/feed/",
+   "reason": "HTTP 403"
   }
  ]
 }
