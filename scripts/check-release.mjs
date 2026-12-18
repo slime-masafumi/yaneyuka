@@ -346,7 +346,7 @@ function report(requireAfter, needBoth) {
   const md = (v) => String(v).replace(/\|/g, '/');
   fs.writeFileSync(`${OUT}/comparison.md`, ['# 本番公開の前後の比較', '', `- 結果: ${result}`, ...NAMES.map((n) => `- ${LABEL[n]}: ${sets[n] && !sets[n].broken ? `${sets[n].at} / ${sets[n].base} / コミット ${sets[n].head ?? '記録なし'}` : '未実施'}`), '', ...(problems.length ? ['## 問題', '', ...problems.map((x) => `- ${x}`), ''] : []), `| ${head.join(' | ')} |`, `|${head.map(() => ' --- ').join('|')}|`, ...rows.map((r) => `| ${r.map(md).join(' | ')} |`), ''].join('\n'));
   const count = (re) => rows.filter((r) => re.test(r[5])).length;
-  console.log(`比較 ${rows.length} 項目: OK ${count(/^OK/)} / NG ${count(/^NG/)} / 対象外 ${count(/^対象外/)} / 公開後に確認 ${count(/公開後に確認$/) - count(/^対象外/)}`);
+  console.log(`比較 ${rows.length} 項目: OK ${count(/^OK/)} / NG ${count(/^NG/)} / 対象外 ${count(/^対象外/)} / 公開後に確認 ${rows.length - count(/^(OK|NG|対象外)/)}`);
   for (const x of problems) console.log(`  問題: ${x}`);
   console.log(`${result}\n-> ${OUT}/comparison.csv ・ comparison.md`);
   return problems.length;
