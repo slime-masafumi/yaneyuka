@@ -3,7 +3,12 @@
 //   npm run check:release -- --base http://localhost:3100 --name planned    公開予定の版(本番ビルドを手元で起動して)
 //   npm run check:release -- --base https://yaneyuka.com  --name before     公開前の本番
 //   npm run check:release -- --base https://yaneyuka.com  --name after      公開後の本番
-//   npm run check:release -- --report                                       3 つを並べた表と判定(after が無ければ、公開後の列は空)
+//   npm run check:release -- --report                                       記録を並べた表と判定(公開前の確認。after が無ければ公開後の列は空)
+//   npm run check:release -- --report --require-after                       公開後の合否(3 つの記録がそろっていて、食い違いが無いこと)
+//
+// 終了コード: 0 = 問題なし / 1 = 項目の NG・前後の食い違い・記録の不足のどれかがある(scripts/test-check-release.mjs で確かめている)
+//   --name after は、公開前(before)と公開予定(planned)の記録がそろっていないと始めない。古い after の記録は始める前に消す
+//   手元では確かめられない項目(計測の送信・Firebase Analytics)は「対象外」と出し、成功には数えない
 //
 // 出力: reports/release/{名前}.json と comparison.csv / comparison.md(Git 管理外)
 //
@@ -14,6 +19,7 @@
 // 計測の保存先・受付記録・メールの確認は、書き込みが要るのでここではしない(scripts/check-release-data.mjs と人の確認)。
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { launch } from './lib/cdp.mjs';
 import { allLegalPaths } from '../src/lib/legalPages.ts';
 
@@ -22,19 +28,31 @@ const arg = (k) => {
   const i = argv.indexOf(`--${k}`);
   return i < 0 ? '' : argv[i + 1] || '';
 };
-const OUT = 'reports/release';
+const OUT = arg('dir') || 'reports/release';
 const PROD = 'https://yaneyuka.com';
+const NAMES = ['before', 'planned', 'after'];
+// 公開の前後で中身が変わってはいけない区分
+const KEEP = /法的文書|配信設定/;
 fs.mkdirSync(OUT, { recursive: true });
-if (argv.includes('--report')) {
-  report();
-  process.exit(process.exitCode || 0);
-}
+if (argv.includes('--report')) process.exit(report(argv.includes('--require-after'), true) ? 1 : 0);
 const BASE = arg('base').replace(/\/$/, '');
 const NAME = arg('name');
-if (!BASE || !/^[a-z]+$/.test(NAME)) {
-  console.error('--base と --name(planned / before / after)を指定してください');
+const stop = (msg) => {
+  console.error(msg);
   process.exit(1);
+};
+if (!BASE || !NAMES.includes(NAME)) stop('--base と --name(planned / before / after)を指定してください');
+// 名前と調べる先の取り違えを防ぐ。公開前・公開後は本番のドメインだけ、公開予定は本番以外だけ
+if (NAME !== 'planned' && BASE !== PROD) stop(`--name ${NAME} は本番(${PROD})だけを調べます。指定された先: ${BASE}`);
+if (NAME === 'planned' && BASE === PROD) stop('--name planned は、手元で起動した公開予定の版を調べます(本番を指定しないでください)');
+const file = (n) => `${OUT}/${n}.json`;
+if (NAME === 'after') {
+  // 公開後の検査は、比べる相手(公開前・公開予定)がそろっていないと意味が無い
+  for (const n of ['before', 'planned']) if (!fs.existsSync(file(n))) stop(`${file(n)} がありません。公開の前に --name ${n} を実行した記録が必要です`);
+  // 前回の公開後の記録を、今回の結果と取り違えない。途中で止まれば after.json は無いままになる
+  fs.rmSync(file('after'), { force: true });
 }
+const HEAD = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
 
 /* ── 調べるページ ── */
 // 法的文書・サポート。一覧の正は src/lib/legalPages.ts。それに載らない 2 ページ(サイト自身の規約・DayLine の英語版)を足して 29
@@ -57,10 +75,13 @@ const DOCS = ['/advertise/media-kit/', '/advertise/summary/', '/advertise/report
 const QR = '/image/advertise/qr-advertise-contact.svg';
 
 const items = [];
-/** value = 比べる値 / ok = 公開後にこうなっているべき状態か */
-const add = (group, label, value, ok, detail = '') => {
-  items.push({ group, label, value: String(value), ok: Boolean(ok), detail: String(detail) });
-  console.log(`${ok ? 'ok ' : 'NG '} [${group}] ${label}: ${value}${detail ? `  (${detail})` : ''}`);
+/**
+ * value = 比べる値 / ok = 公開後にこうなっているべき状態か
+ * skip = この調べ先では確かめられない項目(手元の版は計測を送らない・Analytics の鍵は本番のドメイン専用)。成功にも失敗にも数えない
+ */
+const add = (group, label, value, ok, detail = '', skip = false) => {
+  items.push({ group, label, value: String(value), ok: Boolean(ok), detail: String(detail), ...(skip ? { skip: true } : {}) });
+  console.log(`${skip ? '対象外' : ok ? 'ok ' : 'NG '} [${group}] ${label}: ${value}${detail ? `  (${detail})` : ''}`);
 };
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 12);
 const UA = 'yaneyuka-release-check (bot)';
@@ -204,7 +225,7 @@ try {
   // 選ぶ前 → 拒否 → 次のページ。拒否のあとは計測を送らない
   await open('/advertise/', 390, 844, '');
   const first = await sent();
-  add('計測', '選ぶ前: 広告案内の閲覧を送ろうとする', live ? (first.track.includes('advertise_view') ? '送る' : '送らない') : '対象外(手元の本番ビルドは送らない)', !live || first.track.includes('advertise_view'), live ? [...new Set(first.track)].join('・') : '');
+  add('計測', '選ぶ前: 広告案内の閲覧を送ろうとする', live ? (first.track.includes('advertise_view') ? '送る' : '送らない') : '対象外(手元の本番ビルドは送らない)', !live || first.track.includes('advertise_view'), live ? [...new Set(first.track)].join('・') : '', !live);
   const denied = await page.eval(`(async () => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === '拒否する'); if (!b) return null; window.__rel.track = []; b.click(); await new Promise((r) => setTimeout(r, 400)); return { gone: ![...document.querySelectorAll('button')].some((x) => x.textContent.trim() === '拒否する'), saved: JSON.parse(localStorage.getItem('consent:v1') || '{}').status }; })()`);
   await page.goto(`${BASE}/exterior-wall/alc/?adsample=1`, { width: 390, height: 844, settle: 3500 });
   const slot = await page.eval(`(() => { const e = document.querySelector('.yy-adslot'); if (e) e.scrollIntoView({ block: 'center' }); return !!e; })()`);
@@ -217,7 +238,7 @@ try {
   await page.sleep(3000);
   const ga = await page.eval('window.__rel');
   const codes = [...new Set(ga.firebase)];
-  add('計測', '同意のあと: Firebase Analytics の設定・登録', codes.length ? codes.join(' / ') : '通信なし', BASE !== PROD || (codes.length >= 2 && codes.every((c) => c.endsWith(' 200'))), BASE !== PROD ? '鍵が yaneyuka.com 専用なので、手元では 403 が正しい' : '');
+  add('計測', '同意のあと: Firebase Analytics の設定・登録', codes.length ? codes.join(' / ') : '通信なし', BASE !== PROD || (codes.length >= 2 && codes.every((c) => c.endsWith(' 200'))), BASE !== PROD ? '鍵が yaneyuka.com 専用なので、手元では 403 になる。本番で確かめる' : '', BASE !== PROD);
   // 画面のエラー
   for (const p of ['/', '/advertise/', '/exterior-wall/alc/', '/products/sample-alc-panel/']) {
     await open(p, 1280, 800, 'deny');
@@ -228,45 +249,105 @@ try {
   await br.close();
 }
 
-const now = new Date(Date.now() + 9 * 3600_000).toISOString();
-fs.writeFileSync(`${OUT}/${NAME}.json`, JSON.stringify({ name: NAME, base: BASE, at: `${now.slice(0, 10)} ${now.slice(11, 16)}(日本時間)`, items }, null, 1) + '\n');
-const bad = items.filter((i) => !i.ok).length;
-console.log(`\n${items.length} 項目: 公開後のあるべき状態 ${items.length - bad} / そうなっていない ${bad}${NAME === 'before' ? '(公開前なので、新しいページは違っていて正しい)' : ''}\n-> ${OUT}/${NAME}.json`);
-report();
-process.exit(bad && NAME !== 'before' ? 1 : 0);
+const ts = Date.now();
+const now = new Date(ts + 9 * 3600_000).toISOString();
+fs.writeFileSync(file(NAME), JSON.stringify({ name: NAME, base: BASE, at: `${now.slice(0, 10)} ${now.slice(11, 16)}(日本時間)`, ts, head: HEAD, items }, null, 1) + '\n');
+const skipped = items.filter((i) => i.skip).length;
+const bad = items.filter((i) => !i.ok && !i.skip);
+// 公開前の本番に、新しいページがまだ無いのは想定どおり。いまある法的文書・配信設定が開けないのは、公開前でも異常
+const fatal = NAME === 'before' ? bad.filter((i) => KEEP.test(i.group)) : bad;
+console.log(`\n${items.length} 項目: 確かめて合格 ${items.length - bad.length - skipped} / 不合格 ${bad.length} / 対象外 ${skipped}${NAME === 'before' ? `(公開前なので、新しいページの不合格は想定どおり。いまある文書・配信設定の不合格 ${fatal.length})` : ''}\n-> ${file(NAME)}`);
+// 項目そのものの異常と、前後の比較の異常の、どちらがあっても終了 1
+// 公開前・公開予定のどちらかを先に調べた時点では、もう片方の記録はまだ無くてよい
+const compareFailed = report(NAME === 'after', NAME === 'after');
+process.exit(fatal.length || compareFailed ? 1 : 0);
 
-/* ── 並べて比べる ── */
-function report() {
-  const read = (n) => (fs.existsSync(`${OUT}/${n}.json`) ? JSON.parse(fs.readFileSync(`${OUT}/${n}.json`, 'utf8')) : null);
-  const [before, planned, done] = ['before', 'planned', 'after'].map(read);
-  const base = planned || before || done;
-  if (!base) return console.error('比べる記録がありません');
+/* ── 並べて比べる。戻り値 = 問題の数(0 で合格)── */
+function report(requireAfter, needBoth) {
+  const read = (n) => {
+    if (!fs.existsSync(`${OUT}/${n}.json`)) return null;
+    try {
+      const d = JSON.parse(fs.readFileSync(`${OUT}/${n}.json`, 'utf8'));
+      return Array.isArray(d.items) ? d : { broken: true, items: [] };
+    } catch {
+      return { broken: true, items: [] };
+    }
+  };
+  const [before, planned, done] = NAMES.map(read);
+  const LABEL = { before: '公開前の本番', planned: '公開予定の版', after: '公開後の本番' };
+  const sets = { before, planned, after: done };
+  const problems = [];
   const keyOf = (i) => `${i.group}|${i.label}`;
-  const find = (d, i) => d?.items.find((x) => keyOf(x) === keyOf(i));
-  const all = [...base.items, ...[before, done].flatMap((d) => d?.items || [])].filter((x, n, a) => a.findIndex((y) => keyOf(y) === keyOf(x)) === n);
-  let ng = 0;
+
+  // 1. 記録がそろっているか、読めるか
+  for (const n of NAMES) {
+    if (sets[n]?.broken) problems.push(`${LABEL[n]}の記録(${n}.json)が読めません`);
+    else if (!sets[n] && (n === 'after' ? requireAfter : needBoth)) problems.push(`${LABEL[n]}の記録(${n}.json)がありません`);
+  }
+  const present = NAMES.filter((n) => sets[n] && !sets[n].broken);
+  // 2. 調べた先と日時
+  if (before && !before.broken && before.base !== PROD) problems.push(`公開前の記録が本番を調べていません(${before.base})`);
+  if (done && !done.broken) {
+    if (done.base !== PROD) problems.push(`公開後の記録が本番を調べていません(${done.base})`);
+    for (const n of ['before', 'planned']) {
+      const d = sets[n];
+      if (!d || d.broken) continue;
+      if (!(Number(done.ts) > Number(d.ts))) problems.push(`公開後の記録(${done.at})が、${LABEL[n]}の記録(${d.at})より新しくありません。前回の記録が残っている可能性があります`);
+    }
+    if (planned && !planned.broken && planned.head !== done.head) problems.push(`公開予定を調べたコミット(${planned.head})と、公開後に調べたときのコミット(${done.head})が違います。公開予定の検査からやり直してください`);
+  }
+  if (planned && !planned.broken && planned.base === PROD) problems.push('公開予定の記録が本番を調べています');
+  // 3. 項目の集合(区分 + 項目名)が、どの記録でも同じか。件数ではなく中身で比べる
+  for (const n of present) {
+    const keys = sets[n].items.map(keyOf);
+    const dup = [...new Set(keys.filter((k, i) => keys.indexOf(k) !== i))];
+    if (dup.length) problems.push(`${LABEL[n]}の記録に同じ項目が重複: ${dup.join(' / ')}`);
+  }
+  const ref = present.includes('planned') ? 'planned' : present[0];
+  if (ref) {
+    const want = new Set(sets[ref].items.map(keyOf));
+    for (const n of present.filter((x) => x !== ref)) {
+      const got = new Set(sets[n].items.map(keyOf));
+      const missing = [...want].filter((k) => !got.has(k));
+      const extra = [...got].filter((k) => !want.has(k));
+      if (missing.length) problems.push(`${LABEL[n]}の記録に無い項目(${LABEL[ref]}にはある): ${missing.join(' / ')}`);
+      if (extra.length) problems.push(`${LABEL[n]}の記録だけにある項目: ${extra.join(' / ')}`);
+    }
+  }
+
+  // 4. 項目ごとの判定
+  const find = (d, i) => (d && !d.broken ? d.items.find((x) => keyOf(x) === keyOf(i)) : undefined);
+  const all = present.flatMap((n) => sets[n].items).filter((x, n, a) => a.findIndex((y) => keyOf(y) === keyOf(x)) === n);
+  const state = (x) => (!x ? '' : x.skip ? `対象外: ${x.value}` : x.value);
   const rows = all.map((i) => {
     const [b, p, a] = [before, planned, done].map((d) => find(d, i));
-    let verdict = '公開後に確認';
+    const keep = KEEP.test(i.group);
+    let verdict;
     if (a) {
       // 法的文書・配信設定は、公開の前後で中身が変わらないこと
-      const keep = /法的文書|配信設定/.test(i.group);
-      const changed = keep && b && b.value !== a.value;
-      verdict = !a.ok ? 'NG' : changed ? 'NG(公開前と中身が違う)' : b && !b.ok ? 'OK(公開で直った)' : 'OK';
-      if (verdict.startsWith('NG')) ng++;
-    } else if (b && p && /法的文書|配信設定/.test(i.group)) {
-      if (b.value !== p.value) {
-        verdict = '要確認(いまの本番と公開予定で中身が違う)';
-        ng++;
-      } else verdict = '公開予定と同じ(公開後に確認)';
-    }
-    return [i.group, i.label, b?.value ?? '', p?.value ?? '', a?.value ?? '', verdict, a?.detail || p?.detail || ''];
+      if (a.skip) verdict = 'NG(公開後なのに確かめていない)';
+      else if (!a.ok) verdict = 'NG';
+      else if (keep && !b) verdict = 'NG(公開前の記録に無いので、変わっていないと言えない)';
+      else if (keep && b.value !== a.value) verdict = 'NG(公開前と中身が違う)';
+      else verdict = b && !b.ok ? 'OK(公開で直った)' : 'OK';
+    } else if (keep && b && !b.ok) verdict = 'NG(いまの本番で開けない)';
+    else if (keep && b && p && b.value !== p.value) verdict = 'NG(いまの本番と公開予定で中身が違う)';
+    else if (p && !p.ok && !p.skip) verdict = 'NG(公開予定の版で不合格)';
+    else if (p?.skip) verdict = '対象外(手元では確かめられない。公開後に確認)';
+    else verdict = keep && b && p ? '公開予定と同じ(公開後に確認)' : '公開後に確認';
+    if (verdict.startsWith('NG')) problems.push(`[${i.group}] ${i.label}: ${verdict}`);
+    return [i.group, i.label, state(b), state(p), state(a), verdict, a?.detail || p?.detail || ''];
   });
+
   const head = ['区分', '項目', '公開前の本番', '公開予定の版', '公開後の本番', '判定', '補足'];
   const cell = (v) => `"${String(v).replace(/"/g, '""')}"`;
-  fs.writeFileSync(`${OUT}/comparison.csv`, '﻿' + [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n');
+  const result = problems.length ? `不合格(問題 ${problems.length} 件)` : done ? '合格' : '公開前の確認は問題なし(公開後は未実施)';
+  fs.writeFileSync(`${OUT}/comparison.csv`, '\uFEFF' + [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n');
   const md = (v) => String(v).replace(/\|/g, '/');
-  fs.writeFileSync(`${OUT}/comparison.md`, [`# 本番公開の前後の比較`, '', `- 公開前の本番: ${before?.at ?? '未実施'}`, `- 公開予定の版: ${planned?.at ?? '未実施'}`, `- 公開後の本番: ${done?.at ?? '未実施'}`, '', `| ${head.join(' | ')} |`, `|${head.map(() => ' --- ').join('|')}|`, ...rows.map((r) => `| ${r.map(md).join(' | ')} |`), ''].join('\n'));
-  console.log(`比較 ${rows.length} 項目 / 問題 ${ng}\n-> ${OUT}/comparison.csv ・ comparison.md`);
-  if (ng) process.exitCode = 1;
+  fs.writeFileSync(`${OUT}/comparison.md`, ['# 本番公開の前後の比較', '', `- 結果: ${result}`, ...NAMES.map((n) => `- ${LABEL[n]}: ${sets[n] && !sets[n].broken ? `${sets[n].at} / ${sets[n].base} / コミット ${sets[n].head ?? '記録なし'}` : '未実施'}`), '', ...(problems.length ? ['## 問題', '', ...problems.map((x) => `- ${x}`), ''] : []), `| ${head.join(' | ')} |`, `|${head.map(() => ' --- ').join('|')}|`, ...rows.map((r) => `| ${r.map(md).join(' | ')} |`), ''].join('\n'));
+  const count = (re) => rows.filter((r) => re.test(r[5])).length;
+  console.log(`比較 ${rows.length} 項目: OK ${count(/^OK/)} / NG ${count(/^NG/)} / 対象外 ${count(/^対象外/)} / 公開後に確認 ${count(/公開後に確認$/) - count(/^対象外/)}`);
+  for (const x of problems) console.log(`  問題: ${x}`);
+  console.log(`${result}\n-> ${OUT}/comparison.csv ・ comparison.md`);
+  return problems.length;
 }
