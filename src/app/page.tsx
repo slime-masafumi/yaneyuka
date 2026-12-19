@@ -14,14 +14,12 @@ import { screensInGroup, screenPath } from '@/lib/siteScreens';
 import { designPosts } from '@/data/design-posts';
 import { DESIGN_TOOL_MENU } from '@/lib/designToolsMenu';
 import { toolHref } from '@/lib/designToolPages';
-import { TOOL_ART } from '@/components/home/toolArt';
 import { HomeCase, HomeComps, HomeEvents, HomeNews, HomeNewProducts, ScreenLink, type HomeComp } from '@/components/home/HomeParts';
 import MakerNotesList from '@/components/home/MakerNotesList';
 import AfterMount from '@/components/AfterMount';
 import SiteSearch from '@/components/SiteSearch';
 import { CATEGORY_SUBCATEGORIES } from '@/lib/materialCategories';
 import { categoryMakerCount, totalMakerCount } from '@/lib/makerStats';
-import { matPhoto } from '@/lib/materialPhotos';
 import makerNotes from '@/data/maker-notes.json';
 import competitions from '@/data/competitions.json';
 import type { MakerNotesFile } from '@/lib/makerNotes';
@@ -30,16 +28,16 @@ import '@/components/home/home.css';
 /** よく使う設計ツール 8 本(分野の略称・図・短い説明) */
 const FAVORITES: Array<{ cat: string; sub: string; tag: string; art: string; desc: string }> = [
   { cat: 'detail-design', sub: 'glass-thickness', tag: '意匠', art: 'glass', desc: '風圧力に対する板厚' },
-  { cat: 'detail-design', sub: 'condensation', tag: '意匠', art: 'cond', desc: '温度分布と露点' },
-  { cat: 'detail-design', sub: 'building-rainwater', tag: '意匠', art: 'rain', desc: '軒樋・ルーフドレン' },
+  { cat: 'detail-design', sub: 'condensation', tag: '意匠', art: 'condensation', desc: '温度分布と露点' },
+  { cat: 'detail-design', sub: 'building-rainwater', tag: '意匠', art: 'roof-water', desc: '軒樋・ルーフドレン' },
   // 構造フローは公開前(src/lib/forceFlowGate.ts)。それまでは荷重計算を出す
   FORCE_FLOW_PUBLIC
-    ? { cat: 'structural-design', sub: 'force-flow', tag: '構造', art: 'force', desc: '力の流れを実寸で' }
-    : { cat: 'structural-design', sub: 'load-calc', tag: '構造', art: 'force', desc: '固定・積載・積雪' },
-  { cat: 'structural-design', sub: 'section', tag: '構造', art: 'sect', desc: '断面二次モーメント等' },
-  { cat: 'mechanical', sub: 'vent-24h', tag: '設備', art: 'vent', desc: 'シックハウス対策の換気量' },
-  { cat: 'mechanical', sub: 'vent-occupancy', tag: '設備', art: 'people', desc: '在室人数から' },
-  { cat: 'electrical', sub: 'elec-capacity', tag: '電気', art: 'duct', desc: '受電・契約電力の目安' },
+    ? { cat: 'structural-design', sub: 'force-flow', tag: '構造', art: 'load', desc: '力の流れを実寸で' }
+    : { cat: 'structural-design', sub: 'load-calc', tag: '構造', art: 'load', desc: '固定・積載・積雪' },
+  { cat: 'structural-design', sub: 'section', tag: '構造', art: 'section', desc: '断面二次モーメント等' },
+  { cat: 'mechanical', sub: 'vent-24h', tag: '設備', art: 'ventilation', desc: 'シックハウス対策の換気量' },
+  { cat: 'mechanical', sub: 'vent-occupancy', tag: '設備', art: 'occupancy', desc: '在室人数から' },
+  { cat: 'electrical', sub: 'elec-capacity', tag: '電気', art: 'electrical', desc: '受電・契約電力の目安' },
 ];
 
 /** 早見表(材料情報)のうち、材料を選ぶときによく引くもの */
@@ -89,7 +87,7 @@ export default function Home() {
         <div className="yy-hp__find">
           <p className="yy-hp__lead">
             <span className="yy-hp__brand">yaneyuka</span>
-            建材を探す。設計を進める。
+            建材を探す。<br className="yy-hp__break" />設計を進める。
           </p>
           <AfterMount fallback={<div className="yy-hp__searchph" aria-hidden="true" />}>
             <SiteSearch variant="hero" placeholder="メーカー名・建材名・製品名・計算ツールを検索" examples={EXAMPLES} />
@@ -133,28 +131,19 @@ export default function Home() {
         <section className="yy-hp__mat">
           <SecHead no="I" title="建材を探す" right={<Link href="/materials/">{mats.length} 分類 · {subTotal} 小分類 · {makerTotal} 社 ›</Link>} />
           <ol className="yy-hp__mats">
-            {mats.map((m, i) => {
-              const photo = matPhoto(m.id);
-              return (
-                <li key={m.id}>
-                  <Link href={`${screenPath(m.id)}/`}>
-                    {photo ? (
-                      <span className="yy-hp__photo">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={photo} alt="" width={120} height={80} loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
-                      </span>
-                    ) : (
-                      <span className="yy-hp__photo" aria-hidden="true" />
-                    )}
-                    <span className="yy-hp__no">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="yy-hp__name">{m.label}</span>
-                    <span className="yy-hp__n">
-                      {CATEGORY_SUBCATEGORIES[m.id]?.length ?? 0} 分類 · {categoryMakerCount(m.id)} 社
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
+            {mats.map((m, i) => (
+              <li key={m.id}>
+                <Link href={`${screenPath(m.id)}/`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="yy-hp__photo" src={`/image/home/mat-${m.id}.svg`} alt="" width={120} height={70} loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
+                  <span className="yy-hp__no">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="yy-hp__name">{m.label}</span>
+                  <span className="yy-hp__n">
+                    {CATEGORY_SUBCATEGORIES[m.id]?.length ?? 0} 分類 · {categoryMakerCount(m.id)} 社
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ol>
         </section>
 
@@ -166,8 +155,9 @@ export default function Home() {
               const href = toolHref(t.sub);
               const inner = (
                 <>
-                  <svg className="yy-hp__art" viewBox="0 0 270 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: TOOL_ART[t.art] ?? '' }} />
-                  <span className="yy-hp__tag">{t.tag}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="yy-hp__art" src={`/image/home/tool-${t.art}.svg`} alt="" width={90} height={64} />
+                  <span className="yy-hp__tag" data-category={t.cat}>{t.tag}</span>
                   <span className="yy-hp__name">{toolTitle(t.cat, t.sub)}</span>
                   <span className="yy-hp__desc">{t.desc}</span>
                 </>
