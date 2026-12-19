@@ -77,6 +77,15 @@ export async function launch() {
         async userAgent(ua) {
           await send("Emulation.setUserAgentOverride", { userAgent: ua });
         },
+        /** 窓に焦点がある状態にする(無いと focus / blur の合図が出ない) */
+        async focused() {
+          await send('Emulation.setFocusEmulationEnabled', { enabled: true });
+        },
+        /** 通信を切る・つなぐ */
+        async offline(on) {
+          await send('Network.enable');
+          await send('Network.emulateNetworkConditions', { offline: on, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+        },
         /** 新しい文書が読み込まれるたびに、ページのスクリプトより先に走らせる */
         async preload(source) {
           await send('Page.addScriptToEvaluateOnNewDocument', { source });

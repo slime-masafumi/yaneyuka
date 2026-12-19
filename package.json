@@ -66,6 +66,7 @@
     "test:ad-browser": "node scripts/test-ad-browser.mjs",
     "test:search": "node --import ./scripts/lib/register-ts.mjs scripts/test-site-search.ts",
     "test:chat-storage-rules": "firebase emulators:exec --only firestore,auth,storage \"node scripts/chat-storage-rules-test.mjs\"",
+    "test:memo-sync": "node scripts/test-memo-sync.mjs",
     "dev:emu": "cross-env NEXT_PUBLIC_USE_EMULATORS=1 FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 CONTACT_DRY_RUN=1 next dev -p 3200",
     "emulators": "firebase emulators:start --only auth,firestore,storage"
   },

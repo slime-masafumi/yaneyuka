@@ -1,6 +1,6 @@
 import { initializeApp, getApps } from 'firebase/app'
 import { connectAuthEmulator, getAuth } from 'firebase/auth'
-import { connectFirestoreEmulator, getFirestore, initializeFirestore, enableIndexedDbPersistence, enableMultiTabIndexedDbPersistence } from 'firebase/firestore'
+import { connectFirestoreEmulator, disableNetwork, enableNetwork, getFirestore, initializeFirestore, enableIndexedDbPersistence, enableMultiTabIndexedDbPersistence } from 'firebase/firestore'
 import { connectStorageEmulator, getStorage } from 'firebase/storage'
 // 解析(analytics)とプッシュ通知(messaging)は、要るときだけ読み込む(2026-11-15)。
 // 以前は全ページの最初の読み込みに入っていた。解析は同意した人だけ、通知は今どこからも使っていない
@@ -82,7 +82,8 @@ if (USE_EMULATORS && typeof window !== 'undefined') {
   }
 }
 // オフライン永続化（IndexedDB）
-if (typeof window !== 'undefined' && !USE_EMULATORS) {
+// 試験用 Firebase では使わない。この控えごと試したいときだけ localStorage に yy-emu-persistence=1 を入れる
+if (typeof window !== 'undefined' && (!USE_EMULATORS || localStorage.getItem('yy-emu-persistence') === '1')) {
   // 複数タブ対応。失敗したらシングルタブ永続化にフォールバック
   enableMultiTabIndexedDbPersistence(db).catch((err) => {
     console.warn('マルチタブ永続化失敗、シングルタブにフォールバック:', err?.code || err)
@@ -90,6 +91,34 @@ if (typeof window !== 'undefined' && !USE_EMULATORS) {
       console.warn('IndexedDB永続化失敗:', err2?.code || err2)
     })
   })
+}
+
+/*
+ * スリープや、裏に回って止められていたタブが戻ったら、Firestore につなぎ直す(2026-12-20)。
+ * 眠っている間に相手側で切れた通信を、ブラウザが「つながったまま」と思い込むことがあり、その間は
+ * ほかの端末の変更(メモ・タスク・予定など全部)が届かない。時計が飛んだことで眠りを見分ける。
+ * 未送信の書き込みは手元に残り、つないだあとに送られる。
+ */
+if (typeof window !== 'undefined') {
+  const w = window as unknown as { __yyWake?: boolean }
+  if (!w.__yyWake) {
+    w.__yyWake = true
+    // 裏のタブのタイマーは 1 分に 1 回まで遅らされるので、それより十分長い空きだけを眠りとみなす
+    const ASLEEP_MS = 150_000
+    let last = Date.now()
+    const beat = () => {
+      const now = Date.now()
+      const gap = now - last
+      last = now
+      if (gap < ASLEEP_MS) return
+      // 順番に処理されるので待たなくてよい。必ず 2 つ続けて呼ぶ(切ったままにしない)
+      disableNetwork(db).catch(() => {})
+      enableNetwork(db).catch((err) => console.warn('Firestore のつなぎ直しに失敗:', err?.code || err))
+    }
+    setInterval(beat, 15_000)
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') beat() })
+    window.addEventListener('focus', beat)
+  }
 }
 
 // Firebase Analytics（ブラウザのみ、サポート時）

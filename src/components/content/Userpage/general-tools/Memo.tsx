@@ -365,7 +365,11 @@ const MemoTool: React.FC = () => {
   const editorRef = useRef<HTMLDivElement>(null);
   const autoSaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isComposingRef = useRef<boolean>(false);
+  /** この画面に、まだ保存していない打ちかけがあるか */
   const isEditingRef = useRef<boolean>(false);
+  /** 最後に届いた一覧と、打ちかけがあって画面への反映を待たせているか（applyRemote） */
+  const latestListRef = useRef<Memo[] | null>(null);
+  const remoteHeldRef = useRef(false);
   // onSnapshot リスナーは [currentUser] で一度だけ登録されるため、
   // クロージャ内の currentMemo が古い値で固定される（stale closure）。
   // 常に最新の currentMemo を ref で参照できるようにしてジャンプを防ぐ。
@@ -387,11 +391,62 @@ const MemoTool: React.FC = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  /**
+   * 別の端末で書いた内容を、開いている画面に反映する。
+   * 止めるのは、この画面に未保存の打ちかけがある間（と日本語の変換中）だけ。止めた分は
+   * 捨てずに latestListRef に持ち、保存し終えたとき・欄を離れたときに反映する。
+   * ★以前は止めた間に届いた分を捨てていた。さらに「変換の終わり」の合図が来ないまま欄を
+   *   離れると（Mac の Safari で起きる）、止めたままになり、以後ずっと反映されなかった。
+   */
+  const applyRemote = (list: Memo[]) => {
+    latestListRef.current = list;
+    remoteHeldRef.current = isEditingRef.current || isComposingRef.current || !!autoSaveTimeoutRef.current;
+    if (remoteHeldRef.current) return;
+    const activeMemo = currentMemoRef.current;
+    if (list.length && (!activeMemo || !list.find(m => m.id === activeMemo.id))) {
+      setCurrentMemo(list[0]);
+      setMemoTitle(list[0].title);
+      setMemoCategory(list[0].category);
+      setMemoTags(list[0].tags.join(', '));
+      if (editorRef.current) {
+        editorRef.current.innerHTML = list[0].content;
+        editorRef.current.scrollTop = 0;
+      }
+    } else if (activeMemo) {
+      const updatedMemo = list.find(m => m.id === activeMemo.id);
+      // 中身が変わった（更新日時が進んだ）ときだけ書き換える。★や並び替えの通知のたびに
+      // 欄を書き直すと、タグ欄の打ちかけの「, 」などが消えるため。
+      if (updatedMemo && updatedMemo.updatedAt.getTime() !== activeMemo.updatedAt.getTime()) {
+        if (editorRef.current && updatedMemo.content !== editorRef.current.innerHTML) {
+          const focused = document.activeElement === editorRef.current;
+          const cursorPos = focused ? saveCursorPosition() : 0;
+          editorRef.current.innerHTML = updatedMemo.content;
+          if (focused) setTimeout(() => { restoreCursorPosition(cursorPos); }, 0);
+          updateCharCount();
+        }
+        setMemoTitle(updatedMemo.title);
+        setMemoCategory(updatedMemo.category);
+        setMemoTags(updatedMemo.tags.join(', '));
+        setCurrentMemo(updatedMemo);
+      } else if (updatedMemo) {
+        setCurrentMemo(prev => prev ? { ...prev, isFavorite: updatedMemo.isFavorite, isLocked: updatedMemo.isLocked, order: updatedMemo.order } : null);
+      }
+    }
+  };
+  const applyRemoteRef = useRef(applyRemote);
+  applyRemoteRef.current = applyRemote;
+  /** 止めていた分があれば反映する */
+  const applyHeldRemote = () => {
+    if (remoteHeldRef.current && latestListRef.current) applyRemoteRef.current(latestListRef.current);
+  };
+
   // 今 memos に入っているのが誰のメモか（'guest' / uid）。ログイン・ログアウトの切り替わりの
   // 一瞬に、アカウントのメモをこのブラウザの保存先へ書いてしまわないための目印。
   const [memoOwner, setMemoOwner] = useState<string | null>(null);
 
   useEffect(() => {
+    latestListRef.current = null;
+    remoteHeldRef.current = false;
     if (!currentUser) {
       // 未ログイン: このブラウザに保存したメモを開く
       const list = readGuestMemos().sort((a, b) => compareMemos(a, b, 'manual'));
@@ -425,7 +480,12 @@ const MemoTool: React.FC = () => {
     } catch {}
     
     const colRef = collection(db, 'users', currentUser.uid, 'memos')
-    const unsub = onSnapshot(colRef, (snap) => {
+    // 受信が通信や権限の都合で打ち切られたら、間をあけてつなぎ直す（以前は黙って止まったままだった）
+    let unsub = () => {}
+    let retry: ReturnType<typeof setTimeout> | null = null
+    let failed = 0
+    const listen = () => { unsub = onSnapshot(colRef, (snap) => {
+      failed = 0
       const list: Memo[] = snap.docs.map(d => {
         const data = d.data() as any
         return { 
@@ -452,45 +512,20 @@ const MemoTool: React.FC = () => {
       setMemos(list)
       try { localStorage.setItem(`generalMemos:${currentUser.uid}`, JSON.stringify(list.map(m => ({ ...m, createdAt: m.createdAt.getTime(), updatedAt: m.updatedAt.getTime() })))) } catch {}
       
-      // 別の端末で書いた内容を、開いている画面にも反映する。
-      // ★以前は「本文欄にカーソルがある間」も反映を止めていた。カーソルは窓が裏にあっても
-      //   残るので、Mac で書いたメモが Windows では古いまま見え（保存されていないように見え）、
-      //   そこで打つと古い本文で上書きしていた。止めるのは、この画面に未保存の打ちかけがあるときだけ。
-      if (!isEditingRef.current && !autoSaveTimeoutRef.current && !isComposingRef.current) {
-        const activeMemo = currentMemoRef.current;
-        if (list.length && (!activeMemo || !list.find(m => m.id === activeMemo.id))) {
-          setCurrentMemo(list[0]);
-          setMemoTitle(list[0].title);
-          setMemoCategory(list[0].category);
-          setMemoTags(list[0].tags.join(', '));
-          if (editorRef.current) {
-            editorRef.current.innerHTML = list[0].content;
-            editorRef.current.scrollTop = 0;
-          }
-        } else if (activeMemo) {
-          const updatedMemo = list.find(m => m.id === activeMemo.id);
-          // 中身が変わった（更新日時が進んだ）ときだけ書き換える。★や並び替えの通知のたびに
-          // 欄を書き直すと、タグ欄の打ちかけの「, 」などが消えるため。
-          if (updatedMemo && updatedMemo.updatedAt.getTime() !== activeMemo.updatedAt.getTime()) {
-            if (editorRef.current && updatedMemo.content !== editorRef.current.innerHTML) {
-              const focused = document.activeElement === editorRef.current;
-              const cursorPos = focused ? saveCursorPosition() : 0;
-              editorRef.current.innerHTML = updatedMemo.content;
-              if (focused) setTimeout(() => { restoreCursorPosition(cursorPos); }, 0);
-              updateCharCount();
-            }
-            setMemoTitle(updatedMemo.title);
-            setMemoCategory(updatedMemo.category);
-            setMemoTags(updatedMemo.tags.join(', '));
-            setCurrentMemo(updatedMemo);
-          } else if (updatedMemo) {
-            setCurrentMemo(prev => prev ? { ...prev, isFavorite: updatedMemo.isFavorite, isLocked: updatedMemo.isLocked, order: updatedMemo.order } : null);
-          }
-        }
+      applyRemoteRef.current(list);
+    }, (err) => {
+      console.error('メモの受信が止まりました', err)
+      if (++failed > 6) {
+        flashHeadNotice('ほかの端末の変更を受け取れません。ページを読み込み直してください。')
+        return
       }
-    })
-    return () => unsub()
-  }, [currentUser])
+      retry = setTimeout(listen, Math.min(60_000, 2000 * 2 ** failed))
+    }) }
+    listen()
+    return () => { if (retry) clearTimeout(retry); unsub() }
+    // currentUser は同じ人でも作り直される（権限の読み込み後など）。そのたびに開き直すと、
+    // 選んでいたメモが先頭に戻るので、人が変わったときだけにする
+  }, [currentUser?.uid])
 
   // --- フォルダ ---
 
@@ -867,7 +902,18 @@ const MemoTool: React.FC = () => {
    */
   const runSave = (isAutoSave: boolean) => {
     if (autoSaveTimeoutRef.current) { clearTimeout(autoSaveTimeoutRef.current); autoSaveTimeoutRef.current = null; }
-    return saveMemoRef.current(isAutoSave).then(() => setTimeout(() => { isEditingRef.current = false; }, 500));
+    isEditingRef.current = false;
+    // 変換を始めてやめただけなど、何も変わっていないのに書くと、ほかの端末の新しい内容を古い内容で消してしまう
+    if (isAutoSave && !hasUnsavedChange.current()) {
+      setSaveStatus('');
+      applyHeldRemote();
+      return Promise.resolve();
+    }
+    // 待たせていた分は、これから書く内容より古い。書いた直後に届く最新の一覧のほうを反映する
+    if (!currentMemoRef.current?.isLocked) remoteHeldRef.current = false;
+    // 書いた内容は手元の控えを通ってすぐ届くので、サーバーの返事を待たずに反映を再開する
+    // （以前は返事を待ち、通信が詰まると、そのあとずっと反映が止まっていた）
+    return saveMemoRef.current(isAutoSave);
   };
   const queueAutoSave = () => {
     isEditingRef.current = true;
@@ -878,9 +924,15 @@ const MemoTool: React.FC = () => {
       void runSave(true);
     }, 1000);
   };
-  /** 予約中の保存があれば、待たずに今すぐ書く */
+  /** 未保存の打ちかけがあれば、待たずに今すぐ書く */
   const flushSave = () => {
-    if (autoSaveTimeoutRef.current) void runSave(true);
+    if (autoSaveTimeoutRef.current || isEditingRef.current) void runSave(true);
+  };
+  /** 欄を離れたとき。変換はここで必ず終わっているので、合図が来ていなくても終わったことにする */
+  const leaveField = () => {
+    isComposingRef.current = false;
+    flushSave();
+    applyHeldRemote();
   };
   /** 手で DOM を書き換えたとき（入力イベントが出ない操作）の自動保存 */
   const scheduleSave = () => {
@@ -1178,6 +1230,7 @@ const MemoTool: React.FC = () => {
 
     setMemos(prev => prev.map(m => m.id === currentMemo.id ? updatedMemo : m))
     setCurrentMemo(updatedMemo)
+    currentMemoRef.current = updatedMemo
     // ★更新関数の中で外の変数に代入しても、その時点で実行されている保証はない（空の一覧を控えに書いていた）
     const nextList = memos.map(m => m.id === currentMemo.id ? updatedMemo : m)
     try {
@@ -1216,6 +1269,17 @@ const MemoTool: React.FC = () => {
   // タイマーからは常にこの ref 経由で、その時点の最新の saveMemo を呼ぶ。
   const saveMemoRef = useRef(saveMemo);
   saveMemoRef.current = saveMemo;
+  /** 画面の内容が、開いているメモの保存済みの内容と違うか */
+  const hasUnsavedChange = useRef<() => boolean>(() => true);
+  hasUnsavedChange.current = () => {
+    if (!currentMemo) return !!(memoTitle || editorRef.current?.innerText.trim());
+    return (
+      (editorRef.current?.innerHTML || '') !== currentMemo.content ||
+      memoTitle !== currentMemo.title ||
+      memoCategory !== currentMemo.category ||
+      memoTags.split(',').map(t => t.trim()).filter(Boolean).join(',') !== currentMemo.tags.join(',')
+    );
+  };
 
   /**
    * 削除 = ゴミ箱へ移す（30 日は「ゴミ箱」から元に戻せる）。
@@ -1954,9 +2018,12 @@ const MemoTool: React.FC = () => {
                     setMemoTitle(e.target.value);
                     // 変換中かどうかはイベント自身で見る（Mac の Safari では compositionend が
                     // 来ないことがあり、目印の ref だけに頼ると以後ずっと保存されなくなる）
-                    if (!(e.nativeEvent as InputEvent).isComposing) queueAutoSave();
+                    if (!(e.nativeEvent as InputEvent).isComposing) {
+                      isComposingRef.current = false;
+                      queueAutoSave();
+                    }
                   }}
-                  onBlur={flushSave}
+                  onBlur={leaveField}
                   className={`flex-1 min-w-[12rem] text-[12px] font-bold border-b border-gray-200 px-2 py-1.5 focus:outline-none focus:border-gray-400 ${currentMemo?.isLocked ? 'bg-gray-100 cursor-not-allowed opacity-60' : ''}`}
                 />
                 <div ref={exportRef} className="flex flex-wrap gap-2 scroll-mt-2">
@@ -2036,7 +2103,7 @@ const MemoTool: React.FC = () => {
                       // メモを開いていなくても保存する（無ければこの内容で新しいメモを作る）
                       queueAutoSave();
                     }}
-                    onBlur={flushSave}
+                    onBlur={leaveField}
                     className={`flex-1 min-w-0 px-2 py-1.5 text-[11px] outline-none bg-transparent ${currentMemo?.isLocked ? 'cursor-not-allowed' : ''}`}
                   />
                 </div>
@@ -2202,7 +2269,7 @@ const MemoTool: React.FC = () => {
                     // メモを開いていなくても保存する（無ければこの内容で新しいメモを作る）
                     queueAutoSave();
                   }}
-                  onBlur={flushSave}
+                  onBlur={leaveField}
                   onInput={(e) => {
                     if (currentMemo?.isLocked) {
                       // ロック状態の場合は元の内容に戻す
