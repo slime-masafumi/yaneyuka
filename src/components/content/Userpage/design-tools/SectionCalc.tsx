@@ -401,7 +401,7 @@ function Toggle<T extends string>({ value, set, options }: { value: T; set: (v: 
           type="button"
           onClick={() => set(o.id)}
           aria-pressed={value === o.id}
-          className={`flex-1 text-[11px] px-2 py-1 border ${value === o.id ? 'border-[#2f6f5e] text-[#2f6f5e] font-bold bg-white' : 'border-gray-300 text-gray-600 bg-white'}`}
+          className={`flex-1 text-[11px] px-2 py-1 border whitespace-nowrap ${value === o.id ? 'border-[#2f6f5e] text-[#2f6f5e] font-bold bg-white' : 'border-gray-300 text-gray-600 bg-white'}`}
         >
           {o.label}
         </button>

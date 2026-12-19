@@ -409,7 +409,10 @@ nav.yy-topnav {
 /* 無料会員登録／ログイン（ログイン時はユーザー設定／ログアウト）は横並び。 */
 .left-column__authrow {
   display: flex;
-  gap: 12px;
+  /* 左バーの中身は 146px。12px の「ユーザー設定」+「ログアウト」は間隔 12px だと 152px になり、文字の途中で折れていた(2026-12-19)。
+     間隔を詰め、入り切らない幅では項目ごと次の行へ送る(文字の途中では折らない) */
+  flex-wrap: wrap;
+  gap: 0 8px;
 }
 
 .left-column__account button {
@@ -421,6 +424,7 @@ nav.yy-topnav {
   line-height: 1.6;
   color: #93c5fd;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .left-column__account button:hover {
@@ -433,6 +437,12 @@ nav.yy-topnav {
   line-height: 1.6;
   color: #4ade80;
   padding: 2px 2px;
+  /* 長い名前は 1 行に収めて末尾を省く(全文は title で読める) */
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .left-column__account .left-column__legal {
@@ -1928,7 +1938,7 @@ nav {
 }
 
 /* 法規：法令リンクの表 */
-.yy-law { margin-bottom: 14px; }
+.yy-law { margin-bottom: 14px; container-type: inline-size; }
 .yy-law__row {
   display: grid;
   grid-template-columns: 34px minmax(220px, 1.7fr) 0.6fr 0.6fr 0.7fr 2fr;
@@ -1978,6 +1988,12 @@ nav {
 }
 .yy-law__app img { width: 64px; height: 64px; border-radius: 3px; flex-shrink: 0; }
 @media (max-width: 767px) {
+  .yy-law__row { grid-template-columns: 28px 1fr; }
+  .yy-law__row > :nth-child(n + 3) { grid-column: 2; }
+  .yy-law__row--head { display: none; }
+}
+/* 表の幅が 640px に満たないとき(幅 1024〜1279px の 3 段組みなど)も、スマホと同じ縦積みにする。2026-12-19 */
+@container (max-width: 640px) {
   .yy-law__row { grid-template-columns: 28px 1fr; }
   .yy-law__row > :nth-child(n + 3) { grid-column: 2; }
   .yy-law__row--head { display: none; }
@@ -2650,3 +2666,19 @@ a:hover + .yy-pic img, .yy-pic:hover img { opacity: 0.85; }
 @media (max-width: 1023px) { .yy-consent { bottom: 40px; } }
 #yy-main-scroll::after { content: ''; display: block; height: var(--yy-consent-space, 0px); flex: none; }
 @media print { .yy-consent { display: none !important; } #yy-main-scroll::after { display: none; } }
+
+/* 短い項目名(ボタン・見出し・表の見出し)を、文字の途中で折らない。2026-12-19
+   日本語は既定だとどの文字の間でも折れるので、幅が数 px 足りないだけで「ユーザー設 / 定」「日 / 報 / 入 / 力」のように割れていた。
+   keep-all = 空白と区切りの記号でだけ折る(文字の途中では折らない)。入り切らないほど長いときだけ overflow-wrap が途中で折る。
+   横並びの中で 1 文字幅まで縮められて縦書きのようになるのも、これで止まる(最小の幅が「語」になるため)。
+   文章(p・li・td・説明)には当てない。表の見出しは、スマホ幅では折れたほうが表が収まるので PC の幅だけ。 */
+:where(#yy-main-scroll, .left-column, .yy-topnav, .userpage-bottom-bar) :where(button, summary, h1, h2, h3, h4, h5, legend, [role='tab'], .yy-sec__title) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+@media (min-width: 1024px) {
+  :where(#yy-main-scroll) :where(th) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}

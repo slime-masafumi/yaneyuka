@@ -189,7 +189,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onItemClick, onLogoClick, onMenuClick
         <div className="left-column__account">
           {isLoggedIn ? (
             <>
-              <span className="left-column__user">ようこそ、{currentUser?.username}さん</span>
+              <span className="left-column__user" title={`ようこそ、${currentUser?.username ?? ''}さん`}>ようこそ、{currentUser?.username}さん</span>
               <div className="left-column__authrow">
                 <button type="button" onClick={() => { onMenuClick?.('settings'); onItemClick?.(); }}>
                   ユーザー設定

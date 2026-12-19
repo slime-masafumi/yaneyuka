@@ -29,7 +29,7 @@
     body:has(.yy-shell__right) .yy-rail__item[aria-current='page']::before { top: 0; bottom: 0; width: 3px; }
     body:has(.yy-shell__right) .yy-rail__icon { color: #b6bbb8; width: 14px; height: 14px; }
     body:has(.yy-shell__right) .left-column__foot { padding: 12px 7px; border-top: 1px solid #363736; }
-    body:has(.yy-shell__right) .left-column__account button { color: #c9e7da; font-size: 12px; }
+    body:has(.yy-shell__right) .left-column__account button { color: #c9e7da; font-size: 12px; padding-inline: 1px; }
   }
 
   #yy-main-scroll {
@@ -146,6 +146,8 @@
     text-decoration: none;
   }
   .yy-matnav__index img { width: 80px; height: 46px; object-fit: contain; }
+  /* --n = 名前の文字数(MaterialNav.tsx)。タイルの中身の幅 84px に収まる大きさにする */
+  .yy-matnav__index span { white-space: nowrap; font-size: min(16px, calc(84px / var(--n, 4))); }
   .yy-matnav__index:hover { text-decoration: underline; }
   .yy-matnav .yy-matnav__cats { column-gap: 10px; }
   .yy-matnav .yy-matnav__subs { border: 0; padding: 0; gap: 3px 12px; }
@@ -248,6 +250,7 @@
     .yy-shell__main .yy-matnav { grid-template-columns: 62px minmax(0, 1fr); padding: 0 8px 8px 0; column-gap: 8px; }
     .yy-matnav__index { margin: 0; grid-row: auto; padding: 4px; font-size: 11px; border-radius: 6px 0 0; }
     .yy-matnav__index img { width: 54px; height: 32px; }
+    .yy-matnav__index span { font-size: min(11px, calc(54px / var(--n, 4))); }
     .yy-matnav .yy-matnav__cats { margin: 0; gap: 0 10px; align-items: center; }
     .yy-matnav .yy-matnav__subs { grid-column: 1 / -1; padding: 6px 0 0 7px; }
     .yy-matpage .yy-matbody { padding: 10px 6px; }

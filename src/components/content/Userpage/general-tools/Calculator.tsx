@@ -1173,13 +1173,13 @@ const Calculator: React.FC = () => {
             <button
               onClick={exportCalculationSheet}
               disabled={isExporting}
-              className="px-2 py-1 text-xs text-white bg-gray-700 hover:bg-gray-800 transition-colors disabled:bg-gray-300"
+              className="px-2 py-1 text-xs text-white bg-gray-700 hover:bg-gray-800 transition-colors disabled:bg-gray-300 whitespace-nowrap"
             >
               {isExporting ? '出力中…' : '計算書PDF'}
             </button>
             <button
               onClick={clearCalculatorHistory}
-              className="px-2 py-1 text-xs border border-gray-300 bg-white text-gray-600 hover:text-red-600 hover:border-red-600 transition-colors"
+              className="px-2 py-1 text-xs border border-gray-300 bg-white text-gray-600 hover:text-red-600 hover:border-red-600 transition-colors whitespace-nowrap"
             >
               ALL CLEAR
             </button>

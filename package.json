@@ -59,6 +59,8 @@
     "maker:coverage": "node --import ./scripts/lib/register-ts.mjs scripts/build-maker-coverage.ts",
     "maker:ledgers": "npm run maker:coverage && node --import ./scripts/lib/register-ts.mjs scripts/build-maker-ledgers.ts",
     "test:check-release": "node scripts/test-check-release.mjs",
+    "check:wrap": "node scripts/check-label-wrap.mjs",
+    "check:wrap-screens": "node --import ./scripts/lib/register-ts.mjs scripts/check-label-wrap-screens.mjs",
     "check:release": "node --import ./scripts/lib/register-ts.mjs scripts/check-release.mjs",
     "check:release-data": "node --env-file=.env.local scripts/check-release-data.mjs",
     "test:ad-browser": "node scripts/test-ad-browser.mjs",

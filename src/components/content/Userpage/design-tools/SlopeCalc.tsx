@@ -203,14 +203,14 @@ export default function SlopeCalc() {
               <tbody>
                 {STANDARDS.map((s) => (
                   <tr key={s.id} className="border-t">
-                    <td className="px-2 py-1">{s.label}</td>
+                    <td className="px-2 py-1 min-w-[9em]">{s.label}</td>
                     <td className="px-2 py-1 whitespace-nowrap">{s.show}</td>
                     <td className="px-2 py-1 text-[10px] text-gray-500">{s.source}</td>
                   </tr>
                 ))}
                 <tr className="border-t">
-                  <td className="px-2 py-1">排水横管(建物内。屋外は自治体の排水設備基準も)</td>
-                  <td className="px-2 py-1 whitespace-nowrap">{DRAIN_MIN.map((d) => `${d.d}:${d.show}`).join(' / ')}</td>
+                  <td className="px-2 py-1 min-w-[9em]">排水横管(建物内。屋外は自治体の排水設備基準も)</td>
+                  <td className="px-2 py-1">{DRAIN_MIN.map((d) => `${d.d}:${d.show}`).join(' / ')}</td>
                   <td className="px-2 py-1 text-[10px] text-gray-500">SHASE-S206</td>
                 </tr>
               </tbody>
