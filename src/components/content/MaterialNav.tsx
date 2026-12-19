@@ -28,6 +28,11 @@ export default function MaterialNav({
   const current = subcategory || subs[0];
   return (
     <div className="yy-matnav">
+      <Link href="/materials/" className="yy-matnav__index" aria-label="建材一覧へ">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/image/home/mat-${category}.svg`} alt="" width={120} height={70} />
+        <span>{CATEGORIES.find((c) => c.id === category)?.label}</span>
+      </Link>
       <nav className="yy-tabs yy-matnav__cats" aria-label="建材の分類">
         {CATEGORIES.map((c) => (
           <Link

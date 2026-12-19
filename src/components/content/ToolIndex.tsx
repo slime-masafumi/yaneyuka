@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { ModeBar } from '@/components/ui/Sheet';
 import { DesignIndexSide, StatusCell, useToolStates } from './ToolIndexDesignSide';
+import ToolShortcuts from '@/components/ui/ToolShortcuts';
 import PageHead, { Stat } from '@/components/ui/PageHead';
 import { DESIGN_TOOL_MENU } from '@/lib/designToolsMenu';
 import { requestDesignToolsTarget } from '@/lib/designToolsNav';
@@ -104,6 +105,9 @@ export default function ToolIndex({
           </>
         }
       />
+      {kind === 'design' && tab === 'all' && !caseMode && (
+        <ToolShortcuts onSelect={(id) => groups.flatMap((g) => g.rows).find((r) => r.key === id)?.open()} />
+      )}
       {kind === 'design' && (
         <div className="yy-tabs">
           {[['all', 'すべて', total] as const, ...allGroups.map((g) => [g.label, g.label, g.rows.length] as const)].map(([k, l, n]) => (

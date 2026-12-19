@@ -6,6 +6,7 @@ import { MATERIAL_LINKS } from '@/lib/materialLinks';
 import { CATEGORY_SUBCATEGORIES, subcategoryLabel, subSlug } from '@/lib/materialCategories';
 import { track } from '@/lib/track';
 import { DESIGN_TOOL_MENU } from '@/lib/designToolsMenu';
+import { FAVORITES } from '@/lib/featuredTools';
 import { TOOL_ART } from '@/components/home/toolArt';
 import { ScreenLink } from '@/components/home/HomeParts';
 import { useInfoRows } from '@/lib/useInfoRows';
@@ -84,19 +85,25 @@ export function MaterialSide({ category, subcategory }: { category: string; subc
         <section>
           <SecHead no="III" title="この分類のツール" />
           <ul className="yy-matside__tools">
-            {link.tools.map((t) => (
-              <li key={t.sub}>
-                <ScreenLink target={{ menu: 'design-tools', category: t.cat, sub: t.sub }} className="yy-matside__tool">
-                  {t.art ? (
-                    <svg className="yy-thumb yy-thumb--s" viewBox="0 0 270 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: TOOL_ART[t.art] ?? '' }} />
-                  ) : (
-                    <span className="yy-thumb yy-thumb--s" aria-hidden="true" />
-                  )}
-                  <span className="yy-matside__name">{toolLabel(t.cat, t.sub)}</span>
-                  <span className="yy-matside__why">{t.why}</span>
-                </ScreenLink>
-              </li>
-            ))}
+            {link.tools.map((t, i) => {
+              const drawing = FAVORITES.find((f) => f.sub === t.sub);
+              return (
+                <li key={t.sub}>
+                  <ScreenLink target={{ menu: 'design-tools', category: t.cat, sub: t.sub }} className="yy-matside__tool">
+                    {drawing ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img className="yy-matside__art" src={`/image/home/tool-${drawing.art}.svg`} alt="" width={40} height={28} />
+                    ) : t.art ? (
+                      <svg className="yy-thumb yy-thumb--s" viewBox="0 0 270 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: TOOL_ART[t.art] ?? '' }} />
+                    ) : (
+                      <span className="yy-matside__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    )}
+                    <span className="yy-matside__name">{toolLabel(t.cat, t.sub)}</span>
+                    <span className="yy-matside__why">{t.why}</span>
+                  </ScreenLink>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

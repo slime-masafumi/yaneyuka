@@ -1474,7 +1474,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, initialContent = 'top
                 (FLUSH_CONTENTS.includes(activeContent) ? ' yy-shell__cols--flush' : '')
               }
             >
-          <main id="yy-main-scroll" className="yy-shell__main flex-1 min-w-0">
+          <main id="yy-main-scroll" data-view={pathname.startsWith('/calc/') ? 'calc' : activeContent} className="yy-shell__main flex-1 min-w-0">
             {/* 中央カラム右エリアに参考資料（NEWSのブックマーク幅相当: 300px） */}
             <div className="lg:flex lg:gap-4 items-start">
               {/* 左カラム Ⅲ の画面は yy-tool を付けて、入力欄やボタンの見た目を

@@ -12,6 +12,7 @@
 // (src/components/ads/SponsorSlot.tsx。「掲載例」「架空の製品です」と表示され、集計はされない)。
 // クッキーの案内は写さない(撮る前に、案内で「拒否」を選んだ状態にする。集計も Google のアクセス解析も動かない)。
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import QRCode from 'qrcode';
 import { launch } from './lib/cdp.mjs';
 
@@ -63,7 +64,9 @@ try {
     }
     const file = `${OUT}/kit-${s.key}.jpg`;
     await page.screenshot(file, { format: 'jpeg', quality: 90 });
-    data[s.key] = { src: `/image/advertise/kit-${s.key}.jpg`, w: s.w * (s.scale || 1), h: s.h * (s.scale || 1), marks };
+    // /image/** は 1 年間 immutable。写真と番号枠が別の版にならないようにする。
+    const version = createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 12);
+    data[s.key] = { src: `/image/advertise/kit-${s.key}.jpg?v=${version}`, w: s.w * (s.scale || 1), h: s.h * (s.scale || 1), marks };
     console.log(`${file}  ${Math.round(fs.statSync(file).size / 1024)} KB  枠 ${marks.length}${s.key.startsWith('alc') ? `  掲載見本の表示: ${info.sample}` : ''}`);
   }
 } finally {

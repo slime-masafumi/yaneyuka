@@ -1,5 +1,6 @@
 import { Inter, JetBrains_Mono, Cormorant_Garamond, Noto_Serif_JP } from 'next/font/google'
 import './globals.css'
+import '@/components/layout/site.css'
 import ClientSideEffects from './ClientSideEffects';
 import ClientProviders from './ClientProviders';
 import type { Metadata, Viewport } from 'next';

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import ToolShortcuts from '@/components/ui/ToolShortcuts';
 import PageHead, { Stat } from '@/components/ui/PageHead';
 import { CALC_TOOL_COUNT, DEDICATED_CALC_IDS, TOOL_PAGES } from '@/lib/designToolPages';
 import '@/components/karte/karte-premium.css';
@@ -60,7 +61,7 @@ function Rows({ rows }: { rows: typeof ALL_TOOLS }) {
 // 組版はモック「高級感 3」（PageHead + 本文 + 右列 270px、一覧は番号つきの 1 行）
 export default function CalcIndexPage() {
   return (
-    <div className="yy-kt">
+    <div className="yy-kt yy-calc-index">
       <p className="yy-kt-crumb">
         <Link href="/lookup/">建築の調べもの</Link>
         <span>/</span>
@@ -77,6 +78,7 @@ export default function CalcIndexPage() {
           </>
         }
       />
+      <ToolShortcuts />
       <div className="yy-kt-body">
         <div className="yy-kt-main">
           <p className="yy-kt-p">

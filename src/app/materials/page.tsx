@@ -5,7 +5,6 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { screensInGroup, screenPath } from '@/lib/siteScreens';
 import { CATEGORY_SUBCATEGORIES, materialSubPath, subcategoryLabel } from '@/lib/materialCategories';
-import { matPhoto } from '@/lib/materialPhotos';
 import PageHead, { Stat } from '@/components/ui/PageHead';
 import AfterMount from '@/components/AfterMount';
 import SiteSearch from '@/components/SiteSearch';
@@ -95,17 +94,10 @@ export default function MaterialsPage() {
         <SecHead no="I" title="分類" right={`${mats.length} 分類`} />
         <div className="yy-home__grid2">
           {mats.map((m, i) => {
-            const photo = matPhoto(m.id);
             return (
               <Link key={m.id} className="yy-home__row" href={`${screenPath(m.id)}/`}>
-                {photo ? (
-                  <span className="yy-photo yy-photo--mat">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photo} alt="" loading="lazy" />
-                  </span>
-                ) : (
-                  <span className="yy-photo yy-photo--none" aria-hidden="true" />
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="yy-mats__drawing" src={`/image/home/mat-${m.id}.svg`} alt="" width={120} height={70} loading={i < 8 ? 'eager' : 'lazy'} />
                 <span className="yy-home__no">{String(i + 1).padStart(2, '0')}</span>
                 <span className="yy-home__name">{m.label}</span>
                 <span className="yy-home__n">
