@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19",
+ "generatedAt": "2026-12-21",
  "feeds": 156,
  "read": 138,
  "maxAgeDays": 60,
@@ -361,14 +361,14 @@
    "reason": "HTTP 503"
   },
   {
+   "name": "オーウェンスコーニングジャパン",
+   "feed": "https://owenscorning.jp/feed/",
+   "reason": "HTTP 502"
+  },
+  {
    "name": "シンドウ工業",
    "feed": "https://www.shindo-kogyo.co.jp/feed",
    "reason": "no-items"
-  },
-  {
-   "name": "スリータック",
-   "feed": "https://threetack.com/feed",
-   "reason": "HTTP 403"
   },
   {
    "name": "ビニフレーム工業",
