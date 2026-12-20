@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-20",
   "events": [
     {
       "id": "nikkei-architecture-materials-2026",
@@ -272,6 +272,48 @@
       "region": "tokyo",
       "link": "https://hcj.jma.or.jp/",
       "isLinkActive": true,
+      "discovered": "bigsight"
+    },
+    {
+      "id": "auto-bigsight-2928c8a421",
+      "title": "WOODコレクション（モクコレ）2026Plus",
+      "description": "日本各地の地域材を活用した建材や家具などの木材製品展示商談会",
+      "dateText": "2026年12月24日～25日",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-25",
+      "venue": "東京ビッグサイト 西1・2ホール",
+      "region": "tokyo",
+      "link": "https://www.mokucolle.com/",
+      "isLinkActive": true,
+      "image": "https://www.bigsight.jp/visitor/event/img/thumbnail/26025901J.jpeg",
+      "discovered": "bigsight"
+    },
+    {
+      "id": "auto-bigsight-ba2789b31d",
+      "title": "PV EXPO【春】～第24回 [国際] 太陽光発電展～",
+      "description": "自家消費型 太陽光システム・メンテナンス技術などが一堂に出展する国際商談展",
+      "dateText": "2027年3月24日～26日",
+      "startDate": "2027-03-24",
+      "endDate": "2027-03-26",
+      "venue": "東京ビッグサイト 東1-8ホール、南1-4ホール",
+      "region": "tokyo",
+      "link": "https://www.wsew.jp/hub/ja-jp/about/pv.html",
+      "isLinkActive": true,
+      "image": "https://www.bigsight.jp/visitor/event/img/thumbnail/26002803J.jpg",
+      "discovered": "bigsight"
+    },
+    {
+      "id": "auto-bigsight-57ff15166f",
+      "title": "第3回 AIインフラ・データセンターEXPO 春",
+      "description": "AIインフラの中核をなすデータセンターに関わるあらゆる商材が一堂に集結する展示会",
+      "dateText": "2027年4月7日～9日",
+      "startDate": "2027-04-07",
+      "endDate": "2027-04-09",
+      "venue": "東京ビッグサイト 東1-8ホール",
+      "region": "tokyo",
+      "link": "https://www.japan-it.jp/it/ja-jp/visit/dse.html",
+      "isLinkActive": true,
+      "image": "https://www.bigsight.jp/visitor/event/img/thumbnail/26014306J.jpg",
       "discovered": "bigsight"
     }
   ]
