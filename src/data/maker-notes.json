@@ -1,9 +1,31 @@
 {
- "generatedAt": "2026-12-21",
+ "generatedAt": "2026-12-22",
  "feeds": 156,
- "read": 138,
+ "read": 139,
  "maxAgeDays": 60,
  "items": [
+  {
+   "maker": "ダイケン",
+   "categories": [
+    "内装その他",
+    "外部その他"
+   ],
+   "title": "【新製品】ボルト固定式ルーバートップクリーンに新色「テラコッタ調塗装」６種類を新発売",
+   "link": "https://www.daiken.ne.jp/news/%e3%83%9c%e3%83%ab%e3%83%88%e5%9b%ba%e5%ae%9a%e5%bc%8f%e3%83%ab%e3%83%bc%e3%83%90%e3%83%bc%e3%80%8c%e3%83%88%e3%83%83%e3%83%97%e3%82%af%e3%83%aa%e3%83%bc%e3%83%b3%e3%80%8d%e6%96%b0%e8%89%b2%e3%80%8c",
+   "date": "2026-12-22",
+   "kind": "発売"
+  },
+  {
+   "maker": "アイコットリョーワ",
+   "categories": [
+    "外壁",
+    "外部床"
+   ],
+   "title": "ホームページのリニューアルについて",
+   "link": "https://www.ic-ryowa.com/news/products_news/p47483/",
+   "date": "2026-12-21",
+   "kind": "新色・仕様"
+  },
   {
    "maker": "エヌ・エス・ケー ニシダ工業",
    "categories": [
@@ -160,17 +182,6 @@
    "link": "https://www.ic-ryowa.com/news/products_news/p47440/",
    "date": "2026-11-25",
    "kind": "展示会"
-  },
-  {
-   "maker": "ダイケン",
-   "categories": [
-    "内装その他",
-    "外部その他"
-   ],
-   "title": "【新製品】屋外用天井点検口ブラックカラー「CDZZN型」 新発売",
-   "link": "https://www.daiken.ne.jp/news/%e3%80%90%e6%96%b0%e8%a3%bd%e5%93%81%e3%80%91%e5%b1%8b%e5%a4%96%e7%94%a8%e5%a4%a9%e4%ba%95%e7%82%b9%e6%a4%9c%e5%8f%a3%e3%83%96%e3%83%a9%e3%83%83%e3%82%af%e3%82%ab%e3%83%a9%e3%83%bc%e3%80%8ccdzzn",
-   "date": "2026-11-25",
-   "kind": "発売"
   },
   {
    "maker": "ダイナワン",
@@ -359,11 +370,6 @@
    "name": "エクセルシャノン",
    "feed": "https://www.excelshanon.co.jp/news/feed/",
    "reason": "HTTP 503"
-  },
-  {
-   "name": "オーウェンスコーニングジャパン",
-   "feed": "https://owenscorning.jp/feed/",
-   "reason": "HTTP 502"
   },
   {
    "name": "シンドウ工業",
