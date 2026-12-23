@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22",
+ "generatedAt": "2026-12-23",
  "feeds": 156,
  "read": 139,
  "maxAgeDays": 60,
@@ -12,6 +12,16 @@
    ],
    "title": "【新製品】ボルト固定式ルーバートップクリーンに新色「テラコッタ調塗装」６種類を新発売",
    "link": "https://www.daiken.ne.jp/news/%e3%83%9c%e3%83%ab%e3%83%88%e5%9b%ba%e5%ae%9a%e5%bc%8f%e3%83%ab%e3%83%bc%e3%83%90%e3%83%bc%e3%80%8c%e3%83%88%e3%83%83%e3%83%97%e3%82%af%e3%83%aa%e3%83%bc%e3%83%b3%e3%80%8d%e6%96%b0%e8%89%b2%e3%80%8c",
+   "date": "2026-12-22",
+   "kind": "発売"
+  },
+  {
+   "maker": "大光ルート産業",
+   "categories": [
+    "内装その他"
+   ],
+   "title": "新製品のご案内",
+   "link": "https://www.t-route.com/archives/4744/",
    "date": "2026-12-22",
    "kind": "発売"
   },
@@ -343,16 +353,6 @@
    "link": "https://www.sekisui.co.jp/news/pdf/261026.pdf",
    "date": "2026-10-26",
    "kind": "発売"
-  },
-  {
-   "maker": "上野住宅建材",
-   "categories": [
-    "開口部"
-   ],
-   "title": "総合カタログ2026-2027発行のお知らせ",
-   "link": "https://uenojyuken.co.jp/2026/10/23/%e7%b7%8f%e5%90%88%e3%82%ab%e3%82%bf%e3%83%ad%e3%82%b02026-2027%e7%99%ba%e8%a1%8c%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
-   "date": "2026-10-23",
-   "kind": "カタログ"
   }
  ],
  "stopped": [
