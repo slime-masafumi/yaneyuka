@@ -1,9 +1,23 @@
 {
- "generatedAt": "2026-12-23",
+ "generatedAt": "2026-12-24",
  "feeds": 156,
- "read": 139,
+ "read": 138,
  "maxAgeDays": 60,
  "items": [
+  {
+   "maker": "マチダコーポレーション",
+   "categories": [
+    "ファニチャー",
+    "電気設備",
+    "外構",
+    "外壁",
+    "外部床"
+   ],
+   "title": "JIS認証製品 追加について",
+   "link": "https://www.machidacorp.co.jp/news/news_products/jisitemlist-3/",
+   "date": "2026-12-23",
+   "kind": "認定"
+  },
   {
    "maker": "ダイケン",
    "categories": [
@@ -35,6 +49,18 @@
    "link": "https://www.ic-ryowa.com/news/products_news/p47483/",
    "date": "2026-12-21",
    "kind": "新色・仕様"
+  },
+  {
+   "maker": "ロンシール工業",
+   "categories": [
+    "防水",
+    "外部床",
+    "内部床"
+   ],
+   "title": "2027年1月 建材製品の新発売・販売終了のご案内",
+   "link": "https://www.lonseal.co.jp/news/news-211964/",
+   "date": "2026-12-21",
+   "kind": "発売"
   },
   {
    "maker": "エヌ・エス・ケー ニシダ工業",
@@ -229,20 +255,6 @@
    "kind": "価格改定"
   },
   {
-   "maker": "マチダコーポレーション",
-   "categories": [
-    "ファニチャー",
-    "電気設備",
-    "外構",
-    "外壁",
-    "外部床"
-   ],
-   "title": "廃盤・リニューアル商品のご案内",
-   "link": "https://www.machidacorp.co.jp/news/news_discontinue/price_revision2026-2027/",
-   "date": "2026-11-19",
-   "kind": "新色・仕様"
-  },
-  {
    "maker": "ロイヤル",
    "categories": [
     "金物"
@@ -314,16 +326,6 @@
    "kind": "カタログ"
   },
   {
-   "maker": "石黒製作所",
-   "categories": [
-    "開口部"
-   ],
-   "title": "T166 連結用プラパート 仕様変更のお知らせ",
-   "link": "https://www.pla-part.com/news/t166%e3%82%b8%e3%83%a7%e3%82%a4%e3%83%8a%e3%83%bc%e4%bb%95%e6%a7%98%e5%a4%89%e6%9b%b4%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
-   "date": "2026-10-29",
-   "kind": "新色・仕様"
-  },
-  {
    "maker": "ダイト工業",
    "categories": [
     "内装壁材"
@@ -356,6 +358,11 @@
   }
  ],
  "stopped": [
+  {
+   "name": "JFE建材",
+   "feed": "https://www.jfe-kenzai.co.jp/feed",
+   "reason": "unreachable"
+  },
   {
    "name": "アコステック",
    "feed": "https://www.acosstec.co.jp/news/feed/",
@@ -392,11 +399,6 @@
    "reason": "HTTP 500"
   },
   {
-   "name": "ロンシール工業",
-   "feed": "https://www.lonseal.co.jp/news/feed/",
-   "reason": "no-items"
-  },
-  {
    "name": "三和シヤッター工業",
    "feed": "https://www.sanwa-ss.co.jp/atom.xml",
    "reason": "unreachable"
@@ -429,12 +431,17 @@
   {
    "name": "木村窯業所",
    "feed": "http://kimura-kawara.co.jp/feed",
-   "reason": "no-items"
+   "reason": "unreachable"
   },
   {
    "name": "森田アルミ工業",
    "feed": "https://moritaalumi.co.jp/atom.xml",
    "reason": "no-items"
+  },
+  {
+   "name": "石黒製作所",
+   "feed": "https://www.pla-part.com/news/feed/",
+   "reason": "unreachable"
   },
   {
    "name": "関西ペイント",
