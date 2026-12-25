@@ -1,9 +1,20 @@
 {
- "generatedAt": "2026-12-25",
+ "generatedAt": "2026-12-26",
  "feeds": 156,
- "read": 127,
+ "read": 122,
  "maxAgeDays": 60,
  "items": [
+  {
+   "maker": "井上商事",
+   "categories": [
+    "金物",
+    "外部その他"
+   ],
+   "title": "カタログ改訂「アルミ雨とい・軒先製品」",
+   "link": "https://www.inoue-s.co.jp/%e3%82%ab%e3%82%bf%e3%83%ad%e3%82%b0%e6%94%b9%e8%a8%82%e3%80%8c%e3%82%a2%e3%83%ab%e3%83%9f%e9%9b%a8%e3%81%a8%e3%81%84%e3%83%bb%e8%bb%92%e5%85%88%e8%a3%bd%e5%93%81-8/",
+   "date": "2026-12-25",
+   "kind": "カタログ"
+  },
   {
    "maker": "平田タイル",
    "categories": [
@@ -223,26 +234,6 @@
    "kind": "CAD・BIM"
   },
   {
-   "maker": "ヤブ原産業",
-   "categories": [
-    "外構"
-   ],
-   "title": "『カチオンタイトシリーズ』一部商品リニューアルのご案内を掲載しました。",
-   "link": "https://www.yabuhara-ind.co.jp/news/post-7842/",
-   "date": "2026-11-04",
-   "kind": "新色・仕様"
-  },
-  {
-   "maker": "ヤブ原産業",
-   "categories": [
-    "外壁"
-   ],
-   "title": "『カチオンタイトシリーズ』一部商品リニューアルのご案内を掲載しました。",
-   "link": "https://www.yabuhara-ind.co.jp/news/post-7842/",
-   "date": "2026-11-04",
-   "kind": "新色・仕様"
-  },
-  {
    "maker": "井上商事",
    "categories": [
     "金物",
@@ -252,16 +243,6 @@
    "link": "https://www.inoue-s.co.jp/%e3%82%ab%e3%82%bf%e3%83%ad%e3%82%b0%e6%94%b9%e8%a8%82%e3%80%8c%e8%80%90%e9%9c%87%e6%a7%8b%e9%80%a0%e7%94%a8%e3%82%a8%e3%82%ad%e3%82%b9%e3%83%91%e3%83%b3%e3%82%b7%e3%83%a7%e3%83%b3%e3%82%b8%e3%83%a7-6/",
    "date": "2026-10-29",
    "kind": "カタログ"
-  },
-  {
-   "maker": "石黒製作所",
-   "categories": [
-    "開口部"
-   ],
-   "title": "T166 連結用プラパート 仕様変更のお知らせ",
-   "link": "https://www.pla-part.com/news/t166%e3%82%b8%e3%83%a7%e3%82%a4%e3%83%8a%e3%83%bc%e4%bb%95%e6%a7%98%e5%a4%89%e6%9b%b4%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
-   "date": "2026-10-29",
-   "kind": "新色・仕様"
   },
   {
    "maker": "ダイト工業",
@@ -282,24 +263,18 @@
    "link": "https://www.atomlt.com/pr/20261027webcatalog/",
    "date": "2026-10-27",
    "kind": "カタログ"
-  },
-  {
-   "maker": "積水化学工業",
-   "categories": [
-    "外部その他",
-    "内部床"
-   ],
-   "title": "家族ごとの暮らしに適した太陽光発電・蓄電システムを備える<br/> GX ZEH対応※1住宅 『スマートパワーステーション-GX』を発売",
-   "link": "https://www.sekisui.co.jp/news/pdf/261026.pdf",
-   "date": "2026-10-26",
-   "kind": "発売"
   }
  ],
  "stopped": [
   {
+   "name": "JFE建材",
+   "feed": "https://www.jfe-kenzai.co.jp/feed",
+   "reason": "unreachable"
+  },
+  {
    "name": "アイコットリョーワ",
    "feed": "https://www.ic-ryowa.com/news/feed/",
-   "reason": "HTTP 415"
+   "reason": "unreachable"
   },
   {
    "name": "アコステック",
@@ -339,7 +314,7 @@
   {
    "name": "ダイクレ",
    "feed": "https://www.daikure.co.jp/news/feed/",
-   "reason": "HTTP 415"
+   "reason": "HTTP 502"
   },
   {
    "name": "ダイケン",
@@ -387,6 +362,11 @@
    "reason": "unreachable"
   },
   {
+   "name": "丸八テント商会",
+   "feed": "https://08tent.co.jp/feed/",
+   "reason": "unreachable"
+  },
+  {
    "name": "佐渡島",
    "feed": "https://sadoshima.com/feed",
    "reason": "HTTP 403"
@@ -417,6 +397,16 @@
    "reason": "unreachable"
   },
   {
+   "name": "山中産業",
+   "feed": "https://www.yamanaka-jp.com/feed",
+   "reason": "unreachable"
+  },
+  {
+   "name": "川上板金工業所",
+   "feed": "https://www.kawakamibankin.co.jp/feed/",
+   "reason": "unreachable"
+  },
+  {
    "name": "日中製作所",
    "feed": "https://www.hinaka.co.jp/feed/atom/",
    "reason": "unreachable"
@@ -440,6 +430,11 @@
    "name": "森田アルミ工業",
    "feed": "https://moritaalumi.co.jp/atom.xml",
    "reason": "no-items"
+  },
+  {
+   "name": "石黒製作所",
+   "feed": "https://www.pla-part.com/news/feed/",
+   "reason": "unreachable"
   }
  ]
 }
