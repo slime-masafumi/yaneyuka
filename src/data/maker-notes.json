@@ -1,9 +1,19 @@
 {
- "generatedAt": "2026-12-26",
+ "generatedAt": "2026-12-27",
  "feeds": 156,
- "read": 122,
+ "read": 124,
  "maxAgeDays": 60,
  "items": [
+  {
+   "maker": "翔飛工業",
+   "categories": [
+    "外構"
+   ],
+   "title": "植栽帯とは？断面図でみる幅・土の厚さと、縁石・舗装の納まりを解説",
+   "link": "https://ecokawara.com/column/4756/",
+   "date": "2026-12-26",
+   "kind": "技術情報"
+  },
   {
    "maker": "井上商事",
    "categories": [
@@ -245,6 +255,16 @@
    "kind": "カタログ"
   },
   {
+   "maker": "石黒製作所",
+   "categories": [
+    "開口部"
+   ],
+   "title": "T166 連結用プラパート 仕様変更のお知らせ",
+   "link": "https://www.pla-part.com/news/t166%e3%82%b8%e3%83%a7%e3%82%a4%e3%83%8a%e3%83%bc%e4%bb%95%e6%a7%98%e5%a4%89%e6%9b%b4%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
+   "date": "2026-10-29",
+   "kind": "新色・仕様"
+  },
+  {
    "maker": "ダイト工業",
    "categories": [
     "内装壁材"
@@ -253,28 +273,13 @@
    "link": "https://www.daito-kogyo.co.jp/news/439/",
    "date": "2026-10-28",
    "kind": "発売"
-  },
-  {
-   "maker": "アトムリビンテック",
-   "categories": [
-    "金物"
-   ],
-   "title": "【ウェブカタログ】9点追加しました。",
-   "link": "https://www.atomlt.com/pr/20261027webcatalog/",
-   "date": "2026-10-27",
-   "kind": "カタログ"
   }
  ],
  "stopped": [
   {
-   "name": "JFE建材",
-   "feed": "https://www.jfe-kenzai.co.jp/feed",
-   "reason": "unreachable"
-  },
-  {
    "name": "アイコットリョーワ",
    "feed": "https://www.ic-ryowa.com/news/feed/",
-   "reason": "unreachable"
+   "reason": "HTTP 415"
   },
   {
    "name": "アコステック",
@@ -314,7 +319,7 @@
   {
    "name": "ダイクレ",
    "feed": "https://www.daikure.co.jp/news/feed/",
-   "reason": "HTTP 502"
+   "reason": "HTTP 415"
   },
   {
    "name": "ダイケン",
@@ -359,11 +364,6 @@
   {
    "name": "上野住宅建材",
    "feed": "https://uenojyuken.co.jp/feed",
-   "reason": "unreachable"
-  },
-  {
-   "name": "丸八テント商会",
-   "feed": "https://08tent.co.jp/feed/",
    "reason": "unreachable"
   },
   {
@@ -432,9 +432,9 @@
    "reason": "no-items"
   },
   {
-   "name": "石黒製作所",
-   "feed": "https://www.pla-part.com/news/feed/",
-   "reason": "unreachable"
+   "name": "関西ペイント",
+   "feed": "https://www.kansai.co.jp/news/feed/",
+   "reason": "HTTP 403"
   }
  ]
 }
