@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-27",
   "events": [
     {
       "id": "nikkei-architecture-materials-2026",
@@ -193,33 +193,6 @@
       "isLinkActive": true,
       "image": "https://www.bigsight.jp/visitor/event/img/thumbnail/24027909J.jpg",
       "discovered": "bigsight"
-    },
-    {
-      "id": "auto-makuhari-2968934b7c",
-      "title": "2026いずみ住まいのグランドフェア",
-      "description": "展示会・見本市",
-      "dateText": "2026年11月25日～26日",
-      "startDate": "2026-11-25",
-      "endDate": "2026-11-26",
-      "venue": "幕張メッセ",
-      "region": "chiba",
-      "link": "https://www.m-messe.co.jp/event/detail/8905",
-      "isLinkActive": true,
-      "image": "https://www.m-messe.co.jp/static/images/event/noimage_cat3.jpg",
-      "discovered": "makuhari"
-    },
-    {
-      "id": "auto-portmesse-9e7844eb5e",
-      "title": "建設技術フェア2026in中部",
-      "description": "",
-      "dateText": "2026年11月19日～20日",
-      "startDate": "2026-11-19",
-      "endDate": "2026-11-20",
-      "venue": "ポートメッセなごや 第1展示館",
-      "region": "nagoya",
-      "link": "https://kgf-chubu.com/",
-      "isLinkActive": true,
-      "discovered": "portmesse"
     },
     {
       "id": "auto-bigsight-09fb2947b5",
