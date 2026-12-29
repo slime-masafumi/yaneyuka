@@ -1,9 +1,30 @@
 {
- "generatedAt": "2026-12-28",
+ "generatedAt": "2026-12-29",
  "feeds": 156,
- "read": 138,
+ "read": 140,
  "maxAgeDays": 60,
  "items": [
+  {
+   "maker": "アイコットリョーワ",
+   "categories": [
+    "外壁",
+    "外部床"
+   ],
+   "title": "ホームページをリニューアルしました。",
+   "link": "https://www.ic-ryowa.com/news/update_news/p49982/",
+   "date": "2026-12-28",
+   "kind": "新色・仕様"
+  },
+  {
+   "maker": "岩崎電気",
+   "categories": [
+    "電気設備"
+   ],
+   "title": "LED機器、ランプなどの価格改定について(2027年4月1日改定)",
+   "link": "https://www.iwasaki.co.jp/NEWS/info/revision/2026/12revision.html",
+   "date": "2026-12-28",
+   "kind": "価格改定"
+  },
   {
    "maker": "翔飛工業",
    "categories": [
@@ -220,16 +241,6 @@
    "kind": "発売"
   },
   {
-   "maker": "岩崎電気",
-   "categories": [
-    "電気設備"
-   ],
-   "title": "新カタログ - 景観 Vol.2 / 街路照明カタログ［2026年9月改訂版］",
-   "link": "https://www.iwasaki.co.jp/contact/request/",
-   "date": "2026-11-26",
-   "kind": "カタログ"
-  },
-  {
    "maker": "ダイナワン",
    "categories": [
     "外壁",
@@ -303,29 +314,18 @@
    "link": "https://www.bikenkougyou.co.jp/uncategorized/post-6538/",
    "date": "2026-11-09",
    "kind": "CAD・BIM"
-  },
-  {
-   "maker": "井上商事",
-   "categories": [
-    "金物",
-    "外部その他"
-   ],
-   "title": "カタログ改訂「耐震構造用エキスパンションジョイントカバー」",
-   "link": "https://www.inoue-s.co.jp/%e3%82%ab%e3%82%bf%e3%83%ad%e3%82%b0%e6%94%b9%e8%a8%82%e3%80%8c%e8%80%90%e9%9c%87%e6%a7%8b%e9%80%a0%e7%94%a8%e3%82%a8%e3%82%ad%e3%82%b9%e3%83%91%e3%83%b3%e3%82%b7%e3%83%a7%e3%83%b3%e3%82%b8%e3%83%a7-6/",
-   "date": "2026-10-29",
-   "kind": "カタログ"
   }
  ],
  "stopped": [
   {
-   "name": "JFE建材",
-   "feed": "https://www.jfe-kenzai.co.jp/feed",
-   "reason": "unreachable"
-  },
-  {
    "name": "アコステック",
    "feed": "https://www.acosstec.co.jp/news/feed/",
    "reason": "unreachable"
+  },
+  {
+   "name": "アトムリビンテック",
+   "feed": "https://www.atomlt.com/feed/",
+   "reason": "HTTP 403"
   },
   {
    "name": "イシカワ",
@@ -345,7 +345,7 @@
   {
    "name": "ビニフレーム工業",
    "feed": "https://www.vinyframe.co.jp/news/feed/",
-   "reason": "no-items"
+   "reason": "unreachable"
   },
   {
    "name": "ブライトン",
@@ -356,11 +356,6 @@
    "name": "ベスト",
    "feed": "https://www3.best-x.co.jp/news/feed/",
    "reason": "HTTP 500"
-  },
-  {
-   "name": "三和シヤッター工業",
-   "feed": "https://www.sanwa-ss.co.jp/atom.xml",
-   "reason": "unreachable"
   },
   {
    "name": "佐渡島",
@@ -390,17 +385,12 @@
   {
    "name": "木村窯業所",
    "feed": "http://kimura-kawara.co.jp/feed",
-   "reason": "unreachable"
+   "reason": "no-items"
   },
   {
    "name": "森田アルミ工業",
    "feed": "https://moritaalumi.co.jp/atom.xml",
    "reason": "no-items"
-  },
-  {
-   "name": "石黒製作所",
-   "feed": "https://www.pla-part.com/news/feed/",
-   "reason": "unreachable"
   },
   {
    "name": "関西ペイント",
