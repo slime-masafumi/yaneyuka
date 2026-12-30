@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-29",
+ "generatedAt": "2026-12-30",
  "feeds": 156,
- "read": 140,
+ "read": 139,
  "maxAgeDays": 60,
  "items": [
   {
@@ -218,17 +218,6 @@
    "kind": "カタログ"
   },
   {
-   "maker": "ダイナワン",
-   "categories": [
-    "外壁",
-    "内装壁材"
-   ],
-   "title": "カタログ表記訂正・限定品移行のお知らせ",
-   "link": "https://www.dinaone.co.jp/news/catalog-revice/",
-   "date": "2026-11-26",
-   "kind": "カタログ"
-  },
-  {
    "maker": "プレイリーホームズ",
    "categories": [
     "開口部",
@@ -238,17 +227,6 @@
    "title": "【新商品】徳島杉フローリングにリボスオイル塗装品が新登場です！",
    "link": "https://www.prairie.co.jp/news/43012/",
    "date": "2026-11-26",
-   "kind": "発売"
-  },
-  {
-   "maker": "ダイナワン",
-   "categories": [
-    "外壁",
-    "内装壁材"
-   ],
-   "title": "期中発売品掲載のお知らせ",
-   "link": "https://www.dinaone.co.jp/news/2026term-products/",
-   "date": "2026-11-25",
    "kind": "発売"
   },
   {
@@ -341,6 +319,11 @@
    "name": "シンドウ工業",
    "feed": "https://www.shindo-kogyo.co.jp/feed",
    "reason": "no-items"
+  },
+  {
+   "name": "ダイナワン",
+   "feed": "https://www.dinaone.co.jp/news/feed/",
+   "reason": "HTTP 503"
   },
   {
    "name": "ビニフレーム工業",
