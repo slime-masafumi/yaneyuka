@@ -18,11 +18,11 @@ function EnglishContent() {
   return (
     <div className="bg-white p-4 rounded border border-gray-300 text-[13px] leading-6 text-gray-800 space-y-3">
       <p className="text-[12px] text-gray-500">
-        <strong>Last Updated:</strong> May 29, 2026 &nbsp;|&nbsp;
-        <strong>Effective Date:</strong> May 29, 2026
+        <strong>Last Updated:</strong> December 31, 2026 &nbsp;|&nbsp;
+        <strong>Effective Date:</strong> December 31, 2026
       </p>
       <p>
-        slime design, LLC (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) respects your privacy. This Privacy Policy (&ldquo;Policy&rdquo;) describes how the iOS application &ldquo;PasLog&rdquo; (the &ldquo;App&rdquo;) handles your information. <strong>PasLog stores all data only on your device. We do not transmit, collect, or store any of your secrets on our servers, and the App does not communicate with any server we operate.</strong>
+        slime design, LLC (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) respects your privacy. This Privacy Policy (&ldquo;Policy&rdquo;) describes how the iOS application &ldquo;PasLog&rdquo; (the &ldquo;App&rdquo;) handles your information. <strong>PasLog stores all data only on your device. We do not transmit, collect, or store any of your secrets on our servers, and the App does not communicate with any server we operate.</strong> Only if you choose to save a backup yourself, an encrypted file is created in the location you select (such as iCloud Drive). The file cannot be opened without your recovery code. It is not sent to our servers, and we cannot view its contents.
       </p>
 
       <div>
@@ -36,11 +36,11 @@ function EnglishContent() {
 
       <div>
         <h3 className="font-semibold mb-1">2. Information You Enter Into the App</h3>
-        <p>You may enter the following types of information into the App for your own personal record-keeping. This information is stored <strong>only on your device</strong> and is never transmitted to us or any third party.</p>
+        <p>You may enter the following types of information into the App for your own personal record-keeping. This information is stored <strong>only on your device</strong> and is never transmitted to us or any third party. Only if you choose to save a backup yourself, an encrypted file is created in the location you select (such as iCloud Drive). The file cannot be opened without your recovery code. It is not sent to our servers, and we cannot view its contents.</p>
         <ul className="list-disc pl-5 space-y-1 mt-1">
           <li>Service names, categories, notes</li>
           <li>Passwords, PINs, email addresses, user IDs, URLs, custom fields, and any other text you choose to save</li>
-          <li>A recovery code you generate during onboarding (shown to you once; we never see it)</li>
+          <li>A recovery code (we never see it). The recovery code is shown after your first entry is saved, and you can display it again in the App&rsquo;s Settings after verifying your identity. If you lose the recovery code, even we cannot open backups you have saved.</li>
           <li>Optional app passcode (4-6 digits) you set in Settings</li>
         </ul>
         <p className="mt-2">All data is encrypted on your device using AES-GCM. The encryption key is held in the iOS Keychain (Secure Enclave-backed Secure Store) and is unlocked by Face ID / Touch ID or the recovery code.</p>
@@ -100,8 +100,8 @@ function EnglishContent() {
       <div>
         <h3 className="font-semibold mb-1">6. Data Retention</h3>
         <ul className="list-disc pl-5 space-y-1">
-          <li><strong>App data (encrypted records):</strong> Stored on your device for as long as you keep the App installed. Uninstalling the App or using &ldquo;Delete all data&rdquo; in Settings permanently removes the data.</li>
-          <li><strong>Recovery code:</strong> Shown to you once during onboarding; never stored on our side. If you lose it and your device&rsquo;s Face ID / passcode also fails (e.g., after biometric re-enrollment), data cannot be recovered.</li>
+          <li><strong>App data (encrypted records):</strong> Stored on your device for as long as you keep the App installed. Uninstalling the App or using &ldquo;Delete all data&rdquo; in Settings permanently removes the data. Backup files you have saved remain even after you delete the App. Please delete them yourself when you no longer need them.</li>
+          <li><strong>Recovery code:</strong> The recovery code is shown after your first entry is saved, and you can display it again in the App&rsquo;s Settings after verifying your identity. If you lose the recovery code, even we cannot open backups you have saved. It is never stored on our side. If you lose it and your device&rsquo;s Face ID / passcode also fails (e.g., after biometric re-enrollment), data cannot be recovered.</li>
           <li><strong>Purchase data:</strong> Retained by Apple under its policy.</li>
         </ul>
       </div>
@@ -175,11 +175,11 @@ function JapaneseContent() {
   return (
     <div className="bg-white p-4 rounded border border-gray-300 text-[13px] leading-6 text-gray-800 space-y-3">
       <p className="text-[12px] text-gray-500">
-        <strong>最終更新日:</strong> 2026年5月29日 &nbsp;|&nbsp;
-        <strong>初版制定日:</strong> 2026年5月29日
+        <strong>最終更新日:</strong> 2026年12月31日 &nbsp;|&nbsp;
+        <strong>発効日:</strong> 2026年12月31日
       </p>
       <p>
-        合同会社slime（以下「当社」）は、iOS アプリケーション「PasLog」（以下「本アプリ」）のご利用にあたり、利用者のプライバシーを尊重します。本プライバシーポリシー（以下「本ポリシー」）は、本アプリにおける情報の取扱いについて定めます。<strong>PasLog はすべてのデータを利用者の端末内にのみ保存し、当社のサーバーには一切の情報を送信・収集・保存しません。本アプリは当社が運営するサーバーとの通信を行いません。</strong>
+        合同会社slime（以下「当社」）は、iOS アプリケーション「PasLog」（以下「本アプリ」）のご利用にあたり、利用者のプライバシーを尊重します。本プライバシーポリシー（以下「本ポリシー」）は、本アプリにおける情報の取扱いについて定めます。<strong>PasLog はすべてのデータを利用者の端末内にのみ保存し、当社のサーバーには一切の情報を送信・収集・保存しません。本アプリは当社が運営するサーバーとの通信を行いません。</strong>利用者が自分でバックアップを保存した場合に限り、暗号化されたファイルが、利用者の選んだ場所(iCloud Drive など)に作られます。ファイルは利用者のリカバリーコードがなければ開けません。当社のサーバーには送信されず、当社が内容を見ることもできません。
       </p>
 
       <div>
@@ -193,11 +193,11 @@ function JapaneseContent() {
 
       <div>
         <h3 className="font-semibold mb-1">2. 本アプリに入力する情報</h3>
-        <p>利用者は、ご自身の記録管理のため、本アプリに以下のような情報を入力できます。これらの情報は<strong>すべて利用者の端末内にのみ</strong>保存され、当社および第三者へ送信されることは一切ありません。</p>
+        <p>利用者は、ご自身の記録管理のため、本アプリに以下のような情報を入力できます。これらの情報は<strong>すべて利用者の端末内にのみ</strong>保存され、当社および第三者へ送信されることは一切ありません。利用者が自分でバックアップを保存した場合に限り、暗号化されたファイルが、利用者の選んだ場所(iCloud Drive など)に作られます。ファイルは利用者のリカバリーコードがなければ開けません。当社のサーバーには送信されず、当社が内容を見ることもできません。</p>
         <ul className="list-disc pl-5 space-y-1 mt-1">
           <li>サービス名、カテゴリ、備考</li>
           <li>パスワード、暗証番号、メールアドレス、ユーザーID、URL、カスタム項目、その他利用者が入力した任意のテキスト</li>
-          <li>初回オンボーディング時に発行されるリカバリーコード（一度のみ画面表示。当社は値を保持しません）</li>
+          <li>リカバリーコード（当社は値を保持しません）。リカバリーコードは最初の登録のあとに表示され、アプリの設定画面で本人確認のあとに再表示できます。リカバリーコードをなくすと、保存済みのバックアップは当社でも開けません。</li>
           <li>設定画面で任意設定可能なアプリパスコード（4-6桁）</li>
         </ul>
         <p className="mt-2">本アプリのデータは AES-GCM により端末内で暗号化されます。暗号化鍵は iOS Keychain（Secure Enclave 連携の Secure Store）に保管され、Face ID / Touch ID またはリカバリーコードでのみ復号できます。</p>
@@ -257,8 +257,8 @@ function JapaneseContent() {
       <div>
         <h3 className="font-semibold mb-1">6. 保存期間</h3>
         <ul className="list-disc pl-5 space-y-1">
-          <li><strong>アプリデータ（暗号化済みレコード）:</strong> 利用者が本アプリをインストールしている間、利用者の端末上に保存されます。アンインストール、または設定画面の「全データ削除」により完全に削除されます。</li>
-          <li><strong>リカバリーコード:</strong> 初回オンボーディング時に1度だけ画面表示され、当社側には保存されません。リカバリーコードを失い、かつ Face ID / アプリパスコードも使用不可能な状態（例: 生体情報再登録後）になった場合、データは復旧できません。</li>
+          <li><strong>アプリデータ（暗号化済みレコード）:</strong> 利用者が本アプリをインストールしている間、利用者の端末上に保存されます。アンインストール、または設定画面の「全データ削除」により完全に削除されます。利用者が保存したバックアップファイルは、アプリを削除しても残ります。不要になったら利用者が削除してください。</li>
+          <li><strong>リカバリーコード:</strong> リカバリーコードは最初の登録のあとに表示され、アプリの設定画面で本人確認のあとに再表示できます。リカバリーコードをなくすと、保存済みのバックアップは当社でも開けません。当社側には保存されません。リカバリーコードを失い、かつ Face ID / アプリパスコードも使用不可能な状態（例: 生体情報再登録後）になった場合、データは復旧できません。</li>
           <li><strong>購入情報:</strong> Apple ポリシーに従い Apple 側で保管されます。</li>
         </ul>
       </div>
