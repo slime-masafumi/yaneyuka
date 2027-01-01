@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30",
+ "generatedAt": "2027-01-01",
  "feeds": 156,
  "read": 139,
  "maxAgeDays": 60,
@@ -368,7 +368,7 @@
   {
    "name": "木村窯業所",
    "feed": "http://kimura-kawara.co.jp/feed",
-   "reason": "no-items"
+   "reason": "unreachable"
   },
   {
    "name": "森田アルミ工業",
